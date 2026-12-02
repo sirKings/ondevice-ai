@@ -1,0 +1,68 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <dev.ondevice.ai:routing>
+sealed interface dev.ondevice.ai.routing/RoutingDecision { // dev.ondevice.ai.routing/RoutingDecision|null[0]
+    final class Failed : dev.ondevice.ai.routing/RoutingDecision { // dev.ondevice.ai.routing/RoutingDecision.Failed|null[0]
+        constructor <init>(dev.ondevice.ai.core/ProviderFailure) // dev.ondevice.ai.routing/RoutingDecision.Failed.<init>|<init>(dev.ondevice.ai.core.ProviderFailure){}[0]
+
+        final val failure // dev.ondevice.ai.routing/RoutingDecision.Failed.failure|{}failure[0]
+            final fun <get-failure>(): dev.ondevice.ai.core/ProviderFailure // dev.ondevice.ai.routing/RoutingDecision.Failed.failure.<get-failure>|<get-failure>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.core/ProviderFailure // dev.ondevice.ai.routing/RoutingDecision.Failed.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.core/ProviderFailure = ...): dev.ondevice.ai.routing/RoutingDecision.Failed // dev.ondevice.ai.routing/RoutingDecision.Failed.copy|copy(dev.ondevice.ai.core.ProviderFailure){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.routing/RoutingDecision.Failed.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.routing/RoutingDecision.Failed.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.routing/RoutingDecision.Failed.toString|toString(){}[0]
+    }
+
+    final class Rejected : dev.ondevice.ai.routing/RoutingDecision { // dev.ondevice.ai.routing/RoutingDecision.Rejected|null[0]
+        constructor <init>(kotlin.collections/List<dev.ondevice.ai.core/ProviderRejection>) // dev.ondevice.ai.routing/RoutingDecision.Rejected.<init>|<init>(kotlin.collections.List<dev.ondevice.ai.core.ProviderRejection>){}[0]
+
+        final val rejections // dev.ondevice.ai.routing/RoutingDecision.Rejected.rejections|{}rejections[0]
+            final fun <get-rejections>(): kotlin.collections/List<dev.ondevice.ai.core/ProviderRejection> // dev.ondevice.ai.routing/RoutingDecision.Rejected.rejections.<get-rejections>|<get-rejections>(){}[0]
+    }
+
+    final class Selected : dev.ondevice.ai.routing/RoutingDecision { // dev.ondevice.ai.routing/RoutingDecision.Selected|null[0]
+        constructor <init>(dev.ondevice.ai.core/InferenceProvider, dev.ondevice.ai.core/TokenCount) // dev.ondevice.ai.routing/RoutingDecision.Selected.<init>|<init>(dev.ondevice.ai.core.InferenceProvider;dev.ondevice.ai.core.TokenCount){}[0]
+
+        final val provider // dev.ondevice.ai.routing/RoutingDecision.Selected.provider|{}provider[0]
+            final fun <get-provider>(): dev.ondevice.ai.core/InferenceProvider // dev.ondevice.ai.routing/RoutingDecision.Selected.provider.<get-provider>|<get-provider>(){}[0]
+        final val tokenCount // dev.ondevice.ai.routing/RoutingDecision.Selected.tokenCount|{}tokenCount[0]
+            final fun <get-tokenCount>(): dev.ondevice.ai.core/TokenCount // dev.ondevice.ai.routing/RoutingDecision.Selected.tokenCount.<get-tokenCount>|<get-tokenCount>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.core/InferenceProvider // dev.ondevice.ai.routing/RoutingDecision.Selected.component1|component1(){}[0]
+        final fun component2(): dev.ondevice.ai.core/TokenCount // dev.ondevice.ai.routing/RoutingDecision.Selected.component2|component2(){}[0]
+        final fun copy(dev.ondevice.ai.core/InferenceProvider = ..., dev.ondevice.ai.core/TokenCount = ...): dev.ondevice.ai.routing/RoutingDecision.Selected // dev.ondevice.ai.routing/RoutingDecision.Selected.copy|copy(dev.ondevice.ai.core.InferenceProvider;dev.ondevice.ai.core.TokenCount){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.routing/RoutingDecision.Selected.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.routing/RoutingDecision.Selected.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.routing/RoutingDecision.Selected.toString|toString(){}[0]
+    }
+}
+
+final class dev.ondevice.ai.routing/InferenceRouter { // dev.ondevice.ai.routing/InferenceRouter|null[0]
+    constructor <init>(kotlin.collections/List<dev.ondevice.ai.core/InferenceProvider>) // dev.ondevice.ai.routing/InferenceRouter.<init>|<init>(kotlin.collections.List<dev.ondevice.ai.core.InferenceProvider>){}[0]
+
+    final val providers // dev.ondevice.ai.routing/InferenceRouter.providers|{}providers[0]
+        final fun <get-providers>(): kotlin.collections/List<dev.ondevice.ai.core/InferenceProvider> // dev.ondevice.ai.routing/InferenceRouter.providers.<get-providers>|<get-providers>(){}[0]
+
+    final suspend fun select(dev.ondevice.ai.core/GenerationRequest, dev.ondevice.ai.routing/RoutingPolicy, kotlin.collections/Set<dev.ondevice.ai.core/ProviderId> = ...): dev.ondevice.ai.routing/RoutingDecision // dev.ondevice.ai.routing/InferenceRouter.select|select(dev.ondevice.ai.core.GenerationRequest;dev.ondevice.ai.routing.RoutingPolicy;kotlin.collections.Set<dev.ondevice.ai.core.ProviderId>){}[0]
+}
+
+final class dev.ondevice.ai.routing/RoutingPolicy { // dev.ondevice.ai.routing/RoutingPolicy|null[0]
+    constructor <init>(kotlin.collections/Set<dev.ondevice.ai.core/ProviderId> = ..., kotlin/Int = ..., kotlin/Int = ...) // dev.ondevice.ai.routing/RoutingPolicy.<init>|<init>(kotlin.collections.Set<dev.ondevice.ai.core.ProviderId>;kotlin.Int;kotlin.Int){}[0]
+
+    final val allowedCloudProviders // dev.ondevice.ai.routing/RoutingPolicy.allowedCloudProviders|{}allowedCloudProviders[0]
+        final fun <get-allowedCloudProviders>(): kotlin.collections/Set<dev.ondevice.ai.core/ProviderId> // dev.ondevice.ai.routing/RoutingPolicy.allowedCloudProviders.<get-allowedCloudProviders>|<get-allowedCloudProviders>(){}[0]
+    final val maxAttempts // dev.ondevice.ai.routing/RoutingPolicy.maxAttempts|{}maxAttempts[0]
+        final fun <get-maxAttempts>(): kotlin/Int // dev.ondevice.ai.routing/RoutingPolicy.maxAttempts.<get-maxAttempts>|<get-maxAttempts>(){}[0]
+    final val safetyMarginTokens // dev.ondevice.ai.routing/RoutingPolicy.safetyMarginTokens|{}safetyMarginTokens[0]
+        final fun <get-safetyMarginTokens>(): kotlin/Int // dev.ondevice.ai.routing/RoutingPolicy.safetyMarginTokens.<get-safetyMarginTokens>|<get-safetyMarginTokens>(){}[0]
+}
+
+final fun dev.ondevice.ai.routing/localOnly(kotlin/Int = ..., kotlin/Int = ...): dev.ondevice.ai.routing/RoutingPolicy // dev.ondevice.ai.routing/localOnly|localOnly(kotlin.Int;kotlin.Int){}[0]
+final fun dev.ondevice.ai.routing/preferLocal(kotlin.collections/Set<dev.ondevice.ai.core/ProviderId> = ..., kotlin/Int = ..., kotlin/Int = ...): dev.ondevice.ai.routing/RoutingPolicy // dev.ondevice.ai.routing/preferLocal|preferLocal(kotlin.collections.Set<dev.ondevice.ai.core.ProviderId>;kotlin.Int;kotlin.Int){}[0]

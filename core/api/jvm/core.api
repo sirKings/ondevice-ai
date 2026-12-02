@@ -1,0 +1,404 @@
+public final class dev/ondevice/ai/core/Capability : java/lang/Enum {
+	public static final field EMBEDDINGS Ldev/ondevice/ai/core/Capability;
+	public static final field STREAMING Ldev/ondevice/ai/core/Capability;
+	public static final field STRUCTURED_OUTPUT Ldev/ondevice/ai/core/Capability;
+	public static final field TEXT_GENERATION Ldev/ondevice/ai/core/Capability;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/ondevice/ai/core/Capability;
+	public static fun values ()[Ldev/ondevice/ai/core/Capability;
+}
+
+public final class dev/ondevice/ai/core/ExecutionLocation : java/lang/Enum {
+	public static final field ON_DEVICE Ldev/ondevice/ai/core/ExecutionLocation;
+	public static final field REMOTE Ldev/ondevice/ai/core/ExecutionLocation;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/ondevice/ai/core/ExecutionLocation;
+	public static fun values ()[Ldev/ondevice/ai/core/ExecutionLocation;
+}
+
+public final class dev/ondevice/ai/core/FailureReason : java/lang/Enum {
+	public static final field AUTHENTICATION_FAILED Ldev/ondevice/ai/core/FailureReason;
+	public static final field BLOCKED Ldev/ondevice/ai/core/FailureReason;
+	public static final field CONTEXT_EXCEEDED Ldev/ondevice/ai/core/FailureReason;
+	public static final field INVALID_OUTPUT Ldev/ondevice/ai/core/FailureReason;
+	public static final field INVALID_REQUEST Ldev/ondevice/ai/core/FailureReason;
+	public static final field NETWORK Ldev/ondevice/ai/core/FailureReason;
+	public static final field PROTOCOL_VIOLATION Ldev/ondevice/ai/core/FailureReason;
+	public static final field QUOTA_EXHAUSTED Ldev/ondevice/ai/core/FailureReason;
+	public static final field RATE_LIMITED Ldev/ondevice/ai/core/FailureReason;
+	public static final field UNAVAILABLE Ldev/ondevice/ai/core/FailureReason;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/ondevice/ai/core/FailureReason;
+	public static fun values ()[Ldev/ondevice/ai/core/FailureReason;
+}
+
+public final class dev/ondevice/ai/core/GenerationRequest {
+	public fun <init> (Ljava/lang/String;ILjava/util/Set;)V
+	public synthetic fun <init> (Ljava/lang/String;ILjava/util/Set;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getMaxOutputTokens ()I
+	public final fun getPrompt ()Ljava/lang/String;
+	public final fun getRequiredCapabilities ()Ljava/util/Set;
+}
+
+public final class dev/ondevice/ai/core/InferenceAttempt {
+	public fun <init> (Ljava/lang/String;ILdev/ondevice/ai/core/ProviderDescriptor;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()I
+	public final fun component3 ()Ldev/ondevice/ai/core/ProviderDescriptor;
+	public final fun copy (Ljava/lang/String;ILdev/ondevice/ai/core/ProviderDescriptor;)Ldev/ondevice/ai/core/InferenceAttempt;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/core/InferenceAttempt;Ljava/lang/String;ILdev/ondevice/ai/core/ProviderDescriptor;ILjava/lang/Object;)Ldev/ondevice/ai/core/InferenceAttempt;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getNumber ()I
+	public final fun getProvider ()Ldev/ondevice/ai/core/ProviderDescriptor;
+	public final fun getRequestId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/ondevice/ai/core/InferenceEvent {
+}
+
+public final class dev/ondevice/ai/core/InferenceEvent$AttemptFailed : dev/ondevice/ai/core/InferenceEvent {
+	public fun <init> (Ldev/ondevice/ai/core/InferenceAttempt;Ldev/ondevice/ai/core/ProviderFailure;Z)V
+	public final fun component1 ()Ldev/ondevice/ai/core/InferenceAttempt;
+	public final fun component2 ()Ldev/ondevice/ai/core/ProviderFailure;
+	public final fun component3 ()Z
+	public final fun copy (Ldev/ondevice/ai/core/InferenceAttempt;Ldev/ondevice/ai/core/ProviderFailure;Z)Ldev/ondevice/ai/core/InferenceEvent$AttemptFailed;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/core/InferenceEvent$AttemptFailed;Ldev/ondevice/ai/core/InferenceAttempt;Ldev/ondevice/ai/core/ProviderFailure;ZILjava/lang/Object;)Ldev/ondevice/ai/core/InferenceEvent$AttemptFailed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttempt ()Ldev/ondevice/ai/core/InferenceAttempt;
+	public final fun getFailure ()Ldev/ondevice/ai/core/ProviderFailure;
+	public final fun getWillFallback ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/core/InferenceEvent$AttemptStarted : dev/ondevice/ai/core/InferenceEvent {
+	public fun <init> (Ldev/ondevice/ai/core/InferenceAttempt;)V
+	public final fun component1 ()Ldev/ondevice/ai/core/InferenceAttempt;
+	public final fun copy (Ldev/ondevice/ai/core/InferenceAttempt;)Ldev/ondevice/ai/core/InferenceEvent$AttemptStarted;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/core/InferenceEvent$AttemptStarted;Ldev/ondevice/ai/core/InferenceAttempt;ILjava/lang/Object;)Ldev/ondevice/ai/core/InferenceEvent$AttemptStarted;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttempt ()Ldev/ondevice/ai/core/InferenceAttempt;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/core/InferenceEvent$Completed : dev/ondevice/ai/core/InferenceEvent {
+	public fun <init> (Ldev/ondevice/ai/core/TextResponse;)V
+	public final fun component1 ()Ldev/ondevice/ai/core/TextResponse;
+	public final fun copy (Ldev/ondevice/ai/core/TextResponse;)Ldev/ondevice/ai/core/InferenceEvent$Completed;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/core/InferenceEvent$Completed;Ldev/ondevice/ai/core/TextResponse;ILjava/lang/Object;)Ldev/ondevice/ai/core/InferenceEvent$Completed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getResponse ()Ldev/ondevice/ai/core/TextResponse;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/core/InferenceEvent$Failed : dev/ondevice/ai/core/InferenceEvent {
+	public fun <init> (Ljava/lang/String;Ldev/ondevice/ai/core/InferenceFailure;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ldev/ondevice/ai/core/InferenceFailure;
+	public final fun copy (Ljava/lang/String;Ldev/ondevice/ai/core/InferenceFailure;)Ldev/ondevice/ai/core/InferenceEvent$Failed;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/core/InferenceEvent$Failed;Ljava/lang/String;Ldev/ondevice/ai/core/InferenceFailure;ILjava/lang/Object;)Ldev/ondevice/ai/core/InferenceEvent$Failed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Ldev/ondevice/ai/core/InferenceFailure;
+	public final fun getRequestId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/core/InferenceEvent$TextUpdated : dev/ondevice/ai/core/InferenceEvent {
+	public fun <init> (Ldev/ondevice/ai/core/InferenceAttempt;Ljava/lang/String;)V
+	public final fun component1 ()Ldev/ondevice/ai/core/InferenceAttempt;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ldev/ondevice/ai/core/InferenceAttempt;Ljava/lang/String;)Ldev/ondevice/ai/core/InferenceEvent$TextUpdated;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/core/InferenceEvent$TextUpdated;Ldev/ondevice/ai/core/InferenceAttempt;Ljava/lang/String;ILjava/lang/Object;)Ldev/ondevice/ai/core/InferenceEvent$TextUpdated;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttempt ()Ldev/ondevice/ai/core/InferenceAttempt;
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/ondevice/ai/core/InferenceFailure {
+}
+
+public final class dev/ondevice/ai/core/InferenceFailure$NoEligibleProvider : dev/ondevice/ai/core/InferenceFailure {
+	public fun <init> (Ljava/util/List;)V
+	public final fun getRejections ()Ljava/util/List;
+}
+
+public final class dev/ondevice/ai/core/InferenceFailure$Provider : dev/ondevice/ai/core/InferenceFailure {
+	public fun <init> (Ldev/ondevice/ai/core/ProviderFailure;)V
+	public final fun component1 ()Ldev/ondevice/ai/core/ProviderFailure;
+	public final fun copy (Ldev/ondevice/ai/core/ProviderFailure;)Ldev/ondevice/ai/core/InferenceFailure$Provider;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/core/InferenceFailure$Provider;Ldev/ondevice/ai/core/ProviderFailure;ILjava/lang/Object;)Ldev/ondevice/ai/core/InferenceFailure$Provider;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFailure ()Ldev/ondevice/ai/core/ProviderFailure;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/ondevice/ai/core/InferenceProvider {
+	public abstract fun countTokens (Ldev/ondevice/ai/core/GenerationRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getDescriptor ()Ldev/ondevice/ai/core/ProviderDescriptor;
+	public abstract fun status (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun stream (Ldev/ondevice/ai/core/GenerationRequest;)Lkotlinx/coroutines/flow/Flow;
+}
+
+public abstract interface class dev/ondevice/ai/core/InferenceResult {
+}
+
+public final class dev/ondevice/ai/core/InferenceResult$Failure : dev/ondevice/ai/core/InferenceResult {
+	public fun <init> (Ldev/ondevice/ai/core/InferenceFailure;)V
+	public final fun component1 ()Ldev/ondevice/ai/core/InferenceFailure;
+	public final fun copy (Ldev/ondevice/ai/core/InferenceFailure;)Ldev/ondevice/ai/core/InferenceResult$Failure;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/core/InferenceResult$Failure;Ldev/ondevice/ai/core/InferenceFailure;ILjava/lang/Object;)Ldev/ondevice/ai/core/InferenceResult$Failure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Ldev/ondevice/ai/core/InferenceFailure;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/core/InferenceResult$Success : dev/ondevice/ai/core/InferenceResult {
+	public fun <init> (Ljava/lang/Object;)V
+	public final fun component1 ()Ljava/lang/Object;
+	public final fun copy (Ljava/lang/Object;)Ldev/ondevice/ai/core/InferenceResult$Success;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/core/InferenceResult$Success;Ljava/lang/Object;ILjava/lang/Object;)Ldev/ondevice/ai/core/InferenceResult$Success;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/ondevice/ai/core/ProviderAvailability {
+}
+
+public final class dev/ondevice/ai/core/ProviderAvailability$Available : dev/ondevice/ai/core/ProviderAvailability {
+	public static final field INSTANCE Ldev/ondevice/ai/core/ProviderAvailability$Available;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/core/ProviderAvailability$Unavailable : dev/ondevice/ai/core/ProviderAvailability {
+	public fun <init> (Ldev/ondevice/ai/core/UnavailableReason;)V
+	public final fun component1 ()Ldev/ondevice/ai/core/UnavailableReason;
+	public final fun copy (Ldev/ondevice/ai/core/UnavailableReason;)Ldev/ondevice/ai/core/ProviderAvailability$Unavailable;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/core/ProviderAvailability$Unavailable;Ldev/ondevice/ai/core/UnavailableReason;ILjava/lang/Object;)Ldev/ondevice/ai/core/ProviderAvailability$Unavailable;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Ldev/ondevice/ai/core/UnavailableReason;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/core/ProviderCapabilities {
+	public fun <init> (ILjava/util/Set;)V
+	public synthetic fun <init> (ILjava/util/Set;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getContextWindowTokens ()I
+	public final fun getFeatures ()Ljava/util/Set;
+}
+
+public final class dev/ondevice/ai/core/ProviderDescriptor {
+	public fun <init> (Ldev/ondevice/ai/core/ProviderId;Ldev/ondevice/ai/core/ExecutionLocation;)V
+	public final fun component1 ()Ldev/ondevice/ai/core/ProviderId;
+	public final fun component2 ()Ldev/ondevice/ai/core/ExecutionLocation;
+	public final fun copy (Ldev/ondevice/ai/core/ProviderId;Ldev/ondevice/ai/core/ExecutionLocation;)Ldev/ondevice/ai/core/ProviderDescriptor;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/core/ProviderDescriptor;Ldev/ondevice/ai/core/ProviderId;Ldev/ondevice/ai/core/ExecutionLocation;ILjava/lang/Object;)Ldev/ondevice/ai/core/ProviderDescriptor;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ldev/ondevice/ai/core/ProviderId;
+	public final fun getLocation ()Ldev/ondevice/ai/core/ExecutionLocation;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/ondevice/ai/core/ProviderEvent {
+}
+
+public final class dev/ondevice/ai/core/ProviderEvent$Completed : dev/ondevice/ai/core/ProviderEvent {
+	public fun <init> ()V
+	public fun <init> (Ldev/ondevice/ai/core/TokenUsage;)V
+	public synthetic fun <init> (Ldev/ondevice/ai/core/TokenUsage;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/ondevice/ai/core/TokenUsage;
+	public final fun copy (Ldev/ondevice/ai/core/TokenUsage;)Ldev/ondevice/ai/core/ProviderEvent$Completed;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/core/ProviderEvent$Completed;Ldev/ondevice/ai/core/TokenUsage;ILjava/lang/Object;)Ldev/ondevice/ai/core/ProviderEvent$Completed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getUsage ()Ldev/ondevice/ai/core/TokenUsage;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/core/ProviderEvent$Failed : dev/ondevice/ai/core/ProviderEvent {
+	public fun <init> (Ldev/ondevice/ai/core/ProviderFailure;)V
+	public final fun component1 ()Ldev/ondevice/ai/core/ProviderFailure;
+	public final fun copy (Ldev/ondevice/ai/core/ProviderFailure;)Ldev/ondevice/ai/core/ProviderEvent$Failed;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/core/ProviderEvent$Failed;Ldev/ondevice/ai/core/ProviderFailure;ILjava/lang/Object;)Ldev/ondevice/ai/core/ProviderEvent$Failed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFailure ()Ldev/ondevice/ai/core/ProviderFailure;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/core/ProviderEvent$TextDelta : dev/ondevice/ai/core/ProviderEvent {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/ondevice/ai/core/ProviderEvent$TextDelta;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/core/ProviderEvent$TextDelta;Ljava/lang/String;ILjava/lang/Object;)Ldev/ondevice/ai/core/ProviderEvent$TextDelta;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/core/ProviderEvent$TextSnapshot : dev/ondevice/ai/core/ProviderEvent {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/ondevice/ai/core/ProviderEvent$TextSnapshot;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/core/ProviderEvent$TextSnapshot;Ljava/lang/String;ILjava/lang/Object;)Ldev/ondevice/ai/core/ProviderEvent$TextSnapshot;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/core/ProviderException : java/lang/Exception {
+	public fun <init> (Ldev/ondevice/ai/core/ProviderFailure;)V
+	public final fun getFailure ()Ldev/ondevice/ai/core/ProviderFailure;
+}
+
+public final class dev/ondevice/ai/core/ProviderFailure {
+	public fun <init> (Ldev/ondevice/ai/core/ProviderId;Ldev/ondevice/ai/core/FailureReason;)V
+	public final fun component1 ()Ldev/ondevice/ai/core/ProviderId;
+	public final fun component2 ()Ldev/ondevice/ai/core/FailureReason;
+	public final fun copy (Ldev/ondevice/ai/core/ProviderId;Ldev/ondevice/ai/core/FailureReason;)Ldev/ondevice/ai/core/ProviderFailure;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/core/ProviderFailure;Ldev/ondevice/ai/core/ProviderId;Ldev/ondevice/ai/core/FailureReason;ILjava/lang/Object;)Ldev/ondevice/ai/core/ProviderFailure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPermitsFallback ()Z
+	public final fun getProviderId ()Ldev/ondevice/ai/core/ProviderId;
+	public final fun getReason ()Ldev/ondevice/ai/core/FailureReason;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/core/ProviderId {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/ondevice/ai/core/ProviderId;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/core/ProviderId;Ljava/lang/String;ILjava/lang/Object;)Ldev/ondevice/ai/core/ProviderId;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/core/ProviderRejection {
+	public fun <init> (Ldev/ondevice/ai/core/ProviderId;Ldev/ondevice/ai/core/RejectionReason;)V
+	public final fun component1 ()Ldev/ondevice/ai/core/ProviderId;
+	public final fun component2 ()Ldev/ondevice/ai/core/RejectionReason;
+	public final fun copy (Ldev/ondevice/ai/core/ProviderId;Ldev/ondevice/ai/core/RejectionReason;)Ldev/ondevice/ai/core/ProviderRejection;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/core/ProviderRejection;Ldev/ondevice/ai/core/ProviderId;Ldev/ondevice/ai/core/RejectionReason;ILjava/lang/Object;)Ldev/ondevice/ai/core/ProviderRejection;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getProviderId ()Ldev/ondevice/ai/core/ProviderId;
+	public final fun getReason ()Ldev/ondevice/ai/core/RejectionReason;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/core/ProviderStatus {
+	public fun <init> (Ldev/ondevice/ai/core/ProviderAvailability;Ldev/ondevice/ai/core/ProviderCapabilities;)V
+	public final fun component1 ()Ldev/ondevice/ai/core/ProviderAvailability;
+	public final fun component2 ()Ldev/ondevice/ai/core/ProviderCapabilities;
+	public final fun copy (Ldev/ondevice/ai/core/ProviderAvailability;Ldev/ondevice/ai/core/ProviderCapabilities;)Ldev/ondevice/ai/core/ProviderStatus;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/core/ProviderStatus;Ldev/ondevice/ai/core/ProviderAvailability;Ldev/ondevice/ai/core/ProviderCapabilities;ILjava/lang/Object;)Ldev/ondevice/ai/core/ProviderStatus;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAvailability ()Ldev/ondevice/ai/core/ProviderAvailability;
+	public final fun getCapabilities ()Ldev/ondevice/ai/core/ProviderCapabilities;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/core/RejectionReason : java/lang/Enum {
+	public static final field CONTEXT_EXCEEDED Ldev/ondevice/ai/core/RejectionReason;
+	public static final field MISSING_CAPABILITY Ldev/ondevice/ai/core/RejectionReason;
+	public static final field REMOTE_NOT_ALLOWED Ldev/ondevice/ai/core/RejectionReason;
+	public static final field TOKEN_COUNT_FAILED Ldev/ondevice/ai/core/RejectionReason;
+	public static final field UNAVAILABLE Ldev/ondevice/ai/core/RejectionReason;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/ondevice/ai/core/RejectionReason;
+	public static fun values ()[Ldev/ondevice/ai/core/RejectionReason;
+}
+
+public final class dev/ondevice/ai/core/TextResponse {
+	public fun <init> (Ljava/lang/String;Ldev/ondevice/ai/core/InferenceAttempt;Ldev/ondevice/ai/core/TokenUsage;)V
+	public synthetic fun <init> (Ljava/lang/String;Ldev/ondevice/ai/core/InferenceAttempt;Ldev/ondevice/ai/core/TokenUsage;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ldev/ondevice/ai/core/InferenceAttempt;
+	public final fun component3 ()Ldev/ondevice/ai/core/TokenUsage;
+	public final fun copy (Ljava/lang/String;Ldev/ondevice/ai/core/InferenceAttempt;Ldev/ondevice/ai/core/TokenUsage;)Ldev/ondevice/ai/core/TextResponse;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/core/TextResponse;Ljava/lang/String;Ldev/ondevice/ai/core/InferenceAttempt;Ldev/ondevice/ai/core/TokenUsage;ILjava/lang/Object;)Ldev/ondevice/ai/core/TextResponse;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttempt ()Ldev/ondevice/ai/core/InferenceAttempt;
+	public final fun getText ()Ljava/lang/String;
+	public final fun getUsage ()Ldev/ondevice/ai/core/TokenUsage;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/core/TokenAccuracy : java/lang/Enum {
+	public static final field ESTIMATED Ldev/ondevice/ai/core/TokenAccuracy;
+	public static final field EXACT Ldev/ondevice/ai/core/TokenAccuracy;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/ondevice/ai/core/TokenAccuracy;
+	public static fun values ()[Ldev/ondevice/ai/core/TokenAccuracy;
+}
+
+public final class dev/ondevice/ai/core/TokenBudget {
+	public static final field INSTANCE Ldev/ondevice/ai/core/TokenBudget;
+	public final fun fits (IIII)Z
+	public static synthetic fun fits$default (Ldev/ondevice/ai/core/TokenBudget;IIIIILjava/lang/Object;)Z
+}
+
+public final class dev/ondevice/ai/core/TokenCount {
+	public fun <init> (ILdev/ondevice/ai/core/TokenAccuracy;)V
+	public synthetic fun <init> (ILdev/ondevice/ai/core/TokenAccuracy;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ldev/ondevice/ai/core/TokenAccuracy;
+	public final fun copy (ILdev/ondevice/ai/core/TokenAccuracy;)Ldev/ondevice/ai/core/TokenCount;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/core/TokenCount;ILdev/ondevice/ai/core/TokenAccuracy;ILjava/lang/Object;)Ldev/ondevice/ai/core/TokenCount;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAccuracy ()Ldev/ondevice/ai/core/TokenAccuracy;
+	public final fun getTokens ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/core/TokenUsage {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Integer;Ljava/lang/Integer;)V
+	public synthetic fun <init> (Ljava/lang/Integer;Ljava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Integer;
+	public final fun component2 ()Ljava/lang/Integer;
+	public final fun copy (Ljava/lang/Integer;Ljava/lang/Integer;)Ldev/ondevice/ai/core/TokenUsage;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/core/TokenUsage;Ljava/lang/Integer;Ljava/lang/Integer;ILjava/lang/Object;)Ldev/ondevice/ai/core/TokenUsage;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getInputTokens ()Ljava/lang/Integer;
+	public final fun getOutputTokens ()Ljava/lang/Integer;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/core/UnavailableReason : java/lang/Enum {
+	public static final field BACKGROUND_RESTRICTED Ldev/ondevice/ai/core/UnavailableReason;
+	public static final field MISSING_ENTITLEMENT Ldev/ondevice/ai/core/UnavailableReason;
+	public static final field MODEL_NOT_READY Ldev/ondevice/ai/core/UnavailableReason;
+	public static final field OFFLINE Ldev/ondevice/ai/core/UnavailableReason;
+	public static final field OTHER Ldev/ondevice/ai/core/UnavailableReason;
+	public static final field QUOTA_EXHAUSTED Ldev/ondevice/ai/core/UnavailableReason;
+	public static final field RESOURCE_LIMITED Ldev/ondevice/ai/core/UnavailableReason;
+	public static final field UNSUPPORTED_DEVICE Ldev/ondevice/ai/core/UnavailableReason;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/ondevice/ai/core/UnavailableReason;
+	public static fun values ()[Ldev/ondevice/ai/core/UnavailableReason;
+}
+

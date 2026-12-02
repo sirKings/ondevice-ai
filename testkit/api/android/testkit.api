@@ -1,0 +1,79 @@
+public final class dev/ondevice/ai/testkit/ProviderCallCounts {
+	public fun <init> ()V
+	public fun <init> (IIIIIII)V
+	public synthetic fun <init> (IIIIIIIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun component4 ()I
+	public final fun component5 ()I
+	public final fun component6 ()I
+	public final fun component7 ()I
+	public final fun copy (IIIIIII)Ldev/ondevice/ai/testkit/ProviderCallCounts;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/testkit/ProviderCallCounts;IIIIIIIILjava/lang/Object;)Ldev/ondevice/ai/testkit/ProviderCallCounts;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActiveStreams ()I
+	public final fun getCancelledStreams ()I
+	public final fun getFailedStreams ()I
+	public final fun getFinishedStreams ()I
+	public final fun getStatusCalls ()I
+	public final fun getStreamCollections ()I
+	public final fun getTokenCountCalls ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/testkit/ProviderContractViolation : java/lang/Enum {
+	public static final field EVENT_AFTER_TERMINAL Ldev/ondevice/ai/testkit/ProviderContractViolation;
+	public static final field FAILURE_PROVIDER_MISMATCH Ldev/ondevice/ai/testkit/ProviderContractViolation;
+	public static final field MISSING_TERMINAL Ldev/ondevice/ai/testkit/ProviderContractViolation;
+	public static final field MULTIPLE_TERMINALS Ldev/ondevice/ai/testkit/ProviderContractViolation;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/ondevice/ai/testkit/ProviderContractViolation;
+	public static fun values ()[Ldev/ondevice/ai/testkit/ProviderContractViolation;
+}
+
+public final class dev/ondevice/ai/testkit/ProviderContractViolationKt {
+	public static final fun providerContractViolations (Ldev/ondevice/ai/core/ProviderId;Ljava/util/List;)Ljava/util/Set;
+}
+
+public abstract interface class dev/ondevice/ai/testkit/ProviderObservation {
+}
+
+public final class dev/ondevice/ai/testkit/ProviderObservation$EventProduced : dev/ondevice/ai/testkit/ProviderObservation {
+	public fun <init> (Ldev/ondevice/ai/core/ProviderEvent;)V
+	public final fun getEvent ()Ldev/ondevice/ai/core/ProviderEvent;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/testkit/ProviderObservation$StatusRequested : dev/ondevice/ai/testkit/ProviderObservation {
+	public static final field INSTANCE Ldev/ondevice/ai/testkit/ProviderObservation$StatusRequested;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/testkit/ProviderObservation$StreamCollected : dev/ondevice/ai/testkit/ProviderObservation {
+	public fun <init> (Ldev/ondevice/ai/core/GenerationRequest;)V
+	public final fun getRequest ()Ldev/ondevice/ai/core/GenerationRequest;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/testkit/ProviderObservation$TokenCountRequested : dev/ondevice/ai/testkit/ProviderObservation {
+	public fun <init> (Ldev/ondevice/ai/core/GenerationRequest;)V
+	public final fun getRequest ()Ldev/ondevice/ai/core/GenerationRequest;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/testkit/ScriptedProvider : dev/ondevice/ai/core/InferenceProvider {
+	public fun <init> (Ldev/ondevice/ai/core/ProviderDescriptor;Ldev/ondevice/ai/core/ProviderStatus;Ldev/ondevice/ai/core/TokenCount;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Ldev/ondevice/ai/core/ProviderDescriptor;Ldev/ondevice/ai/core/ProviderStatus;Ldev/ondevice/ai/core/TokenCount;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun countTokens (Ldev/ondevice/ai/core/GenerationRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getCalls ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun getDescriptor ()Ldev/ondevice/ai/core/ProviderDescriptor;
+	public final fun getObservations ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun status (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun stream (Ldev/ondevice/ai/core/GenerationRequest;)Lkotlinx/coroutines/flow/Flow;
+	public fun toString ()Ljava/lang/String;
+}
+

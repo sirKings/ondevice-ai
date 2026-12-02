@@ -1,0 +1,16 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <dev.ondevice.ai:runtime>
+final class dev.ondevice.ai.runtime/HybridAi { // dev.ondevice.ai.runtime/HybridAi|null[0]
+    constructor <init>(kotlin.collections/List<dev.ondevice.ai.core/InferenceProvider>, kotlin/Function0<kotlin/String> = ...) // dev.ondevice.ai.runtime/HybridAi.<init>|<init>(kotlin.collections.List<dev.ondevice.ai.core.InferenceProvider>;kotlin.Function0<kotlin.String>){}[0]
+
+    final fun stream(dev.ondevice.ai.core/GenerationRequest, dev.ondevice.ai.routing/RoutingPolicy = ...): kotlinx.coroutines.flow/Flow<dev.ondevice.ai.core/InferenceEvent> // dev.ondevice.ai.runtime/HybridAi.stream|stream(dev.ondevice.ai.core.GenerationRequest;dev.ondevice.ai.routing.RoutingPolicy){}[0]
+    final fun stream(kotlin/String, dev.ondevice.ai.routing/RoutingPolicy = ..., kotlin/Int = ...): kotlinx.coroutines.flow/Flow<dev.ondevice.ai.core/InferenceEvent> // dev.ondevice.ai.runtime/HybridAi.stream|stream(kotlin.String;dev.ondevice.ai.routing.RoutingPolicy;kotlin.Int){}[0]
+    final suspend fun generate(dev.ondevice.ai.core/GenerationRequest, dev.ondevice.ai.routing/RoutingPolicy = ...): dev.ondevice.ai.core/InferenceResult<dev.ondevice.ai.core/TextResponse> // dev.ondevice.ai.runtime/HybridAi.generate|generate(dev.ondevice.ai.core.GenerationRequest;dev.ondevice.ai.routing.RoutingPolicy){}[0]
+    final suspend fun generate(kotlin/String, dev.ondevice.ai.routing/RoutingPolicy = ..., kotlin/Int = ...): dev.ondevice.ai.core/InferenceResult<dev.ondevice.ai.core/TextResponse> // dev.ondevice.ai.runtime/HybridAi.generate|generate(kotlin.String;dev.ondevice.ai.routing.RoutingPolicy;kotlin.Int){}[0]
+}

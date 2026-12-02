@@ -1,0 +1,485 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <dev.ondevice.ai:core>
+final enum class dev.ondevice.ai.core/Capability : kotlin/Enum<dev.ondevice.ai.core/Capability> { // dev.ondevice.ai.core/Capability|null[0]
+    enum entry EMBEDDINGS // dev.ondevice.ai.core/Capability.EMBEDDINGS|null[0]
+    enum entry STREAMING // dev.ondevice.ai.core/Capability.STREAMING|null[0]
+    enum entry STRUCTURED_OUTPUT // dev.ondevice.ai.core/Capability.STRUCTURED_OUTPUT|null[0]
+    enum entry TEXT_GENERATION // dev.ondevice.ai.core/Capability.TEXT_GENERATION|null[0]
+
+    final val entries // dev.ondevice.ai.core/Capability.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.ondevice.ai.core/Capability> // dev.ondevice.ai.core/Capability.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.ondevice.ai.core/Capability // dev.ondevice.ai.core/Capability.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.ondevice.ai.core/Capability> // dev.ondevice.ai.core/Capability.values|values#static(){}[0]
+}
+
+final enum class dev.ondevice.ai.core/ExecutionLocation : kotlin/Enum<dev.ondevice.ai.core/ExecutionLocation> { // dev.ondevice.ai.core/ExecutionLocation|null[0]
+    enum entry ON_DEVICE // dev.ondevice.ai.core/ExecutionLocation.ON_DEVICE|null[0]
+    enum entry REMOTE // dev.ondevice.ai.core/ExecutionLocation.REMOTE|null[0]
+
+    final val entries // dev.ondevice.ai.core/ExecutionLocation.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.ondevice.ai.core/ExecutionLocation> // dev.ondevice.ai.core/ExecutionLocation.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.ondevice.ai.core/ExecutionLocation // dev.ondevice.ai.core/ExecutionLocation.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.ondevice.ai.core/ExecutionLocation> // dev.ondevice.ai.core/ExecutionLocation.values|values#static(){}[0]
+}
+
+final enum class dev.ondevice.ai.core/FailureReason : kotlin/Enum<dev.ondevice.ai.core/FailureReason> { // dev.ondevice.ai.core/FailureReason|null[0]
+    enum entry AUTHENTICATION_FAILED // dev.ondevice.ai.core/FailureReason.AUTHENTICATION_FAILED|null[0]
+    enum entry BLOCKED // dev.ondevice.ai.core/FailureReason.BLOCKED|null[0]
+    enum entry CONTEXT_EXCEEDED // dev.ondevice.ai.core/FailureReason.CONTEXT_EXCEEDED|null[0]
+    enum entry INVALID_OUTPUT // dev.ondevice.ai.core/FailureReason.INVALID_OUTPUT|null[0]
+    enum entry INVALID_REQUEST // dev.ondevice.ai.core/FailureReason.INVALID_REQUEST|null[0]
+    enum entry NETWORK // dev.ondevice.ai.core/FailureReason.NETWORK|null[0]
+    enum entry PROTOCOL_VIOLATION // dev.ondevice.ai.core/FailureReason.PROTOCOL_VIOLATION|null[0]
+    enum entry QUOTA_EXHAUSTED // dev.ondevice.ai.core/FailureReason.QUOTA_EXHAUSTED|null[0]
+    enum entry RATE_LIMITED // dev.ondevice.ai.core/FailureReason.RATE_LIMITED|null[0]
+    enum entry UNAVAILABLE // dev.ondevice.ai.core/FailureReason.UNAVAILABLE|null[0]
+
+    final val entries // dev.ondevice.ai.core/FailureReason.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.ondevice.ai.core/FailureReason> // dev.ondevice.ai.core/FailureReason.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.ondevice.ai.core/FailureReason // dev.ondevice.ai.core/FailureReason.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.ondevice.ai.core/FailureReason> // dev.ondevice.ai.core/FailureReason.values|values#static(){}[0]
+}
+
+final enum class dev.ondevice.ai.core/RejectionReason : kotlin/Enum<dev.ondevice.ai.core/RejectionReason> { // dev.ondevice.ai.core/RejectionReason|null[0]
+    enum entry CONTEXT_EXCEEDED // dev.ondevice.ai.core/RejectionReason.CONTEXT_EXCEEDED|null[0]
+    enum entry MISSING_CAPABILITY // dev.ondevice.ai.core/RejectionReason.MISSING_CAPABILITY|null[0]
+    enum entry REMOTE_NOT_ALLOWED // dev.ondevice.ai.core/RejectionReason.REMOTE_NOT_ALLOWED|null[0]
+    enum entry TOKEN_COUNT_FAILED // dev.ondevice.ai.core/RejectionReason.TOKEN_COUNT_FAILED|null[0]
+    enum entry UNAVAILABLE // dev.ondevice.ai.core/RejectionReason.UNAVAILABLE|null[0]
+
+    final val entries // dev.ondevice.ai.core/RejectionReason.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.ondevice.ai.core/RejectionReason> // dev.ondevice.ai.core/RejectionReason.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.ondevice.ai.core/RejectionReason // dev.ondevice.ai.core/RejectionReason.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.ondevice.ai.core/RejectionReason> // dev.ondevice.ai.core/RejectionReason.values|values#static(){}[0]
+}
+
+final enum class dev.ondevice.ai.core/TokenAccuracy : kotlin/Enum<dev.ondevice.ai.core/TokenAccuracy> { // dev.ondevice.ai.core/TokenAccuracy|null[0]
+    enum entry ESTIMATED // dev.ondevice.ai.core/TokenAccuracy.ESTIMATED|null[0]
+    enum entry EXACT // dev.ondevice.ai.core/TokenAccuracy.EXACT|null[0]
+
+    final val entries // dev.ondevice.ai.core/TokenAccuracy.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.ondevice.ai.core/TokenAccuracy> // dev.ondevice.ai.core/TokenAccuracy.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.ondevice.ai.core/TokenAccuracy // dev.ondevice.ai.core/TokenAccuracy.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.ondevice.ai.core/TokenAccuracy> // dev.ondevice.ai.core/TokenAccuracy.values|values#static(){}[0]
+}
+
+final enum class dev.ondevice.ai.core/UnavailableReason : kotlin/Enum<dev.ondevice.ai.core/UnavailableReason> { // dev.ondevice.ai.core/UnavailableReason|null[0]
+    enum entry BACKGROUND_RESTRICTED // dev.ondevice.ai.core/UnavailableReason.BACKGROUND_RESTRICTED|null[0]
+    enum entry MISSING_ENTITLEMENT // dev.ondevice.ai.core/UnavailableReason.MISSING_ENTITLEMENT|null[0]
+    enum entry MODEL_NOT_READY // dev.ondevice.ai.core/UnavailableReason.MODEL_NOT_READY|null[0]
+    enum entry OFFLINE // dev.ondevice.ai.core/UnavailableReason.OFFLINE|null[0]
+    enum entry OTHER // dev.ondevice.ai.core/UnavailableReason.OTHER|null[0]
+    enum entry QUOTA_EXHAUSTED // dev.ondevice.ai.core/UnavailableReason.QUOTA_EXHAUSTED|null[0]
+    enum entry RESOURCE_LIMITED // dev.ondevice.ai.core/UnavailableReason.RESOURCE_LIMITED|null[0]
+    enum entry UNSUPPORTED_DEVICE // dev.ondevice.ai.core/UnavailableReason.UNSUPPORTED_DEVICE|null[0]
+
+    final val entries // dev.ondevice.ai.core/UnavailableReason.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.ondevice.ai.core/UnavailableReason> // dev.ondevice.ai.core/UnavailableReason.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.ondevice.ai.core/UnavailableReason // dev.ondevice.ai.core/UnavailableReason.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.ondevice.ai.core/UnavailableReason> // dev.ondevice.ai.core/UnavailableReason.values|values#static(){}[0]
+}
+
+abstract interface dev.ondevice.ai.core/InferenceProvider { // dev.ondevice.ai.core/InferenceProvider|null[0]
+    abstract val descriptor // dev.ondevice.ai.core/InferenceProvider.descriptor|{}descriptor[0]
+        abstract fun <get-descriptor>(): dev.ondevice.ai.core/ProviderDescriptor // dev.ondevice.ai.core/InferenceProvider.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+    abstract fun stream(dev.ondevice.ai.core/GenerationRequest): kotlinx.coroutines.flow/Flow<dev.ondevice.ai.core/ProviderEvent> // dev.ondevice.ai.core/InferenceProvider.stream|stream(dev.ondevice.ai.core.GenerationRequest){}[0]
+    abstract suspend fun countTokens(dev.ondevice.ai.core/GenerationRequest): dev.ondevice.ai.core/TokenCount // dev.ondevice.ai.core/InferenceProvider.countTokens|countTokens(dev.ondevice.ai.core.GenerationRequest){}[0]
+    abstract suspend fun status(): dev.ondevice.ai.core/ProviderStatus // dev.ondevice.ai.core/InferenceProvider.status|status(){}[0]
+}
+
+sealed interface <#A: out kotlin/Any?> dev.ondevice.ai.core/InferenceResult { // dev.ondevice.ai.core/InferenceResult|null[0]
+    final class <#A1: kotlin/Any?> Success : dev.ondevice.ai.core/InferenceResult<#A1> { // dev.ondevice.ai.core/InferenceResult.Success|null[0]
+        constructor <init>(#A1) // dev.ondevice.ai.core/InferenceResult.Success.<init>|<init>(1:0){}[0]
+
+        final val value // dev.ondevice.ai.core/InferenceResult.Success.value|{}value[0]
+            final fun <get-value>(): #A1 // dev.ondevice.ai.core/InferenceResult.Success.value.<get-value>|<get-value>(){}[0]
+
+        final fun component1(): #A1 // dev.ondevice.ai.core/InferenceResult.Success.component1|component1(){}[0]
+        final fun copy(#A1 = ...): dev.ondevice.ai.core/InferenceResult.Success<#A1> // dev.ondevice.ai.core/InferenceResult.Success.copy|copy(1:0){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.core/InferenceResult.Success.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.core/InferenceResult.Success.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.core/InferenceResult.Success.toString|toString(){}[0]
+    }
+
+    final class Failure : dev.ondevice.ai.core/InferenceResult<kotlin/Nothing> { // dev.ondevice.ai.core/InferenceResult.Failure|null[0]
+        constructor <init>(dev.ondevice.ai.core/InferenceFailure) // dev.ondevice.ai.core/InferenceResult.Failure.<init>|<init>(dev.ondevice.ai.core.InferenceFailure){}[0]
+
+        final val error // dev.ondevice.ai.core/InferenceResult.Failure.error|{}error[0]
+            final fun <get-error>(): dev.ondevice.ai.core/InferenceFailure // dev.ondevice.ai.core/InferenceResult.Failure.error.<get-error>|<get-error>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.core/InferenceFailure // dev.ondevice.ai.core/InferenceResult.Failure.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.core/InferenceFailure = ...): dev.ondevice.ai.core/InferenceResult.Failure // dev.ondevice.ai.core/InferenceResult.Failure.copy|copy(dev.ondevice.ai.core.InferenceFailure){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.core/InferenceResult.Failure.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.core/InferenceResult.Failure.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.core/InferenceResult.Failure.toString|toString(){}[0]
+    }
+}
+
+sealed interface dev.ondevice.ai.core/InferenceEvent { // dev.ondevice.ai.core/InferenceEvent|null[0]
+    final class AttemptFailed : dev.ondevice.ai.core/InferenceEvent { // dev.ondevice.ai.core/InferenceEvent.AttemptFailed|null[0]
+        constructor <init>(dev.ondevice.ai.core/InferenceAttempt, dev.ondevice.ai.core/ProviderFailure, kotlin/Boolean) // dev.ondevice.ai.core/InferenceEvent.AttemptFailed.<init>|<init>(dev.ondevice.ai.core.InferenceAttempt;dev.ondevice.ai.core.ProviderFailure;kotlin.Boolean){}[0]
+
+        final val attempt // dev.ondevice.ai.core/InferenceEvent.AttemptFailed.attempt|{}attempt[0]
+            final fun <get-attempt>(): dev.ondevice.ai.core/InferenceAttempt // dev.ondevice.ai.core/InferenceEvent.AttemptFailed.attempt.<get-attempt>|<get-attempt>(){}[0]
+        final val failure // dev.ondevice.ai.core/InferenceEvent.AttemptFailed.failure|{}failure[0]
+            final fun <get-failure>(): dev.ondevice.ai.core/ProviderFailure // dev.ondevice.ai.core/InferenceEvent.AttemptFailed.failure.<get-failure>|<get-failure>(){}[0]
+        final val willFallback // dev.ondevice.ai.core/InferenceEvent.AttemptFailed.willFallback|{}willFallback[0]
+            final fun <get-willFallback>(): kotlin/Boolean // dev.ondevice.ai.core/InferenceEvent.AttemptFailed.willFallback.<get-willFallback>|<get-willFallback>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.core/InferenceAttempt // dev.ondevice.ai.core/InferenceEvent.AttemptFailed.component1|component1(){}[0]
+        final fun component2(): dev.ondevice.ai.core/ProviderFailure // dev.ondevice.ai.core/InferenceEvent.AttemptFailed.component2|component2(){}[0]
+        final fun component3(): kotlin/Boolean // dev.ondevice.ai.core/InferenceEvent.AttemptFailed.component3|component3(){}[0]
+        final fun copy(dev.ondevice.ai.core/InferenceAttempt = ..., dev.ondevice.ai.core/ProviderFailure = ..., kotlin/Boolean = ...): dev.ondevice.ai.core/InferenceEvent.AttemptFailed // dev.ondevice.ai.core/InferenceEvent.AttemptFailed.copy|copy(dev.ondevice.ai.core.InferenceAttempt;dev.ondevice.ai.core.ProviderFailure;kotlin.Boolean){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.core/InferenceEvent.AttemptFailed.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.core/InferenceEvent.AttemptFailed.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.core/InferenceEvent.AttemptFailed.toString|toString(){}[0]
+    }
+
+    final class AttemptStarted : dev.ondevice.ai.core/InferenceEvent { // dev.ondevice.ai.core/InferenceEvent.AttemptStarted|null[0]
+        constructor <init>(dev.ondevice.ai.core/InferenceAttempt) // dev.ondevice.ai.core/InferenceEvent.AttemptStarted.<init>|<init>(dev.ondevice.ai.core.InferenceAttempt){}[0]
+
+        final val attempt // dev.ondevice.ai.core/InferenceEvent.AttemptStarted.attempt|{}attempt[0]
+            final fun <get-attempt>(): dev.ondevice.ai.core/InferenceAttempt // dev.ondevice.ai.core/InferenceEvent.AttemptStarted.attempt.<get-attempt>|<get-attempt>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.core/InferenceAttempt // dev.ondevice.ai.core/InferenceEvent.AttemptStarted.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.core/InferenceAttempt = ...): dev.ondevice.ai.core/InferenceEvent.AttemptStarted // dev.ondevice.ai.core/InferenceEvent.AttemptStarted.copy|copy(dev.ondevice.ai.core.InferenceAttempt){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.core/InferenceEvent.AttemptStarted.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.core/InferenceEvent.AttemptStarted.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.core/InferenceEvent.AttemptStarted.toString|toString(){}[0]
+    }
+
+    final class Completed : dev.ondevice.ai.core/InferenceEvent { // dev.ondevice.ai.core/InferenceEvent.Completed|null[0]
+        constructor <init>(dev.ondevice.ai.core/TextResponse) // dev.ondevice.ai.core/InferenceEvent.Completed.<init>|<init>(dev.ondevice.ai.core.TextResponse){}[0]
+
+        final val response // dev.ondevice.ai.core/InferenceEvent.Completed.response|{}response[0]
+            final fun <get-response>(): dev.ondevice.ai.core/TextResponse // dev.ondevice.ai.core/InferenceEvent.Completed.response.<get-response>|<get-response>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.core/TextResponse // dev.ondevice.ai.core/InferenceEvent.Completed.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.core/TextResponse = ...): dev.ondevice.ai.core/InferenceEvent.Completed // dev.ondevice.ai.core/InferenceEvent.Completed.copy|copy(dev.ondevice.ai.core.TextResponse){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.core/InferenceEvent.Completed.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.core/InferenceEvent.Completed.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.core/InferenceEvent.Completed.toString|toString(){}[0]
+    }
+
+    final class Failed : dev.ondevice.ai.core/InferenceEvent { // dev.ondevice.ai.core/InferenceEvent.Failed|null[0]
+        constructor <init>(kotlin/String, dev.ondevice.ai.core/InferenceFailure) // dev.ondevice.ai.core/InferenceEvent.Failed.<init>|<init>(kotlin.String;dev.ondevice.ai.core.InferenceFailure){}[0]
+
+        final val error // dev.ondevice.ai.core/InferenceEvent.Failed.error|{}error[0]
+            final fun <get-error>(): dev.ondevice.ai.core/InferenceFailure // dev.ondevice.ai.core/InferenceEvent.Failed.error.<get-error>|<get-error>(){}[0]
+        final val requestId // dev.ondevice.ai.core/InferenceEvent.Failed.requestId|{}requestId[0]
+            final fun <get-requestId>(): kotlin/String // dev.ondevice.ai.core/InferenceEvent.Failed.requestId.<get-requestId>|<get-requestId>(){}[0]
+
+        final fun component1(): kotlin/String // dev.ondevice.ai.core/InferenceEvent.Failed.component1|component1(){}[0]
+        final fun component2(): dev.ondevice.ai.core/InferenceFailure // dev.ondevice.ai.core/InferenceEvent.Failed.component2|component2(){}[0]
+        final fun copy(kotlin/String = ..., dev.ondevice.ai.core/InferenceFailure = ...): dev.ondevice.ai.core/InferenceEvent.Failed // dev.ondevice.ai.core/InferenceEvent.Failed.copy|copy(kotlin.String;dev.ondevice.ai.core.InferenceFailure){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.core/InferenceEvent.Failed.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.core/InferenceEvent.Failed.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.core/InferenceEvent.Failed.toString|toString(){}[0]
+    }
+
+    final class TextUpdated : dev.ondevice.ai.core/InferenceEvent { // dev.ondevice.ai.core/InferenceEvent.TextUpdated|null[0]
+        constructor <init>(dev.ondevice.ai.core/InferenceAttempt, kotlin/String) // dev.ondevice.ai.core/InferenceEvent.TextUpdated.<init>|<init>(dev.ondevice.ai.core.InferenceAttempt;kotlin.String){}[0]
+
+        final val attempt // dev.ondevice.ai.core/InferenceEvent.TextUpdated.attempt|{}attempt[0]
+            final fun <get-attempt>(): dev.ondevice.ai.core/InferenceAttempt // dev.ondevice.ai.core/InferenceEvent.TextUpdated.attempt.<get-attempt>|<get-attempt>(){}[0]
+        final val text // dev.ondevice.ai.core/InferenceEvent.TextUpdated.text|{}text[0]
+            final fun <get-text>(): kotlin/String // dev.ondevice.ai.core/InferenceEvent.TextUpdated.text.<get-text>|<get-text>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.core/InferenceAttempt // dev.ondevice.ai.core/InferenceEvent.TextUpdated.component1|component1(){}[0]
+        final fun component2(): kotlin/String // dev.ondevice.ai.core/InferenceEvent.TextUpdated.component2|component2(){}[0]
+        final fun copy(dev.ondevice.ai.core/InferenceAttempt = ..., kotlin/String = ...): dev.ondevice.ai.core/InferenceEvent.TextUpdated // dev.ondevice.ai.core/InferenceEvent.TextUpdated.copy|copy(dev.ondevice.ai.core.InferenceAttempt;kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.core/InferenceEvent.TextUpdated.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.core/InferenceEvent.TextUpdated.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.core/InferenceEvent.TextUpdated.toString|toString(){}[0]
+    }
+}
+
+sealed interface dev.ondevice.ai.core/InferenceFailure { // dev.ondevice.ai.core/InferenceFailure|null[0]
+    final class NoEligibleProvider : dev.ondevice.ai.core/InferenceFailure { // dev.ondevice.ai.core/InferenceFailure.NoEligibleProvider|null[0]
+        constructor <init>(kotlin.collections/List<dev.ondevice.ai.core/ProviderRejection>) // dev.ondevice.ai.core/InferenceFailure.NoEligibleProvider.<init>|<init>(kotlin.collections.List<dev.ondevice.ai.core.ProviderRejection>){}[0]
+
+        final val rejections // dev.ondevice.ai.core/InferenceFailure.NoEligibleProvider.rejections|{}rejections[0]
+            final fun <get-rejections>(): kotlin.collections/List<dev.ondevice.ai.core/ProviderRejection> // dev.ondevice.ai.core/InferenceFailure.NoEligibleProvider.rejections.<get-rejections>|<get-rejections>(){}[0]
+    }
+
+    final class Provider : dev.ondevice.ai.core/InferenceFailure { // dev.ondevice.ai.core/InferenceFailure.Provider|null[0]
+        constructor <init>(dev.ondevice.ai.core/ProviderFailure) // dev.ondevice.ai.core/InferenceFailure.Provider.<init>|<init>(dev.ondevice.ai.core.ProviderFailure){}[0]
+
+        final val failure // dev.ondevice.ai.core/InferenceFailure.Provider.failure|{}failure[0]
+            final fun <get-failure>(): dev.ondevice.ai.core/ProviderFailure // dev.ondevice.ai.core/InferenceFailure.Provider.failure.<get-failure>|<get-failure>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.core/ProviderFailure // dev.ondevice.ai.core/InferenceFailure.Provider.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.core/ProviderFailure = ...): dev.ondevice.ai.core/InferenceFailure.Provider // dev.ondevice.ai.core/InferenceFailure.Provider.copy|copy(dev.ondevice.ai.core.ProviderFailure){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.core/InferenceFailure.Provider.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.core/InferenceFailure.Provider.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.core/InferenceFailure.Provider.toString|toString(){}[0]
+    }
+}
+
+sealed interface dev.ondevice.ai.core/ProviderAvailability { // dev.ondevice.ai.core/ProviderAvailability|null[0]
+    final class Unavailable : dev.ondevice.ai.core/ProviderAvailability { // dev.ondevice.ai.core/ProviderAvailability.Unavailable|null[0]
+        constructor <init>(dev.ondevice.ai.core/UnavailableReason) // dev.ondevice.ai.core/ProviderAvailability.Unavailable.<init>|<init>(dev.ondevice.ai.core.UnavailableReason){}[0]
+
+        final val reason // dev.ondevice.ai.core/ProviderAvailability.Unavailable.reason|{}reason[0]
+            final fun <get-reason>(): dev.ondevice.ai.core/UnavailableReason // dev.ondevice.ai.core/ProviderAvailability.Unavailable.reason.<get-reason>|<get-reason>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.core/UnavailableReason // dev.ondevice.ai.core/ProviderAvailability.Unavailable.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.core/UnavailableReason = ...): dev.ondevice.ai.core/ProviderAvailability.Unavailable // dev.ondevice.ai.core/ProviderAvailability.Unavailable.copy|copy(dev.ondevice.ai.core.UnavailableReason){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.core/ProviderAvailability.Unavailable.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.core/ProviderAvailability.Unavailable.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.core/ProviderAvailability.Unavailable.toString|toString(){}[0]
+    }
+
+    final object Available : dev.ondevice.ai.core/ProviderAvailability { // dev.ondevice.ai.core/ProviderAvailability.Available|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.core/ProviderAvailability.Available.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.core/ProviderAvailability.Available.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.core/ProviderAvailability.Available.toString|toString(){}[0]
+    }
+}
+
+sealed interface dev.ondevice.ai.core/ProviderEvent { // dev.ondevice.ai.core/ProviderEvent|null[0]
+    final class Completed : dev.ondevice.ai.core/ProviderEvent { // dev.ondevice.ai.core/ProviderEvent.Completed|null[0]
+        constructor <init>(dev.ondevice.ai.core/TokenUsage = ...) // dev.ondevice.ai.core/ProviderEvent.Completed.<init>|<init>(dev.ondevice.ai.core.TokenUsage){}[0]
+
+        final val usage // dev.ondevice.ai.core/ProviderEvent.Completed.usage|{}usage[0]
+            final fun <get-usage>(): dev.ondevice.ai.core/TokenUsage // dev.ondevice.ai.core/ProviderEvent.Completed.usage.<get-usage>|<get-usage>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.core/TokenUsage // dev.ondevice.ai.core/ProviderEvent.Completed.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.core/TokenUsage = ...): dev.ondevice.ai.core/ProviderEvent.Completed // dev.ondevice.ai.core/ProviderEvent.Completed.copy|copy(dev.ondevice.ai.core.TokenUsage){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.core/ProviderEvent.Completed.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.core/ProviderEvent.Completed.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.core/ProviderEvent.Completed.toString|toString(){}[0]
+    }
+
+    final class Failed : dev.ondevice.ai.core/ProviderEvent { // dev.ondevice.ai.core/ProviderEvent.Failed|null[0]
+        constructor <init>(dev.ondevice.ai.core/ProviderFailure) // dev.ondevice.ai.core/ProviderEvent.Failed.<init>|<init>(dev.ondevice.ai.core.ProviderFailure){}[0]
+
+        final val failure // dev.ondevice.ai.core/ProviderEvent.Failed.failure|{}failure[0]
+            final fun <get-failure>(): dev.ondevice.ai.core/ProviderFailure // dev.ondevice.ai.core/ProviderEvent.Failed.failure.<get-failure>|<get-failure>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.core/ProviderFailure // dev.ondevice.ai.core/ProviderEvent.Failed.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.core/ProviderFailure = ...): dev.ondevice.ai.core/ProviderEvent.Failed // dev.ondevice.ai.core/ProviderEvent.Failed.copy|copy(dev.ondevice.ai.core.ProviderFailure){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.core/ProviderEvent.Failed.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.core/ProviderEvent.Failed.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.core/ProviderEvent.Failed.toString|toString(){}[0]
+    }
+
+    final class TextDelta : dev.ondevice.ai.core/ProviderEvent { // dev.ondevice.ai.core/ProviderEvent.TextDelta|null[0]
+        constructor <init>(kotlin/String) // dev.ondevice.ai.core/ProviderEvent.TextDelta.<init>|<init>(kotlin.String){}[0]
+
+        final val text // dev.ondevice.ai.core/ProviderEvent.TextDelta.text|{}text[0]
+            final fun <get-text>(): kotlin/String // dev.ondevice.ai.core/ProviderEvent.TextDelta.text.<get-text>|<get-text>(){}[0]
+
+        final fun component1(): kotlin/String // dev.ondevice.ai.core/ProviderEvent.TextDelta.component1|component1(){}[0]
+        final fun copy(kotlin/String = ...): dev.ondevice.ai.core/ProviderEvent.TextDelta // dev.ondevice.ai.core/ProviderEvent.TextDelta.copy|copy(kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.core/ProviderEvent.TextDelta.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.core/ProviderEvent.TextDelta.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.core/ProviderEvent.TextDelta.toString|toString(){}[0]
+    }
+
+    final class TextSnapshot : dev.ondevice.ai.core/ProviderEvent { // dev.ondevice.ai.core/ProviderEvent.TextSnapshot|null[0]
+        constructor <init>(kotlin/String) // dev.ondevice.ai.core/ProviderEvent.TextSnapshot.<init>|<init>(kotlin.String){}[0]
+
+        final val text // dev.ondevice.ai.core/ProviderEvent.TextSnapshot.text|{}text[0]
+            final fun <get-text>(): kotlin/String // dev.ondevice.ai.core/ProviderEvent.TextSnapshot.text.<get-text>|<get-text>(){}[0]
+
+        final fun component1(): kotlin/String // dev.ondevice.ai.core/ProviderEvent.TextSnapshot.component1|component1(){}[0]
+        final fun copy(kotlin/String = ...): dev.ondevice.ai.core/ProviderEvent.TextSnapshot // dev.ondevice.ai.core/ProviderEvent.TextSnapshot.copy|copy(kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.core/ProviderEvent.TextSnapshot.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.core/ProviderEvent.TextSnapshot.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.core/ProviderEvent.TextSnapshot.toString|toString(){}[0]
+    }
+}
+
+final class dev.ondevice.ai.core/GenerationRequest { // dev.ondevice.ai.core/GenerationRequest|null[0]
+    constructor <init>(kotlin/String, kotlin/Int = ..., kotlin.collections/Set<dev.ondevice.ai.core/Capability> = ...) // dev.ondevice.ai.core/GenerationRequest.<init>|<init>(kotlin.String;kotlin.Int;kotlin.collections.Set<dev.ondevice.ai.core.Capability>){}[0]
+
+    final val maxOutputTokens // dev.ondevice.ai.core/GenerationRequest.maxOutputTokens|{}maxOutputTokens[0]
+        final fun <get-maxOutputTokens>(): kotlin/Int // dev.ondevice.ai.core/GenerationRequest.maxOutputTokens.<get-maxOutputTokens>|<get-maxOutputTokens>(){}[0]
+    final val prompt // dev.ondevice.ai.core/GenerationRequest.prompt|{}prompt[0]
+        final fun <get-prompt>(): kotlin/String // dev.ondevice.ai.core/GenerationRequest.prompt.<get-prompt>|<get-prompt>(){}[0]
+    final val requiredCapabilities // dev.ondevice.ai.core/GenerationRequest.requiredCapabilities|{}requiredCapabilities[0]
+        final fun <get-requiredCapabilities>(): kotlin.collections/Set<dev.ondevice.ai.core/Capability> // dev.ondevice.ai.core/GenerationRequest.requiredCapabilities.<get-requiredCapabilities>|<get-requiredCapabilities>(){}[0]
+}
+
+final class dev.ondevice.ai.core/InferenceAttempt { // dev.ondevice.ai.core/InferenceAttempt|null[0]
+    constructor <init>(kotlin/String, kotlin/Int, dev.ondevice.ai.core/ProviderDescriptor) // dev.ondevice.ai.core/InferenceAttempt.<init>|<init>(kotlin.String;kotlin.Int;dev.ondevice.ai.core.ProviderDescriptor){}[0]
+
+    final val number // dev.ondevice.ai.core/InferenceAttempt.number|{}number[0]
+        final fun <get-number>(): kotlin/Int // dev.ondevice.ai.core/InferenceAttempt.number.<get-number>|<get-number>(){}[0]
+    final val provider // dev.ondevice.ai.core/InferenceAttempt.provider|{}provider[0]
+        final fun <get-provider>(): dev.ondevice.ai.core/ProviderDescriptor // dev.ondevice.ai.core/InferenceAttempt.provider.<get-provider>|<get-provider>(){}[0]
+    final val requestId // dev.ondevice.ai.core/InferenceAttempt.requestId|{}requestId[0]
+        final fun <get-requestId>(): kotlin/String // dev.ondevice.ai.core/InferenceAttempt.requestId.<get-requestId>|<get-requestId>(){}[0]
+
+    final fun component1(): kotlin/String // dev.ondevice.ai.core/InferenceAttempt.component1|component1(){}[0]
+    final fun component2(): kotlin/Int // dev.ondevice.ai.core/InferenceAttempt.component2|component2(){}[0]
+    final fun component3(): dev.ondevice.ai.core/ProviderDescriptor // dev.ondevice.ai.core/InferenceAttempt.component3|component3(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/Int = ..., dev.ondevice.ai.core/ProviderDescriptor = ...): dev.ondevice.ai.core/InferenceAttempt // dev.ondevice.ai.core/InferenceAttempt.copy|copy(kotlin.String;kotlin.Int;dev.ondevice.ai.core.ProviderDescriptor){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.core/InferenceAttempt.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.ondevice.ai.core/InferenceAttempt.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.ondevice.ai.core/InferenceAttempt.toString|toString(){}[0]
+}
+
+final class dev.ondevice.ai.core/ProviderCapabilities { // dev.ondevice.ai.core/ProviderCapabilities|null[0]
+    constructor <init>(kotlin/Int, kotlin.collections/Set<dev.ondevice.ai.core/Capability> = ...) // dev.ondevice.ai.core/ProviderCapabilities.<init>|<init>(kotlin.Int;kotlin.collections.Set<dev.ondevice.ai.core.Capability>){}[0]
+
+    final val contextWindowTokens // dev.ondevice.ai.core/ProviderCapabilities.contextWindowTokens|{}contextWindowTokens[0]
+        final fun <get-contextWindowTokens>(): kotlin/Int // dev.ondevice.ai.core/ProviderCapabilities.contextWindowTokens.<get-contextWindowTokens>|<get-contextWindowTokens>(){}[0]
+    final val features // dev.ondevice.ai.core/ProviderCapabilities.features|{}features[0]
+        final fun <get-features>(): kotlin.collections/Set<dev.ondevice.ai.core/Capability> // dev.ondevice.ai.core/ProviderCapabilities.features.<get-features>|<get-features>(){}[0]
+}
+
+final class dev.ondevice.ai.core/ProviderDescriptor { // dev.ondevice.ai.core/ProviderDescriptor|null[0]
+    constructor <init>(dev.ondevice.ai.core/ProviderId, dev.ondevice.ai.core/ExecutionLocation) // dev.ondevice.ai.core/ProviderDescriptor.<init>|<init>(dev.ondevice.ai.core.ProviderId;dev.ondevice.ai.core.ExecutionLocation){}[0]
+
+    final val id // dev.ondevice.ai.core/ProviderDescriptor.id|{}id[0]
+        final fun <get-id>(): dev.ondevice.ai.core/ProviderId // dev.ondevice.ai.core/ProviderDescriptor.id.<get-id>|<get-id>(){}[0]
+    final val location // dev.ondevice.ai.core/ProviderDescriptor.location|{}location[0]
+        final fun <get-location>(): dev.ondevice.ai.core/ExecutionLocation // dev.ondevice.ai.core/ProviderDescriptor.location.<get-location>|<get-location>(){}[0]
+
+    final fun component1(): dev.ondevice.ai.core/ProviderId // dev.ondevice.ai.core/ProviderDescriptor.component1|component1(){}[0]
+    final fun component2(): dev.ondevice.ai.core/ExecutionLocation // dev.ondevice.ai.core/ProviderDescriptor.component2|component2(){}[0]
+    final fun copy(dev.ondevice.ai.core/ProviderId = ..., dev.ondevice.ai.core/ExecutionLocation = ...): dev.ondevice.ai.core/ProviderDescriptor // dev.ondevice.ai.core/ProviderDescriptor.copy|copy(dev.ondevice.ai.core.ProviderId;dev.ondevice.ai.core.ExecutionLocation){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.core/ProviderDescriptor.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.ondevice.ai.core/ProviderDescriptor.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.ondevice.ai.core/ProviderDescriptor.toString|toString(){}[0]
+}
+
+final class dev.ondevice.ai.core/ProviderException : kotlin/Exception { // dev.ondevice.ai.core/ProviderException|null[0]
+    constructor <init>(dev.ondevice.ai.core/ProviderFailure) // dev.ondevice.ai.core/ProviderException.<init>|<init>(dev.ondevice.ai.core.ProviderFailure){}[0]
+
+    final val failure // dev.ondevice.ai.core/ProviderException.failure|{}failure[0]
+        final fun <get-failure>(): dev.ondevice.ai.core/ProviderFailure // dev.ondevice.ai.core/ProviderException.failure.<get-failure>|<get-failure>(){}[0]
+}
+
+final class dev.ondevice.ai.core/ProviderFailure { // dev.ondevice.ai.core/ProviderFailure|null[0]
+    constructor <init>(dev.ondevice.ai.core/ProviderId, dev.ondevice.ai.core/FailureReason) // dev.ondevice.ai.core/ProviderFailure.<init>|<init>(dev.ondevice.ai.core.ProviderId;dev.ondevice.ai.core.FailureReason){}[0]
+
+    final val permitsFallback // dev.ondevice.ai.core/ProviderFailure.permitsFallback|{}permitsFallback[0]
+        final fun <get-permitsFallback>(): kotlin/Boolean // dev.ondevice.ai.core/ProviderFailure.permitsFallback.<get-permitsFallback>|<get-permitsFallback>(){}[0]
+    final val providerId // dev.ondevice.ai.core/ProviderFailure.providerId|{}providerId[0]
+        final fun <get-providerId>(): dev.ondevice.ai.core/ProviderId // dev.ondevice.ai.core/ProviderFailure.providerId.<get-providerId>|<get-providerId>(){}[0]
+    final val reason // dev.ondevice.ai.core/ProviderFailure.reason|{}reason[0]
+        final fun <get-reason>(): dev.ondevice.ai.core/FailureReason // dev.ondevice.ai.core/ProviderFailure.reason.<get-reason>|<get-reason>(){}[0]
+
+    final fun component1(): dev.ondevice.ai.core/ProviderId // dev.ondevice.ai.core/ProviderFailure.component1|component1(){}[0]
+    final fun component2(): dev.ondevice.ai.core/FailureReason // dev.ondevice.ai.core/ProviderFailure.component2|component2(){}[0]
+    final fun copy(dev.ondevice.ai.core/ProviderId = ..., dev.ondevice.ai.core/FailureReason = ...): dev.ondevice.ai.core/ProviderFailure // dev.ondevice.ai.core/ProviderFailure.copy|copy(dev.ondevice.ai.core.ProviderId;dev.ondevice.ai.core.FailureReason){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.core/ProviderFailure.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.ondevice.ai.core/ProviderFailure.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.ondevice.ai.core/ProviderFailure.toString|toString(){}[0]
+}
+
+final class dev.ondevice.ai.core/ProviderId { // dev.ondevice.ai.core/ProviderId|null[0]
+    constructor <init>(kotlin/String) // dev.ondevice.ai.core/ProviderId.<init>|<init>(kotlin.String){}[0]
+
+    final val value // dev.ondevice.ai.core/ProviderId.value|{}value[0]
+        final fun <get-value>(): kotlin/String // dev.ondevice.ai.core/ProviderId.value.<get-value>|<get-value>(){}[0]
+
+    final fun component1(): kotlin/String // dev.ondevice.ai.core/ProviderId.component1|component1(){}[0]
+    final fun copy(kotlin/String = ...): dev.ondevice.ai.core/ProviderId // dev.ondevice.ai.core/ProviderId.copy|copy(kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.core/ProviderId.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.ondevice.ai.core/ProviderId.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.ondevice.ai.core/ProviderId.toString|toString(){}[0]
+}
+
+final class dev.ondevice.ai.core/ProviderRejection { // dev.ondevice.ai.core/ProviderRejection|null[0]
+    constructor <init>(dev.ondevice.ai.core/ProviderId, dev.ondevice.ai.core/RejectionReason) // dev.ondevice.ai.core/ProviderRejection.<init>|<init>(dev.ondevice.ai.core.ProviderId;dev.ondevice.ai.core.RejectionReason){}[0]
+
+    final val providerId // dev.ondevice.ai.core/ProviderRejection.providerId|{}providerId[0]
+        final fun <get-providerId>(): dev.ondevice.ai.core/ProviderId // dev.ondevice.ai.core/ProviderRejection.providerId.<get-providerId>|<get-providerId>(){}[0]
+    final val reason // dev.ondevice.ai.core/ProviderRejection.reason|{}reason[0]
+        final fun <get-reason>(): dev.ondevice.ai.core/RejectionReason // dev.ondevice.ai.core/ProviderRejection.reason.<get-reason>|<get-reason>(){}[0]
+
+    final fun component1(): dev.ondevice.ai.core/ProviderId // dev.ondevice.ai.core/ProviderRejection.component1|component1(){}[0]
+    final fun component2(): dev.ondevice.ai.core/RejectionReason // dev.ondevice.ai.core/ProviderRejection.component2|component2(){}[0]
+    final fun copy(dev.ondevice.ai.core/ProviderId = ..., dev.ondevice.ai.core/RejectionReason = ...): dev.ondevice.ai.core/ProviderRejection // dev.ondevice.ai.core/ProviderRejection.copy|copy(dev.ondevice.ai.core.ProviderId;dev.ondevice.ai.core.RejectionReason){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.core/ProviderRejection.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.ondevice.ai.core/ProviderRejection.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.ondevice.ai.core/ProviderRejection.toString|toString(){}[0]
+}
+
+final class dev.ondevice.ai.core/ProviderStatus { // dev.ondevice.ai.core/ProviderStatus|null[0]
+    constructor <init>(dev.ondevice.ai.core/ProviderAvailability, dev.ondevice.ai.core/ProviderCapabilities) // dev.ondevice.ai.core/ProviderStatus.<init>|<init>(dev.ondevice.ai.core.ProviderAvailability;dev.ondevice.ai.core.ProviderCapabilities){}[0]
+
+    final val availability // dev.ondevice.ai.core/ProviderStatus.availability|{}availability[0]
+        final fun <get-availability>(): dev.ondevice.ai.core/ProviderAvailability // dev.ondevice.ai.core/ProviderStatus.availability.<get-availability>|<get-availability>(){}[0]
+    final val capabilities // dev.ondevice.ai.core/ProviderStatus.capabilities|{}capabilities[0]
+        final fun <get-capabilities>(): dev.ondevice.ai.core/ProviderCapabilities // dev.ondevice.ai.core/ProviderStatus.capabilities.<get-capabilities>|<get-capabilities>(){}[0]
+
+    final fun component1(): dev.ondevice.ai.core/ProviderAvailability // dev.ondevice.ai.core/ProviderStatus.component1|component1(){}[0]
+    final fun component2(): dev.ondevice.ai.core/ProviderCapabilities // dev.ondevice.ai.core/ProviderStatus.component2|component2(){}[0]
+    final fun copy(dev.ondevice.ai.core/ProviderAvailability = ..., dev.ondevice.ai.core/ProviderCapabilities = ...): dev.ondevice.ai.core/ProviderStatus // dev.ondevice.ai.core/ProviderStatus.copy|copy(dev.ondevice.ai.core.ProviderAvailability;dev.ondevice.ai.core.ProviderCapabilities){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.core/ProviderStatus.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.ondevice.ai.core/ProviderStatus.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.ondevice.ai.core/ProviderStatus.toString|toString(){}[0]
+}
+
+final class dev.ondevice.ai.core/TextResponse { // dev.ondevice.ai.core/TextResponse|null[0]
+    constructor <init>(kotlin/String, dev.ondevice.ai.core/InferenceAttempt, dev.ondevice.ai.core/TokenUsage = ...) // dev.ondevice.ai.core/TextResponse.<init>|<init>(kotlin.String;dev.ondevice.ai.core.InferenceAttempt;dev.ondevice.ai.core.TokenUsage){}[0]
+
+    final val attempt // dev.ondevice.ai.core/TextResponse.attempt|{}attempt[0]
+        final fun <get-attempt>(): dev.ondevice.ai.core/InferenceAttempt // dev.ondevice.ai.core/TextResponse.attempt.<get-attempt>|<get-attempt>(){}[0]
+    final val text // dev.ondevice.ai.core/TextResponse.text|{}text[0]
+        final fun <get-text>(): kotlin/String // dev.ondevice.ai.core/TextResponse.text.<get-text>|<get-text>(){}[0]
+    final val usage // dev.ondevice.ai.core/TextResponse.usage|{}usage[0]
+        final fun <get-usage>(): dev.ondevice.ai.core/TokenUsage // dev.ondevice.ai.core/TextResponse.usage.<get-usage>|<get-usage>(){}[0]
+
+    final fun component1(): kotlin/String // dev.ondevice.ai.core/TextResponse.component1|component1(){}[0]
+    final fun component2(): dev.ondevice.ai.core/InferenceAttempt // dev.ondevice.ai.core/TextResponse.component2|component2(){}[0]
+    final fun component3(): dev.ondevice.ai.core/TokenUsage // dev.ondevice.ai.core/TextResponse.component3|component3(){}[0]
+    final fun copy(kotlin/String = ..., dev.ondevice.ai.core/InferenceAttempt = ..., dev.ondevice.ai.core/TokenUsage = ...): dev.ondevice.ai.core/TextResponse // dev.ondevice.ai.core/TextResponse.copy|copy(kotlin.String;dev.ondevice.ai.core.InferenceAttempt;dev.ondevice.ai.core.TokenUsage){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.core/TextResponse.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.ondevice.ai.core/TextResponse.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.ondevice.ai.core/TextResponse.toString|toString(){}[0]
+}
+
+final class dev.ondevice.ai.core/TokenCount { // dev.ondevice.ai.core/TokenCount|null[0]
+    constructor <init>(kotlin/Int, dev.ondevice.ai.core/TokenAccuracy = ...) // dev.ondevice.ai.core/TokenCount.<init>|<init>(kotlin.Int;dev.ondevice.ai.core.TokenAccuracy){}[0]
+
+    final val accuracy // dev.ondevice.ai.core/TokenCount.accuracy|{}accuracy[0]
+        final fun <get-accuracy>(): dev.ondevice.ai.core/TokenAccuracy // dev.ondevice.ai.core/TokenCount.accuracy.<get-accuracy>|<get-accuracy>(){}[0]
+    final val tokens // dev.ondevice.ai.core/TokenCount.tokens|{}tokens[0]
+        final fun <get-tokens>(): kotlin/Int // dev.ondevice.ai.core/TokenCount.tokens.<get-tokens>|<get-tokens>(){}[0]
+
+    final fun component1(): kotlin/Int // dev.ondevice.ai.core/TokenCount.component1|component1(){}[0]
+    final fun component2(): dev.ondevice.ai.core/TokenAccuracy // dev.ondevice.ai.core/TokenCount.component2|component2(){}[0]
+    final fun copy(kotlin/Int = ..., dev.ondevice.ai.core/TokenAccuracy = ...): dev.ondevice.ai.core/TokenCount // dev.ondevice.ai.core/TokenCount.copy|copy(kotlin.Int;dev.ondevice.ai.core.TokenAccuracy){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.core/TokenCount.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.ondevice.ai.core/TokenCount.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.ondevice.ai.core/TokenCount.toString|toString(){}[0]
+}
+
+final class dev.ondevice.ai.core/TokenUsage { // dev.ondevice.ai.core/TokenUsage|null[0]
+    constructor <init>(kotlin/Int? = ..., kotlin/Int? = ...) // dev.ondevice.ai.core/TokenUsage.<init>|<init>(kotlin.Int?;kotlin.Int?){}[0]
+
+    final val inputTokens // dev.ondevice.ai.core/TokenUsage.inputTokens|{}inputTokens[0]
+        final fun <get-inputTokens>(): kotlin/Int? // dev.ondevice.ai.core/TokenUsage.inputTokens.<get-inputTokens>|<get-inputTokens>(){}[0]
+    final val outputTokens // dev.ondevice.ai.core/TokenUsage.outputTokens|{}outputTokens[0]
+        final fun <get-outputTokens>(): kotlin/Int? // dev.ondevice.ai.core/TokenUsage.outputTokens.<get-outputTokens>|<get-outputTokens>(){}[0]
+
+    final fun component1(): kotlin/Int? // dev.ondevice.ai.core/TokenUsage.component1|component1(){}[0]
+    final fun component2(): kotlin/Int? // dev.ondevice.ai.core/TokenUsage.component2|component2(){}[0]
+    final fun copy(kotlin/Int? = ..., kotlin/Int? = ...): dev.ondevice.ai.core/TokenUsage // dev.ondevice.ai.core/TokenUsage.copy|copy(kotlin.Int?;kotlin.Int?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.core/TokenUsage.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.ondevice.ai.core/TokenUsage.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.ondevice.ai.core/TokenUsage.toString|toString(){}[0]
+}
+
+final object dev.ondevice.ai.core/TokenBudget { // dev.ondevice.ai.core/TokenBudget|null[0]
+    final fun fits(kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Int = ...): kotlin/Boolean // dev.ondevice.ai.core/TokenBudget.fits|fits(kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int){}[0]
+}

@@ -1,0 +1,36 @@
+plugins {
+    base
+    alias(libs.plugins.kotlin.multiplatform) apply false
+    alias(libs.plugins.android.multiplatform) apply false
+    alias(libs.plugins.ktlint) apply false
+    alias(libs.plugins.kover)
+}
+
+allprojects {
+    group = "dev.ondevice.ai"
+    version = "0.1.0-SNAPSHOT"
+}
+
+tasks.named("check") {
+    dependsOn(subprojects.map { "${it.path}:check" })
+    dependsOn("koverVerify")
+}
+
+dependencies {
+    kover(project(":core"))
+    kover(project(":routing"))
+    kover(project(":runtime"))
+    kover(project(":testkit"))
+}
+
+kover {
+    reports {
+        total {
+            verify {
+                rule {
+                    minBound(90)
+                }
+            }
+        }
+    }
+}

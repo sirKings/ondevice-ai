@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+# Kotlin's ABI generator intentionally ends JVM dumps with a blank line.
+**/api/**/*.api whitespace=-blank-at-eof

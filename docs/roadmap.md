@@ -1,0 +1,72 @@
+# Implementation roadmap
+
+This roadmap separates the foundation from the first production release. It is
+not a claim that planned providers or features are currently available.
+
+## Milestone 1: contracts and deterministic execution
+
+- Portable provider, availability, capability, error, and budget contracts.
+- Privacy-safe local-first selection and explicit remote allowlists.
+- Cold streams, explicit attempts, bounded fallback, and cancellation.
+- Shared tests, scripted providers, native build targets, lint, coverage, and ABI checks.
+
+## Milestone 2: real backend and model lifecycle integrations
+
+Both OS-provided and app-managed downloaded models are required from the first
+usable backend milestone. Select one initial downloaded-model runtime using pinned
+LiteRT-LM and llama.cpp feasibility builds on Android and iOS. Test packaging,
+model compatibility, load/unload, cancellation, grammar support, embeddings,
+peak memory, and sustained inference before choosing.
+
+Required first-production-release adapters:
+
+- Apple on-device Foundation Models through a Swift companion bridge.
+- Apple Private Cloud Compute through official Swift APIs on eligible systems.
+- Android system-model APIs with lifecycle, availability, and quota handling.
+- One downloaded-model runtime on both Android and iOS.
+- Gemini cloud on Android and iOS through authenticated application-owned transport;
+  an optional Firebase AI Logic bridge can provide managed mobile access.
+
+PCC is a distinct remote destination, currently requiring iOS 27+, eligible
+hardware/regions, developer eligibility, and the managed entitlement. It is not
+an Android provider or a fallback for unsupported Apple hardware. Gemini permission
+must be independent. Keep production cloud keys out of mobile artifacts.
+
+Model management needs trusted manifests, resumable downloads, hash verification,
+atomic installation, disk-space checks, model-license metadata, and safe removal.
+OS-managed assets remain under OS ownership. Add resource scheduling and measured
+memory limits across generation, embeddings, and compression.
+
+## Milestone 3: typed structured output
+
+Derive a documented schema subset from `kotlinx.serialization`, translate it to
+native constraints where supported, validate final results, and allow bounded
+syntax repair/correction. Native availability is backend-specific. Unsupported
+schema constructs must be explicit. Partial output never becomes typed success;
+missing semantic values are never silently invented.
+
+## Milestone 4: persistent sessions and compression
+
+Introduce transactional SQLDelight storage behind interfaces, session revisions,
+serialized turns, retained source messages, derived summaries, retention/deletion,
+and host-provided lifecycle scheduling. Work off the UI thread while respecting
+backend eligibility; Android system inference cannot be assumed to run when the
+app is in the background. Summarization failures cannot corrupt the session.
+
+## Milestone 5: offline RAG
+
+Accept application-provided records, deterministically chunk them, embed locally,
+incrementally index transactionally, and assemble budgeted context with citations.
+Start with batched exact Kotlin similarity search and SQLite storage; measure a
+supported corpus envelope. Version index identity by embedding model/revision,
+dimensions, preprocessing, chunking, normalization, and metric. Support resumable
+reindexing, atomic replacement, and deletion of all derived artifacts.
+
+## Production gate
+
+All four product features and both local-model categories must pass their contract
+and device tests. Publish compatibility and capability matrices, migration policy,
+model evaluation results, and measured latency/memory/energy limits. Configure
+private vulnerability reporting, dependency/model license inventory, SBOM, signed
+artifacts and release provenance. No certification or universal model-quality
+guarantee is implied by adopting security guidance or achieving unit coverage.

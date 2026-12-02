@@ -1,0 +1,104 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <dev.ondevice.ai:testkit>
+final enum class dev.ondevice.ai.testkit/ProviderContractViolation : kotlin/Enum<dev.ondevice.ai.testkit/ProviderContractViolation> { // dev.ondevice.ai.testkit/ProviderContractViolation|null[0]
+    enum entry EVENT_AFTER_TERMINAL // dev.ondevice.ai.testkit/ProviderContractViolation.EVENT_AFTER_TERMINAL|null[0]
+    enum entry FAILURE_PROVIDER_MISMATCH // dev.ondevice.ai.testkit/ProviderContractViolation.FAILURE_PROVIDER_MISMATCH|null[0]
+    enum entry MISSING_TERMINAL // dev.ondevice.ai.testkit/ProviderContractViolation.MISSING_TERMINAL|null[0]
+    enum entry MULTIPLE_TERMINALS // dev.ondevice.ai.testkit/ProviderContractViolation.MULTIPLE_TERMINALS|null[0]
+
+    final val entries // dev.ondevice.ai.testkit/ProviderContractViolation.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.ondevice.ai.testkit/ProviderContractViolation> // dev.ondevice.ai.testkit/ProviderContractViolation.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.ondevice.ai.testkit/ProviderContractViolation // dev.ondevice.ai.testkit/ProviderContractViolation.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.ondevice.ai.testkit/ProviderContractViolation> // dev.ondevice.ai.testkit/ProviderContractViolation.values|values#static(){}[0]
+}
+
+sealed interface dev.ondevice.ai.testkit/ProviderObservation { // dev.ondevice.ai.testkit/ProviderObservation|null[0]
+    final class EventProduced : dev.ondevice.ai.testkit/ProviderObservation { // dev.ondevice.ai.testkit/ProviderObservation.EventProduced|null[0]
+        constructor <init>(dev.ondevice.ai.core/ProviderEvent) // dev.ondevice.ai.testkit/ProviderObservation.EventProduced.<init>|<init>(dev.ondevice.ai.core.ProviderEvent){}[0]
+
+        final val event // dev.ondevice.ai.testkit/ProviderObservation.EventProduced.event|{}event[0]
+            final fun <get-event>(): dev.ondevice.ai.core/ProviderEvent // dev.ondevice.ai.testkit/ProviderObservation.EventProduced.event.<get-event>|<get-event>(){}[0]
+
+        final fun toString(): kotlin/String // dev.ondevice.ai.testkit/ProviderObservation.EventProduced.toString|toString(){}[0]
+    }
+
+    final class StreamCollected : dev.ondevice.ai.testkit/ProviderObservation { // dev.ondevice.ai.testkit/ProviderObservation.StreamCollected|null[0]
+        constructor <init>(dev.ondevice.ai.core/GenerationRequest) // dev.ondevice.ai.testkit/ProviderObservation.StreamCollected.<init>|<init>(dev.ondevice.ai.core.GenerationRequest){}[0]
+
+        final val request // dev.ondevice.ai.testkit/ProviderObservation.StreamCollected.request|{}request[0]
+            final fun <get-request>(): dev.ondevice.ai.core/GenerationRequest // dev.ondevice.ai.testkit/ProviderObservation.StreamCollected.request.<get-request>|<get-request>(){}[0]
+
+        final fun toString(): kotlin/String // dev.ondevice.ai.testkit/ProviderObservation.StreamCollected.toString|toString(){}[0]
+    }
+
+    final class TokenCountRequested : dev.ondevice.ai.testkit/ProviderObservation { // dev.ondevice.ai.testkit/ProviderObservation.TokenCountRequested|null[0]
+        constructor <init>(dev.ondevice.ai.core/GenerationRequest) // dev.ondevice.ai.testkit/ProviderObservation.TokenCountRequested.<init>|<init>(dev.ondevice.ai.core.GenerationRequest){}[0]
+
+        final val request // dev.ondevice.ai.testkit/ProviderObservation.TokenCountRequested.request|{}request[0]
+            final fun <get-request>(): dev.ondevice.ai.core/GenerationRequest // dev.ondevice.ai.testkit/ProviderObservation.TokenCountRequested.request.<get-request>|<get-request>(){}[0]
+
+        final fun toString(): kotlin/String // dev.ondevice.ai.testkit/ProviderObservation.TokenCountRequested.toString|toString(){}[0]
+    }
+
+    final object StatusRequested : dev.ondevice.ai.testkit/ProviderObservation { // dev.ondevice.ai.testkit/ProviderObservation.StatusRequested|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.testkit/ProviderObservation.StatusRequested.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.testkit/ProviderObservation.StatusRequested.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.testkit/ProviderObservation.StatusRequested.toString|toString(){}[0]
+    }
+}
+
+final class dev.ondevice.ai.testkit/ProviderCallCounts { // dev.ondevice.ai.testkit/ProviderCallCounts|null[0]
+    constructor <init>(kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ...) // dev.ondevice.ai.testkit/ProviderCallCounts.<init>|<init>(kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int){}[0]
+
+    final val activeStreams // dev.ondevice.ai.testkit/ProviderCallCounts.activeStreams|{}activeStreams[0]
+        final fun <get-activeStreams>(): kotlin/Int // dev.ondevice.ai.testkit/ProviderCallCounts.activeStreams.<get-activeStreams>|<get-activeStreams>(){}[0]
+    final val cancelledStreams // dev.ondevice.ai.testkit/ProviderCallCounts.cancelledStreams|{}cancelledStreams[0]
+        final fun <get-cancelledStreams>(): kotlin/Int // dev.ondevice.ai.testkit/ProviderCallCounts.cancelledStreams.<get-cancelledStreams>|<get-cancelledStreams>(){}[0]
+    final val failedStreams // dev.ondevice.ai.testkit/ProviderCallCounts.failedStreams|{}failedStreams[0]
+        final fun <get-failedStreams>(): kotlin/Int // dev.ondevice.ai.testkit/ProviderCallCounts.failedStreams.<get-failedStreams>|<get-failedStreams>(){}[0]
+    final val finishedStreams // dev.ondevice.ai.testkit/ProviderCallCounts.finishedStreams|{}finishedStreams[0]
+        final fun <get-finishedStreams>(): kotlin/Int // dev.ondevice.ai.testkit/ProviderCallCounts.finishedStreams.<get-finishedStreams>|<get-finishedStreams>(){}[0]
+    final val statusCalls // dev.ondevice.ai.testkit/ProviderCallCounts.statusCalls|{}statusCalls[0]
+        final fun <get-statusCalls>(): kotlin/Int // dev.ondevice.ai.testkit/ProviderCallCounts.statusCalls.<get-statusCalls>|<get-statusCalls>(){}[0]
+    final val streamCollections // dev.ondevice.ai.testkit/ProviderCallCounts.streamCollections|{}streamCollections[0]
+        final fun <get-streamCollections>(): kotlin/Int // dev.ondevice.ai.testkit/ProviderCallCounts.streamCollections.<get-streamCollections>|<get-streamCollections>(){}[0]
+    final val tokenCountCalls // dev.ondevice.ai.testkit/ProviderCallCounts.tokenCountCalls|{}tokenCountCalls[0]
+        final fun <get-tokenCountCalls>(): kotlin/Int // dev.ondevice.ai.testkit/ProviderCallCounts.tokenCountCalls.<get-tokenCountCalls>|<get-tokenCountCalls>(){}[0]
+
+    final fun component1(): kotlin/Int // dev.ondevice.ai.testkit/ProviderCallCounts.component1|component1(){}[0]
+    final fun component2(): kotlin/Int // dev.ondevice.ai.testkit/ProviderCallCounts.component2|component2(){}[0]
+    final fun component3(): kotlin/Int // dev.ondevice.ai.testkit/ProviderCallCounts.component3|component3(){}[0]
+    final fun component4(): kotlin/Int // dev.ondevice.ai.testkit/ProviderCallCounts.component4|component4(){}[0]
+    final fun component5(): kotlin/Int // dev.ondevice.ai.testkit/ProviderCallCounts.component5|component5(){}[0]
+    final fun component6(): kotlin/Int // dev.ondevice.ai.testkit/ProviderCallCounts.component6|component6(){}[0]
+    final fun component7(): kotlin/Int // dev.ondevice.ai.testkit/ProviderCallCounts.component7|component7(){}[0]
+    final fun copy(kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ...): dev.ondevice.ai.testkit/ProviderCallCounts // dev.ondevice.ai.testkit/ProviderCallCounts.copy|copy(kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.testkit/ProviderCallCounts.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.ondevice.ai.testkit/ProviderCallCounts.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.ondevice.ai.testkit/ProviderCallCounts.toString|toString(){}[0]
+}
+
+final class dev.ondevice.ai.testkit/ScriptedProvider : dev.ondevice.ai.core/InferenceProvider { // dev.ondevice.ai.testkit/ScriptedProvider|null[0]
+    constructor <init>(dev.ondevice.ai.core/ProviderDescriptor, dev.ondevice.ai.core/ProviderStatus = ..., dev.ondevice.ai.core/TokenCount = ..., kotlin.coroutines/SuspendFunction0<dev.ondevice.ai.core/ProviderStatus> = ..., kotlin.coroutines/SuspendFunction1<dev.ondevice.ai.core/GenerationRequest, dev.ondevice.ai.core/TokenCount> = ..., kotlin/Function1<dev.ondevice.ai.core/GenerationRequest, kotlinx.coroutines.flow/Flow<dev.ondevice.ai.core/ProviderEvent>> = ...) // dev.ondevice.ai.testkit/ScriptedProvider.<init>|<init>(dev.ondevice.ai.core.ProviderDescriptor;dev.ondevice.ai.core.ProviderStatus;dev.ondevice.ai.core.TokenCount;kotlin.coroutines.SuspendFunction0<dev.ondevice.ai.core.ProviderStatus>;kotlin.coroutines.SuspendFunction1<dev.ondevice.ai.core.GenerationRequest,dev.ondevice.ai.core.TokenCount>;kotlin.Function1<dev.ondevice.ai.core.GenerationRequest,kotlinx.coroutines.flow.Flow<dev.ondevice.ai.core.ProviderEvent>>){}[0]
+
+    final val calls // dev.ondevice.ai.testkit/ScriptedProvider.calls|{}calls[0]
+        final fun <get-calls>(): kotlinx.coroutines.flow/StateFlow<dev.ondevice.ai.testkit/ProviderCallCounts> // dev.ondevice.ai.testkit/ScriptedProvider.calls.<get-calls>|<get-calls>(){}[0]
+    final val descriptor // dev.ondevice.ai.testkit/ScriptedProvider.descriptor|{}descriptor[0]
+        final fun <get-descriptor>(): dev.ondevice.ai.core/ProviderDescriptor // dev.ondevice.ai.testkit/ScriptedProvider.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+    final val observations // dev.ondevice.ai.testkit/ScriptedProvider.observations|{}observations[0]
+        final fun <get-observations>(): kotlinx.coroutines.flow/StateFlow<kotlin.collections/List<dev.ondevice.ai.testkit/ProviderObservation>> // dev.ondevice.ai.testkit/ScriptedProvider.observations.<get-observations>|<get-observations>(){}[0]
+
+    final fun stream(dev.ondevice.ai.core/GenerationRequest): kotlinx.coroutines.flow/Flow<dev.ondevice.ai.core/ProviderEvent> // dev.ondevice.ai.testkit/ScriptedProvider.stream|stream(dev.ondevice.ai.core.GenerationRequest){}[0]
+    final fun toString(): kotlin/String // dev.ondevice.ai.testkit/ScriptedProvider.toString|toString(){}[0]
+    final suspend fun countTokens(dev.ondevice.ai.core/GenerationRequest): dev.ondevice.ai.core/TokenCount // dev.ondevice.ai.testkit/ScriptedProvider.countTokens|countTokens(dev.ondevice.ai.core.GenerationRequest){}[0]
+    final suspend fun status(): dev.ondevice.ai.core/ProviderStatus // dev.ondevice.ai.testkit/ScriptedProvider.status|status(){}[0]
+}
+
+final fun dev.ondevice.ai.testkit/providerContractViolations(dev.ondevice.ai.core/ProviderId, kotlin.collections/List<dev.ondevice.ai.core/ProviderEvent>): kotlin.collections/Set<dev.ondevice.ai.testkit/ProviderContractViolation> // dev.ondevice.ai.testkit/providerContractViolations|providerContractViolations(dev.ondevice.ai.core.ProviderId;kotlin.collections.List<dev.ondevice.ai.core.ProviderEvent>){}[0]

@@ -1,0 +1,92 @@
+# OnDevice AI
+
+A Kotlin-first, Kotlin Multiplatform foundation for policy-driven mobile inference.
+This is milestone 1 of an unreleased open-source SDK, licensed under Apache-2.0.
+Publication coordinates (`dev.ondevice.ai`) are provisional; nothing is published.
+
+## Implemented
+
+- Shared provider capabilities, availability, token budgets, typed results, and errors.
+- Local-first routing with explicit remote-provider allowlists and fresh preflight checks.
+- Cold coroutine streams with request/attempt identities and cumulative text updates.
+- Bounded provider fallback before visible output, cancellation propagation, and protocol checks.
+- Deterministic scripted providers and finite-stream conformance helpers.
+- JVM, Android API 24+, iOS ARM64, and iOS ARM64 simulator build targets.
+- Explicit API mode, checked-in ABI snapshots, ktlint, a JVM coverage gate, and CI.
+
+**Real inference integrations are not implemented yet.** Apple on-device, Apple
+Private Cloud Compute, Android system models, one downloaded-model runtime on both
+platforms, and Gemini cloud are required for the first production release.
+Structured generation/repair, persistent sessions/compression, offline RAG,
+model downloads, and production telemetry are subsequent milestones.
+
+## API example
+
+The following uses a fake provider and synthetic data. Add `runtime` and `testkit`
+as project dependencies when experimenting inside this checkout.
+
+```kotlin
+import dev.ondevice.ai.core.ExecutionLocation
+import dev.ondevice.ai.core.InferenceResult
+import dev.ondevice.ai.core.ProviderDescriptor
+import dev.ondevice.ai.core.ProviderEvent
+import dev.ondevice.ai.core.ProviderId
+import dev.ondevice.ai.runtime.HybridAi
+import dev.ondevice.ai.testkit.ScriptedProvider
+import kotlinx.coroutines.flow.flowOf
+
+val local = ScriptedProvider(
+    descriptor = ProviderDescriptor(ProviderId("demo-local"), ExecutionLocation.ON_DEVICE),
+    streamBehavior = {
+        flowOf(ProviderEvent.TextDelta("Hello"), ProviderEvent.Completed())
+    },
+)
+val ai = HybridAi(providers = listOf(local))
+
+// Inside a caller-owned coroutine:
+when (val result = ai.generate(prompt = "Say hello")) {
+    is InferenceResult.Success -> println(result.value.text)
+    is InferenceResult.Failure -> handleFailure(result.error)
+}
+```
+
+`handleFailure` represents application error handling. `ai.stream(prompt)` returns
+`Flow<InferenceEvent>`; every collection performs a new execution. `TextUpdated`
+contains the complete current text, including revisions from snapshot-based backends.
+Cancellation is propagated as coroutine cancellation, not an inference failure.
+
+The default policy is `localOnly()`. Use
+`preferLocal(allowedCloudProviders = setOf(registeredRemoteProvider.descriptor.id))`
+to authorize specific remote destinations. PCC must be declared `REMOTE`, and
+permission to use it never grants permission to use Gemini. Authorization happens
+before provider status probes and token counting, not just generation.
+
+Providers are trusted integrations: the router cannot prevent a dishonest adapter
+from misreporting its destination. No HTTP clients, model weights, credentials,
+database drivers, or telemetry exporters are bundled by these initial modules.
+
+## Building
+
+Requirements: an installed JDK 17, Android SDK 36, and the Gradle wrapper. Set `ANDROID_HOME`
+or an ignored `local.properties` containing `sdk.dir`. Apple compilation and tests
+also require macOS, compatible Xcode, and an installed ARM64 iOS simulator runtime.
+Versions are pinned in `gradle/libs.versions.toml` and the wrapper properties.
+Gradle's daemon criteria and the Kotlin compiler toolchain both select JDK 17.
+
+```sh
+./gradlew jvmTest testAndroidHostTest ktlintCheck koverVerify
+./gradlew iosSimulatorArm64Test compileKotlinIosArm64 checkKotlinAbi
+./gradlew check
+```
+
+The second command requires macOS. The full `check` includes ABI and locally
+supported native checks. JVM coverage is measured with Kover and has a 90% line
+coverage floor; it does not measure native device behavior or model quality.
+Generate the detailed report with `./gradlew koverHtmlReport`.
+
+## Design and contribution
+
+See [architecture and guarantees](docs/architecture.md), the
+[implementation roadmap](docs/roadmap.md), [contribution guide](CONTRIBUTING.md),
+and [security policy](SECURITY.md). Provider adapters must pass shared contract
+tests and their own native integration tests before being described as supported.

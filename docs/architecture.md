@@ -1,0 +1,108 @@
+# Architecture and execution guarantees
+
+## Dependency boundaries
+
+`core` contains portable contracts and token-budget arithmetic. `routing` depends
+on core and selects an eligible backend. `runtime` composes both into `HybridAi`.
+`testkit` depends only on core and supplies scripted implementations and finite
+trace validation for adapter authors. Common code has no platform or network imports.
+
+Public APIs use suspending functions for complete results and cold `Flow` for
+streaming. Expected operational failures are values. Cancellation and programming
+errors propagate. All public declarations use explicit API mode. The 0.x API is
+provisional, with ABI changes exposed through reviewed snapshots.
+
+Future modules are structured output, sessions, RAG, model management, persistence,
+and optional provider adapters. Those features must depend on portable contracts;
+the core must not depend on provider SDKs, HTTP clients, or database implementations.
+
+## Privacy and provider trust
+
+`ExecutionLocation` is independent of provider identity and marketing claims.
+PCC and Gemini both execute remotely, with distinct identities and allowlist entries.
+The default policy authorizes no remote provider. Policy sets and provider lists
+are copied at construction so later mutation of the caller's collection does not
+silently authorize a new destination.
+
+The router checks permission before invoking any provider operation, including
+content-free status probes and content-bearing token counting. A provider identity
+must describe one stable destination. Providers are trusted executable code; this
+boundary does not sandbox an integration that lies about its location or internally
+forwards requests. Built-in adapters must be audited against that requirement.
+
+Future redaction and cloud transport modules must authorize the fully assembled
+request, including summaries, history, retrieved passages, schemas, and counting.
+No library telemetry is enabled or transmitted by the initial modules.
+
+## Routing and budgets
+
+Selection is stable: registered on-device providers first, then authorized remote
+providers in registration order. Each selection freshly checks availability,
+required capabilities, and provider-rendered input token count. Excluded providers
+are not called. A selected provider can still lose availability before inference;
+the adapter must report the resulting expected error.
+
+The shared budget invariant is input tokens plus output reserve plus safety margin
+at most context capacity. Arithmetic widens to `Long` before addition. Counts carry
+exact/estimated provenance; estimates remain estimates even with a safety margin.
+The default margin is 64 tokens and can be configured. There is no universal mobile
+context-window constant. Future sessions, schemas, and retrieval must share this
+budget planner and count the complete rendered input.
+
+Operational unavailability can lead to another eligible provider. Authentication,
+refusal/block, invalid request/output, context errors, and malformed protocol are
+terminal rather than routine fallback triggers. Misattributed provider failures
+become protocol violations. No prompt or arbitrary SDK error text is attached to
+domain failure descriptions.
+
+## Streaming state machine
+
+One collection starts one execution with a fresh request identity. An execution
+has at most the configured number of generation attempts, and each provider is
+attempted at most once. Preflight probes are not counted as generation attempts.
+There is no backoff loop or deadline scheduler in milestone 1; the caller may use
+coroutine timeouts. Adapters must cooperate with cancellation.
+
+An attempt begins with `AttemptStarted`. Provider text deltas append; snapshots
+replace the accumulated text. Both become cumulative `TextUpdated` events. Once
+any nonempty text has been exposed, fallback is permanently disabled for that
+execution, including when a later snapshot clears the text.
+
+An attempt failure emits `AttemptFailed` with whether another attempt will actually
+start. An execution emits exactly one `Completed` or `Failed`, unless the caller
+cancels, the collector throws, or an unexpected programming error propagates.
+A provider's terminal event is held until its flow closes. Missing, duplicated,
+misattributed, or out-of-order terminal events are protocol failures. Exceptions
+from the downstream application collector are never treated as backend failures.
+
+`generate` consumes the same execution pipeline and returns a terminal domain
+result. It intentionally applies the same conservative partial-output fallback
+rule as `stream`, even though it buffers the completed response for its caller.
+Token usage can be unknown; chunks are never counted as tokens.
+
+## Testing and release criteria
+
+Deterministic common tests cover privacy decisions, stable selection, budget
+boundaries, operational errors, stream ordering, cancellation, and fallback.
+The same tests run on JVM, Android host, and Apple simulator targets. The test kit
+includes real parallel instrumentation tests, since virtual-time coroutine tests
+are normally single-threaded. Its request/output observations are opt-in through
+using the fake and must contain synthetic data.
+
+The current JVM line-coverage floor is 90%. This is a regression gate, not proof
+of correctness, device behavior, model quality, energy efficiency, or security
+compliance. Native adapters require entitled-device/runtime tests. Production
+release also requires versioned model evaluations, memory/latency/energy budgets,
+model/dependency license review, private security reporting, SBOM and provenance,
+and applicable OWASP MASVS/MASTG assessment.
+
+## Upstream references
+
+- [Kotlin library author guidelines](https://kotlinlang.org/docs/api-guidelines-introduction.html)
+- [KMP Android library plugin](https://developer.android.com/kotlin/multiplatform/plugin)
+- [Kotlin native Swift import boundary](https://kotlinlang.org/docs/native-lib-import-stability.html#swift-library-import)
+- [Apple PCC integration](https://developer.apple.com/documentation/foundationmodels/adding-server-side-intelligence-with-private-cloud-compute)
+- [Apple PCC eligibility](https://developer.apple.com/private-cloud-compute/)
+- [ML Kit execution restrictions](https://developers.google.com/ml-kit/genai/)
+- [Firebase AI Logic](https://firebase.google.com/docs/ai-logic)
+- [OWASP MASVS applicability to SDKs](https://mas.owasp.org/MASVS/03-Using_the_MASVS/)

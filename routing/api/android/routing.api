@@ -1,0 +1,55 @@
+public final class dev/ondevice/ai/routing/InferenceRouter {
+	public fun <init> (Ljava/util/List;)V
+	public final fun getProviders ()Ljava/util/List;
+	public final fun select (Ldev/ondevice/ai/core/GenerationRequest;Ldev/ondevice/ai/routing/RoutingPolicy;Ljava/util/Set;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun select$default (Ldev/ondevice/ai/routing/InferenceRouter;Ldev/ondevice/ai/core/GenerationRequest;Ldev/ondevice/ai/routing/RoutingPolicy;Ljava/util/Set;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public abstract interface class dev/ondevice/ai/routing/RoutingDecision {
+}
+
+public final class dev/ondevice/ai/routing/RoutingDecision$Failed : dev/ondevice/ai/routing/RoutingDecision {
+	public fun <init> (Ldev/ondevice/ai/core/ProviderFailure;)V
+	public final fun component1 ()Ldev/ondevice/ai/core/ProviderFailure;
+	public final fun copy (Ldev/ondevice/ai/core/ProviderFailure;)Ldev/ondevice/ai/routing/RoutingDecision$Failed;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/routing/RoutingDecision$Failed;Ldev/ondevice/ai/core/ProviderFailure;ILjava/lang/Object;)Ldev/ondevice/ai/routing/RoutingDecision$Failed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFailure ()Ldev/ondevice/ai/core/ProviderFailure;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/routing/RoutingDecision$Rejected : dev/ondevice/ai/routing/RoutingDecision {
+	public fun <init> (Ljava/util/List;)V
+	public final fun getRejections ()Ljava/util/List;
+}
+
+public final class dev/ondevice/ai/routing/RoutingDecision$Selected : dev/ondevice/ai/routing/RoutingDecision {
+	public fun <init> (Ldev/ondevice/ai/core/InferenceProvider;Ldev/ondevice/ai/core/TokenCount;)V
+	public final fun component1 ()Ldev/ondevice/ai/core/InferenceProvider;
+	public final fun component2 ()Ldev/ondevice/ai/core/TokenCount;
+	public final fun copy (Ldev/ondevice/ai/core/InferenceProvider;Ldev/ondevice/ai/core/TokenCount;)Ldev/ondevice/ai/routing/RoutingDecision$Selected;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/routing/RoutingDecision$Selected;Ldev/ondevice/ai/core/InferenceProvider;Ldev/ondevice/ai/core/TokenCount;ILjava/lang/Object;)Ldev/ondevice/ai/routing/RoutingDecision$Selected;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getProvider ()Ldev/ondevice/ai/core/InferenceProvider;
+	public final fun getTokenCount ()Ldev/ondevice/ai/core/TokenCount;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/routing/RoutingPolicy {
+	public fun <init> ()V
+	public fun <init> (Ljava/util/Set;II)V
+	public synthetic fun <init> (Ljava/util/Set;IIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getAllowedCloudProviders ()Ljava/util/Set;
+	public final fun getMaxAttempts ()I
+	public final fun getSafetyMarginTokens ()I
+}
+
+public final class dev/ondevice/ai/routing/RoutingPolicyKt {
+	public static final fun localOnly (II)Ldev/ondevice/ai/routing/RoutingPolicy;
+	public static synthetic fun localOnly$default (IIILjava/lang/Object;)Ldev/ondevice/ai/routing/RoutingPolicy;
+	public static final fun preferLocal (Ljava/util/Set;II)Ldev/ondevice/ai/routing/RoutingPolicy;
+	public static synthetic fun preferLocal$default (Ljava/util/Set;IIILjava/lang/Object;)Ldev/ondevice/ai/routing/RoutingPolicy;
+}
+
