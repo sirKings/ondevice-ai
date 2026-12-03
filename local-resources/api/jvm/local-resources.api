@@ -1,0 +1,14 @@
+public final class dev/ondevice/ai/resources/LocalInferenceResources {
+	public fun <init> (JI)V
+	public synthetic fun <init> (JIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getMaxResidentBytes ()J
+	public final fun getReservedBytes ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun tryReserve (J)Ldev/ondevice/ai/resources/ModelMemoryLease;
+	public final fun withExecution (Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class dev/ondevice/ai/resources/ModelMemoryLease : java/lang/AutoCloseable {
+	public fun close ()V
+	public final fun getBytes ()J
+}
+

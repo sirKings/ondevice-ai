@@ -25,6 +25,7 @@ dependencies {
     kover(project(":adapter-gemini"))
     kover(project(":adapter-mlkit"))
     kover(project(":model-management"))
+    kover(project(":local-resources"))
 }
 
 kover {

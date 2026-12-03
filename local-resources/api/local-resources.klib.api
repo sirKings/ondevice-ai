@@ -1,0 +1,26 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <dev.ondevice.ai:local-resources>
+final class dev.ondevice.ai.resources/LocalInferenceResources { // dev.ondevice.ai.resources/LocalInferenceResources|null[0]
+    constructor <init>(kotlin/Long, kotlin/Int = ...) // dev.ondevice.ai.resources/LocalInferenceResources.<init>|<init>(kotlin.Long;kotlin.Int){}[0]
+
+    final val maxResidentBytes // dev.ondevice.ai.resources/LocalInferenceResources.maxResidentBytes|{}maxResidentBytes[0]
+        final fun <get-maxResidentBytes>(): kotlin/Long // dev.ondevice.ai.resources/LocalInferenceResources.maxResidentBytes.<get-maxResidentBytes>|<get-maxResidentBytes>(){}[0]
+    final val reservedBytes // dev.ondevice.ai.resources/LocalInferenceResources.reservedBytes|{}reservedBytes[0]
+        final fun <get-reservedBytes>(): kotlinx.coroutines.flow/StateFlow<kotlin/Long> // dev.ondevice.ai.resources/LocalInferenceResources.reservedBytes.<get-reservedBytes>|<get-reservedBytes>(){}[0]
+
+    final fun tryReserve(kotlin/Long): dev.ondevice.ai.resources/ModelMemoryLease? // dev.ondevice.ai.resources/LocalInferenceResources.tryReserve|tryReserve(kotlin.Long){}[0]
+    final suspend fun <#A1: kotlin/Any?> withExecution(kotlin.coroutines/SuspendFunction0<#A1>): #A1 // dev.ondevice.ai.resources/LocalInferenceResources.withExecution|withExecution(kotlin.coroutines.SuspendFunction0<0:0>){0§<kotlin.Any?>}[0]
+}
+
+final class dev.ondevice.ai.resources/ModelMemoryLease : kotlin/AutoCloseable { // dev.ondevice.ai.resources/ModelMemoryLease|null[0]
+    final val bytes // dev.ondevice.ai.resources/ModelMemoryLease.bytes|{}bytes[0]
+        final fun <get-bytes>(): kotlin/Long // dev.ondevice.ai.resources/ModelMemoryLease.bytes.<get-bytes>|<get-bytes>(){}[0]
+
+    final fun close() // dev.ondevice.ai.resources/ModelMemoryLease.close|close(){}[0]
+}
