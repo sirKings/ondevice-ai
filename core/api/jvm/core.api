@@ -194,10 +194,13 @@ public final class dev/ondevice/ai/core/ProviderAvailability$Unavailable : dev/o
 }
 
 public final class dev/ondevice/ai/core/ProviderCapabilities {
+	public fun <init> (IILjava/util/Set;)V
+	public synthetic fun <init> (IILjava/util/Set;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun <init> (ILjava/util/Set;)V
 	public synthetic fun <init> (ILjava/util/Set;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getContextWindowTokens ()I
 	public final fun getFeatures ()Ljava/util/Set;
+	public final fun getMaxOutputTokens ()I
 }
 
 public final class dev/ondevice/ai/core/ProviderDescriptor {
@@ -321,6 +324,7 @@ public final class dev/ondevice/ai/core/ProviderStatus {
 public final class dev/ondevice/ai/core/RejectionReason : java/lang/Enum {
 	public static final field CONTEXT_EXCEEDED Ldev/ondevice/ai/core/RejectionReason;
 	public static final field MISSING_CAPABILITY Ldev/ondevice/ai/core/RejectionReason;
+	public static final field OUTPUT_LIMIT_EXCEEDED Ldev/ondevice/ai/core/RejectionReason;
 	public static final field REMOTE_NOT_ALLOWED Ldev/ondevice/ai/core/RejectionReason;
 	public static final field TOKEN_COUNT_FAILED Ldev/ondevice/ai/core/RejectionReason;
 	public static final field UNAVAILABLE Ldev/ondevice/ai/core/RejectionReason;

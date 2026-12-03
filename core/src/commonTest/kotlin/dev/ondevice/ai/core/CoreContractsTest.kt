@@ -36,6 +36,36 @@ class CoreContractsTest {
     }
 
     @Test
+    fun originalCapabilitiesConstructorDefaultsOutputLimitToContextCapacity() {
+        val capabilities = ProviderCapabilities(4_096)
+        assertEquals(4_096, capabilities.contextWindowTokens)
+        assertEquals(4_096, capabilities.maxOutputTokens)
+        assertEquals(setOf(Capability.TEXT_GENERATION, Capability.STREAMING), capabilities.features)
+        assertEquals(1, ProviderCapabilities(1, emptySet()).maxOutputTokens)
+    }
+
+    @Test
+    fun explicitOutputLimitValidatesIndependentBoundaries() {
+        assertFailsWith<IllegalArgumentException> { ProviderCapabilities(0, maxOutputTokens = 1) }
+        assertFailsWith<IllegalArgumentException> { ProviderCapabilities(4_096, maxOutputTokens = 0) }
+        assertFailsWith<IllegalArgumentException> { ProviderCapabilities(4_096, maxOutputTokens = -1) }
+        assertFailsWith<IllegalArgumentException> { ProviderCapabilities(4_096, maxOutputTokens = 4_097) }
+        assertEquals(1, ProviderCapabilities(1, maxOutputTokens = 1).maxOutputTokens)
+        assertEquals(4_096, ProviderCapabilities(4_096, maxOutputTokens = 4_096).maxOutputTokens)
+        assertEquals(Int.MAX_VALUE, ProviderCapabilities(Int.MAX_VALUE, maxOutputTokens = Int.MAX_VALUE).maxOutputTokens)
+    }
+
+    @Test
+    fun explicitOutputLimitConstructorCopiesItsFeatures() {
+        val features = mutableSetOf(Capability.TEXT_GENERATION)
+        val capabilities = ProviderCapabilities(8_192, maxOutputTokens = 1_024, features = features)
+        features += Capability.STREAMING
+        assertEquals(8_192, capabilities.contextWindowTokens)
+        assertEquals(1_024, capabilities.maxOutputTokens)
+        assertEquals(setOf(Capability.TEXT_GENERATION), capabilities.features)
+    }
+
+    @Test
     fun copiesMutableInputCollections() {
         val features = mutableSetOf(Capability.TEXT_GENERATION)
         val capabilities = ProviderCapabilities(4_096, features)

@@ -31,15 +31,35 @@ public enum class Capability {
     EMBEDDINGS,
 }
 
-/** A model's current limits. [features] is copied on construction. */
-public class ProviderCapabilities(
-    public val contextWindowTokens: Int,
-    features: Set<Capability> = setOf(Capability.TEXT_GENERATION, Capability.STREAMING),
-) {
-    public val features: Set<Capability> = features.toSet()
+/**
+ * A model's independent context and output limits. [features] is copied on construction.
+ * The output limit is a per-response cap, separate from the combined context budget.
+ */
+public class ProviderCapabilities {
+    public val contextWindowTokens: Int
 
-    init {
+    public val maxOutputTokens: Int
+
+    public val features: Set<Capability>
+
+    /** Preserves the original constructor, with output capacity equal to context capacity. */
+    public constructor(
+        contextWindowTokens: Int,
+        features: Set<Capability> = setOf(Capability.TEXT_GENERATION, Capability.STREAMING),
+    ) : this(contextWindowTokens, maxOutputTokens = contextWindowTokens, features = features)
+
+    /** Declares an explicit positive output cap no larger than the context capacity. */
+    public constructor(
+        contextWindowTokens: Int,
+        maxOutputTokens: Int,
+        features: Set<Capability> = setOf(Capability.TEXT_GENERATION, Capability.STREAMING),
+    ) {
         require(contextWindowTokens > 0) { "Context capacity must be positive" }
+        require(maxOutputTokens > 0) { "Output capacity must be positive" }
+        require(maxOutputTokens <= contextWindowTokens) { "Output capacity must not exceed context capacity" }
+        this.contextWindowTokens = contextWindowTokens
+        this.maxOutputTokens = maxOutputTokens
+        this.features = features.toSet()
     }
 }
 

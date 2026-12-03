@@ -49,6 +49,11 @@ The default margin is 64 tokens and can be configured. There is no universal mob
 context-window constant. Future sessions, schemas, and retrieval must share this
 budget planner and count the complete rendered input.
 
+Output capacity is reported separately from total context capacity. Routing
+rejects an output reserve above that provider's cap before token counting. This
+allows a permitted alternative to handle requests beyond an SDK's output limit
+without treating them as authentication or generation failures.
+
 Operational unavailability can lead to another eligible provider. Authentication,
 refusal/block, invalid request/output, context errors, and malformed protocol are
 terminal rather than routine fallback triggers. Misattributed provider failures

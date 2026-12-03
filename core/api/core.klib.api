@@ -52,6 +52,7 @@ final enum class dev.ondevice.ai.core/FailureReason : kotlin/Enum<dev.ondevice.a
 final enum class dev.ondevice.ai.core/RejectionReason : kotlin/Enum<dev.ondevice.ai.core/RejectionReason> { // dev.ondevice.ai.core/RejectionReason|null[0]
     enum entry CONTEXT_EXCEEDED // dev.ondevice.ai.core/RejectionReason.CONTEXT_EXCEEDED|null[0]
     enum entry MISSING_CAPABILITY // dev.ondevice.ai.core/RejectionReason.MISSING_CAPABILITY|null[0]
+    enum entry OUTPUT_LIMIT_EXCEEDED // dev.ondevice.ai.core/RejectionReason.OUTPUT_LIMIT_EXCEEDED|null[0]
     enum entry REMOTE_NOT_ALLOWED // dev.ondevice.ai.core/RejectionReason.REMOTE_NOT_ALLOWED|null[0]
     enum entry TOKEN_COUNT_FAILED // dev.ondevice.ai.core/RejectionReason.TOKEN_COUNT_FAILED|null[0]
     enum entry UNAVAILABLE // dev.ondevice.ai.core/RejectionReason.UNAVAILABLE|null[0]
@@ -336,11 +337,14 @@ final class dev.ondevice.ai.core/InferenceAttempt { // dev.ondevice.ai.core/Infe
 
 final class dev.ondevice.ai.core/ProviderCapabilities { // dev.ondevice.ai.core/ProviderCapabilities|null[0]
     constructor <init>(kotlin/Int, kotlin.collections/Set<dev.ondevice.ai.core/Capability> = ...) // dev.ondevice.ai.core/ProviderCapabilities.<init>|<init>(kotlin.Int;kotlin.collections.Set<dev.ondevice.ai.core.Capability>){}[0]
+    constructor <init>(kotlin/Int, kotlin/Int, kotlin.collections/Set<dev.ondevice.ai.core/Capability> = ...) // dev.ondevice.ai.core/ProviderCapabilities.<init>|<init>(kotlin.Int;kotlin.Int;kotlin.collections.Set<dev.ondevice.ai.core.Capability>){}[0]
 
     final val contextWindowTokens // dev.ondevice.ai.core/ProviderCapabilities.contextWindowTokens|{}contextWindowTokens[0]
         final fun <get-contextWindowTokens>(): kotlin/Int // dev.ondevice.ai.core/ProviderCapabilities.contextWindowTokens.<get-contextWindowTokens>|<get-contextWindowTokens>(){}[0]
     final val features // dev.ondevice.ai.core/ProviderCapabilities.features|{}features[0]
         final fun <get-features>(): kotlin.collections/Set<dev.ondevice.ai.core/Capability> // dev.ondevice.ai.core/ProviderCapabilities.features.<get-features>|<get-features>(){}[0]
+    final val maxOutputTokens // dev.ondevice.ai.core/ProviderCapabilities.maxOutputTokens|{}maxOutputTokens[0]
+        final fun <get-maxOutputTokens>(): kotlin/Int // dev.ondevice.ai.core/ProviderCapabilities.maxOutputTokens.<get-maxOutputTokens>|<get-maxOutputTokens>(){}[0]
 }
 
 final class dev.ondevice.ai.core/ProviderDescriptor { // dev.ondevice.ai.core/ProviderDescriptor|null[0]

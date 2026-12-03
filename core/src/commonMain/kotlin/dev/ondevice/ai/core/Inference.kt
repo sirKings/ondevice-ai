@@ -53,6 +53,7 @@ public enum class RejectionReason {
     MISSING_CAPABILITY,
     CONTEXT_EXCEEDED,
     TOKEN_COUNT_FAILED,
+    OUTPUT_LIMIT_EXCEEDED,
 }
 
 /** Content-free explanation of a routing exclusion. */

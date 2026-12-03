@@ -207,6 +207,91 @@ class InferenceRouterTest {
         }
 
     @Test
+    fun outputAtProviderCapIsEligibleWhenTotalContextFits() =
+        runTest {
+            val provider =
+                TestProvider("mlkit").apply {
+                    contextWindowTokens = 32_768
+                    maxOutputTokens = 4_096
+                }
+            val selected =
+                assertIs<RoutingDecision.Selected>(
+                    InferenceRouter(listOf(provider)).select(
+                        GenerationRequest("At native output cap", maxOutputTokens = 4_096),
+                        localOnly(),
+                    ),
+                )
+
+            assertSame(provider, selected.provider)
+            assertEquals(1, provider.countCalls)
+        }
+
+    @Test
+    fun outputAboveProviderCapIsRejectedBeforeCountingDespiteSpareContext() =
+        runTest {
+            val provider =
+                TestProvider("mlkit").apply {
+                    contextWindowTokens = 32_768
+                    maxOutputTokens = 4_096
+                }
+            val rejected =
+                assertIs<RoutingDecision.Rejected>(
+                    InferenceRouter(listOf(provider)).select(
+                        GenerationRequest("Above native output cap", maxOutputTokens = 4_097),
+                        localOnly(),
+                    ),
+                )
+
+            assertEquals(
+                listOf(ProviderRejection(provider.descriptor.id, RejectionReason.OUTPUT_LIMIT_EXCEEDED)),
+                rejected.rejections,
+            )
+            assertEquals(1, provider.statusCalls)
+            assertEquals(0, provider.countCalls)
+        }
+
+    @Test
+    fun outputCapRejectionSelectsOnlyAnAuthorizedAlternative() =
+        runTest {
+            val local = TestProvider("local").apply { maxOutputTokens = 64 }
+            val denied = TestProvider("apple-pcc", ExecutionLocation.REMOTE)
+            val allowed = TestProvider("gemini", ExecutionLocation.REMOTE)
+            val selected =
+                assertIs<RoutingDecision.Selected>(
+                    InferenceRouter(listOf(local, denied, allowed)).select(
+                        request,
+                        preferLocal(allowedCloudProviders = setOf(allowed.descriptor.id)),
+                    ),
+                )
+
+            assertSame(allowed, selected.provider)
+            assertEquals(0, local.countCalls)
+            assertEquals(0, denied.statusCalls + denied.countCalls)
+            assertEquals(1, allowed.countCalls)
+        }
+
+    @Test
+    fun localOnlyStillForbidsRemoteProbesAfterOutputCapRejection() =
+        runTest {
+            val local = TestProvider("local").apply { maxOutputTokens = 64 }
+            val remote = TestProvider("gemini", ExecutionLocation.REMOTE)
+            val rejected =
+                assertIs<RoutingDecision.Rejected>(
+                    InferenceRouter(listOf(remote, local)).select(request, localOnly()),
+                )
+
+            assertEquals(
+                listOf(
+                    ProviderRejection(local.descriptor.id, RejectionReason.OUTPUT_LIMIT_EXCEEDED),
+                    ProviderRejection(remote.descriptor.id, RejectionReason.REMOTE_NOT_ALLOWED),
+                ),
+                rejected.rejections,
+            )
+            assertEquals(0, local.countCalls)
+            assertEquals(0, remote.statusCalls + remote.countCalls)
+        }
+
+    @Test
     fun contextBudgetIncludesInputOutputAndSafetyMarginAtExactBoundary() =
         runTest {
             val provider =
@@ -674,6 +759,7 @@ class InferenceRouterTest {
         override val descriptor = ProviderDescriptor(ProviderId(id), location)
         var availability: ProviderAvailability = ProviderAvailability.Available
         var contextWindowTokens: Int = 2_048
+        var maxOutputTokens: Int? = null
         var count: TokenCount = TokenCount(64)
         var statusError: Throwable? = null
         var countError: Throwable? = null
@@ -687,7 +773,10 @@ class InferenceRouterTest {
             statusCalls += 1
             onStatus()
             statusError?.let { throw it }
-            return ProviderStatus(availability, ProviderCapabilities(contextWindowTokens))
+            return ProviderStatus(
+                availability,
+                ProviderCapabilities(contextWindowTokens, maxOutputTokens = maxOutputTokens ?: contextWindowTokens),
+            )
         }
 
         override suspend fun countTokens(request: GenerationRequest): TokenCount {

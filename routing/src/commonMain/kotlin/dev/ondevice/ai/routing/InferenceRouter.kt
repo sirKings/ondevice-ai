@@ -113,6 +113,11 @@ public class InferenceRouter(
                 continue
             }
 
+            if (request.maxOutputTokens > status.capabilities.maxOutputTokens) {
+                rejections += ProviderRejection(descriptor.id, RejectionReason.OUTPUT_LIMIT_EXCEEDED)
+                continue
+            }
+
             val tokenCount =
                 try {
                     provider.countTokens(request)
