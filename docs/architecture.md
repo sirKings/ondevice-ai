@@ -5,15 +5,18 @@
 `core` contains portable contracts and token-budget arithmetic. `routing` depends
 on core and selects an eligible backend. `runtime` composes both into `HybridAi`.
 `testkit` depends only on core and supplies scripted implementations and finite
-trace validation for adapter authors. Common code has no platform or network imports.
+trace validation for adapter authors. These four modules have no platform or network
+imports. Optional provider adapters contain SDK or HTTP integration code.
 
 Public APIs use suspending functions for complete results and cold `Flow` for
 streaming. Expected operational failures are values. Cancellation and programming
 errors propagate. All public declarations use explicit API mode. The 0.x API is
 provisional, with ABI changes exposed through reviewed snapshots.
 
-Future modules are structured output, sessions, RAG, model management, persistence,
-and optional provider adapters. Those features must depend on portable contracts;
+Model management separately installs verified app-owned assets; it does not depend
+on the inference core or imply that an inference runtime is loaded. Future modules
+are structured output, sessions, RAG, runtime resource management, and persistence.
+Those features must depend on portable contracts;
 the core must not depend on provider SDKs, HTTP clients, or database implementations.
 
 ## Privacy and provider trust
@@ -89,7 +92,8 @@ Token usage can be unknown; chunks are never counted as tokens.
 
 Deterministic common tests cover privacy decisions, stable selection, budget
 boundaries, operational errors, stream ordering, cancellation, and fallback.
-The same tests run on JVM, Android host, and Apple simulator targets. The test kit
+Shared module tests run on JVM, Android host, and Apple simulator targets. The
+Android-only ML Kit adapter uses host tests against its SDK boundary. The test kit
 includes real parallel instrumentation tests, since virtual-time coroutine tests
 are normally single-threaded. Its request/output observations are opt-in through
 using the fake and must contain synthetic data.

@@ -23,6 +23,13 @@ and the configured model policy. Injected HTTP clients/plugins are trusted host
 code; they must not log private request bodies, credentials, or model output.
 Redirects and built-in automatic request retries are disabled by the adapter.
 
+App-managed model downloads require an explicit call and a trusted application
+manifest. The model store verifies size and SHA-256 before atomic installation,
+disables redirects, and expects an app-private directory with one store owner.
+Verification establishes correspondence to the manifest, not model safety or
+permission to redistribute weights. Encryption, keys, backups, retention, and
+coordination with loaded native models remain application responsibilities.
+
 No persistent conversation storage, analytics exporter, or model weights are
 bundled. Applicable OWASP MASVS/MASTG controls must be reviewed when those
 components are added. Shared unit-test coverage does not establish a mobile

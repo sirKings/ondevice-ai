@@ -12,6 +12,13 @@ not a claim that planned providers or features are currently available.
 
 ## Milestone 2: real backend and model lifecycle integrations
 
+Implemented stages include the Apple on-device/PCC Swift bridge, the Android ML Kit
+adapter, Gemini proxy transport, independent context/output limits, and verified
+resumable model-file installation. These have deterministic contract tests; native
+model generation and cloud credentials/entitlements still require live validation.
+The inference runtime for downloaded models and shared resource scheduling remain
+open work in this milestone.
+
 Both OS-provided and app-managed downloaded models are required from the first
 usable backend milestone. Select one initial downloaded-model runtime using pinned
 LiteRT-LM and llama.cpp feasibility builds on Android and iOS. Test packaging,

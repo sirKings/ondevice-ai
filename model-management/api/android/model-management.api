@@ -1,0 +1,117 @@
+public abstract interface class dev/ondevice/ai/models/ModelDownloadEvent {
+}
+
+public final class dev/ondevice/ai/models/ModelDownloadEvent$Completed : dev/ondevice/ai/models/ModelDownloadEvent {
+	public fun <init> (Ldev/ondevice/ai/models/VerifiedModel;)V
+	public final fun component1 ()Ldev/ondevice/ai/models/VerifiedModel;
+	public final fun copy (Ldev/ondevice/ai/models/VerifiedModel;)Ldev/ondevice/ai/models/ModelDownloadEvent$Completed;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/models/ModelDownloadEvent$Completed;Ldev/ondevice/ai/models/VerifiedModel;ILjava/lang/Object;)Ldev/ondevice/ai/models/ModelDownloadEvent$Completed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getModel ()Ldev/ondevice/ai/models/VerifiedModel;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/models/ModelDownloadEvent$Failed : dev/ondevice/ai/models/ModelDownloadEvent {
+	public fun <init> (Ldev/ondevice/ai/models/ModelFailure;)V
+	public final fun component1 ()Ldev/ondevice/ai/models/ModelFailure;
+	public final fun copy (Ldev/ondevice/ai/models/ModelFailure;)Ldev/ondevice/ai/models/ModelDownloadEvent$Failed;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/models/ModelDownloadEvent$Failed;Ldev/ondevice/ai/models/ModelFailure;ILjava/lang/Object;)Ldev/ondevice/ai/models/ModelDownloadEvent$Failed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Ldev/ondevice/ai/models/ModelFailure;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/models/ModelDownloadEvent$Progress : dev/ondevice/ai/models/ModelDownloadEvent {
+	public fun <init> (JJ)V
+	public final fun component1 ()J
+	public final fun component2 ()J
+	public final fun copy (JJ)Ldev/ondevice/ai/models/ModelDownloadEvent$Progress;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/models/ModelDownloadEvent$Progress;JJILjava/lang/Object;)Ldev/ondevice/ai/models/ModelDownloadEvent$Progress;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDownloadedBytes ()J
+	public final fun getTotalBytes ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/models/ModelFailure {
+	public fun <init> (Ldev/ondevice/ai/models/ModelFailureReason;Ljava/lang/Integer;)V
+	public synthetic fun <init> (Ldev/ondevice/ai/models/ModelFailureReason;Ljava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/ondevice/ai/models/ModelFailureReason;
+	public final fun component2 ()Ljava/lang/Integer;
+	public final fun copy (Ldev/ondevice/ai/models/ModelFailureReason;Ljava/lang/Integer;)Ldev/ondevice/ai/models/ModelFailure;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/models/ModelFailure;Ldev/ondevice/ai/models/ModelFailureReason;Ljava/lang/Integer;ILjava/lang/Object;)Ldev/ondevice/ai/models/ModelFailure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHttpStatus ()Ljava/lang/Integer;
+	public final fun getReason ()Ldev/ondevice/ai/models/ModelFailureReason;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/models/ModelFailureReason : java/lang/Enum {
+	public static final field AUTHENTICATION Ldev/ondevice/ai/models/ModelFailureReason;
+	public static final field HTTP Ldev/ondevice/ai/models/ModelFailureReason;
+	public static final field INTEGRITY Ldev/ondevice/ai/models/ModelFailureReason;
+	public static final field INVALID_RESPONSE Ldev/ondevice/ai/models/ModelFailureReason;
+	public static final field NETWORK Ldev/ondevice/ai/models/ModelFailureReason;
+	public static final field RATE_LIMITED Ldev/ondevice/ai/models/ModelFailureReason;
+	public static final field SIZE_MISMATCH Ldev/ondevice/ai/models/ModelFailureReason;
+	public static final field STORAGE Ldev/ondevice/ai/models/ModelFailureReason;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/ondevice/ai/models/ModelFailureReason;
+	public static fun values ()[Ldev/ondevice/ai/models/ModelFailureReason;
+}
+
+public final class dev/ondevice/ai/models/ModelManifest {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;)V
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLicense ()Ljava/lang/String;
+	public final fun getRevision ()Ljava/lang/String;
+	public final fun getSha256 ()Ljava/lang/String;
+	public final fun getSizeBytes ()J
+	public final fun getSourceUrl ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/ondevice/ai/models/ModelResult {
+}
+
+public final class dev/ondevice/ai/models/ModelResult$Failure : dev/ondevice/ai/models/ModelResult {
+	public fun <init> (Ldev/ondevice/ai/models/ModelFailure;)V
+	public final fun component1 ()Ldev/ondevice/ai/models/ModelFailure;
+	public final fun copy (Ldev/ondevice/ai/models/ModelFailure;)Ldev/ondevice/ai/models/ModelResult$Failure;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/models/ModelResult$Failure;Ldev/ondevice/ai/models/ModelFailure;ILjava/lang/Object;)Ldev/ondevice/ai/models/ModelResult$Failure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Ldev/ondevice/ai/models/ModelFailure;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/models/ModelResult$Success : dev/ondevice/ai/models/ModelResult {
+	public fun <init> (Ljava/lang/Object;)V
+	public final fun component1 ()Ljava/lang/Object;
+	public final fun copy (Ljava/lang/Object;)Ldev/ondevice/ai/models/ModelResult$Success;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/models/ModelResult$Success;Ljava/lang/Object;ILjava/lang/Object;)Ldev/ondevice/ai/models/ModelResult$Success;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/models/ModelStore {
+	public fun <init> (Lokio/Path;Lio/ktor/client/HttpClient;Lokio/FileSystem;Lkotlinx/coroutines/CoroutineDispatcher;Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Lokio/Path;Lio/ktor/client/HttpClient;Lokio/FileSystem;Lkotlinx/coroutines/CoroutineDispatcher;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun close ()V
+	public final fun download (Ldev/ondevice/ai/models/ModelManifest;)Lkotlinx/coroutines/flow/Flow;
+	public final fun find (Ldev/ondevice/ai/models/ModelManifest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun remove (Ldev/ondevice/ai/models/ModelManifest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class dev/ondevice/ai/models/VerifiedModel {
+	public final fun getManifest ()Ldev/ondevice/ai/models/ModelManifest;
+	public final fun getPath ()Lokio/Path;
+	public fun toString ()Ljava/lang/String;
+}
+

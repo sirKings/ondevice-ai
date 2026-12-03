@@ -18,3 +18,4 @@ rootProject.name = "ondevice-ai"
 include(":core", ":routing", ":runtime", ":testkit")
 include(":adapter-apple")
 include(":adapter-gemini", ":adapter-mlkit")
+include(":model-management")

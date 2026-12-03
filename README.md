@@ -16,6 +16,7 @@ Publication coordinates (`dev.ondevice.ai`) are provisional; nothing is publishe
 - An Apple Foundation Models callback bridge and Swift companion for on-device AI and PCC.
 - A Gemini cloud adapter with authenticated HTTPS proxy transport and bounded SSE decoding.
 - An Android ML Kit system-model adapter with lifecycle guards and explicit OS-managed downloads.
+- Verified, resumable app-managed model downloads with atomic installation.
 
 The [Apple companion](apple/README.md) compiles against the real SDK, with simulator
 tests for the bridge and eligibility/error handling. Live inference on eligible
@@ -26,8 +27,10 @@ responses. The [Android system adapter](adapter-mlkit/README.md) compiles agains
 the real ML Kit SDK and has host tests for its protocol and lifecycle behavior.
 Actual model inference still requires supported-device validation. A runtime for
 downloaded models on both platforms remains required for the first production release.
-Structured generation/repair, persistent sessions/compression, offline RAG,
-model downloads, and production telemetry are subsequent milestones.
+The [model store](model-management/README.md) manages trusted manifests and model
+files; it does not yet load them into an inference runtime. Structured generation/
+repair, persistent sessions/compression, offline RAG, and production telemetry
+are subsequent milestones.
 
 ## API example
 

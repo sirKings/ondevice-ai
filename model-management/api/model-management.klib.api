@@ -1,0 +1,149 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <dev.ondevice.ai:model-management>
+final enum class dev.ondevice.ai.models/ModelFailureReason : kotlin/Enum<dev.ondevice.ai.models/ModelFailureReason> { // dev.ondevice.ai.models/ModelFailureReason|null[0]
+    enum entry AUTHENTICATION // dev.ondevice.ai.models/ModelFailureReason.AUTHENTICATION|null[0]
+    enum entry HTTP // dev.ondevice.ai.models/ModelFailureReason.HTTP|null[0]
+    enum entry INTEGRITY // dev.ondevice.ai.models/ModelFailureReason.INTEGRITY|null[0]
+    enum entry INVALID_RESPONSE // dev.ondevice.ai.models/ModelFailureReason.INVALID_RESPONSE|null[0]
+    enum entry NETWORK // dev.ondevice.ai.models/ModelFailureReason.NETWORK|null[0]
+    enum entry RATE_LIMITED // dev.ondevice.ai.models/ModelFailureReason.RATE_LIMITED|null[0]
+    enum entry SIZE_MISMATCH // dev.ondevice.ai.models/ModelFailureReason.SIZE_MISMATCH|null[0]
+    enum entry STORAGE // dev.ondevice.ai.models/ModelFailureReason.STORAGE|null[0]
+
+    final val entries // dev.ondevice.ai.models/ModelFailureReason.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.ondevice.ai.models/ModelFailureReason> // dev.ondevice.ai.models/ModelFailureReason.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.ondevice.ai.models/ModelFailureReason // dev.ondevice.ai.models/ModelFailureReason.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.ondevice.ai.models/ModelFailureReason> // dev.ondevice.ai.models/ModelFailureReason.values|values#static(){}[0]
+}
+
+sealed interface <#A: out kotlin/Any?> dev.ondevice.ai.models/ModelResult { // dev.ondevice.ai.models/ModelResult|null[0]
+    final class <#A1: kotlin/Any?> Success : dev.ondevice.ai.models/ModelResult<#A1> { // dev.ondevice.ai.models/ModelResult.Success|null[0]
+        constructor <init>(#A1) // dev.ondevice.ai.models/ModelResult.Success.<init>|<init>(1:0){}[0]
+
+        final val value // dev.ondevice.ai.models/ModelResult.Success.value|{}value[0]
+            final fun <get-value>(): #A1 // dev.ondevice.ai.models/ModelResult.Success.value.<get-value>|<get-value>(){}[0]
+
+        final fun component1(): #A1 // dev.ondevice.ai.models/ModelResult.Success.component1|component1(){}[0]
+        final fun copy(#A1 = ...): dev.ondevice.ai.models/ModelResult.Success<#A1> // dev.ondevice.ai.models/ModelResult.Success.copy|copy(1:0){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.models/ModelResult.Success.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.models/ModelResult.Success.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.models/ModelResult.Success.toString|toString(){}[0]
+    }
+
+    final class Failure : dev.ondevice.ai.models/ModelResult<kotlin/Nothing> { // dev.ondevice.ai.models/ModelResult.Failure|null[0]
+        constructor <init>(dev.ondevice.ai.models/ModelFailure) // dev.ondevice.ai.models/ModelResult.Failure.<init>|<init>(dev.ondevice.ai.models.ModelFailure){}[0]
+
+        final val error // dev.ondevice.ai.models/ModelResult.Failure.error|{}error[0]
+            final fun <get-error>(): dev.ondevice.ai.models/ModelFailure // dev.ondevice.ai.models/ModelResult.Failure.error.<get-error>|<get-error>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.models/ModelFailure // dev.ondevice.ai.models/ModelResult.Failure.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.models/ModelFailure = ...): dev.ondevice.ai.models/ModelResult.Failure // dev.ondevice.ai.models/ModelResult.Failure.copy|copy(dev.ondevice.ai.models.ModelFailure){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.models/ModelResult.Failure.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.models/ModelResult.Failure.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.models/ModelResult.Failure.toString|toString(){}[0]
+    }
+}
+
+sealed interface dev.ondevice.ai.models/ModelDownloadEvent { // dev.ondevice.ai.models/ModelDownloadEvent|null[0]
+    final class Completed : dev.ondevice.ai.models/ModelDownloadEvent { // dev.ondevice.ai.models/ModelDownloadEvent.Completed|null[0]
+        constructor <init>(dev.ondevice.ai.models/VerifiedModel) // dev.ondevice.ai.models/ModelDownloadEvent.Completed.<init>|<init>(dev.ondevice.ai.models.VerifiedModel){}[0]
+
+        final val model // dev.ondevice.ai.models/ModelDownloadEvent.Completed.model|{}model[0]
+            final fun <get-model>(): dev.ondevice.ai.models/VerifiedModel // dev.ondevice.ai.models/ModelDownloadEvent.Completed.model.<get-model>|<get-model>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.models/VerifiedModel // dev.ondevice.ai.models/ModelDownloadEvent.Completed.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.models/VerifiedModel = ...): dev.ondevice.ai.models/ModelDownloadEvent.Completed // dev.ondevice.ai.models/ModelDownloadEvent.Completed.copy|copy(dev.ondevice.ai.models.VerifiedModel){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.models/ModelDownloadEvent.Completed.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.models/ModelDownloadEvent.Completed.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.models/ModelDownloadEvent.Completed.toString|toString(){}[0]
+    }
+
+    final class Failed : dev.ondevice.ai.models/ModelDownloadEvent { // dev.ondevice.ai.models/ModelDownloadEvent.Failed|null[0]
+        constructor <init>(dev.ondevice.ai.models/ModelFailure) // dev.ondevice.ai.models/ModelDownloadEvent.Failed.<init>|<init>(dev.ondevice.ai.models.ModelFailure){}[0]
+
+        final val error // dev.ondevice.ai.models/ModelDownloadEvent.Failed.error|{}error[0]
+            final fun <get-error>(): dev.ondevice.ai.models/ModelFailure // dev.ondevice.ai.models/ModelDownloadEvent.Failed.error.<get-error>|<get-error>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.models/ModelFailure // dev.ondevice.ai.models/ModelDownloadEvent.Failed.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.models/ModelFailure = ...): dev.ondevice.ai.models/ModelDownloadEvent.Failed // dev.ondevice.ai.models/ModelDownloadEvent.Failed.copy|copy(dev.ondevice.ai.models.ModelFailure){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.models/ModelDownloadEvent.Failed.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.models/ModelDownloadEvent.Failed.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.models/ModelDownloadEvent.Failed.toString|toString(){}[0]
+    }
+
+    final class Progress : dev.ondevice.ai.models/ModelDownloadEvent { // dev.ondevice.ai.models/ModelDownloadEvent.Progress|null[0]
+        constructor <init>(kotlin/Long, kotlin/Long) // dev.ondevice.ai.models/ModelDownloadEvent.Progress.<init>|<init>(kotlin.Long;kotlin.Long){}[0]
+
+        final val downloadedBytes // dev.ondevice.ai.models/ModelDownloadEvent.Progress.downloadedBytes|{}downloadedBytes[0]
+            final fun <get-downloadedBytes>(): kotlin/Long // dev.ondevice.ai.models/ModelDownloadEvent.Progress.downloadedBytes.<get-downloadedBytes>|<get-downloadedBytes>(){}[0]
+        final val totalBytes // dev.ondevice.ai.models/ModelDownloadEvent.Progress.totalBytes|{}totalBytes[0]
+            final fun <get-totalBytes>(): kotlin/Long // dev.ondevice.ai.models/ModelDownloadEvent.Progress.totalBytes.<get-totalBytes>|<get-totalBytes>(){}[0]
+
+        final fun component1(): kotlin/Long // dev.ondevice.ai.models/ModelDownloadEvent.Progress.component1|component1(){}[0]
+        final fun component2(): kotlin/Long // dev.ondevice.ai.models/ModelDownloadEvent.Progress.component2|component2(){}[0]
+        final fun copy(kotlin/Long = ..., kotlin/Long = ...): dev.ondevice.ai.models/ModelDownloadEvent.Progress // dev.ondevice.ai.models/ModelDownloadEvent.Progress.copy|copy(kotlin.Long;kotlin.Long){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.models/ModelDownloadEvent.Progress.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.models/ModelDownloadEvent.Progress.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.models/ModelDownloadEvent.Progress.toString|toString(){}[0]
+    }
+}
+
+final class dev.ondevice.ai.models/ModelFailure { // dev.ondevice.ai.models/ModelFailure|null[0]
+    constructor <init>(dev.ondevice.ai.models/ModelFailureReason, kotlin/Int? = ...) // dev.ondevice.ai.models/ModelFailure.<init>|<init>(dev.ondevice.ai.models.ModelFailureReason;kotlin.Int?){}[0]
+
+    final val httpStatus // dev.ondevice.ai.models/ModelFailure.httpStatus|{}httpStatus[0]
+        final fun <get-httpStatus>(): kotlin/Int? // dev.ondevice.ai.models/ModelFailure.httpStatus.<get-httpStatus>|<get-httpStatus>(){}[0]
+    final val reason // dev.ondevice.ai.models/ModelFailure.reason|{}reason[0]
+        final fun <get-reason>(): dev.ondevice.ai.models/ModelFailureReason // dev.ondevice.ai.models/ModelFailure.reason.<get-reason>|<get-reason>(){}[0]
+
+    final fun component1(): dev.ondevice.ai.models/ModelFailureReason // dev.ondevice.ai.models/ModelFailure.component1|component1(){}[0]
+    final fun component2(): kotlin/Int? // dev.ondevice.ai.models/ModelFailure.component2|component2(){}[0]
+    final fun copy(dev.ondevice.ai.models/ModelFailureReason = ..., kotlin/Int? = ...): dev.ondevice.ai.models/ModelFailure // dev.ondevice.ai.models/ModelFailure.copy|copy(dev.ondevice.ai.models.ModelFailureReason;kotlin.Int?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.models/ModelFailure.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.ondevice.ai.models/ModelFailure.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.ondevice.ai.models/ModelFailure.toString|toString(){}[0]
+}
+
+final class dev.ondevice.ai.models/ModelManifest { // dev.ondevice.ai.models/ModelManifest|null[0]
+    constructor <init>(kotlin/String, kotlin/String, kotlin/String, kotlin/Long, kotlin/String, kotlin/String) // dev.ondevice.ai.models/ModelManifest.<init>|<init>(kotlin.String;kotlin.String;kotlin.String;kotlin.Long;kotlin.String;kotlin.String){}[0]
+
+    final val id // dev.ondevice.ai.models/ModelManifest.id|{}id[0]
+        final fun <get-id>(): kotlin/String // dev.ondevice.ai.models/ModelManifest.id.<get-id>|<get-id>(){}[0]
+    final val license // dev.ondevice.ai.models/ModelManifest.license|{}license[0]
+        final fun <get-license>(): kotlin/String // dev.ondevice.ai.models/ModelManifest.license.<get-license>|<get-license>(){}[0]
+    final val revision // dev.ondevice.ai.models/ModelManifest.revision|{}revision[0]
+        final fun <get-revision>(): kotlin/String // dev.ondevice.ai.models/ModelManifest.revision.<get-revision>|<get-revision>(){}[0]
+    final val sha256 // dev.ondevice.ai.models/ModelManifest.sha256|{}sha256[0]
+        final fun <get-sha256>(): kotlin/String // dev.ondevice.ai.models/ModelManifest.sha256.<get-sha256>|<get-sha256>(){}[0]
+    final val sizeBytes // dev.ondevice.ai.models/ModelManifest.sizeBytes|{}sizeBytes[0]
+        final fun <get-sizeBytes>(): kotlin/Long // dev.ondevice.ai.models/ModelManifest.sizeBytes.<get-sizeBytes>|<get-sizeBytes>(){}[0]
+    final val sourceUrl // dev.ondevice.ai.models/ModelManifest.sourceUrl|{}sourceUrl[0]
+        final fun <get-sourceUrl>(): kotlin/String // dev.ondevice.ai.models/ModelManifest.sourceUrl.<get-sourceUrl>|<get-sourceUrl>(){}[0]
+
+    final fun toString(): kotlin/String // dev.ondevice.ai.models/ModelManifest.toString|toString(){}[0]
+}
+
+final class dev.ondevice.ai.models/ModelStore { // dev.ondevice.ai.models/ModelStore|null[0]
+    constructor <init>(okio/Path, io.ktor.client/HttpClient, okio/FileSystem = ..., kotlinx.coroutines/CoroutineDispatcher = ..., kotlin/Function1<okio/Path, kotlin/Long?> = ...) // dev.ondevice.ai.models/ModelStore.<init>|<init>(okio.Path;io.ktor.client.HttpClient;okio.FileSystem;kotlinx.coroutines.CoroutineDispatcher;kotlin.Function1<okio.Path,kotlin.Long?>){}[0]
+
+    final fun close() // dev.ondevice.ai.models/ModelStore.close|close(){}[0]
+    final fun download(dev.ondevice.ai.models/ModelManifest): kotlinx.coroutines.flow/Flow<dev.ondevice.ai.models/ModelDownloadEvent> // dev.ondevice.ai.models/ModelStore.download|download(dev.ondevice.ai.models.ModelManifest){}[0]
+    final suspend fun find(dev.ondevice.ai.models/ModelManifest): dev.ondevice.ai.models/ModelResult<dev.ondevice.ai.models/VerifiedModel?> // dev.ondevice.ai.models/ModelStore.find|find(dev.ondevice.ai.models.ModelManifest){}[0]
+    final suspend fun remove(dev.ondevice.ai.models/ModelManifest): dev.ondevice.ai.models/ModelResult<kotlin/Unit> // dev.ondevice.ai.models/ModelStore.remove|remove(dev.ondevice.ai.models.ModelManifest){}[0]
+}
+
+final class dev.ondevice.ai.models/VerifiedModel { // dev.ondevice.ai.models/VerifiedModel|null[0]
+    final val manifest // dev.ondevice.ai.models/VerifiedModel.manifest|{}manifest[0]
+        final fun <get-manifest>(): dev.ondevice.ai.models/ModelManifest // dev.ondevice.ai.models/VerifiedModel.manifest.<get-manifest>|<get-manifest>(){}[0]
+    final val path // dev.ondevice.ai.models/VerifiedModel.path|{}path[0]
+        final fun <get-path>(): okio/Path // dev.ondevice.ai.models/VerifiedModel.path.<get-path>|<get-path>(){}[0]
+
+    final fun toString(): kotlin/String // dev.ondevice.ai.models/VerifiedModel.toString|toString(){}[0]
+}
