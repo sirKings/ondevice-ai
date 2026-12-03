@@ -17,4 +17,4 @@ dependencyResolutionManagement {
 rootProject.name = "ondevice-ai"
 include(":core", ":routing", ":runtime", ":testkit")
 include(":adapter-apple")
-include(":adapter-mlkit")
+include(":adapter-gemini", ":adapter-mlkit")

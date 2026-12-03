@@ -14,12 +14,18 @@ Publication coordinates (`dev.ondevice.ai`) are provisional; nothing is publishe
 - JVM, Android API 24+, iOS ARM64, and iOS ARM64 simulator build targets.
 - Explicit API mode, checked-in ABI snapshots, ktlint, a JVM coverage gate, and CI.
 - An Apple Foundation Models callback bridge and Swift companion for on-device AI and PCC.
+- A Gemini cloud adapter with authenticated HTTPS proxy transport and bounded SSE decoding.
+- An Android ML Kit system-model adapter with lifecycle guards and explicit OS-managed downloads.
 
 The [Apple companion](apple/README.md) compiles against the real SDK, with simulator
 tests for the bridge and eligibility/error handling. Live inference on eligible
-hardware and entitled PCC access remain device-validation requirements. Android
-system models, one downloaded-model runtime on both platforms, and Gemini cloud
-are also required for the first production release.
+hardware and entitled PCC access remain device-validation requirements. The
+[Gemini adapter](adapter-gemini/README.md) uses an application-owned proxy that
+keeps Google credentials off mobile devices; its protocol is tested with synthetic
+responses. The [Android system adapter](adapter-mlkit/README.md) compiles against
+the real ML Kit SDK and has host tests for its protocol and lifecycle behavior.
+Actual model inference still requires supported-device validation. A runtime for
+downloaded models on both platforms remains required for the first production release.
 Structured generation/repair, persistent sessions/compression, offline RAG,
 model downloads, and production telemetry are subsequent milestones.
 

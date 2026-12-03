@@ -22,6 +22,7 @@ dependencies {
     kover(project(":runtime"))
     kover(project(":testkit"))
     kover(project(":adapter-apple"))
+    kover(project(":adapter-gemini"))
     kover(project(":adapter-mlkit"))
 }
 

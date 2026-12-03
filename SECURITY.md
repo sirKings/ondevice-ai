@@ -17,7 +17,13 @@ allowlists apply before remote status or token-counting operations. Apple PCC is
 a remote destination. This protects calls made through the router; a provider
 implementation remains trusted code and must accurately declare its destination.
 
-The initial modules contain no HTTP transport, persistent storage, analytics
-exporter, or bundled model. Their applicable OWASP MASVS/MASTG controls must be
-reviewed again when those components are added. Shared unit-test coverage does
-not establish a mobile application's security or regulatory compliance.
+The optional Gemini HTTP adapter requires an application-owned authenticated HTTPS
+proxy. The proxy retains Google credentials and enforces authorization, quotas,
+and the configured model policy. Injected HTTP clients/plugins are trusted host
+code; they must not log private request bodies, credentials, or model output.
+Redirects and built-in automatic request retries are disabled by the adapter.
+
+No persistent conversation storage, analytics exporter, or model weights are
+bundled. Applicable OWASP MASVS/MASTG controls must be reviewed when those
+components are added. Shared unit-test coverage does not establish a mobile
+application's security or regulatory compliance.

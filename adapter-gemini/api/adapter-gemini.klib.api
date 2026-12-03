@@ -1,0 +1,35 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <dev.ondevice.ai:adapter-gemini>
+final class dev.ondevice.ai.gemini/GeminiProvider : dev.ondevice.ai.core/InferenceProvider, kotlin/AutoCloseable { // dev.ondevice.ai.gemini/GeminiProvider|null[0]
+    constructor <init>(io.ktor.client/HttpClient, kotlin/String, kotlin/String, kotlin/Int, kotlin.coroutines/SuspendFunction0<kotlin/String>, dev.ondevice.ai.core/ProviderId = ..., dev.ondevice.ai.gemini/GeminiResponseLimits = ..., kotlinx.coroutines/CoroutineDispatcher = ..., kotlin/Int = ...) // dev.ondevice.ai.gemini/GeminiProvider.<init>|<init>(io.ktor.client.HttpClient;kotlin.String;kotlin.String;kotlin.Int;kotlin.coroutines.SuspendFunction0<kotlin.String>;dev.ondevice.ai.core.ProviderId;dev.ondevice.ai.gemini.GeminiResponseLimits;kotlinx.coroutines.CoroutineDispatcher;kotlin.Int){}[0]
+
+    final val descriptor // dev.ondevice.ai.gemini/GeminiProvider.descriptor|{}descriptor[0]
+        final fun <get-descriptor>(): dev.ondevice.ai.core/ProviderDescriptor // dev.ondevice.ai.gemini/GeminiProvider.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+    final fun close() // dev.ondevice.ai.gemini/GeminiProvider.close|close(){}[0]
+    final fun stream(dev.ondevice.ai.core/GenerationRequest): kotlinx.coroutines.flow/Flow<dev.ondevice.ai.core/ProviderEvent> // dev.ondevice.ai.gemini/GeminiProvider.stream|stream(dev.ondevice.ai.core.GenerationRequest){}[0]
+    final fun toString(): kotlin/String // dev.ondevice.ai.gemini/GeminiProvider.toString|toString(){}[0]
+    final suspend fun countTokens(dev.ondevice.ai.core/GenerationRequest): dev.ondevice.ai.core/TokenCount // dev.ondevice.ai.gemini/GeminiProvider.countTokens|countTokens(dev.ondevice.ai.core.GenerationRequest){}[0]
+    final suspend fun status(): dev.ondevice.ai.core/ProviderStatus // dev.ondevice.ai.gemini/GeminiProvider.status|status(){}[0]
+}
+
+final class dev.ondevice.ai.gemini/GeminiResponseLimits { // dev.ondevice.ai.gemini/GeminiResponseLimits|null[0]
+    constructor <init>(kotlin/Int = ..., kotlin/Int = ..., kotlin/Long = ..., kotlin/Int = ..., kotlin/Int = ...) // dev.ondevice.ai.gemini/GeminiResponseLimits.<init>|<init>(kotlin.Int;kotlin.Int;kotlin.Long;kotlin.Int;kotlin.Int){}[0]
+
+    final val maxCountResponseBytes // dev.ondevice.ai.gemini/GeminiResponseLimits.maxCountResponseBytes|{}maxCountResponseBytes[0]
+        final fun <get-maxCountResponseBytes>(): kotlin/Int // dev.ondevice.ai.gemini/GeminiResponseLimits.maxCountResponseBytes.<get-maxCountResponseBytes>|<get-maxCountResponseBytes>(){}[0]
+    final val maxEventBytes // dev.ondevice.ai.gemini/GeminiResponseLimits.maxEventBytes|{}maxEventBytes[0]
+        final fun <get-maxEventBytes>(): kotlin/Int // dev.ondevice.ai.gemini/GeminiResponseLimits.maxEventBytes.<get-maxEventBytes>|<get-maxEventBytes>(){}[0]
+    final val maxLineBytes // dev.ondevice.ai.gemini/GeminiResponseLimits.maxLineBytes|{}maxLineBytes[0]
+        final fun <get-maxLineBytes>(): kotlin/Int // dev.ondevice.ai.gemini/GeminiResponseLimits.maxLineBytes.<get-maxLineBytes>|<get-maxLineBytes>(){}[0]
+    final val maxOutputCharacters // dev.ondevice.ai.gemini/GeminiResponseLimits.maxOutputCharacters|{}maxOutputCharacters[0]
+        final fun <get-maxOutputCharacters>(): kotlin/Int // dev.ondevice.ai.gemini/GeminiResponseLimits.maxOutputCharacters.<get-maxOutputCharacters>|<get-maxOutputCharacters>(){}[0]
+    final val maxResponseBytes // dev.ondevice.ai.gemini/GeminiResponseLimits.maxResponseBytes|{}maxResponseBytes[0]
+        final fun <get-maxResponseBytes>(): kotlin/Long // dev.ondevice.ai.gemini/GeminiResponseLimits.maxResponseBytes.<get-maxResponseBytes>|<get-maxResponseBytes>(){}[0]
+}

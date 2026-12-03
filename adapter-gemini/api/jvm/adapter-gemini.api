@@ -1,0 +1,22 @@
+public final class dev/ondevice/ai/gemini/GeminiProvider : dev/ondevice/ai/core/InferenceProvider, java/lang/AutoCloseable {
+	public fun <init> (Lio/ktor/client/HttpClient;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/functions/Function1;Ldev/ondevice/ai/core/ProviderId;Ldev/ondevice/ai/gemini/GeminiResponseLimits;Lkotlinx/coroutines/CoroutineDispatcher;I)V
+	public synthetic fun <init> (Lio/ktor/client/HttpClient;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/functions/Function1;Ldev/ondevice/ai/core/ProviderId;Ldev/ondevice/ai/gemini/GeminiResponseLimits;Lkotlinx/coroutines/CoroutineDispatcher;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun close ()V
+	public fun countTokens (Ldev/ondevice/ai/core/GenerationRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getDescriptor ()Ldev/ondevice/ai/core/ProviderDescriptor;
+	public fun status (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun stream (Ldev/ondevice/ai/core/GenerationRequest;)Lkotlinx/coroutines/flow/Flow;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/gemini/GeminiResponseLimits {
+	public fun <init> ()V
+	public fun <init> (IIJII)V
+	public synthetic fun <init> (IIJIIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getMaxCountResponseBytes ()I
+	public final fun getMaxEventBytes ()I
+	public final fun getMaxLineBytes ()I
+	public final fun getMaxOutputCharacters ()I
+	public final fun getMaxResponseBytes ()J
+}
+
