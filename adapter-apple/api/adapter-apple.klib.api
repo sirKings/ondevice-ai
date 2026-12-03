@@ -1,0 +1,73 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <dev.ondevice.ai:adapter-apple>
+final enum class dev.ondevice.ai.apple/AppleAvailability : kotlin/Enum<dev.ondevice.ai.apple/AppleAvailability> { // dev.ondevice.ai.apple/AppleAvailability|null[0]
+    enum entry AVAILABLE // dev.ondevice.ai.apple/AppleAvailability.AVAILABLE|null[0]
+    enum entry MISSING_ENTITLEMENT // dev.ondevice.ai.apple/AppleAvailability.MISSING_ENTITLEMENT|null[0]
+    enum entry NOT_ENABLED // dev.ondevice.ai.apple/AppleAvailability.NOT_ENABLED|null[0]
+    enum entry NOT_READY // dev.ondevice.ai.apple/AppleAvailability.NOT_READY|null[0]
+    enum entry QUOTA_EXHAUSTED // dev.ondevice.ai.apple/AppleAvailability.QUOTA_EXHAUSTED|null[0]
+    enum entry UNSUPPORTED_DEVICE // dev.ondevice.ai.apple/AppleAvailability.UNSUPPORTED_DEVICE|null[0]
+
+    final val entries // dev.ondevice.ai.apple/AppleAvailability.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.ondevice.ai.apple/AppleAvailability> // dev.ondevice.ai.apple/AppleAvailability.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.ondevice.ai.apple/AppleAvailability // dev.ondevice.ai.apple/AppleAvailability.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.ondevice.ai.apple/AppleAvailability> // dev.ondevice.ai.apple/AppleAvailability.values|values#static(){}[0]
+}
+
+final enum class dev.ondevice.ai.apple/AppleModelMode : kotlin/Enum<dev.ondevice.ai.apple/AppleModelMode> { // dev.ondevice.ai.apple/AppleModelMode|null[0]
+    enum entry ON_DEVICE // dev.ondevice.ai.apple/AppleModelMode.ON_DEVICE|null[0]
+    enum entry PRIVATE_CLOUD_COMPUTE // dev.ondevice.ai.apple/AppleModelMode.PRIVATE_CLOUD_COMPUTE|null[0]
+
+    final val entries // dev.ondevice.ai.apple/AppleModelMode.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.ondevice.ai.apple/AppleModelMode> // dev.ondevice.ai.apple/AppleModelMode.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.ondevice.ai.apple/AppleModelMode // dev.ondevice.ai.apple/AppleModelMode.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.ondevice.ai.apple/AppleModelMode> // dev.ondevice.ai.apple/AppleModelMode.values|values#static(){}[0]
+}
+
+abstract interface dev.ondevice.ai.apple/AppleBackend { // dev.ondevice.ai.apple/AppleBackend|null[0]
+    abstract val mode // dev.ondevice.ai.apple/AppleBackend.mode|{}mode[0]
+        abstract fun <get-mode>(): dev.ondevice.ai.apple/AppleModelMode // dev.ondevice.ai.apple/AppleBackend.mode.<get-mode>|<get-mode>(){}[0]
+
+    abstract fun countTokens(kotlin/String, dev.ondevice.ai.apple/AppleTokenCountCallback): dev.ondevice.ai.apple/AppleOperation // dev.ondevice.ai.apple/AppleBackend.countTokens|countTokens(kotlin.String;dev.ondevice.ai.apple.AppleTokenCountCallback){}[0]
+    abstract fun status(dev.ondevice.ai.apple/AppleStatusCallback): dev.ondevice.ai.apple/AppleOperation // dev.ondevice.ai.apple/AppleBackend.status|status(dev.ondevice.ai.apple.AppleStatusCallback){}[0]
+    abstract fun stream(kotlin/String, kotlin/Int, dev.ondevice.ai.apple/AppleStreamCallback): dev.ondevice.ai.apple/AppleOperation // dev.ondevice.ai.apple/AppleBackend.stream|stream(kotlin.String;kotlin.Int;dev.ondevice.ai.apple.AppleStreamCallback){}[0]
+}
+
+abstract interface dev.ondevice.ai.apple/AppleOperation { // dev.ondevice.ai.apple/AppleOperation|null[0]
+    abstract fun cancel() // dev.ondevice.ai.apple/AppleOperation.cancel|cancel(){}[0]
+}
+
+abstract interface dev.ondevice.ai.apple/AppleStatusCallback { // dev.ondevice.ai.apple/AppleStatusCallback|null[0]
+    abstract fun onFailure(dev.ondevice.ai.core/FailureReason) // dev.ondevice.ai.apple/AppleStatusCallback.onFailure|onFailure(dev.ondevice.ai.core.FailureReason){}[0]
+    abstract fun onStatus(dev.ondevice.ai.apple/AppleAvailability, kotlin/Int) // dev.ondevice.ai.apple/AppleStatusCallback.onStatus|onStatus(dev.ondevice.ai.apple.AppleAvailability;kotlin.Int){}[0]
+}
+
+abstract interface dev.ondevice.ai.apple/AppleStreamCallback { // dev.ondevice.ai.apple/AppleStreamCallback|null[0]
+    abstract fun onCompleted(kotlin/Int, kotlin/Int) // dev.ondevice.ai.apple/AppleStreamCallback.onCompleted|onCompleted(kotlin.Int;kotlin.Int){}[0]
+    abstract fun onFailure(dev.ondevice.ai.core/FailureReason) // dev.ondevice.ai.apple/AppleStreamCallback.onFailure|onFailure(dev.ondevice.ai.core.FailureReason){}[0]
+    abstract fun onSnapshot(kotlin/String) // dev.ondevice.ai.apple/AppleStreamCallback.onSnapshot|onSnapshot(kotlin.String){}[0]
+}
+
+abstract interface dev.ondevice.ai.apple/AppleTokenCountCallback { // dev.ondevice.ai.apple/AppleTokenCountCallback|null[0]
+    abstract fun onCount(kotlin/Int, kotlin/Boolean) // dev.ondevice.ai.apple/AppleTokenCountCallback.onCount|onCount(kotlin.Int;kotlin.Boolean){}[0]
+    abstract fun onFailure(dev.ondevice.ai.core/FailureReason) // dev.ondevice.ai.apple/AppleTokenCountCallback.onFailure|onFailure(dev.ondevice.ai.core.FailureReason){}[0]
+}
+
+final class dev.ondevice.ai.apple/AppleProvider : dev.ondevice.ai.core/InferenceProvider { // dev.ondevice.ai.apple/AppleProvider|null[0]
+    constructor <init>(dev.ondevice.ai.apple/AppleBackend, kotlin/Int = ..., kotlin/Int = ...) // dev.ondevice.ai.apple/AppleProvider.<init>|<init>(dev.ondevice.ai.apple.AppleBackend;kotlin.Int;kotlin.Int){}[0]
+
+    final val descriptor // dev.ondevice.ai.apple/AppleProvider.descriptor|{}descriptor[0]
+        final fun <get-descriptor>(): dev.ondevice.ai.core/ProviderDescriptor // dev.ondevice.ai.apple/AppleProvider.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+    final fun stream(dev.ondevice.ai.core/GenerationRequest): kotlinx.coroutines.flow/Flow<dev.ondevice.ai.core/ProviderEvent> // dev.ondevice.ai.apple/AppleProvider.stream|stream(dev.ondevice.ai.core.GenerationRequest){}[0]
+    final suspend fun countTokens(dev.ondevice.ai.core/GenerationRequest): dev.ondevice.ai.core/TokenCount // dev.ondevice.ai.apple/AppleProvider.countTokens|countTokens(dev.ondevice.ai.core.GenerationRequest){}[0]
+    final suspend fun status(): dev.ondevice.ai.core/ProviderStatus // dev.ondevice.ai.apple/AppleProvider.status|status(){}[0]
+}

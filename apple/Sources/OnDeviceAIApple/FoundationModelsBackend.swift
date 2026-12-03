@@ -1,0 +1,250 @@
+import Foundation
+import FoundationModels
+import OnDeviceAI
+
+/// Native Foundation Models integration for the shared Kotlin provider.
+///
+/// Every generation uses a fresh session, with no hidden conversation history or
+/// implicit provider switching. PCC needs the host application's managed entitlement.
+/// Pass `privateCloudComputeEntitlementGranted: true` only after configuring that
+/// entitlement; the flag cannot grant access that Apple has not assigned.
+public final class FoundationModelsBackend: NSObject, AppleBackend {
+    public let mode: AppleModelMode
+    private let entitlementGranted: Bool
+
+    public init(mode: AppleModelMode, privateCloudComputeEntitlementGranted: Bool = false) {
+        self.mode = mode
+        self.entitlementGranted = privateCloudComputeEntitlementGranted
+        super.init()
+    }
+
+    public func status(callback: AppleStatusCallback) -> AppleOperation {
+        startTask {
+            do {
+                let status = try await self.readStatus()
+                try Task.checkCancellation()
+                callback.onStatus(availability: status.availability, contextWindowTokens: status.capacity)
+            } catch {
+                if !Task.isCancelled { callback.onFailure(reason: safeFailureReason(error)) }
+            }
+        }
+    }
+
+    public func countTokens(prompt: String, callback: AppleTokenCountCallback) -> AppleOperation {
+        startTask {
+            do {
+                let status = try await self.readStatus()
+                try requireAvailable(status.availability)
+                let count: Int
+                let exact: Bool
+                if self.mode == .onDevice, #available(iOS 26.4, macOS 26.4, *) {
+                    count = try await SystemLanguageModel.default.tokenCount(for: prompt)
+                    exact = true
+                } else {
+                    // PCC has no public token-counting API in the pinned SDK. Older
+                    // on-device APIs also lack it. Keep conservative estimates explicit.
+                    count = estimatedInputTokens(prompt)
+                    exact = false
+                }
+                guard let bounded = Int32(exactly: count), bounded >= 0 else {
+                    throw NativeFailure(reason: .invalidRequest)
+                }
+                try Task.checkCancellation()
+                callback.onCount(tokens: bounded, exact: exact)
+            } catch {
+                if !Task.isCancelled { callback.onFailure(reason: safeFailureReason(error)) }
+            }
+        }
+    }
+
+    public func stream(prompt: String, maxOutputTokens: Int32, callback: AppleStreamCallback) -> AppleOperation {
+        startTask {
+            do {
+                guard maxOutputTokens > 0 else { throw NativeFailure(reason: .invalidRequest) }
+                let status = try await self.readStatus()
+                try requireAvailable(status.availability)
+                try Task.checkCancellation()
+
+                if self.mode == .onDevice, #available(iOS 26.0, macOS 26.0, *) {
+                    let session = LanguageModelSession(model: SystemLanguageModel.default)
+                    try await self.forward(session: session, prompt: prompt, maxOutputTokens: maxOutputTokens, callback: callback)
+                } else if self.mode == .privateCloudCompute, #available(iOS 27.0, macOS 27.0, *) {
+                    let session = LanguageModelSession(model: PrivateCloudComputeLanguageModel())
+                    try await self.forward(session: session, prompt: prompt, maxOutputTokens: maxOutputTokens, callback: callback)
+                } else {
+                    throw NativeFailure(reason: .unavailable)
+                }
+            } catch {
+                if !Task.isCancelled { callback.onFailure(reason: safeFailureReason(error)) }
+            }
+        }
+    }
+
+    private func readStatus() async throws -> NativeStatus {
+        try Task.checkCancellation()
+        if mode == .onDevice {
+            guard #available(iOS 26.0, macOS 26.0, *) else {
+                return NativeStatus(availability: .unsupportedDevice, capacity: 4_096)
+            }
+            let model = SystemLanguageModel.default
+            let availability: AppleAvailability
+            switch model.availability {
+            case .available: availability = .available
+            case .unavailable(.deviceNotEligible): availability = .unsupportedDevice
+            case .unavailable(.appleIntelligenceNotEnabled): availability = .notEnabled
+            case .unavailable(.modelNotReady): availability = .notReady
+            case .unavailable: availability = .notReady
+            }
+            return NativeStatus(availability: availability, capacity: try boundedCapacity(model.contextSize))
+        }
+
+        guard entitlementGranted else {
+            return NativeStatus(availability: .missingEntitlement, capacity: 32_768)
+        }
+        guard #available(iOS 27.0, macOS 27.0, *) else {
+            return NativeStatus(availability: .unsupportedDevice, capacity: 32_768)
+        }
+        let model = PrivateCloudComputeLanguageModel()
+        switch model.availability {
+        case .unavailable(.deviceNotEligible):
+            return NativeStatus(availability: .unsupportedDevice, capacity: 32_768)
+        case .unavailable:
+            return NativeStatus(availability: .notReady, capacity: 32_768)
+        case .available:
+            if model.quotaUsage.isLimitReached {
+                return NativeStatus(availability: .quotaExhausted, capacity: 32_768)
+            }
+            return NativeStatus(availability: .available, capacity: try boundedCapacity(await model.contextSize))
+        }
+    }
+
+    @available(iOS 26.0, macOS 26.0, *)
+    private func forward(
+        session: LanguageModelSession,
+        prompt: String,
+        maxOutputTokens: Int32,
+        callback: AppleStreamCallback
+    ) async throws {
+        let options = GenerationOptions(maximumResponseTokens: Int(maxOutputTokens))
+        for try await snapshot in session.streamResponse(to: prompt, options: options) {
+            try Task.checkCancellation()
+            callback.onSnapshot(text: snapshot.content)
+        }
+        try Task.checkCancellation()
+        if #available(iOS 27.0, macOS 27.0, *) {
+            let usage = session.usage
+            guard let input = Int32(exactly: usage.input.totalTokenCount),
+                  let output = Int32(exactly: usage.output.totalTokenCount),
+                  input >= 0, output >= 0 else {
+                throw NativeFailure(reason: .protocolViolation)
+            }
+            callback.onCompleted(inputTokens: input, outputTokens: output)
+        } else {
+            callback.onCompleted(inputTokens: -1, outputTokens: -1)
+        }
+    }
+}
+
+/// Convenience construction for Swift hosts; Kotlin callers use `AppleProvider` directly.
+public enum AppleProviders {
+    public static func onDevice() -> AppleProvider {
+        AppleProvider(
+            backend: FoundationModelsBackend(mode: .onDevice),
+            bufferCapacity: 8,
+            maximumResponseCharacters: 262_144
+        )
+    }
+
+    public static func privateCloudCompute(entitlementGranted: Bool) -> AppleProvider {
+        AppleProvider(
+            backend: FoundationModelsBackend(
+                mode: .privateCloudCompute,
+                privateCloudComputeEntitlementGranted: entitlementGranted
+            ),
+            bufferCapacity: 8,
+            maximumResponseCharacters: 262_144
+        )
+    }
+}
+
+private struct NativeStatus {
+    let availability: AppleAvailability
+    let capacity: Int32
+}
+
+private struct NativeFailure: Error {
+    let reason: FailureReason
+}
+
+private final class TaskOperation: NSObject, AppleOperation {
+    private let task: Task<Void, Never>
+
+    init(task: Task<Void, Never>) { self.task = task }
+
+    func cancel() { task.cancel() }
+}
+
+private func startTask(_ operation: @escaping () async -> Void) -> AppleOperation {
+    TaskOperation(task: Task { await operation() })
+}
+
+private func boundedCapacity(_ value: Int) throws -> Int32 {
+    guard let result = Int32(exactly: value), result > 0 else {
+        throw NativeFailure(reason: .protocolViolation)
+    }
+    return result
+}
+
+private func requireAvailable(_ availability: AppleAvailability) throws {
+    if availability == .available { return }
+    if availability == .missingEntitlement { throw NativeFailure(reason: .authenticationFailed) }
+    if availability == .quotaExhausted { throw NativeFailure(reason: .quotaExhausted) }
+    throw NativeFailure(reason: .unavailable)
+}
+
+// Byte-count estimates deliberately overestimate typical text; they are not a
+// formal tokenizer bound. The router retains its configurable framing margin.
+internal func estimatedInputTokens(_ prompt: String) -> Int { prompt.utf8.count }
+
+internal func safeFailureReason(_ error: Error) -> FailureReason {
+    if let failure = error as? NativeFailure { return failure.reason }
+    if error is URLError { return .network }
+
+    if #available(iOS 27.0, macOS 27.0, *) {
+        if let failure = error as? PrivateCloudComputeLanguageModel.Error {
+            switch failure {
+            case .networkFailure: return .network
+            case .quotaLimitReached: return .quotaExhausted
+            case .serviceUnavailable: return .unavailable
+            @unknown default: return .protocolViolation
+            }
+        }
+        if error is SystemLanguageModel.Error { return .unavailable }
+        if let failure = error as? LanguageModelError {
+            switch failure {
+            case .contextSizeExceeded: return .contextExceeded
+            case .rateLimited: return .rateLimited
+            case .guardrailViolation, .refusal: return .blocked
+            case .unsupportedCapability, .unsupportedTranscriptContent,
+                 .unsupportedGenerationGuide, .unsupportedLanguageOrLocale: return .invalidRequest
+            case .timeout: return .unavailable
+            @unknown default: return .protocolViolation
+            }
+        }
+        if error is LanguageModelSession.Error { return .invalidRequest }
+    }
+    if #available(iOS 26.0, macOS 26.0, *), let failure = error as? LanguageModelSession.GenerationError {
+        switch failure {
+        case .exceededContextWindowSize: return .contextExceeded
+        case .assetsUnavailable: return .unavailable
+        case .guardrailViolation, .refusal: return .blocked
+        case .unsupportedGuide, .unsupportedLanguageOrLocale: return .invalidRequest
+        case .decodingFailure: return .invalidOutput
+        case .rateLimited: return .rateLimited
+        case .concurrentRequests: return .invalidRequest
+        @unknown default: return .protocolViolation
+        }
+    }
+    // Preserve privacy and prevent retrying unknown authorization/configuration errors.
+    return .protocolViolation
+}

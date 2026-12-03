@@ -1,0 +1,69 @@
+# Apple Foundation Models adapter
+
+`AppleProvider` implements the shared `InferenceProvider` contract through a small
+callback interface implemented by Swift. It supports Apple's on-device model and
+Private Cloud Compute as **separate destinations** with identities
+`apple-on-device` and `apple-pcc`. PCC is always `REMOTE` and must be independently
+allowed by routing policy.
+
+The common bridge compiles on all repository targets to run the same cancellation,
+race, availability, and streaming tests. Real Foundation Models inference is an
+Apple-platform integration supplied by the [Swift companion](../apple/README.md).
+JVM/Android compilation does not make Apple's native service available there.
+
+## Kotlin integration
+
+Create the native backend in your Swift application entry point and inject it into
+your shared Kotlin code as an `AppleBackend`. Shared Kotlin then uses
+`AppleProvider(backend)` in its provider registry. No Swift SDK types leak into the
+shared inference request contract.
+
+For a standalone Swift consumer, `AppleProviders.onDevice()` and
+`AppleProviders.privateCloudCompute(entitlementGranted:)` construct the provider.
+The PCC flag records host configuration; it cannot grant an entitlement from Apple.
+The host must meet Apple's current developer, hardware, region, and OS requirements.
+
+## Native behavior
+
+- On-device Foundation Models are guarded by iOS 26 availability. PCC is guarded
+  by iOS 27 availability and explicit host entitlement configuration.
+- Each generation creates a new native session. The adapter neither owns hidden
+  chat history nor performs cloud fallback internally.
+- Native snapshots remain cumulative snapshots. The common runtime normalizes
+  them into `InferenceEvent.TextUpdated` events.
+- Output token reserve is forwarded as `maximumResponseTokens`.
+- Exact input token counting is used for on-device models on iOS 26.4+. PCC lacks
+  a public tokenizer in the pinned SDK, so it and older on-device APIs use explicit
+  UTF-8 byte estimates. These estimates are conservative for typical text, not a
+  formal tokenizer bound. Keep a framing safety margin and handle overflow.
+- Native usage is reported on iOS 27+, and remains unknown on older APIs.
+- Task cancellation flows from Kotlin to Swift, including cancellation before a
+  native operation handle is returned. Completed handles are also released.
+- The callback buffer defaults to eight events, with a 262,144-character snapshot
+  limit. A producer that outruns the consumer fails explicitly; no text is silently
+  dropped. Both limits can be configured in the Kotlin constructor.
+- Refusals, invalid inputs, and unknown native errors fail closed. Arbitrary native
+  error descriptions are not attached to public failures.
+
+Swift operations are independent, using one session per generation. There is no
+shared model-memory scheduler in this adapter; the runtime's future resource
+coordination remains a separate milestone.
+
+## Build and verification
+
+From the repository root, run:
+
+```sh
+./gradlew :adapter-apple:jvmTest :adapter-apple:testAndroidHostTest :adapter-apple:iosSimulatorArm64Test
+./gradlew :adapter-apple:syncAppleFramework
+```
+
+The second task builds a local static XCFramework for the companion package. It
+requires macOS and Xcode. Native integration tests use a simulator and synthetic
+inputs; actual successful inference, thermals, cancellation latency on hardware,
+and entitled PCC requests require separate device acceptance tests before release.
+
+References: [Kotlin reverse import](https://kotlinlang.org/docs/native-lib-import-stability.html#swift-library-import),
+[Foundation Models](https://developer.apple.com/documentation/foundationmodels),
+[PCC integration](https://developer.apple.com/documentation/foundationmodels/adding-server-side-intelligence-with-private-cloud-compute),
+[PCC eligibility](https://developer.apple.com/private-cloud-compute/).

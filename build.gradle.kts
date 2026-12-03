@@ -21,6 +21,7 @@ dependencies {
     kover(project(":routing"))
     kover(project(":runtime"))
     kover(project(":testkit"))
+    kover(project(":adapter-apple"))
 }
 
 kover {

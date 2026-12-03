@@ -1,0 +1,56 @@
+public final class dev/ondevice/ai/apple/AppleAvailability : java/lang/Enum {
+	public static final field AVAILABLE Ldev/ondevice/ai/apple/AppleAvailability;
+	public static final field MISSING_ENTITLEMENT Ldev/ondevice/ai/apple/AppleAvailability;
+	public static final field NOT_ENABLED Ldev/ondevice/ai/apple/AppleAvailability;
+	public static final field NOT_READY Ldev/ondevice/ai/apple/AppleAvailability;
+	public static final field QUOTA_EXHAUSTED Ldev/ondevice/ai/apple/AppleAvailability;
+	public static final field UNSUPPORTED_DEVICE Ldev/ondevice/ai/apple/AppleAvailability;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/ondevice/ai/apple/AppleAvailability;
+	public static fun values ()[Ldev/ondevice/ai/apple/AppleAvailability;
+}
+
+public abstract interface class dev/ondevice/ai/apple/AppleBackend {
+	public abstract fun countTokens (Ljava/lang/String;Ldev/ondevice/ai/apple/AppleTokenCountCallback;)Ldev/ondevice/ai/apple/AppleOperation;
+	public abstract fun getMode ()Ldev/ondevice/ai/apple/AppleModelMode;
+	public abstract fun status (Ldev/ondevice/ai/apple/AppleStatusCallback;)Ldev/ondevice/ai/apple/AppleOperation;
+	public abstract fun stream (Ljava/lang/String;ILdev/ondevice/ai/apple/AppleStreamCallback;)Ldev/ondevice/ai/apple/AppleOperation;
+}
+
+public final class dev/ondevice/ai/apple/AppleModelMode : java/lang/Enum {
+	public static final field ON_DEVICE Ldev/ondevice/ai/apple/AppleModelMode;
+	public static final field PRIVATE_CLOUD_COMPUTE Ldev/ondevice/ai/apple/AppleModelMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/ondevice/ai/apple/AppleModelMode;
+	public static fun values ()[Ldev/ondevice/ai/apple/AppleModelMode;
+}
+
+public abstract interface class dev/ondevice/ai/apple/AppleOperation {
+	public abstract fun cancel ()V
+}
+
+public final class dev/ondevice/ai/apple/AppleProvider : dev/ondevice/ai/core/InferenceProvider {
+	public fun <init> (Ldev/ondevice/ai/apple/AppleBackend;II)V
+	public synthetic fun <init> (Ldev/ondevice/ai/apple/AppleBackend;IIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun countTokens (Ldev/ondevice/ai/core/GenerationRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getDescriptor ()Ldev/ondevice/ai/core/ProviderDescriptor;
+	public fun status (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun stream (Ldev/ondevice/ai/core/GenerationRequest;)Lkotlinx/coroutines/flow/Flow;
+}
+
+public abstract interface class dev/ondevice/ai/apple/AppleStatusCallback {
+	public abstract fun onFailure (Ldev/ondevice/ai/core/FailureReason;)V
+	public abstract fun onStatus (Ldev/ondevice/ai/apple/AppleAvailability;I)V
+}
+
+public abstract interface class dev/ondevice/ai/apple/AppleStreamCallback {
+	public abstract fun onCompleted (II)V
+	public abstract fun onFailure (Ldev/ondevice/ai/core/FailureReason;)V
+	public abstract fun onSnapshot (Ljava/lang/String;)V
+}
+
+public abstract interface class dev/ondevice/ai/apple/AppleTokenCountCallback {
+	public abstract fun onCount (IZ)V
+	public abstract fun onFailure (Ldev/ondevice/ai/core/FailureReason;)V
+}
+

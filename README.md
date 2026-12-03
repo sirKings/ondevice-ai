@@ -1,7 +1,7 @@
 # OnDevice AI
 
 A Kotlin-first, Kotlin Multiplatform foundation for policy-driven mobile inference.
-This is milestone 1 of an unreleased open-source SDK, licensed under Apache-2.0.
+This is an unreleased open-source SDK under development, licensed under Apache-2.0.
 Publication coordinates (`dev.ondevice.ai`) are provisional; nothing is published.
 
 ## Implemented
@@ -13,10 +13,13 @@ Publication coordinates (`dev.ondevice.ai`) are provisional; nothing is publishe
 - Deterministic scripted providers and finite-stream conformance helpers.
 - JVM, Android API 24+, iOS ARM64, and iOS ARM64 simulator build targets.
 - Explicit API mode, checked-in ABI snapshots, ktlint, a JVM coverage gate, and CI.
+- An Apple Foundation Models callback bridge and Swift companion for on-device AI and PCC.
 
-**Real inference integrations are not implemented yet.** Apple on-device, Apple
-Private Cloud Compute, Android system models, one downloaded-model runtime on both
-platforms, and Gemini cloud are required for the first production release.
+The [Apple companion](apple/README.md) compiles against the real SDK, with simulator
+tests for the bridge and eligibility/error handling. Live inference on eligible
+hardware and entitled PCC access remain device-validation requirements. Android
+system models, one downloaded-model runtime on both platforms, and Gemini cloud
+are also required for the first production release.
 Structured generation/repair, persistent sessions/compression, offline RAG,
 model downloads, and production telemetry are subsequent milestones.
 
@@ -62,8 +65,8 @@ permission to use it never grants permission to use Gemini. Authorization happen
 before provider status probes and token counting, not just generation.
 
 Providers are trusted integrations: the router cannot prevent a dishonest adapter
-from misreporting its destination. No HTTP clients, model weights, credentials,
-database drivers, or telemetry exporters are bundled by these initial modules.
+from misreporting its destination. No model weights, cloud credentials, database
+drivers, or telemetry exporters are bundled by these initial modules.
 
 ## Building
 
@@ -83,6 +86,10 @@ The second command requires macOS. The full `check` includes ABI and locally
 supported native checks. JVM coverage is measured with Kover and has a 90% line
 coverage floor; it does not measure native device behavior or model quality.
 Generate the detailed report with `./gradlew koverHtmlReport`.
+
+The Apple Swift companion additionally needs Xcode 27 and an iOS 27 simulator for
+its SDK-level tests. Run `./gradlew :adapter-apple:syncAppleFramework`, followed by
+`apple/scripts/test.sh`. The script creates and removes its own test simulator.
 
 ## Design and contribution
 

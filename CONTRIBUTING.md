@@ -15,6 +15,10 @@ Android host tests, formatting checks, and the JVM line-coverage gate. On macOS,
 also run `./gradlew iosSimulatorArm64Test compileKotlinIosArm64 checkKotlinAbi`.
 `./gradlew check` runs the complete locally supported checks.
 
+Changes to the Apple Swift companion additionally require Xcode 27 SDK compilation
+and `apple/scripts/test.sh` after `./gradlew :adapter-apple:syncAppleFramework`.
+The script needs an installed iOS 27+ runtime and uses a disposable simulator.
+
 Use `./gradlew ktlintFormat` to format changes. All public declarations need KDoc,
 explicit visibility, and explicit types. Add deterministic behavioral tests for
 success, expected failure, cancellation, and privacy boundaries where applicable.
