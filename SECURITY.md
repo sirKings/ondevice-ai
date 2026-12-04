@@ -35,6 +35,13 @@ diagnostics. Review their logging configuration before handling private inputs.
 The downloaded-model bindings expose fixed failure categories and do not forward
 native diagnostic strings, model paths, or prompts in domain failures.
 
+Structured output is validated before deserialization. Its bounded reader rejects
+duplicate keys and malformed syntax; repair never invents missing values. Bounded
+self-corrections remain on the original provider and preserve routing permissions.
+Output failure descriptions omit generated values and unknown property names.
+Application serializers and validation predicates remain trusted code, and schema
+conformance does not establish factual correctness or application authorization.
+
 No persistent conversation storage, analytics exporter, or model weights are
 bundled. Applicable OWASP MASVS/MASTG controls must be reviewed when those
 components are added. Shared unit-test coverage does not establish a mobile

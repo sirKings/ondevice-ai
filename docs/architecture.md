@@ -88,6 +88,32 @@ result. It intentionally applies the same conservative partial-output fallback
 rule as `stream`, even though it buffers the completed response for its caller.
 Token usage can be unknown; chunks are never counted as tokens.
 
+## Structured success and correction
+
+StructuredAi composes the existing router with a strict portable output contract.
+Its compact schema and instructions are part of the prompt, so provider preflight
+counts them. This initial facade uses prompt generation; native constraints require
+separate backend schema negotiation and are not advertised by this path.
+
+Only normal provider completion can reach decoding. The bounded reader rejects
+duplicate decoded keys, malformed Unicode/numbers, excessive size/depth/nodes, and
+extra roots. Independent schema validation runs before deserialization, preventing
+quoted-number/boolean coercions and annotation-based unknown-key allowances.
+Exact signed integers never pass through Double. Error paths contain only declared
+schema names and indices, with bounded content-free reason codes.
+
+Repair removes only whole markdown fences and trailing commas, then repeats strict
+parsing and validation. It never supplies missing values or closes truncated JSON.
+Self-correction after a normally completed invalid response is separately bounded
+and pinned to that provider, with fresh eligibility/context checks and no fallback.
+It cannot introduce a cloud destination. Refusal, protocol/transport failures,
+cancellation, and budget exhaustion bypass this correction loop.
+
+StructuredAi performs decoding and the application predicate on its processing
+dispatcher. No partial typed values are emitted. Cancellation and unexpected
+serializer/predicate errors propagate. Final response metadata identifies the
+successful generation and correction count; it does not aggregate usage.
+
 ## Downloaded-model ownership
 
 Installation and inference are independent. ModelStore verifies trusted manifests

@@ -48,6 +48,12 @@ to future embeddings/compression and validate measured memory limits on devices.
 
 ## Milestone 3: typed structured output
 
+Implemented shared stages include bounded descriptor-derived schemas, strict
+duplicate-aware JSON parsing, independent validation, conservative syntax repair,
+and a typed prompt-generation facade with provider-pinned corrections. These do
+not claim native constrained decoding. See the [profile decision](decisions/0002-structured-output-profile.md)
+for backend fidelity and completeness requirements.
+
 Derive a documented schema subset from `kotlinx.serialization`, translate it to
 native constraints where supported, validate final results, and allow bounded
 syntax repair/correction. Native availability is backend-specific. Unsupported

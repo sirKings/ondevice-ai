@@ -76,6 +76,85 @@ sealed interface <#A: out kotlin/Any?> dev.ondevice.ai.structured/StructuredDeco
     }
 }
 
+sealed interface <#A: out kotlin/Any?> dev.ondevice.ai.structured/StructuredResult { // dev.ondevice.ai.structured/StructuredResult|null[0]
+    final class <#A1: kotlin/Any?> Success : dev.ondevice.ai.structured/StructuredResult<#A1> { // dev.ondevice.ai.structured/StructuredResult.Success|null[0]
+        constructor <init>(dev.ondevice.ai.structured/StructuredResponse<#A1>) // dev.ondevice.ai.structured/StructuredResult.Success.<init>|<init>(dev.ondevice.ai.structured.StructuredResponse<1:0>){}[0]
+
+        final val response // dev.ondevice.ai.structured/StructuredResult.Success.response|{}response[0]
+            final fun <get-response>(): dev.ondevice.ai.structured/StructuredResponse<#A1> // dev.ondevice.ai.structured/StructuredResult.Success.response.<get-response>|<get-response>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.structured/StructuredResponse<#A1> // dev.ondevice.ai.structured/StructuredResult.Success.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.structured/StructuredResponse<#A1> = ...): dev.ondevice.ai.structured/StructuredResult.Success<#A1> // dev.ondevice.ai.structured/StructuredResult.Success.copy|copy(dev.ondevice.ai.structured.StructuredResponse<1:0>){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.structured/StructuredResult.Success.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.structured/StructuredResult.Success.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.structured/StructuredResult.Success.toString|toString(){}[0]
+    }
+
+    final class Failure : dev.ondevice.ai.structured/StructuredResult<kotlin/Nothing> { // dev.ondevice.ai.structured/StructuredResult.Failure|null[0]
+        constructor <init>(dev.ondevice.ai.structured/StructuredFailure) // dev.ondevice.ai.structured/StructuredResult.Failure.<init>|<init>(dev.ondevice.ai.structured.StructuredFailure){}[0]
+
+        final val error // dev.ondevice.ai.structured/StructuredResult.Failure.error|{}error[0]
+            final fun <get-error>(): dev.ondevice.ai.structured/StructuredFailure // dev.ondevice.ai.structured/StructuredResult.Failure.error.<get-error>|<get-error>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.structured/StructuredFailure // dev.ondevice.ai.structured/StructuredResult.Failure.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.structured/StructuredFailure = ...): dev.ondevice.ai.structured/StructuredResult.Failure // dev.ondevice.ai.structured/StructuredResult.Failure.copy|copy(dev.ondevice.ai.structured.StructuredFailure){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.structured/StructuredResult.Failure.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.structured/StructuredResult.Failure.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.structured/StructuredResult.Failure.toString|toString(){}[0]
+    }
+}
+
+sealed interface dev.ondevice.ai.structured/StructuredFailure { // dev.ondevice.ai.structured/StructuredFailure|null[0]
+    final class Inference : dev.ondevice.ai.structured/StructuredFailure { // dev.ondevice.ai.structured/StructuredFailure.Inference|null[0]
+        constructor <init>(dev.ondevice.ai.core/InferenceFailure) // dev.ondevice.ai.structured/StructuredFailure.Inference.<init>|<init>(dev.ondevice.ai.core.InferenceFailure){}[0]
+
+        final val error // dev.ondevice.ai.structured/StructuredFailure.Inference.error|{}error[0]
+            final fun <get-error>(): dev.ondevice.ai.core/InferenceFailure // dev.ondevice.ai.structured/StructuredFailure.Inference.error.<get-error>|<get-error>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.core/InferenceFailure // dev.ondevice.ai.structured/StructuredFailure.Inference.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.core/InferenceFailure = ...): dev.ondevice.ai.structured/StructuredFailure.Inference // dev.ondevice.ai.structured/StructuredFailure.Inference.copy|copy(dev.ondevice.ai.core.InferenceFailure){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.structured/StructuredFailure.Inference.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.structured/StructuredFailure.Inference.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.structured/StructuredFailure.Inference.toString|toString(){}[0]
+    }
+
+    final class InvalidOutput : dev.ondevice.ai.structured/StructuredFailure { // dev.ondevice.ai.structured/StructuredFailure.InvalidOutput|null[0]
+        constructor <init>(dev.ondevice.ai.structured/StructuredOutputFailureReason, kotlin.collections/List<dev.ondevice.ai.structured/ValidationIssue>, kotlin/Int) // dev.ondevice.ai.structured/StructuredFailure.InvalidOutput.<init>|<init>(dev.ondevice.ai.structured.StructuredOutputFailureReason;kotlin.collections.List<dev.ondevice.ai.structured.ValidationIssue>;kotlin.Int){}[0]
+
+        final val correctionAttempts // dev.ondevice.ai.structured/StructuredFailure.InvalidOutput.correctionAttempts|{}correctionAttempts[0]
+            final fun <get-correctionAttempts>(): kotlin/Int // dev.ondevice.ai.structured/StructuredFailure.InvalidOutput.correctionAttempts.<get-correctionAttempts>|<get-correctionAttempts>(){}[0]
+        final val issues // dev.ondevice.ai.structured/StructuredFailure.InvalidOutput.issues|{}issues[0]
+            final fun <get-issues>(): kotlin.collections/List<dev.ondevice.ai.structured/ValidationIssue> // dev.ondevice.ai.structured/StructuredFailure.InvalidOutput.issues.<get-issues>|<get-issues>(){}[0]
+        final val reason // dev.ondevice.ai.structured/StructuredFailure.InvalidOutput.reason|{}reason[0]
+            final fun <get-reason>(): dev.ondevice.ai.structured/StructuredOutputFailureReason // dev.ondevice.ai.structured/StructuredFailure.InvalidOutput.reason.<get-reason>|<get-reason>(){}[0]
+    }
+}
+
+final class <#A: kotlin/Any?> dev.ondevice.ai.structured/StructuredResponse { // dev.ondevice.ai.structured/StructuredResponse|null[0]
+    constructor <init>(#A, dev.ondevice.ai.core/InferenceAttempt, dev.ondevice.ai.core/TokenUsage, kotlin/Int, kotlin/Boolean) // dev.ondevice.ai.structured/StructuredResponse.<init>|<init>(1:0;dev.ondevice.ai.core.InferenceAttempt;dev.ondevice.ai.core.TokenUsage;kotlin.Int;kotlin.Boolean){}[0]
+
+    final val attempt // dev.ondevice.ai.structured/StructuredResponse.attempt|{}attempt[0]
+        final fun <get-attempt>(): dev.ondevice.ai.core/InferenceAttempt // dev.ondevice.ai.structured/StructuredResponse.attempt.<get-attempt>|<get-attempt>(){}[0]
+    final val correctionAttempts // dev.ondevice.ai.structured/StructuredResponse.correctionAttempts|{}correctionAttempts[0]
+        final fun <get-correctionAttempts>(): kotlin/Int // dev.ondevice.ai.structured/StructuredResponse.correctionAttempts.<get-correctionAttempts>|<get-correctionAttempts>(){}[0]
+    final val repaired // dev.ondevice.ai.structured/StructuredResponse.repaired|{}repaired[0]
+        final fun <get-repaired>(): kotlin/Boolean // dev.ondevice.ai.structured/StructuredResponse.repaired.<get-repaired>|<get-repaired>(){}[0]
+    final val usage // dev.ondevice.ai.structured/StructuredResponse.usage|{}usage[0]
+        final fun <get-usage>(): dev.ondevice.ai.core/TokenUsage // dev.ondevice.ai.structured/StructuredResponse.usage.<get-usage>|<get-usage>(){}[0]
+    final val value // dev.ondevice.ai.structured/StructuredResponse.value|{}value[0]
+        final fun <get-value>(): #A // dev.ondevice.ai.structured/StructuredResponse.value.<get-value>|<get-value>(){}[0]
+
+    final fun component1(): #A // dev.ondevice.ai.structured/StructuredResponse.component1|component1(){}[0]
+    final fun component2(): dev.ondevice.ai.core/InferenceAttempt // dev.ondevice.ai.structured/StructuredResponse.component2|component2(){}[0]
+    final fun component3(): dev.ondevice.ai.core/TokenUsage // dev.ondevice.ai.structured/StructuredResponse.component3|component3(){}[0]
+    final fun component4(): kotlin/Int // dev.ondevice.ai.structured/StructuredResponse.component4|component4(){}[0]
+    final fun component5(): kotlin/Boolean // dev.ondevice.ai.structured/StructuredResponse.component5|component5(){}[0]
+    final fun copy(#A = ..., dev.ondevice.ai.core/InferenceAttempt = ..., dev.ondevice.ai.core/TokenUsage = ..., kotlin/Int = ..., kotlin/Boolean = ...): dev.ondevice.ai.structured/StructuredResponse<#A> // dev.ondevice.ai.structured/StructuredResponse.copy|copy(1:0;dev.ondevice.ai.core.InferenceAttempt;dev.ondevice.ai.core.TokenUsage;kotlin.Int;kotlin.Boolean){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.structured/StructuredResponse.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.ondevice.ai.structured/StructuredResponse.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.ondevice.ai.structured/StructuredResponse.toString|toString(){}[0]
+}
+
 final class <#A: kotlin/Any?> dev.ondevice.ai.structured/StructuredSchema { // dev.ondevice.ai.structured/StructuredSchema|null[0]
     final val jsonSchema // dev.ondevice.ai.structured/StructuredSchema.jsonSchema|{}jsonSchema[0]
         final fun <get-jsonSchema>(): kotlinx.serialization.json/JsonObject // dev.ondevice.ai.structured/StructuredSchema.jsonSchema.<get-jsonSchema>|<get-jsonSchema>(){}[0]
@@ -98,6 +177,13 @@ final class dev.ondevice.ai.structured/SchemaLimits { // dev.ondevice.ai.structu
         final fun <get-maxSchemaCharacters>(): kotlin/Int // dev.ondevice.ai.structured/SchemaLimits.maxSchemaCharacters.<get-maxSchemaCharacters>|<get-maxSchemaCharacters>(){}[0]
 }
 
+final class dev.ondevice.ai.structured/StructuredAi { // dev.ondevice.ai.structured/StructuredAi|null[0]
+    constructor <init>(kotlin.collections/List<dev.ondevice.ai.core/InferenceProvider>, kotlinx.coroutines/CoroutineDispatcher = ...) // dev.ondevice.ai.structured/StructuredAi.<init>|<init>(kotlin.collections.List<dev.ondevice.ai.core.InferenceProvider>;kotlinx.coroutines.CoroutineDispatcher){}[0]
+
+    final suspend fun <#A1: kotlin/Any?> generate(kotlin/String, dev.ondevice.ai.structured/StructuredSchema<#A1>, dev.ondevice.ai.routing/RoutingPolicy = ..., dev.ondevice.ai.structured/StructuredGenerationOptions = ..., kotlin/Function1<#A1, kotlin/Boolean> = ...): dev.ondevice.ai.structured/StructuredResult<#A1> // dev.ondevice.ai.structured/StructuredAi.generate|generate(kotlin.String;dev.ondevice.ai.structured.StructuredSchema<0:0>;dev.ondevice.ai.routing.RoutingPolicy;dev.ondevice.ai.structured.StructuredGenerationOptions;kotlin.Function1<0:0,kotlin.Boolean>){0§<kotlin.Any?>}[0]
+    final suspend inline fun <#A1: reified kotlin/Any?> generate(kotlin/String, dev.ondevice.ai.routing/RoutingPolicy = ..., dev.ondevice.ai.structured/StructuredGenerationOptions = ..., noinline kotlin/Function1<#A1, kotlin/Boolean> = ...): dev.ondevice.ai.structured/StructuredResult<#A1> // dev.ondevice.ai.structured/StructuredAi.generate|generate(kotlin.String;dev.ondevice.ai.routing.RoutingPolicy;dev.ondevice.ai.structured.StructuredGenerationOptions;kotlin.Function1<0:0,kotlin.Boolean>){0§<kotlin.Any?>}[0]
+}
+
 final class dev.ondevice.ai.structured/StructuredDecodingOptions { // dev.ondevice.ai.structured/StructuredDecodingOptions|null[0]
     constructor <init>(kotlin/Boolean = ..., dev.ondevice.ai.structured/StructuredOutputLimits = ...) // dev.ondevice.ai.structured/StructuredDecodingOptions.<init>|<init>(kotlin.Boolean;dev.ondevice.ai.structured.StructuredOutputLimits){}[0]
 
@@ -105,6 +191,17 @@ final class dev.ondevice.ai.structured/StructuredDecodingOptions { // dev.ondevi
         final fun <get-limits>(): dev.ondevice.ai.structured/StructuredOutputLimits // dev.ondevice.ai.structured/StructuredDecodingOptions.limits.<get-limits>|<get-limits>(){}[0]
     final val repairSyntax // dev.ondevice.ai.structured/StructuredDecodingOptions.repairSyntax|{}repairSyntax[0]
         final fun <get-repairSyntax>(): kotlin/Boolean // dev.ondevice.ai.structured/StructuredDecodingOptions.repairSyntax.<get-repairSyntax>|<get-repairSyntax>(){}[0]
+}
+
+final class dev.ondevice.ai.structured/StructuredGenerationOptions { // dev.ondevice.ai.structured/StructuredGenerationOptions|null[0]
+    constructor <init>(kotlin/Int = ..., kotlin/Int = ..., dev.ondevice.ai.structured/StructuredDecodingOptions = ...) // dev.ondevice.ai.structured/StructuredGenerationOptions.<init>|<init>(kotlin.Int;kotlin.Int;dev.ondevice.ai.structured.StructuredDecodingOptions){}[0]
+
+    final val decoding // dev.ondevice.ai.structured/StructuredGenerationOptions.decoding|{}decoding[0]
+        final fun <get-decoding>(): dev.ondevice.ai.structured/StructuredDecodingOptions // dev.ondevice.ai.structured/StructuredGenerationOptions.decoding.<get-decoding>|<get-decoding>(){}[0]
+    final val maxCorrectionAttempts // dev.ondevice.ai.structured/StructuredGenerationOptions.maxCorrectionAttempts|{}maxCorrectionAttempts[0]
+        final fun <get-maxCorrectionAttempts>(): kotlin/Int // dev.ondevice.ai.structured/StructuredGenerationOptions.maxCorrectionAttempts.<get-maxCorrectionAttempts>|<get-maxCorrectionAttempts>(){}[0]
+    final val maxOutputTokens // dev.ondevice.ai.structured/StructuredGenerationOptions.maxOutputTokens|{}maxOutputTokens[0]
+        final fun <get-maxOutputTokens>(): kotlin/Int // dev.ondevice.ai.structured/StructuredGenerationOptions.maxOutputTokens.<get-maxOutputTokens>|<get-maxOutputTokens>(){}[0]
 }
 
 final class dev.ondevice.ai.structured/StructuredOutputLimits { // dev.ondevice.ai.structured/StructuredOutputLimits|null[0]
