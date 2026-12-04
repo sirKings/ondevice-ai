@@ -88,6 +88,31 @@ result. It intentionally applies the same conservative partial-output fallback
 rule as `stream`, even though it buffers the completed response for its caller.
 Token usage can be unknown; chunks are never counted as tokens.
 
+## Downloaded-model ownership
+
+Installation and inference are independent. ModelStore verifies trusted manifests
+and atomically installs files; LiteRtProvider explicitly loads a trusted path into
+a native runtime. The application keeps that file intact until unload succeeds.
+Status does not trigger a download or initialize a native engine.
+
+LocalInferenceResources admits caller-estimated resident bytes atomically and
+limits concurrent native operations. Share an instance across cooperating local
+providers. Estimates include weights, KV/context buffers, and native overhead;
+these are admission bounds, not an OS memory guarantee or automatic eviction.
+
+The provider serializes its native lifecycle, creates a fresh conversation for
+each request, and retains its model reservation until confirmed native teardown.
+Failed cleanup quarantines ownership and requires unload retry. Cancellation
+requests native stop and drains callbacks before returning execution capacity;
+blocking initialization and broken native stop can delay cancellation.
+
+Stream callbacks feed a bounded queue. A child coroutine owns the native operation
+until its terminal acknowledgment, independently of downstream consumption. This
+releases the global permit and provider mutex after native teardown even when a
+collector starts another operation. Overflow explicitly fails and cancels native
+work; it never silently drops generated output. The common router still controls
+privacy authorization, capability checks, context budgets, and fallback.
+
 ## Testing and release criteria
 
 Deterministic common tests cover privacy decisions, stable selection, budget

@@ -1,4 +1,4 @@
-# Swift companion for Apple Foundation Models
+# Swift companions for Apple models and LiteRT-LM
 
 This local Swift package implements `AppleBackend` with Apple's actual Foundation
 Models framework. It builds with the repository's pinned Kotlin bridge and the
@@ -40,14 +40,30 @@ An existing KMP application should export `adapter-apple` and `core` from its ow
 shared framework and compile the Swift implementation against that framework.
 The generated `OnDeviceAI` artifact is the standalone bridge for this checkout.
 Do not embed multiple independently generated Kotlin runtimes in one application.
-An aggregator/distribution module may be added before publishing the SDK.
+The packaging-only `apple-bindings` module aggregates the shared contracts and
+providers into one Kotlin framework. The original sync task remains an alias.
+
+## Downloaded models
+
+The separate `OnDeviceAILiteRT` Swift product implements `LiteRtBackend` with
+`LiteRTNativeBackend()`. Inject it into `LiteRtProvider` from your shared Kotlin
+configuration with a trusted installed model and shared LocalInferenceResources.
+It uses the checksum-pinned official LiteRT-LM 0.20.0 C XCFramework; the
+Foundation Models product does not depend on this native runtime.
+
+The initial binding supports CPU text generation. It owns engine/conversation
+handles, enforces output caps, serializes native calls, and drains cancellation
+before deleting native state. Counts remain explicitly estimated. Include and
+embed/sign the dynamic CLiteRTLM framework in the final iOS app; a package build
+alone does not prove application embedding or real-device inference. Verify both
+in the application acceptance tests. No weights are distributed by this package.
 
 ## Swift tests
 
 In this directory, select an installed ARM64 iOS simulator and run:
 
 ```sh
-xcodebuild -scheme OnDeviceAIApple \
+xcodebuild -scheme OnDeviceAIApple-Package \
   -destination 'platform=iOS Simulator,name=iPhone 17' \
   -derivedDataPath /tmp/ondevice-ai-apple-derived \
   CODE_SIGNING_ALLOWED=NO test
@@ -57,3 +73,5 @@ The Swift tests verify entitlement gating, provider classification, estimates, a
 safe error mapping without making cloud requests. The common Kotlin suite tests
 operation ownership, cancellation races, buffering, and late/duplicate callbacks.
 Successful model generation and PCC access are not established by simulator tests.
+The LiteRT companion has separate deterministic lifecycle and C-boundary tests;
+run both products with `scripts/test.sh` after building the aggregate bridge.

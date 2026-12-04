@@ -1,0 +1,45 @@
+import org.jetbrains.kotlin.gradle.plugin.mpp.apple.XCFramework
+
+plugins {
+    alias(libs.plugins.kotlin.multiplatform)
+    alias(libs.plugins.ktlint)
+}
+
+// A packaging-only module keeps platform adapters independent of one another.
+kotlin {
+    explicitApi()
+    val framework = XCFramework("OnDeviceAI")
+    listOf(iosArm64(), iosSimulatorArm64()).forEach { target ->
+        target.binaries.framework {
+            baseName = "OnDeviceAI"
+            isStatic = true
+            listOf(":core", ":adapter-apple", ":local-resources", ":adapter-litert").forEach { export(project(it)) }
+            framework.add(this)
+        }
+    }
+    sourceSets.commonMain.dependencies {
+        api(project(":core"))
+        api(project(":adapter-apple"))
+        api(project(":local-resources"))
+        api(project(":adapter-litert"))
+    }
+}
+
+tasks.register<Sync>("syncAppleFramework") {
+    group = "build"
+    description = "Builds the debug XCFramework used by the local Swift companion package."
+    dependsOn("assembleOnDeviceAIDebugXCFramework")
+    onlyIf {
+        check(
+            layout.buildDirectory
+                .dir("XCFrameworks/debug/OnDeviceAI.xcframework")
+                .get()
+                .asFile.isDirectory,
+        ) {
+            "The aggregate Kotlin framework was not produced"
+        }
+        true
+    }
+    from(layout.buildDirectory.dir("XCFrameworks/debug/OnDeviceAI.xcframework"))
+    into(rootProject.layout.projectDirectory.dir("apple/Frameworks/OnDeviceAI.xcframework"))
+}

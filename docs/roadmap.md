@@ -14,16 +14,17 @@ not a claim that planned providers or features are currently available.
 
 Implemented stages include the Apple on-device/PCC Swift bridge, the Android ML Kit
 adapter, Gemini proxy transport, independent context/output limits, and verified
-resumable model-file installation. These have deterministic contract tests; native
+resumable model-file installation, shared local resource admission, and downloaded
+LiteRT-LM CPU bindings. These have deterministic contract tests; native
 model generation and cloud credentials/entitlements still require live validation.
-The inference runtime for downloaded models and shared resource scheduling remain
-open work in this milestone.
+Device/model compatibility and measured performance remain open work in this milestone.
 
 Both OS-provided and app-managed downloaded models are required from the first
-usable backend milestone. Select one initial downloaded-model runtime using pinned
-LiteRT-LM and llama.cpp feasibility builds on Android and iOS. Test packaging,
+usable backend milestone. The initial provisional runtime is pinned LiteRT-LM
+0.20.0, with official Android packaging and direct iOS C bindings; see the
+[runtime decision](decisions/0001-downloaded-runtime.md). Validate packaging,
 model compatibility, load/unload, cancellation, grammar support, embeddings,
-peak memory, and sustained inference before choosing.
+peak memory, and sustained inference before claiming production support.
 
 Required first-production-release adapters:
 
@@ -41,8 +42,9 @@ must be independent. Keep production cloud keys out of mobile artifacts.
 
 Model management needs trusted manifests, resumable downloads, hash verification,
 atomic installation, disk-space checks, model-license metadata, and safe removal.
-OS-managed assets remain under OS ownership. Add resource scheduling and measured
-memory limits across generation, embeddings, and compression.
+OS-managed assets remain under OS ownership. Shared admission now enforces estimated
+residency and concurrent-operation limits for downloaded providers. Extend integration
+to future embeddings/compression and validate measured memory limits on devices.
 
 ## Milestone 3: typed structured output
 

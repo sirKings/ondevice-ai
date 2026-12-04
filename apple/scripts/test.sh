@@ -35,7 +35,8 @@ xcrun simctl boot "$sdk_simulator_id"
 xcrun simctl bootstatus "$sdk_simulator_id" -b
 
 cd "$sdk_package_dir"
-xcodebuild -scheme OnDeviceAIApple \
+xcodebuild -scheme OnDeviceAIApple-Package \
     -destination "platform=iOS Simulator,id=$sdk_simulator_id" \
     -derivedDataPath "$sdk_derived_dir" \
+    ARCHS=arm64 ONLY_ACTIVE_ARCH=YES \
     CODE_SIGNING_ALLOWED=NO test

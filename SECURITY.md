@@ -30,6 +30,11 @@ Verification establishes correspondence to the manifest, not model safety or
 permission to redistribute weights. Encryption, keys, backups, retention, and
 coordination with loaded native models remain application responsibilities.
 
+Native inference runtimes are trusted dependencies and may emit SDK-owned
+diagnostics. Review their logging configuration before handling private inputs.
+The downloaded-model bindings expose fixed failure categories and do not forward
+native diagnostic strings, model paths, or prompts in domain failures.
+
 No persistent conversation storage, analytics exporter, or model weights are
 bundled. Applicable OWASP MASVS/MASTG controls must be reviewed when those
 components are added. Shared unit-test coverage does not establish a mobile

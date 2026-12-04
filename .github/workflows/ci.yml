@@ -41,7 +41,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@4c125117fe7c5aed11272ec4213f602f012f89f2 # v5
       - name: Test Apple simulator and compile device libraries
         run: ./gradlew iosSimulatorArm64Test compileKotlinIosArm64 checkKotlinAbi --console=plain
-      - name: Build the Swift companion and run its simulator tests
+      - name: Build the Swift companions and run simulator tests
         run: |
           ./gradlew :adapter-apple:syncAppleFramework --console=plain
           apple/scripts/test.sh

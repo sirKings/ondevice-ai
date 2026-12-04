@@ -17,6 +17,8 @@ Publication coordinates (`dev.ondevice.ai`) are provisional; nothing is publishe
 - A Gemini cloud adapter with authenticated HTTPS proxy transport and bounded SSE decoding.
 - An Android ML Kit system-model adapter with lifecycle guards and explicit OS-managed downloads.
 - Verified, resumable app-managed model downloads with atomic installation.
+- Shared estimated-memory admission and cancellable execution limits for local workloads.
+- Explicit downloaded-model load/unload and bounded LiteRT-LM CPU inference bindings.
 
 The [Apple companion](apple/README.md) compiles against the real SDK, with simulator
 tests for the bridge and eligibility/error handling. Live inference on eligible
@@ -25,10 +27,12 @@ hardware and entitled PCC access remain device-validation requirements. The
 keeps Google credentials off mobile devices; its protocol is tested with synthetic
 responses. The [Android system adapter](adapter-mlkit/README.md) compiles against
 the real ML Kit SDK and has host tests for its protocol and lifecycle behavior.
-Actual model inference still requires supported-device validation. A runtime for
-downloaded models on both platforms remains required for the first production release.
+Actual model inference still requires supported-device validation. The
+[downloaded-model adapter](adapter-litert/README.md) provides Android and iOS native
+bindings with explicit lifecycle and shared resource limits; its supported
+model/device envelope remains a production-release validation requirement.
 The [model store](model-management/README.md) manages trusted manifests and model
-files; it does not yet load them into an inference runtime. Structured generation/
+files independently of runtime ownership. Structured generation/
 repair, persistent sessions/compression, offline RAG, and production telemetry
 are subsequent milestones.
 
@@ -84,6 +88,9 @@ or an ignored `local.properties` containing `sdk.dir`. Apple compilation and tes
 also require macOS, compatible Xcode, and an installed ARM64 iOS simulator runtime.
 Versions are pinned in `gradle/libs.versions.toml` and the wrapper properties.
 Gradle's daemon criteria and the Kotlin compiler toolchain both select JDK 17.
+The LiteRT-LM Android host tests additionally need JDK 25 because its upstream AAR
+contains Java 25 class files. Gradle discovers installed toolchains; set `JDK25_HOME`
+to an existing JDK 25 installation if it is outside the usual installation paths.
 
 ```sh
 ./gradlew jvmTest testAndroidHostTest ktlintCheck koverVerify

@@ -1,5 +1,3 @@
-import org.jetbrains.kotlin.gradle.plugin.mpp.apple.XCFramework
-
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.android.multiplatform)
@@ -17,15 +15,8 @@ kotlin {
         minSdk = 24
         withHostTestBuilder {}.configure {}
     }
-    val framework = XCFramework("OnDeviceAI")
-    listOf(iosArm64(), iosSimulatorArm64()).forEach { target ->
-        target.binaries.framework {
-            baseName = "OnDeviceAI"
-            isStatic = true
-            export(project(":core"))
-            framework.add(this)
-        }
-    }
+    iosArm64()
+    iosSimulatorArm64()
 
     @OptIn(org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation::class)
     abiValidation()
@@ -42,10 +33,8 @@ kotlin {
     }
 }
 
-tasks.register<Sync>("syncAppleFramework") {
+tasks.register("syncAppleFramework") {
     group = "build"
     description = "Builds the debug XCFramework used by the local Swift companion package."
-    dependsOn("assembleOnDeviceAIDebugXCFramework")
-    from(layout.buildDirectory.dir("XCFrameworks/debug/OnDeviceAI.xcframework"))
-    into(rootProject.layout.projectDirectory.dir("apple/Frameworks/OnDeviceAI.xcframework"))
+    dependsOn(":apple-bindings:syncAppleFramework")
 }
