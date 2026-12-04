@@ -1,0 +1,148 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <dev.ondevice.ai:structured-output>
+final enum class dev.ondevice.ai.structured/StructuredOutputFailureReason : kotlin/Enum<dev.ondevice.ai.structured/StructuredOutputFailureReason> { // dev.ondevice.ai.structured/StructuredOutputFailureReason|null[0]
+    enum entry APPLICATION_VALIDATION // dev.ondevice.ai.structured/StructuredOutputFailureReason.APPLICATION_VALIDATION|null[0]
+    enum entry DESERIALIZATION_FAILED // dev.ondevice.ai.structured/StructuredOutputFailureReason.DESERIALIZATION_FAILED|null[0]
+    enum entry DUPLICATE_PROPERTY // dev.ondevice.ai.structured/StructuredOutputFailureReason.DUPLICATE_PROPERTY|null[0]
+    enum entry LIMIT_EXCEEDED // dev.ondevice.ai.structured/StructuredOutputFailureReason.LIMIT_EXCEEDED|null[0]
+    enum entry MALFORMED_JSON // dev.ondevice.ai.structured/StructuredOutputFailureReason.MALFORMED_JSON|null[0]
+    enum entry SCHEMA_VIOLATION // dev.ondevice.ai.structured/StructuredOutputFailureReason.SCHEMA_VIOLATION|null[0]
+
+    final val entries // dev.ondevice.ai.structured/StructuredOutputFailureReason.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.ondevice.ai.structured/StructuredOutputFailureReason> // dev.ondevice.ai.structured/StructuredOutputFailureReason.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.ondevice.ai.structured/StructuredOutputFailureReason // dev.ondevice.ai.structured/StructuredOutputFailureReason.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.ondevice.ai.structured/StructuredOutputFailureReason> // dev.ondevice.ai.structured/StructuredOutputFailureReason.values|values#static(){}[0]
+}
+
+final enum class dev.ondevice.ai.structured/UnsupportedSchemaReason : kotlin/Enum<dev.ondevice.ai.structured/UnsupportedSchemaReason> { // dev.ondevice.ai.structured/UnsupportedSchemaReason|null[0]
+    enum entry DEPTH_LIMIT // dev.ondevice.ai.structured/UnsupportedSchemaReason.DEPTH_LIMIT|null[0]
+    enum entry INVALID_DESCRIPTOR // dev.ondevice.ai.structured/UnsupportedSchemaReason.INVALID_DESCRIPTOR|null[0]
+    enum entry RECURSION // dev.ondevice.ai.structured/UnsupportedSchemaReason.RECURSION|null[0]
+    enum entry SIZE_LIMIT // dev.ondevice.ai.structured/UnsupportedSchemaReason.SIZE_LIMIT|null[0]
+    enum entry UNSUPPORTED_KIND // dev.ondevice.ai.structured/UnsupportedSchemaReason.UNSUPPORTED_KIND|null[0]
+
+    final val entries // dev.ondevice.ai.structured/UnsupportedSchemaReason.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.ondevice.ai.structured/UnsupportedSchemaReason> // dev.ondevice.ai.structured/UnsupportedSchemaReason.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.ondevice.ai.structured/UnsupportedSchemaReason // dev.ondevice.ai.structured/UnsupportedSchemaReason.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.ondevice.ai.structured/UnsupportedSchemaReason> // dev.ondevice.ai.structured/UnsupportedSchemaReason.values|values#static(){}[0]
+}
+
+final enum class dev.ondevice.ai.structured/ValidationIssueReason : kotlin/Enum<dev.ondevice.ai.structured/ValidationIssueReason> { // dev.ondevice.ai.structured/ValidationIssueReason|null[0]
+    enum entry INVALID_VALUE // dev.ondevice.ai.structured/ValidationIssueReason.INVALID_VALUE|null[0]
+    enum entry LIMIT_EXCEEDED // dev.ondevice.ai.structured/ValidationIssueReason.LIMIT_EXCEEDED|null[0]
+    enum entry MISSING_PROPERTY // dev.ondevice.ai.structured/ValidationIssueReason.MISSING_PROPERTY|null[0]
+    enum entry TYPE_MISMATCH // dev.ondevice.ai.structured/ValidationIssueReason.TYPE_MISMATCH|null[0]
+    enum entry UNKNOWN_PROPERTY // dev.ondevice.ai.structured/ValidationIssueReason.UNKNOWN_PROPERTY|null[0]
+
+    final val entries // dev.ondevice.ai.structured/ValidationIssueReason.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.ondevice.ai.structured/ValidationIssueReason> // dev.ondevice.ai.structured/ValidationIssueReason.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.ondevice.ai.structured/ValidationIssueReason // dev.ondevice.ai.structured/ValidationIssueReason.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.ondevice.ai.structured/ValidationIssueReason> // dev.ondevice.ai.structured/ValidationIssueReason.values|values#static(){}[0]
+}
+
+sealed interface <#A: out kotlin/Any?> dev.ondevice.ai.structured/StructuredDecodeResult { // dev.ondevice.ai.structured/StructuredDecodeResult|null[0]
+    final class <#A1: kotlin/Any?> Success : dev.ondevice.ai.structured/StructuredDecodeResult<#A1> { // dev.ondevice.ai.structured/StructuredDecodeResult.Success|null[0]
+        constructor <init>(#A1, kotlin/Boolean) // dev.ondevice.ai.structured/StructuredDecodeResult.Success.<init>|<init>(1:0;kotlin.Boolean){}[0]
+
+        final val repaired // dev.ondevice.ai.structured/StructuredDecodeResult.Success.repaired|{}repaired[0]
+            final fun <get-repaired>(): kotlin/Boolean // dev.ondevice.ai.structured/StructuredDecodeResult.Success.repaired.<get-repaired>|<get-repaired>(){}[0]
+        final val value // dev.ondevice.ai.structured/StructuredDecodeResult.Success.value|{}value[0]
+            final fun <get-value>(): #A1 // dev.ondevice.ai.structured/StructuredDecodeResult.Success.value.<get-value>|<get-value>(){}[0]
+
+        final fun component1(): #A1 // dev.ondevice.ai.structured/StructuredDecodeResult.Success.component1|component1(){}[0]
+        final fun component2(): kotlin/Boolean // dev.ondevice.ai.structured/StructuredDecodeResult.Success.component2|component2(){}[0]
+        final fun copy(#A1 = ..., kotlin/Boolean = ...): dev.ondevice.ai.structured/StructuredDecodeResult.Success<#A1> // dev.ondevice.ai.structured/StructuredDecodeResult.Success.copy|copy(1:0;kotlin.Boolean){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.structured/StructuredDecodeResult.Success.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.structured/StructuredDecodeResult.Success.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.structured/StructuredDecodeResult.Success.toString|toString(){}[0]
+    }
+
+    final class Failure : dev.ondevice.ai.structured/StructuredDecodeResult<kotlin/Nothing> { // dev.ondevice.ai.structured/StructuredDecodeResult.Failure|null[0]
+        constructor <init>(dev.ondevice.ai.structured/StructuredOutputFailureReason, kotlin.collections/List<dev.ondevice.ai.structured/ValidationIssue> = ...) // dev.ondevice.ai.structured/StructuredDecodeResult.Failure.<init>|<init>(dev.ondevice.ai.structured.StructuredOutputFailureReason;kotlin.collections.List<dev.ondevice.ai.structured.ValidationIssue>){}[0]
+
+        final val issues // dev.ondevice.ai.structured/StructuredDecodeResult.Failure.issues|{}issues[0]
+            final fun <get-issues>(): kotlin.collections/List<dev.ondevice.ai.structured/ValidationIssue> // dev.ondevice.ai.structured/StructuredDecodeResult.Failure.issues.<get-issues>|<get-issues>(){}[0]
+        final val reason // dev.ondevice.ai.structured/StructuredDecodeResult.Failure.reason|{}reason[0]
+            final fun <get-reason>(): dev.ondevice.ai.structured/StructuredOutputFailureReason // dev.ondevice.ai.structured/StructuredDecodeResult.Failure.reason.<get-reason>|<get-reason>(){}[0]
+    }
+}
+
+final class <#A: kotlin/Any?> dev.ondevice.ai.structured/StructuredSchema { // dev.ondevice.ai.structured/StructuredSchema|null[0]
+    final val jsonSchema // dev.ondevice.ai.structured/StructuredSchema.jsonSchema|{}jsonSchema[0]
+        final fun <get-jsonSchema>(): kotlinx.serialization.json/JsonObject // dev.ondevice.ai.structured/StructuredSchema.jsonSchema.<get-jsonSchema>|<get-jsonSchema>(){}[0]
+
+    final fun validate(kotlinx.serialization.json/JsonElement, dev.ondevice.ai.structured/StructuredOutputLimits = ...): kotlin.collections/List<dev.ondevice.ai.structured/ValidationIssue> // dev.ondevice.ai.structured/StructuredSchema.validate|validate(kotlinx.serialization.json.JsonElement;dev.ondevice.ai.structured.StructuredOutputLimits){}[0]
+}
+
+final class dev.ondevice.ai.structured/SchemaLimits { // dev.ondevice.ai.structured/SchemaLimits|null[0]
+    constructor <init>(kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ...) // dev.ondevice.ai.structured/SchemaLimits.<init>|<init>(kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int){}[0]
+
+    final val maxDepth // dev.ondevice.ai.structured/SchemaLimits.maxDepth|{}maxDepth[0]
+        final fun <get-maxDepth>(): kotlin/Int // dev.ondevice.ai.structured/SchemaLimits.maxDepth.<get-maxDepth>|<get-maxDepth>(){}[0]
+    final val maxEnumValues // dev.ondevice.ai.structured/SchemaLimits.maxEnumValues|{}maxEnumValues[0]
+        final fun <get-maxEnumValues>(): kotlin/Int // dev.ondevice.ai.structured/SchemaLimits.maxEnumValues.<get-maxEnumValues>|<get-maxEnumValues>(){}[0]
+    final val maxNodes // dev.ondevice.ai.structured/SchemaLimits.maxNodes|{}maxNodes[0]
+        final fun <get-maxNodes>(): kotlin/Int // dev.ondevice.ai.structured/SchemaLimits.maxNodes.<get-maxNodes>|<get-maxNodes>(){}[0]
+    final val maxProperties // dev.ondevice.ai.structured/SchemaLimits.maxProperties|{}maxProperties[0]
+        final fun <get-maxProperties>(): kotlin/Int // dev.ondevice.ai.structured/SchemaLimits.maxProperties.<get-maxProperties>|<get-maxProperties>(){}[0]
+    final val maxSchemaCharacters // dev.ondevice.ai.structured/SchemaLimits.maxSchemaCharacters|{}maxSchemaCharacters[0]
+        final fun <get-maxSchemaCharacters>(): kotlin/Int // dev.ondevice.ai.structured/SchemaLimits.maxSchemaCharacters.<get-maxSchemaCharacters>|<get-maxSchemaCharacters>(){}[0]
+}
+
+final class dev.ondevice.ai.structured/StructuredDecodingOptions { // dev.ondevice.ai.structured/StructuredDecodingOptions|null[0]
+    constructor <init>(kotlin/Boolean = ..., dev.ondevice.ai.structured/StructuredOutputLimits = ...) // dev.ondevice.ai.structured/StructuredDecodingOptions.<init>|<init>(kotlin.Boolean;dev.ondevice.ai.structured.StructuredOutputLimits){}[0]
+
+    final val limits // dev.ondevice.ai.structured/StructuredDecodingOptions.limits|{}limits[0]
+        final fun <get-limits>(): dev.ondevice.ai.structured/StructuredOutputLimits // dev.ondevice.ai.structured/StructuredDecodingOptions.limits.<get-limits>|<get-limits>(){}[0]
+    final val repairSyntax // dev.ondevice.ai.structured/StructuredDecodingOptions.repairSyntax|{}repairSyntax[0]
+        final fun <get-repairSyntax>(): kotlin/Boolean // dev.ondevice.ai.structured/StructuredDecodingOptions.repairSyntax.<get-repairSyntax>|<get-repairSyntax>(){}[0]
+}
+
+final class dev.ondevice.ai.structured/StructuredOutputLimits { // dev.ondevice.ai.structured/StructuredOutputLimits|null[0]
+    constructor <init>(kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ...) // dev.ondevice.ai.structured/StructuredOutputLimits.<init>|<init>(kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int){}[0]
+
+    final val maxCharacters // dev.ondevice.ai.structured/StructuredOutputLimits.maxCharacters|{}maxCharacters[0]
+        final fun <get-maxCharacters>(): kotlin/Int // dev.ondevice.ai.structured/StructuredOutputLimits.maxCharacters.<get-maxCharacters>|<get-maxCharacters>(){}[0]
+    final val maxDepth // dev.ondevice.ai.structured/StructuredOutputLimits.maxDepth|{}maxDepth[0]
+        final fun <get-maxDepth>(): kotlin/Int // dev.ondevice.ai.structured/StructuredOutputLimits.maxDepth.<get-maxDepth>|<get-maxDepth>(){}[0]
+    final val maxIssues // dev.ondevice.ai.structured/StructuredOutputLimits.maxIssues|{}maxIssues[0]
+        final fun <get-maxIssues>(): kotlin/Int // dev.ondevice.ai.structured/StructuredOutputLimits.maxIssues.<get-maxIssues>|<get-maxIssues>(){}[0]
+    final val maxNodes // dev.ondevice.ai.structured/StructuredOutputLimits.maxNodes|{}maxNodes[0]
+        final fun <get-maxNodes>(): kotlin/Int // dev.ondevice.ai.structured/StructuredOutputLimits.maxNodes.<get-maxNodes>|<get-maxNodes>(){}[0]
+}
+
+final class dev.ondevice.ai.structured/UnsupportedSchemaException : kotlin/IllegalArgumentException { // dev.ondevice.ai.structured/UnsupportedSchemaException|null[0]
+    constructor <init>(dev.ondevice.ai.structured/UnsupportedSchemaReason) // dev.ondevice.ai.structured/UnsupportedSchemaException.<init>|<init>(dev.ondevice.ai.structured.UnsupportedSchemaReason){}[0]
+
+    final val reason // dev.ondevice.ai.structured/UnsupportedSchemaException.reason|{}reason[0]
+        final fun <get-reason>(): dev.ondevice.ai.structured/UnsupportedSchemaReason // dev.ondevice.ai.structured/UnsupportedSchemaException.reason.<get-reason>|<get-reason>(){}[0]
+}
+
+final class dev.ondevice.ai.structured/ValidationIssue { // dev.ondevice.ai.structured/ValidationIssue|null[0]
+    constructor <init>(kotlin/String, dev.ondevice.ai.structured/ValidationIssueReason) // dev.ondevice.ai.structured/ValidationIssue.<init>|<init>(kotlin.String;dev.ondevice.ai.structured.ValidationIssueReason){}[0]
+
+    final val path // dev.ondevice.ai.structured/ValidationIssue.path|{}path[0]
+        final fun <get-path>(): kotlin/String // dev.ondevice.ai.structured/ValidationIssue.path.<get-path>|<get-path>(){}[0]
+    final val reason // dev.ondevice.ai.structured/ValidationIssue.reason|{}reason[0]
+        final fun <get-reason>(): dev.ondevice.ai.structured/ValidationIssueReason // dev.ondevice.ai.structured/ValidationIssue.reason.<get-reason>|<get-reason>(){}[0]
+
+    final fun component1(): kotlin/String // dev.ondevice.ai.structured/ValidationIssue.component1|component1(){}[0]
+    final fun component2(): dev.ondevice.ai.structured/ValidationIssueReason // dev.ondevice.ai.structured/ValidationIssue.component2|component2(){}[0]
+    final fun copy(kotlin/String = ..., dev.ondevice.ai.structured/ValidationIssueReason = ...): dev.ondevice.ai.structured/ValidationIssue // dev.ondevice.ai.structured/ValidationIssue.copy|copy(kotlin.String;dev.ondevice.ai.structured.ValidationIssueReason){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.structured/ValidationIssue.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.ondevice.ai.structured/ValidationIssue.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.ondevice.ai.structured/ValidationIssue.toString|toString(){}[0]
+}
+
+final fun <#A: kotlin/Any?> (dev.ondevice.ai.structured/StructuredSchema<#A>).dev.ondevice.ai.structured/decode(kotlin/String, dev.ondevice.ai.structured/StructuredDecodingOptions = ...): dev.ondevice.ai.structured/StructuredDecodeResult<#A> // dev.ondevice.ai.structured/decode|decode@dev.ondevice.ai.structured.StructuredSchema<0:0>(kotlin.String;dev.ondevice.ai.structured.StructuredDecodingOptions){0§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?> dev.ondevice.ai.structured/structuredSchema(kotlinx.serialization/KSerializer<#A>, dev.ondevice.ai.structured/SchemaLimits = ...): dev.ondevice.ai.structured/StructuredSchema<#A> // dev.ondevice.ai.structured/structuredSchema|structuredSchema(kotlinx.serialization.KSerializer<0:0>;dev.ondevice.ai.structured.SchemaLimits){0§<kotlin.Any?>}[0]
+final inline fun <#A: reified kotlin/Any?> dev.ondevice.ai.structured/structuredSchema(dev.ondevice.ai.structured/SchemaLimits = ...): dev.ondevice.ai.structured/StructuredSchema<#A> // dev.ondevice.ai.structured/structuredSchema|structuredSchema(dev.ondevice.ai.structured.SchemaLimits){0§<kotlin.Any?>}[0]

@@ -21,6 +21,7 @@ litertlm-android = { module = "com.google.ai.edge.litertlm:litertlm-android", ve
 
 [plugins]
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 android-multiplatform = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
 ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlint-plugin" }
 kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }

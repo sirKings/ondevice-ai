@@ -1,0 +1,120 @@
+public final class dev/ondevice/ai/structured/SchemaLimits {
+	public fun <init> ()V
+	public fun <init> (IIIII)V
+	public synthetic fun <init> (IIIIIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getMaxDepth ()I
+	public final fun getMaxEnumValues ()I
+	public final fun getMaxNodes ()I
+	public final fun getMaxProperties ()I
+	public final fun getMaxSchemaCharacters ()I
+}
+
+public abstract interface class dev/ondevice/ai/structured/StructuredDecodeResult {
+}
+
+public final class dev/ondevice/ai/structured/StructuredDecodeResult$Failure : dev/ondevice/ai/structured/StructuredDecodeResult {
+	public fun <init> (Ldev/ondevice/ai/structured/StructuredOutputFailureReason;Ljava/util/List;)V
+	public synthetic fun <init> (Ldev/ondevice/ai/structured/StructuredOutputFailureReason;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getIssues ()Ljava/util/List;
+	public final fun getReason ()Ldev/ondevice/ai/structured/StructuredOutputFailureReason;
+}
+
+public final class dev/ondevice/ai/structured/StructuredDecodeResult$Success : dev/ondevice/ai/structured/StructuredDecodeResult {
+	public fun <init> (Ljava/lang/Object;Z)V
+	public final fun component1 ()Ljava/lang/Object;
+	public final fun component2 ()Z
+	public final fun copy (Ljava/lang/Object;Z)Ldev/ondevice/ai/structured/StructuredDecodeResult$Success;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/structured/StructuredDecodeResult$Success;Ljava/lang/Object;ZILjava/lang/Object;)Ldev/ondevice/ai/structured/StructuredDecodeResult$Success;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRepaired ()Z
+	public final fun getValue ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/structured/StructuredDecoderKt {
+	public static final fun decode (Ldev/ondevice/ai/structured/StructuredSchema;Ljava/lang/String;Ldev/ondevice/ai/structured/StructuredDecodingOptions;)Ldev/ondevice/ai/structured/StructuredDecodeResult;
+	public static synthetic fun decode$default (Ldev/ondevice/ai/structured/StructuredSchema;Ljava/lang/String;Ldev/ondevice/ai/structured/StructuredDecodingOptions;ILjava/lang/Object;)Ldev/ondevice/ai/structured/StructuredDecodeResult;
+}
+
+public final class dev/ondevice/ai/structured/StructuredDecodingOptions {
+	public fun <init> ()V
+	public fun <init> (ZLdev/ondevice/ai/structured/StructuredOutputLimits;)V
+	public synthetic fun <init> (ZLdev/ondevice/ai/structured/StructuredOutputLimits;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getLimits ()Ldev/ondevice/ai/structured/StructuredOutputLimits;
+	public final fun getRepairSyntax ()Z
+}
+
+public final class dev/ondevice/ai/structured/StructuredOutputFailureReason : java/lang/Enum {
+	public static final field APPLICATION_VALIDATION Ldev/ondevice/ai/structured/StructuredOutputFailureReason;
+	public static final field DESERIALIZATION_FAILED Ldev/ondevice/ai/structured/StructuredOutputFailureReason;
+	public static final field DUPLICATE_PROPERTY Ldev/ondevice/ai/structured/StructuredOutputFailureReason;
+	public static final field LIMIT_EXCEEDED Ldev/ondevice/ai/structured/StructuredOutputFailureReason;
+	public static final field MALFORMED_JSON Ldev/ondevice/ai/structured/StructuredOutputFailureReason;
+	public static final field SCHEMA_VIOLATION Ldev/ondevice/ai/structured/StructuredOutputFailureReason;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/ondevice/ai/structured/StructuredOutputFailureReason;
+	public static fun values ()[Ldev/ondevice/ai/structured/StructuredOutputFailureReason;
+}
+
+public final class dev/ondevice/ai/structured/StructuredOutputLimits {
+	public fun <init> ()V
+	public fun <init> (IIII)V
+	public synthetic fun <init> (IIIIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getMaxCharacters ()I
+	public final fun getMaxDepth ()I
+	public final fun getMaxIssues ()I
+	public final fun getMaxNodes ()I
+}
+
+public final class dev/ondevice/ai/structured/StructuredSchema {
+	public final fun getJsonSchema ()Lkotlinx/serialization/json/JsonObject;
+	public final fun validate (Lkotlinx/serialization/json/JsonElement;Ldev/ondevice/ai/structured/StructuredOutputLimits;)Ljava/util/List;
+	public static synthetic fun validate$default (Ldev/ondevice/ai/structured/StructuredSchema;Lkotlinx/serialization/json/JsonElement;Ldev/ondevice/ai/structured/StructuredOutputLimits;ILjava/lang/Object;)Ljava/util/List;
+}
+
+public final class dev/ondevice/ai/structured/StructuredSchemaKt {
+	public static final fun structuredSchema (Lkotlinx/serialization/KSerializer;Ldev/ondevice/ai/structured/SchemaLimits;)Ldev/ondevice/ai/structured/StructuredSchema;
+	public static synthetic fun structuredSchema$default (Lkotlinx/serialization/KSerializer;Ldev/ondevice/ai/structured/SchemaLimits;ILjava/lang/Object;)Ldev/ondevice/ai/structured/StructuredSchema;
+}
+
+public final class dev/ondevice/ai/structured/UnsupportedSchemaException : java/lang/IllegalArgumentException {
+	public fun <init> (Ldev/ondevice/ai/structured/UnsupportedSchemaReason;)V
+	public final fun getReason ()Ldev/ondevice/ai/structured/UnsupportedSchemaReason;
+}
+
+public final class dev/ondevice/ai/structured/UnsupportedSchemaReason : java/lang/Enum {
+	public static final field DEPTH_LIMIT Ldev/ondevice/ai/structured/UnsupportedSchemaReason;
+	public static final field INVALID_DESCRIPTOR Ldev/ondevice/ai/structured/UnsupportedSchemaReason;
+	public static final field RECURSION Ldev/ondevice/ai/structured/UnsupportedSchemaReason;
+	public static final field SIZE_LIMIT Ldev/ondevice/ai/structured/UnsupportedSchemaReason;
+	public static final field UNSUPPORTED_KIND Ldev/ondevice/ai/structured/UnsupportedSchemaReason;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/ondevice/ai/structured/UnsupportedSchemaReason;
+	public static fun values ()[Ldev/ondevice/ai/structured/UnsupportedSchemaReason;
+}
+
+public final class dev/ondevice/ai/structured/ValidationIssue {
+	public fun <init> (Ljava/lang/String;Ldev/ondevice/ai/structured/ValidationIssueReason;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ldev/ondevice/ai/structured/ValidationIssueReason;
+	public final fun copy (Ljava/lang/String;Ldev/ondevice/ai/structured/ValidationIssueReason;)Ldev/ondevice/ai/structured/ValidationIssue;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/structured/ValidationIssue;Ljava/lang/String;Ldev/ondevice/ai/structured/ValidationIssueReason;ILjava/lang/Object;)Ldev/ondevice/ai/structured/ValidationIssue;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPath ()Ljava/lang/String;
+	public final fun getReason ()Ldev/ondevice/ai/structured/ValidationIssueReason;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/structured/ValidationIssueReason : java/lang/Enum {
+	public static final field INVALID_VALUE Ldev/ondevice/ai/structured/ValidationIssueReason;
+	public static final field LIMIT_EXCEEDED Ldev/ondevice/ai/structured/ValidationIssueReason;
+	public static final field MISSING_PROPERTY Ldev/ondevice/ai/structured/ValidationIssueReason;
+	public static final field TYPE_MISMATCH Ldev/ondevice/ai/structured/ValidationIssueReason;
+	public static final field UNKNOWN_PROPERTY Ldev/ondevice/ai/structured/ValidationIssueReason;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/ondevice/ai/structured/ValidationIssueReason;
+	public static fun values ()[Ldev/ondevice/ai/structured/ValidationIssueReason;
+}
+

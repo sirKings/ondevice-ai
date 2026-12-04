@@ -1,6 +1,7 @@
 plugins {
     base
     alias(libs.plugins.kotlin.multiplatform) apply false
+    alias(libs.plugins.kotlin.serialization) apply false
     alias(libs.plugins.android.multiplatform) apply false
     alias(libs.plugins.ktlint) apply false
     alias(libs.plugins.kover)
@@ -27,6 +28,7 @@ dependencies {
     kover(project(":model-management"))
     kover(project(":local-resources"))
     kover(project(":adapter-litert"))
+    kover(project(":structured-output"))
 }
 
 kover {
