@@ -1,0 +1,78 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <dev.ondevice.ai:adapter-litert>
+final enum class dev.ondevice.ai.litert/LiteRtModelState : kotlin/Enum<dev.ondevice.ai.litert/LiteRtModelState> { // dev.ondevice.ai.litert/LiteRtModelState|null[0]
+    enum entry CLEANUP_REQUIRED // dev.ondevice.ai.litert/LiteRtModelState.CLEANUP_REQUIRED|null[0]
+    enum entry LOADING // dev.ondevice.ai.litert/LiteRtModelState.LOADING|null[0]
+    enum entry READY // dev.ondevice.ai.litert/LiteRtModelState.READY|null[0]
+    enum entry UNLOADED // dev.ondevice.ai.litert/LiteRtModelState.UNLOADED|null[0]
+    enum entry UNLOADING // dev.ondevice.ai.litert/LiteRtModelState.UNLOADING|null[0]
+
+    final val entries // dev.ondevice.ai.litert/LiteRtModelState.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.ondevice.ai.litert/LiteRtModelState> // dev.ondevice.ai.litert/LiteRtModelState.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.ondevice.ai.litert/LiteRtModelState // dev.ondevice.ai.litert/LiteRtModelState.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.ondevice.ai.litert/LiteRtModelState> // dev.ondevice.ai.litert/LiteRtModelState.values|values#static(){}[0]
+}
+
+abstract interface dev.ondevice.ai.litert/LiteRtBackend { // dev.ondevice.ai.litert/LiteRtBackend|null[0]
+    abstract fun countTokens(kotlin/String, dev.ondevice.ai.litert/LiteRtTokenCountCallback): dev.ondevice.ai.litert/LiteRtOperation // dev.ondevice.ai.litert/LiteRtBackend.countTokens|countTokens(kotlin.String;dev.ondevice.ai.litert.LiteRtTokenCountCallback){}[0]
+    abstract fun load(dev.ondevice.ai.litert/LiteRtModel, dev.ondevice.ai.litert/LiteRtCompletionCallback): dev.ondevice.ai.litert/LiteRtOperation // dev.ondevice.ai.litert/LiteRtBackend.load|load(dev.ondevice.ai.litert.LiteRtModel;dev.ondevice.ai.litert.LiteRtCompletionCallback){}[0]
+    abstract fun stream(kotlin/String, kotlin/Int, dev.ondevice.ai.litert/LiteRtStreamCallback): dev.ondevice.ai.litert/LiteRtOperation // dev.ondevice.ai.litert/LiteRtBackend.stream|stream(kotlin.String;kotlin.Int;dev.ondevice.ai.litert.LiteRtStreamCallback){}[0]
+    abstract fun unload(dev.ondevice.ai.litert/LiteRtCompletionCallback): dev.ondevice.ai.litert/LiteRtOperation // dev.ondevice.ai.litert/LiteRtBackend.unload|unload(dev.ondevice.ai.litert.LiteRtCompletionCallback){}[0]
+}
+
+abstract interface dev.ondevice.ai.litert/LiteRtCompletionCallback { // dev.ondevice.ai.litert/LiteRtCompletionCallback|null[0]
+    abstract fun onFailure(dev.ondevice.ai.core/FailureReason) // dev.ondevice.ai.litert/LiteRtCompletionCallback.onFailure|onFailure(dev.ondevice.ai.core.FailureReason){}[0]
+    abstract fun onSuccess() // dev.ondevice.ai.litert/LiteRtCompletionCallback.onSuccess|onSuccess(){}[0]
+}
+
+abstract interface dev.ondevice.ai.litert/LiteRtOperation { // dev.ondevice.ai.litert/LiteRtOperation|null[0]
+    abstract fun cancel() // dev.ondevice.ai.litert/LiteRtOperation.cancel|cancel(){}[0]
+}
+
+abstract interface dev.ondevice.ai.litert/LiteRtStreamCallback { // dev.ondevice.ai.litert/LiteRtStreamCallback|null[0]
+    abstract fun onCompleted(kotlin/Int, kotlin/Int) // dev.ondevice.ai.litert/LiteRtStreamCallback.onCompleted|onCompleted(kotlin.Int;kotlin.Int){}[0]
+    abstract fun onDelta(kotlin/String) // dev.ondevice.ai.litert/LiteRtStreamCallback.onDelta|onDelta(kotlin.String){}[0]
+    abstract fun onFailure(dev.ondevice.ai.core/FailureReason) // dev.ondevice.ai.litert/LiteRtStreamCallback.onFailure|onFailure(dev.ondevice.ai.core.FailureReason){}[0]
+}
+
+abstract interface dev.ondevice.ai.litert/LiteRtTokenCountCallback { // dev.ondevice.ai.litert/LiteRtTokenCountCallback|null[0]
+    abstract fun onCount(kotlin/Int, kotlin/Boolean) // dev.ondevice.ai.litert/LiteRtTokenCountCallback.onCount|onCount(kotlin.Int;kotlin.Boolean){}[0]
+    abstract fun onFailure(dev.ondevice.ai.core/FailureReason) // dev.ondevice.ai.litert/LiteRtTokenCountCallback.onFailure|onFailure(dev.ondevice.ai.core.FailureReason){}[0]
+}
+
+final class dev.ondevice.ai.litert/LiteRtModel { // dev.ondevice.ai.litert/LiteRtModel|null[0]
+    constructor <init>(kotlin/String, kotlin/Int, kotlin/Int, kotlin/Long) // dev.ondevice.ai.litert/LiteRtModel.<init>|<init>(kotlin.String;kotlin.Int;kotlin.Int;kotlin.Long){}[0]
+
+    final val contextWindowTokens // dev.ondevice.ai.litert/LiteRtModel.contextWindowTokens|{}contextWindowTokens[0]
+        final fun <get-contextWindowTokens>(): kotlin/Int // dev.ondevice.ai.litert/LiteRtModel.contextWindowTokens.<get-contextWindowTokens>|<get-contextWindowTokens>(){}[0]
+    final val estimatedResidentBytes // dev.ondevice.ai.litert/LiteRtModel.estimatedResidentBytes|{}estimatedResidentBytes[0]
+        final fun <get-estimatedResidentBytes>(): kotlin/Long // dev.ondevice.ai.litert/LiteRtModel.estimatedResidentBytes.<get-estimatedResidentBytes>|<get-estimatedResidentBytes>(){}[0]
+    final val maxOutputTokens // dev.ondevice.ai.litert/LiteRtModel.maxOutputTokens|{}maxOutputTokens[0]
+        final fun <get-maxOutputTokens>(): kotlin/Int // dev.ondevice.ai.litert/LiteRtModel.maxOutputTokens.<get-maxOutputTokens>|<get-maxOutputTokens>(){}[0]
+    final val path // dev.ondevice.ai.litert/LiteRtModel.path|{}path[0]
+        final fun <get-path>(): kotlin/String // dev.ondevice.ai.litert/LiteRtModel.path.<get-path>|<get-path>(){}[0]
+}
+
+final class dev.ondevice.ai.litert/LiteRtProvider : dev.ondevice.ai.core/InferenceProvider { // dev.ondevice.ai.litert/LiteRtProvider|null[0]
+    constructor <init>(dev.ondevice.ai.litert/LiteRtBackend, dev.ondevice.ai.litert/LiteRtModel, dev.ondevice.ai.resources/LocalInferenceResources, dev.ondevice.ai.core/ProviderId = ..., kotlin/Int = ..., kotlin/Int = ...) // dev.ondevice.ai.litert/LiteRtProvider.<init>|<init>(dev.ondevice.ai.litert.LiteRtBackend;dev.ondevice.ai.litert.LiteRtModel;dev.ondevice.ai.resources.LocalInferenceResources;dev.ondevice.ai.core.ProviderId;kotlin.Int;kotlin.Int){}[0]
+
+    final val descriptor // dev.ondevice.ai.litert/LiteRtProvider.descriptor|{}descriptor[0]
+        final fun <get-descriptor>(): dev.ondevice.ai.core/ProviderDescriptor // dev.ondevice.ai.litert/LiteRtProvider.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+    final val model // dev.ondevice.ai.litert/LiteRtProvider.model|{}model[0]
+        final fun <get-model>(): dev.ondevice.ai.litert/LiteRtModel // dev.ondevice.ai.litert/LiteRtProvider.model.<get-model>|<get-model>(){}[0]
+    final val state // dev.ondevice.ai.litert/LiteRtProvider.state|{}state[0]
+        final fun <get-state>(): kotlinx.coroutines.flow/StateFlow<dev.ondevice.ai.litert/LiteRtModelState> // dev.ondevice.ai.litert/LiteRtProvider.state.<get-state>|<get-state>(){}[0]
+
+    final fun stream(dev.ondevice.ai.core/GenerationRequest): kotlinx.coroutines.flow/Flow<dev.ondevice.ai.core/ProviderEvent> // dev.ondevice.ai.litert/LiteRtProvider.stream|stream(dev.ondevice.ai.core.GenerationRequest){}[0]
+    final suspend fun countTokens(dev.ondevice.ai.core/GenerationRequest): dev.ondevice.ai.core/TokenCount // dev.ondevice.ai.litert/LiteRtProvider.countTokens|countTokens(dev.ondevice.ai.core.GenerationRequest){}[0]
+    final suspend fun load(): dev.ondevice.ai.core/InferenceResult<kotlin/Unit> // dev.ondevice.ai.litert/LiteRtProvider.load|load(){}[0]
+    final suspend fun status(): dev.ondevice.ai.core/ProviderStatus // dev.ondevice.ai.litert/LiteRtProvider.status|status(){}[0]
+    final suspend fun unload(): dev.ondevice.ai.core/InferenceResult<kotlin/Unit> // dev.ondevice.ai.litert/LiteRtProvider.unload|unload(){}[0]
+}

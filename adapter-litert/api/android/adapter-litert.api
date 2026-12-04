@@ -1,0 +1,68 @@
+public final class dev/ondevice/ai/litert/AndroidLiteRtBackend : dev/ondevice/ai/litert/LiteRtBackend {
+	public fun <init> (Lkotlinx/coroutines/CoroutineDispatcher;)V
+	public synthetic fun <init> (Lkotlinx/coroutines/CoroutineDispatcher;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun countTokens (Ljava/lang/String;Ldev/ondevice/ai/litert/LiteRtTokenCountCallback;)Ldev/ondevice/ai/litert/LiteRtOperation;
+	public fun load (Ldev/ondevice/ai/litert/LiteRtModel;Ldev/ondevice/ai/litert/LiteRtCompletionCallback;)Ldev/ondevice/ai/litert/LiteRtOperation;
+	public fun stream (Ljava/lang/String;ILdev/ondevice/ai/litert/LiteRtStreamCallback;)Ldev/ondevice/ai/litert/LiteRtOperation;
+	public fun unload (Ldev/ondevice/ai/litert/LiteRtCompletionCallback;)Ldev/ondevice/ai/litert/LiteRtOperation;
+}
+
+public abstract interface class dev/ondevice/ai/litert/LiteRtBackend {
+	public abstract fun countTokens (Ljava/lang/String;Ldev/ondevice/ai/litert/LiteRtTokenCountCallback;)Ldev/ondevice/ai/litert/LiteRtOperation;
+	public abstract fun load (Ldev/ondevice/ai/litert/LiteRtModel;Ldev/ondevice/ai/litert/LiteRtCompletionCallback;)Ldev/ondevice/ai/litert/LiteRtOperation;
+	public abstract fun stream (Ljava/lang/String;ILdev/ondevice/ai/litert/LiteRtStreamCallback;)Ldev/ondevice/ai/litert/LiteRtOperation;
+	public abstract fun unload (Ldev/ondevice/ai/litert/LiteRtCompletionCallback;)Ldev/ondevice/ai/litert/LiteRtOperation;
+}
+
+public abstract interface class dev/ondevice/ai/litert/LiteRtCompletionCallback {
+	public abstract fun onFailure (Ldev/ondevice/ai/core/FailureReason;)V
+	public abstract fun onSuccess ()V
+}
+
+public final class dev/ondevice/ai/litert/LiteRtModel {
+	public fun <init> (Ljava/lang/String;IIJ)V
+	public final fun getContextWindowTokens ()I
+	public final fun getEstimatedResidentBytes ()J
+	public final fun getMaxOutputTokens ()I
+	public final fun getPath ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/litert/LiteRtModelState : java/lang/Enum {
+	public static final field CLEANUP_REQUIRED Ldev/ondevice/ai/litert/LiteRtModelState;
+	public static final field LOADING Ldev/ondevice/ai/litert/LiteRtModelState;
+	public static final field READY Ldev/ondevice/ai/litert/LiteRtModelState;
+	public static final field UNLOADED Ldev/ondevice/ai/litert/LiteRtModelState;
+	public static final field UNLOADING Ldev/ondevice/ai/litert/LiteRtModelState;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/ondevice/ai/litert/LiteRtModelState;
+	public static fun values ()[Ldev/ondevice/ai/litert/LiteRtModelState;
+}
+
+public abstract interface class dev/ondevice/ai/litert/LiteRtOperation {
+	public abstract fun cancel ()V
+}
+
+public final class dev/ondevice/ai/litert/LiteRtProvider : dev/ondevice/ai/core/InferenceProvider {
+	public fun <init> (Ldev/ondevice/ai/litert/LiteRtBackend;Ldev/ondevice/ai/litert/LiteRtModel;Ldev/ondevice/ai/resources/LocalInferenceResources;Ldev/ondevice/ai/core/ProviderId;II)V
+	public synthetic fun <init> (Ldev/ondevice/ai/litert/LiteRtBackend;Ldev/ondevice/ai/litert/LiteRtModel;Ldev/ondevice/ai/resources/LocalInferenceResources;Ldev/ondevice/ai/core/ProviderId;IIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun countTokens (Ldev/ondevice/ai/core/GenerationRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getDescriptor ()Ldev/ondevice/ai/core/ProviderDescriptor;
+	public final fun getModel ()Ldev/ondevice/ai/litert/LiteRtModel;
+	public final fun getState ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun load (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun status (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun stream (Ldev/ondevice/ai/core/GenerationRequest;)Lkotlinx/coroutines/flow/Flow;
+	public final fun unload (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class dev/ondevice/ai/litert/LiteRtStreamCallback {
+	public abstract fun onCompleted (II)V
+	public abstract fun onDelta (Ljava/lang/String;)V
+	public abstract fun onFailure (Ldev/ondevice/ai/core/FailureReason;)V
+}
+
+public abstract interface class dev/ondevice/ai/litert/LiteRtTokenCountCallback {
+	public abstract fun onCount (IZ)V
+	public abstract fun onFailure (Ldev/ondevice/ai/core/FailureReason;)V
+}
+

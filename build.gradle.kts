@@ -26,6 +26,7 @@ dependencies {
     kover(project(":adapter-mlkit"))
     kover(project(":model-management"))
     kover(project(":local-resources"))
+    kover(project(":adapter-litert"))
 }
 
 kover {
