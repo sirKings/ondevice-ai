@@ -145,6 +145,10 @@ public class InferenceRouter(
                 } catch (exception: ProviderException) {
                     currentCoroutineContext().ensureActive()
                     val failure = checkedFailure(exception.failure, descriptor.id)
+                    if (failure.reason == FailureReason.CONTEXT_EXCEEDED) {
+                        rejections += ProviderRejection(descriptor.id, RejectionReason.CONTEXT_EXCEEDED)
+                        continue
+                    }
                     if (!failure.permitsFallback) return RoutingDecision.Failed(failure)
                     rejections += ProviderRejection(descriptor.id, RejectionReason.TOKEN_COUNT_FAILED)
                     continue

@@ -587,7 +587,9 @@ class InferenceRouterTest {
     @Test
     fun nonTransientCountingFailuresCannotSwitchProviders() =
         runTest {
-            for (reason in FailureReason.entries.filterNot { ProviderFailure(ProviderId("first"), it).permitsFallback }) {
+            for (reason in FailureReason.entries.filterNot {
+                it == FailureReason.CONTEXT_EXCEEDED || ProviderFailure(ProviderId("first"), it).permitsFallback
+            }) {
                 val failure = ProviderFailure(ProviderId("first"), reason)
                 val first = TestProvider("first").apply { countError = ProviderException(failure) }
                 val other = TestProvider("other")
