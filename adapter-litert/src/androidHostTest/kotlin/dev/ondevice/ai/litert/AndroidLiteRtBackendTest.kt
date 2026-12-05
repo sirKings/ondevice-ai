@@ -7,6 +7,7 @@ import com.google.ai.edge.litertlm.Content
 import com.google.ai.edge.litertlm.Contents
 import com.google.ai.edge.litertlm.LiteRtLmJniException
 import com.google.ai.edge.litertlm.Message
+import com.google.ai.edge.litertlm.ResponseFormat
 import com.google.ai.edge.litertlm.ToolCall
 import dev.ondevice.ai.core.FailureReason
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -200,6 +201,7 @@ class AndroidLiteRtBackendTest {
             runCurrent()
             assertEquals(listOf("<user>é🙂prompt</user><model>".encodeToByteArray().size + 64 to false), callback.counts)
             assertEquals(listOf(256), fixture.engine.conversationCaps)
+            assertEquals(listOf(false), fixture.engine.structuredConversations)
             assertEquals(listOf("conversation", "render:prompt", "conversation.close", "terminal"), fixture.calls.takeLast(4))
         }
 
@@ -259,6 +261,8 @@ class AndroidLiteRtBackendTest {
             assertEquals(listOf(-1 to -1), callback.completions)
             assertEquals(listOf(31), fixture.engine.conversationCaps)
             assertEquals(31, conversation.requestCap)
+            assertNull(conversation.requestSchema)
+            assertEquals(listOf(false), fixture.engine.structuredConversations)
             assertEquals(listOf("conversation.close", "terminal"), fixture.calls.takeLast(2))
             conversation.listener!!.onDelta("late")
             conversation.listener!!.onDone()
@@ -586,6 +590,92 @@ class AndroidLiteRtBackendTest {
         }
 
     @Test
+    fun structuredNativeConfigurationInstallsProviderAndPerRequestSchema() {
+        val schema = """{"type":"object","properties":{"ok":{"type":"boolean"}},"required":["ok"],"additionalProperties":false}"""
+        assertFalse(androidConversationConfig(37).enableResponseFormat)
+        assertTrue(androidConversationConfig(37, structured = true).enableResponseFormat)
+        val response = androidResponseFormat(schema)!!
+        assertEquals(ResponseFormat.Type.JSON_OBJECT, response.type)
+        assertEquals(schema, response.schemaOrPattern)
+        assertNull(androidResponseFormat(null))
+    }
+
+    @Test
+    fun structuredCountIncludesRenderedPromptSchemaAndFraming() =
+        runTest {
+            val fixture = loadedFixture()
+            val schema = """{"type":"string","enum":["é🙂"]}"""
+            fixture.engine.nextConversation.renderAction = { "<user>$it</user><model>" }
+            val callback = Count { fixture.calls += "terminal" }
+            fixture.backend.countStructuredTokens("prompt", schema, callback)
+            runCurrent()
+            val expected = "<user>prompt</user><model>".encodeToByteArray().size + schema.encodeToByteArray().size + 64
+            assertEquals(listOf(expected to false), callback.counts)
+            assertEquals(listOf(true), fixture.engine.structuredConversations)
+            assertEquals(listOf("conversation.close", "terminal"), fixture.calls.takeLast(2))
+        }
+
+    @Test
+    fun structuredStreamPassesSchemaCapAndOrderedDeltasThenCloses() =
+        runTest {
+            val fixture = loadedFixture()
+            val schema = """{"type":"boolean"}"""
+            val callback = Stream { fixture.calls += "terminal" }
+            fixture.backend.streamStructured("prompt", schema, 31, callback)
+            runCurrent()
+            val conversation = fixture.engine.nextConversation
+            assertEquals(schema, conversation.requestSchema)
+            assertEquals(31, conversation.requestCap)
+            assertEquals(listOf(true), fixture.engine.structuredConversations)
+            conversation.listener!!.onDelta("tr")
+            conversation.listener!!.onDelta("ue")
+            conversation.listener!!.onDone()
+            runCurrent()
+            assertEquals(listOf("tr", "ue"), callback.deltas)
+            assertEquals(listOf(-1 to -1), callback.completions)
+            assertEquals(listOf("conversation.close", "terminal"), fixture.calls.takeLast(2))
+        }
+
+    @Test
+    fun structuredStreamCancellationStillWaitsForNativeDrain() =
+        runTest {
+            val fixture = loadedFixture()
+            val callback = Stream()
+            val operation = fixture.backend.streamStructured("prompt", """{"type":"boolean"}""", 31, callback)
+            runCurrent()
+            operation.cancel()
+            runCurrent()
+            val conversation = fixture.engine.nextConversation
+            assertEquals(1, conversation.cancels)
+            assertFalse(conversation.closed)
+            assertEquals(0, callback.terminals)
+            conversation.listener!!.onError(FailureReason.UNAVAILABLE)
+            runCurrent()
+            assertEquals(listOf(FailureReason.UNAVAILABLE), callback.failures)
+            assertTrue(conversation.closed)
+        }
+
+    @Test
+    fun structuredCountCleanupFailureQuarantinesBeforeFurtherInference() =
+        runTest {
+            val fixture = loadedFixture()
+            fixture.engine.nextConversation.closeFailures = 1
+            val count = Count()
+            fixture.backend.countStructuredTokens("prompt", """{"type":"boolean"}""", count)
+            runCurrent()
+            assertEquals(listOf(FailureReason.PROTOCOL_VIOLATION), count.failures)
+            val stream = Stream()
+            fixture.backend.streamStructured("prompt", """{"type":"boolean"}""", 31, stream)
+            runCurrent()
+            assertEquals(listOf(FailureReason.PROTOCOL_VIOLATION), stream.failures)
+            assertEquals(1, fixture.calls.count { it == "conversation" })
+            val unload = Completion()
+            fixture.backend.unload(unload)
+            runCurrent()
+            assertEquals(1, unload.successes)
+        }
+
+    @Test
     fun nativeConfigurationSetsCpuContextAndOutputCap() {
         val engine = model().androidEngineConfig()
         assertIs<Backend.CPU>(engine.backend)
@@ -599,6 +689,7 @@ class AndroidLiteRtBackendTest {
         assertTrue(conversation.tools.isEmpty())
         assertTrue(conversation.channels!!.isEmpty())
         assertNull(conversation.systemInstruction)
+        assertFalse(conversation.enableResponseFormat)
     }
 
     @Test
@@ -651,15 +742,20 @@ private class FakeEngine(
     var closeFailures = 0
     var nextConversation = FakeConversation(calls)
     val conversationCaps = mutableListOf<Int>()
+    val structuredConversations = mutableListOf<Boolean>()
 
     override fun initialize() {
         calls += "initialize"
         initializeAction()
     }
 
-    override fun conversation(maxOutputTokens: Int): AndroidConversation {
+    override fun conversation(
+        maxOutputTokens: Int,
+        structured: Boolean,
+    ): AndroidConversation {
         calls += "conversation"
         conversationCaps += maxOutputTokens
+        structuredConversations += structured
         return nextConversation
     }
 
@@ -682,6 +778,7 @@ private class FakeConversation(
     var closeFailures = 0
     var listener: AndroidMessageListener? = null
     var requestCap: Int? = null
+    var requestSchema: String? = null
     var cancels = 0
     var closed = false
 
@@ -694,10 +791,12 @@ private class FakeConversation(
         prompt: String,
         maxOutputTokens: Int,
         listener: AndroidMessageListener,
+        schemaJson: String?,
     ) {
         calls += "start:$prompt"
         this.listener = listener
         requestCap = maxOutputTokens
+        requestSchema = schemaJson
         startAction()
     }
 

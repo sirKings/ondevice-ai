@@ -1,6 +1,7 @@
-public final class dev/ondevice/ai/gemini/GeminiProvider : dev/ondevice/ai/core/InferenceProvider, java/lang/AutoCloseable {
+public final class dev/ondevice/ai/gemini/GeminiProvider : dev/ondevice/ai/core/ConstrainedInferenceProvider, java/lang/AutoCloseable {
 	public fun <init> (Lio/ktor/client/HttpClient;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/functions/Function1;Ldev/ondevice/ai/core/ProviderId;Ldev/ondevice/ai/gemini/GeminiResponseLimits;Lkotlinx/coroutines/CoroutineDispatcher;I)V
 	public synthetic fun <init> (Lio/ktor/client/HttpClient;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/functions/Function1;Ldev/ondevice/ai/core/ProviderId;Ldev/ondevice/ai/gemini/GeminiResponseLimits;Lkotlinx/coroutines/CoroutineDispatcher;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun checkConstraint (Ldev/ondevice/ai/core/JsonOutputConstraint;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun close ()V
 	public fun countTokens (Ldev/ondevice/ai/core/GenerationRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getDescriptor ()Ldev/ondevice/ai/core/ProviderDescriptor;

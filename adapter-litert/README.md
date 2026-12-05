@@ -84,6 +84,21 @@ Preflight counts are explicitly **estimated** until full tokenizer/template pari
 is proven. Unknown generation usage stays null. A chunk is never treated as a
 token. Keep a routing safety margin and handle native context overflow.
 
+## Native schema constraints
+
+When its backend implements `LiteRtStructuredBackend`, the provider advertises
+native structured output and accepts compatible `JsonOutputConstraint` requests.
+The original backend interface and ordinary text requests retain their behavior.
+Android enables response-format guidance on each constrained conversation and
+passes the schema to the SDK request. The iOS C bridge configures LLGuidance and
+the per-request JSON-schema constraint; neither flag is omitted.
+
+The closed core profile is mandatory. Current native adapters reject wide-integer
+ranges and Char constraints before counting/generation. Structured counts include
+rendered input, schema bytes, and framing as estimates; no exact tokenizer claim
+is made. The same cancellation/drain/quarantine rules apply to constrained work.
+Use `StructuredAi` native-required mode for independent final validation.
+
 ## Validation status
 
 Common tests cover lifecycle, admission, cancellation races, callback overflow,

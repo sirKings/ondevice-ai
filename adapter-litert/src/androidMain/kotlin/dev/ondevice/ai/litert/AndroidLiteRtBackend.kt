@@ -10,6 +10,7 @@ import com.google.ai.edge.litertlm.ExperimentalApi
 import com.google.ai.edge.litertlm.LiteRtLmJniException
 import com.google.ai.edge.litertlm.Message
 import com.google.ai.edge.litertlm.MessageCallback
+import com.google.ai.edge.litertlm.ResponseFormat
 import com.google.ai.edge.litertlm.Role
 import com.google.ai.edge.litertlm.ThinkingConfig
 import dev.ondevice.ai.core.FailureReason
@@ -47,7 +48,7 @@ import java.io.IOException
 public class AndroidLiteRtBackend internal constructor(
     private val processingDispatcher: CoroutineDispatcher,
     private val engineFactory: AndroidEngineFactory,
-) : LiteRtBackend {
+) : LiteRtStructuredBackend {
     /** Creates the production Android CPU backend. Use a worker dispatcher for overrides. */
     public constructor(processingDispatcher: CoroutineDispatcher = Dispatchers.IO) :
         this(processingDispatcher, SdkEngineFactory)
@@ -114,18 +115,32 @@ public class AndroidLiteRtBackend internal constructor(
     public override fun countTokens(
         prompt: String,
         callback: LiteRtTokenCountCallback,
+    ): LiteRtOperation = countTokens(prompt, null, callback)
+
+    public override fun countStructuredTokens(
+        prompt: String,
+        schemaJson: String,
+        callback: LiteRtTokenCountCallback,
+    ): LiteRtOperation = countTokens(prompt, schemaJson, callback)
+
+    private fun countTokens(
+        prompt: String,
+        schemaJson: String?,
+        callback: LiteRtTokenCountCallback,
     ): LiteRtOperation =
         runOperation(
             failure = callback::onFailure,
             success = { callback.onCount(it, false) },
         ) { operation ->
             val model = requireModel()
-            val conversation = ConversationLease(requireEngine().conversation(model.maxOutputTokens))
+            val conversation = ConversationLease(requireEngine().conversation(model.maxOutputTokens, schemaJson != null))
             try {
                 operation.ensureNotCancelled()
                 val rendered = conversation.render(prompt)
                 operation.ensureNotCancelled()
-                estimateRenderedTokens(rendered.encodeToByteArray().size.toLong())
+                val renderedBytes = rendered.encodeToByteArray().size.toLong()
+                val schemaBytes = schemaJson?.encodeToByteArray()?.size?.toLong() ?: 0L
+                estimateRenderedTokens(renderedBytes + schemaBytes)
             } finally {
                 withContext(NonCancellable) { closeConversation(conversation) }
             }
@@ -135,6 +150,20 @@ public class AndroidLiteRtBackend internal constructor(
         prompt: String,
         maxOutputTokens: Int,
         callback: LiteRtStreamCallback,
+    ): LiteRtOperation = stream(prompt, null, maxOutputTokens, callback)
+
+    public override fun streamStructured(
+        prompt: String,
+        schemaJson: String,
+        maxOutputTokens: Int,
+        callback: LiteRtStreamCallback,
+    ): LiteRtOperation = stream(prompt, schemaJson, maxOutputTokens, callback)
+
+    private fun stream(
+        prompt: String,
+        schemaJson: String?,
+        maxOutputTokens: Int,
+        callback: LiteRtStreamCallback,
     ): LiteRtOperation =
         runOperation(
             failure = callback::onFailure,
@@ -142,7 +171,7 @@ public class AndroidLiteRtBackend internal constructor(
         ) { operation ->
             val model = requireModel()
             if (maxOutputTokens <= 0 || maxOutputTokens > model.maxOutputTokens) fail(FailureReason.INVALID_REQUEST)
-            val conversation = ConversationLease(requireEngine().conversation(maxOutputTokens))
+            val conversation = ConversationLease(requireEngine().conversation(maxOutputTokens, schemaJson != null))
             val terminal = CompletableDeferred<NativeTerminal>()
             val listenerLock = Any()
             var callbackFailure: FailureReason? = null
@@ -185,7 +214,7 @@ public class AndroidLiteRtBackend internal constructor(
                 operation.ensureNotCancelled()
                 started = true
                 try {
-                    conversation.start(prompt, maxOutputTokens, listener)
+                    conversation.start(prompt, maxOutputTokens, listener, schemaJson)
                 } catch (failure: Throwable) {
                     // The SDK promises callbacks only when starting returns normally.
                     started = false
@@ -380,8 +409,9 @@ private class ConversationLease(
         prompt: String,
         maxOutputTokens: Int,
         listener: AndroidMessageListener,
+        schemaJson: String?,
     ) {
-        conversation.start(prompt, maxOutputTokens, listener)
+        conversation.start(prompt, maxOutputTokens, listener, schemaJson)
         synchronized(lock) {
             started = true
             stopIfReady()
@@ -489,7 +519,10 @@ internal fun interface AndroidEngineFactory {
 internal interface AndroidEngine {
     fun initialize()
 
-    fun conversation(maxOutputTokens: Int): AndroidConversation
+    fun conversation(
+        maxOutputTokens: Int,
+        structured: Boolean,
+    ): AndroidConversation
 
     fun close()
 }
@@ -501,6 +534,7 @@ internal interface AndroidConversation {
         prompt: String,
         maxOutputTokens: Int,
         listener: AndroidMessageListener,
+        schemaJson: String?,
     )
 
     fun cancel()
@@ -527,8 +561,10 @@ private class SdkAndroidEngine(
 ) : AndroidEngine {
     override fun initialize() = engine.initialize()
 
-    override fun conversation(maxOutputTokens: Int): AndroidConversation =
-        SdkAndroidConversation(engine.createConversation(androidConversationConfig(maxOutputTokens)))
+    override fun conversation(
+        maxOutputTokens: Int,
+        structured: Boolean,
+    ): AndroidConversation = SdkAndroidConversation(engine.createConversation(androidConversationConfig(maxOutputTokens, structured)))
 
     override fun close() {
         if (engine.isInitialized()) engine.close()
@@ -545,11 +581,13 @@ private class SdkAndroidConversation(
         prompt: String,
         maxOutputTokens: Int,
         listener: AndroidMessageListener,
+        schemaJson: String?,
     ) {
         conversation.sendMessageAsync(
             text = prompt,
             maxOutputToken = maxOutputTokens,
             thinkingConfig = ThinkingConfig(enableThinking = false),
+            responseFormat = androidResponseFormat(schemaJson),
             callback =
                 object : MessageCallback {
                     override fun onMessage(message: Message) {
@@ -580,7 +618,10 @@ internal fun LiteRtModel.androidEngineConfig(): EngineConfig =
         maxNumTokens = contextWindowTokens,
     )
 
-internal fun androidConversationConfig(maxOutputTokens: Int): ConversationConfig =
+internal fun androidConversationConfig(
+    maxOutputTokens: Int,
+    structured: Boolean = false,
+): ConversationConfig =
     ConversationConfig(
         tools = emptyList(),
         automaticToolCalling = false,
@@ -588,7 +629,10 @@ internal fun androidConversationConfig(maxOutputTokens: Int): ConversationConfig
         prefillPrefaceOnInit = false,
         maxOutputToken = maxOutputTokens,
         thinkingConfig = ThinkingConfig(enableThinking = false),
+        enableResponseFormat = structured,
     )
+
+internal fun androidResponseFormat(schemaJson: String?): ResponseFormat? = schemaJson?.let { ResponseFormat.json(it) }
 
 internal fun androidTextChunk(message: Message): String? {
     if (message.role != Role.MODEL) return null

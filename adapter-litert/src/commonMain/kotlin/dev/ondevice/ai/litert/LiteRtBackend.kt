@@ -82,3 +82,27 @@ public interface LiteRtBackend {
         callback: LiteRtStreamCallback,
     ): LiteRtOperation
 }
+
+/**
+ * Optional native JSON-schema extension. The original text backend contract stays unchanged.
+ * [schemaJson] must come from the trusted, bounded core JSON constraint profile. Implementations
+ * must install both the native schema provider and the per-request decoding constraint; they
+ * must never silently downgrade a structured request to unconstrained text.
+ *
+ * Counts include the complete prompt, schema, and engine framing. All cancellation, draining,
+ * and resource-ownership guarantees of [LiteRtBackend] apply to these operations too.
+ */
+public interface LiteRtStructuredBackend : LiteRtBackend {
+    public fun countStructuredTokens(
+        prompt: String,
+        schemaJson: String,
+        callback: LiteRtTokenCountCallback,
+    ): LiteRtOperation
+
+    public fun streamStructured(
+        prompt: String,
+        schemaJson: String,
+        maxOutputTokens: Int,
+        callback: LiteRtStreamCallback,
+    ): LiteRtOperation
+}

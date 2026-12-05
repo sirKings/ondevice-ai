@@ -11,8 +11,9 @@ been validated against a live billable Gemini account or an application backend.
 The context capacity is explicit configuration and must match the selected model.
 Set the separate `maxOutputTokens` capacity when the model's output limit is smaller
 than its context window; it defaults to the context capacity and must fit within it.
-Structured schema requests, tool calling, multimodal input, and remote embeddings
-are outside this text-generation adapter's current capability set.
+The configured model and proxy must support Gemini's `responseJsonSchema` wire
+format for guided JSON output. Tool calling, multimodal input, and remote
+embeddings are outside this adapter's current capability set.
 
 ## Construction
 
@@ -65,10 +66,32 @@ and `-`, beginning with a letter or digit. The library appends these endpoints:
 
 - `POST models/{model}:countTokens` with a Gemini `contents` text request. A
   successful JSON response contains a non-negative integer `totalTokens`.
+  Constrained requests instead use a nested `generateContentRequest` containing
+  `model`, `contents`, and the same `generationConfig` as generation. Its contents
+  include an extra schema text part for counting only; see the estimation rule below.
 - `POST models/{model}:streamGenerateContent?alt=sse` with the same `contents`
   plus `generationConfig.candidateCount = 1` and `maxOutputTokens`. A successful
   response uses `Content-Type: text/event-stream` and Gemini response objects in
   SSE `data` events.
+
+Guided JSON requests add `generationConfig.responseMimeType = "application/json"`
+and `responseJsonSchema`. The schema is rendered from the core's bounded schema
+values, and its `$schema` dialect annotation is omitted from the upstream field.
+Generation keeps the original prompt text unchanged. `checkConstraint()` makes no
+HTTP request and never calls the authorization supplier. Nullable fields, closed
+objects, arrays, enums, and supported numeric ranges use Gemini's native schema
+mode. Full-width `Long` ranges and `Char` constraints are rejected before counting
+or generation: the portable native profile limits integers to the exact IEEE 754
+range, and Gemini ignores string-length constraints. The structured-output layer
+can explicitly choose validated text generation for those schemas instead.
+
+Plain text counts report `EXACT` for the returned remote tokenizer result.
+Constrained counts report `ESTIMATED`: Gemini does not guarantee that token counting
+includes all server-rendered schema steering. Counting an additional schema text
+part accounts for its size without changing the real generation prompt. This is
+an approximation, not a guaranteed upper bound on billable input or a context-fit
+guarantee. Applications should keep a context margin and handle server rejection.
+Every generated JSON value still needs independent client-side validation.
 
 Both requests use `Authorization: Bearer <application-session-token>`. The proxy
 must validate this token and substitute its server-side Google authentication.
@@ -106,6 +129,8 @@ scoped HTTP response; they do not become provider failures or retries.
 
 - [Gemini generateContent response and finish semantics](https://aistudio.google.com/api-reference/generate-content)
 - [Gemini token counting](https://aistudio.google.com/docs/tokens)
+- [Gemini countTokens request fields](https://aistudio.google.com/api-reference/tokens/count-tokens)
+- [Gemini structured output schema subset](https://aistudio.google.com/docs/structured-output#json-schema-support)
 - [Ktor streaming response scopes](https://ktor.io/docs/client-responses.html)
 - [Google credential security guidance](https://aistudio.google.com/docs/api-key#security)
 

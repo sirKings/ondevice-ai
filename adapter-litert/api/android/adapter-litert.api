@@ -1,9 +1,11 @@
-public final class dev/ondevice/ai/litert/AndroidLiteRtBackend : dev/ondevice/ai/litert/LiteRtBackend {
+public final class dev/ondevice/ai/litert/AndroidLiteRtBackend : dev/ondevice/ai/litert/LiteRtStructuredBackend {
 	public fun <init> (Lkotlinx/coroutines/CoroutineDispatcher;)V
 	public synthetic fun <init> (Lkotlinx/coroutines/CoroutineDispatcher;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun countStructuredTokens (Ljava/lang/String;Ljava/lang/String;Ldev/ondevice/ai/litert/LiteRtTokenCountCallback;)Ldev/ondevice/ai/litert/LiteRtOperation;
 	public fun countTokens (Ljava/lang/String;Ldev/ondevice/ai/litert/LiteRtTokenCountCallback;)Ldev/ondevice/ai/litert/LiteRtOperation;
 	public fun load (Ldev/ondevice/ai/litert/LiteRtModel;Ldev/ondevice/ai/litert/LiteRtCompletionCallback;)Ldev/ondevice/ai/litert/LiteRtOperation;
 	public fun stream (Ljava/lang/String;ILdev/ondevice/ai/litert/LiteRtStreamCallback;)Ldev/ondevice/ai/litert/LiteRtOperation;
+	public fun streamStructured (Ljava/lang/String;Ljava/lang/String;ILdev/ondevice/ai/litert/LiteRtStreamCallback;)Ldev/ondevice/ai/litert/LiteRtOperation;
 	public fun unload (Ldev/ondevice/ai/litert/LiteRtCompletionCallback;)Ldev/ondevice/ai/litert/LiteRtOperation;
 }
 
@@ -42,9 +44,10 @@ public abstract interface class dev/ondevice/ai/litert/LiteRtOperation {
 	public abstract fun cancel ()V
 }
 
-public final class dev/ondevice/ai/litert/LiteRtProvider : dev/ondevice/ai/core/InferenceProvider {
+public final class dev/ondevice/ai/litert/LiteRtProvider : dev/ondevice/ai/core/ConstrainedInferenceProvider {
 	public fun <init> (Ldev/ondevice/ai/litert/LiteRtBackend;Ldev/ondevice/ai/litert/LiteRtModel;Ldev/ondevice/ai/resources/LocalInferenceResources;Ldev/ondevice/ai/core/ProviderId;II)V
 	public synthetic fun <init> (Ldev/ondevice/ai/litert/LiteRtBackend;Ldev/ondevice/ai/litert/LiteRtModel;Ldev/ondevice/ai/resources/LocalInferenceResources;Ldev/ondevice/ai/core/ProviderId;IIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun checkConstraint (Ldev/ondevice/ai/core/JsonOutputConstraint;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun countTokens (Ldev/ondevice/ai/core/GenerationRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getDescriptor ()Ldev/ondevice/ai/core/ProviderDescriptor;
 	public final fun getModel ()Ldev/ondevice/ai/litert/LiteRtModel;
@@ -59,6 +62,11 @@ public abstract interface class dev/ondevice/ai/litert/LiteRtStreamCallback {
 	public abstract fun onCompleted (II)V
 	public abstract fun onDelta (Ljava/lang/String;)V
 	public abstract fun onFailure (Ldev/ondevice/ai/core/FailureReason;)V
+}
+
+public abstract interface class dev/ondevice/ai/litert/LiteRtStructuredBackend : dev/ondevice/ai/litert/LiteRtBackend {
+	public abstract fun countStructuredTokens (Ljava/lang/String;Ljava/lang/String;Ldev/ondevice/ai/litert/LiteRtTokenCountCallback;)Ldev/ondevice/ai/litert/LiteRtOperation;
+	public abstract fun streamStructured (Ljava/lang/String;Ljava/lang/String;ILdev/ondevice/ai/litert/LiteRtStreamCallback;)Ldev/ondevice/ai/litert/LiteRtOperation;
 }
 
 public abstract interface class dev/ondevice/ai/litert/LiteRtTokenCountCallback {

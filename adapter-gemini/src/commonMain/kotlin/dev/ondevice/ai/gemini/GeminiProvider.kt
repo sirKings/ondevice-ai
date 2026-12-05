@@ -1,9 +1,14 @@
 package dev.ondevice.ai.gemini
 
+import dev.ondevice.ai.core.Capability
+import dev.ondevice.ai.core.ConstrainedInferenceProvider
+import dev.ondevice.ai.core.ConstraintSupport
+import dev.ondevice.ai.core.ConstraintUnsupportedReason
 import dev.ondevice.ai.core.ExecutionLocation
 import dev.ondevice.ai.core.FailureReason
 import dev.ondevice.ai.core.GenerationRequest
-import dev.ondevice.ai.core.InferenceProvider
+import dev.ondevice.ai.core.JsonConstraintRequirement
+import dev.ondevice.ai.core.JsonOutputConstraint
 import dev.ondevice.ai.core.ProviderAvailability
 import dev.ondevice.ai.core.ProviderCapabilities
 import dev.ondevice.ai.core.ProviderDescriptor
@@ -49,6 +54,7 @@ import kotlinx.io.IOException
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonArray
@@ -86,12 +92,17 @@ public class GeminiProvider(
     private val limits: GeminiResponseLimits = GeminiResponseLimits(),
     private val processingDispatcher: CoroutineDispatcher = Dispatchers.Default,
     maxOutputTokens: Int = contextWindowTokens,
-) : InferenceProvider,
+) : ConstrainedInferenceProvider,
     AutoCloseable {
     public override val descriptor: ProviderDescriptor = ProviderDescriptor(providerId, ExecutionLocation.REMOTE)
 
     private val baseUrl: Url = validatedBaseUrl(proxyUrl)
-    private val capabilities: ProviderCapabilities = ProviderCapabilities(contextWindowTokens, maxOutputTokens = maxOutputTokens)
+    private val capabilities: ProviderCapabilities =
+        ProviderCapabilities(
+            contextWindowTokens,
+            maxOutputTokens = maxOutputTokens,
+            features = setOf(Capability.TEXT_GENERATION, Capability.STREAMING, Capability.STRUCTURED_OUTPUT),
+        )
     private val closed: MutableStateFlow<Boolean> = MutableStateFlow(false)
 
     @OptIn(ExperimentalSerializationApi::class)
@@ -126,23 +137,41 @@ public class GeminiProvider(
         return ProviderStatus(availability, capabilities)
     }
 
-    /** Counts the rendered text request remotely. Invalid or absent counts are rejected. */
+    /** Checks the portable schema profile locally, without authorization or HTTP work. */
+    public override suspend fun checkConstraint(constraint: JsonOutputConstraint): ConstraintSupport {
+        currentCoroutineContext().ensureActive()
+        return if (closed.value) {
+            ConstraintSupport.Unsupported(ConstraintUnsupportedReason.UNAVAILABLE_BACKEND)
+        } else {
+            constraintSupport(constraint)
+        }
+    }
+
+    /**
+     * Counts remotely. Native schema steering is estimated using an additional schema
+     * text part for counting only, because countTokens does not guarantee full steering
+     * overhead. Invalid or absent server counts are rejected.
+     */
     public override suspend fun countTokens(request: GenerationRequest): TokenCount =
         networkCall {
             withContext(processingDispatcher) {
                 ensureOpen()
+                ensureConstraint(request.outputConstraint)
                 val token = authorizationToken()
                 http
                     .preparePost(endpoint("countTokens")) {
                         contentType(ContentType.Application.Json)
                         bearerAuth(token)
-                        setBody(requestBody(request, includeGenerationConfig = false).toString())
+                        setBody(countRequestBody(request).toString())
                     }.execute { response ->
                         withContext(processingDispatcher) {
                             checkStatus(response)
                             val text = readBounded(response.bodyAsChannel(), limits.maxCountResponseBytes)
                             val body = decodeObject(text)
-                            TokenCount(requiredNonNegativeInt(body, "totalTokens"), TokenAccuracy.EXACT)
+                            TokenCount(
+                                requiredNonNegativeInt(body, "totalTokens"),
+                                if (request.outputConstraint == null) TokenAccuracy.EXACT else TokenAccuracy.ESTIMATED,
+                            )
                         }
                     }
             }
@@ -152,6 +181,7 @@ public class GeminiProvider(
     public override fun stream(request: GenerationRequest): Flow<ProviderEvent> =
         channelFlow<ProviderEvent> {
             ensureOpen()
+            ensureConstraint(request.outputConstraint)
             if (request.maxOutputTokens > capabilities.maxOutputTokens) fail(FailureReason.INVALID_REQUEST)
             val token = authorizationToken()
             http
@@ -159,7 +189,7 @@ public class GeminiProvider(
                     contentType(ContentType.Application.Json)
                     headers.append(HttpHeaders.Accept, "text/event-stream")
                     bearerAuth(token)
-                    setBody(requestBody(request, includeGenerationConfig = true).toString())
+                    setBody(requestBody(request, includeGenerationConfig = true, json = json).toString())
                 }.execute { response ->
                     // Native Ktor executes this callback on its engine dispatcher.
                     // Return parsing to our processing dispatcher and use thread-safe send;
@@ -217,6 +247,27 @@ public class GeminiProvider(
     private fun ensureOpen() {
         if (closed.value) fail(FailureReason.UNAVAILABLE)
     }
+
+    private fun ensureConstraint(constraint: JsonOutputConstraint?) {
+        if (constraint != null && constraintSupport(constraint) is ConstraintSupport.Unsupported) {
+            fail(FailureReason.INVALID_REQUEST)
+        }
+    }
+
+    private fun countRequestBody(request: GenerationRequest): JsonObject =
+        if (request.outputConstraint == null) {
+            requestBody(request, includeGenerationConfig = false, json = json)
+        } else {
+            buildJsonObject {
+                put(
+                    "generateContentRequest",
+                    JsonObject(
+                        requestBody(request, includeGenerationConfig = true, json = json, countSchemaText = true) +
+                            ("model" to JsonPrimitive("models/$model")),
+                    ),
+                )
+            }
+        }
 
     private fun checkStatus(response: HttpResponse) {
         if (response.status.value !in 200..299) fail(httpFailureReason(response.status.value))
@@ -276,13 +327,22 @@ private fun validatedBaseUrl(value: String): Url {
 private fun requestBody(
     request: GenerationRequest,
     includeGenerationConfig: Boolean,
+    json: Json,
+    countSchemaText: Boolean = false,
 ): JsonObject =
     buildJsonObject {
         putJsonArray("contents") {
             add(
                 buildJsonObject {
                     put("role", "user")
-                    putJsonArray("parts") { add(buildJsonObject { put("text", request.prompt) }) }
+                    putJsonArray("parts") {
+                        add(buildJsonObject { put("text", request.prompt) })
+                        if (countSchemaText) {
+                            request.outputConstraint?.let { constraint ->
+                                add(buildJsonObject { put("text", constraint.schemaJson) })
+                            }
+                        }
+                    }
                 },
             )
         }
@@ -290,8 +350,26 @@ private fun requestBody(
             putJsonObject("generationConfig") {
                 put("candidateCount", 1)
                 put("maxOutputTokens", request.maxOutputTokens)
+                request.outputConstraint?.let { constraint ->
+                    put("responseMimeType", "application/json")
+                    // The core constraint is rendered from bounded, immutable schema values.
+                    // Omit the dialect annotation from Gemini's constrained-decoding subset.
+                    val schema = json.parseToJsonElement(constraint.schemaJson) as JsonObject
+                    put("responseJsonSchema", JsonObject(schema - "\$schema"))
+                }
             }
         }
+    }
+
+private fun constraintSupport(constraint: JsonOutputConstraint): ConstraintSupport =
+    when {
+        JsonConstraintRequirement.WIDE_INTEGER in constraint.requirements ->
+            ConstraintSupport.Unsupported(ConstraintUnsupportedReason.UNSUPPORTED_RANGE)
+
+        JsonConstraintRequirement.CHARACTER in constraint.requirements ->
+            ConstraintSupport.Unsupported(ConstraintUnsupportedReason.UNSUPPORTED_FEATURE)
+
+        else -> ConstraintSupport.Supported
     }
 
 private fun httpFailureReason(status: Int): FailureReason =

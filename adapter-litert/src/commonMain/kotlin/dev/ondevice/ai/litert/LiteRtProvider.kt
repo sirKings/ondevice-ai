@@ -1,11 +1,16 @@
 package dev.ondevice.ai.litert
 
+import dev.ondevice.ai.core.Capability
+import dev.ondevice.ai.core.ConstrainedInferenceProvider
+import dev.ondevice.ai.core.ConstraintSupport
+import dev.ondevice.ai.core.ConstraintUnsupportedReason
 import dev.ondevice.ai.core.ExecutionLocation
 import dev.ondevice.ai.core.FailureReason
 import dev.ondevice.ai.core.GenerationRequest
 import dev.ondevice.ai.core.InferenceFailure
-import dev.ondevice.ai.core.InferenceProvider
 import dev.ondevice.ai.core.InferenceResult
+import dev.ondevice.ai.core.JsonConstraintRequirement
+import dev.ondevice.ai.core.JsonOutputConstraint
 import dev.ondevice.ai.core.ProviderAvailability
 import dev.ondevice.ai.core.ProviderCapabilities
 import dev.ondevice.ai.core.ProviderDescriptor
@@ -61,13 +66,22 @@ public class LiteRtProvider(
     providerId: ProviderId = ProviderId("litert-local"),
     private val bufferCapacity: Int = 32,
     private val maximumResponseCharacters: Int = 262_144,
-) : InferenceProvider {
+) : ConstrainedInferenceProvider {
     public override val descriptor: ProviderDescriptor = ProviderDescriptor(providerId, ExecutionLocation.ON_DEVICE)
     private val mutableState = MutableStateFlow(LiteRtModelState.UNLOADED)
     public val state: StateFlow<LiteRtModelState> = mutableState.asStateFlow()
     private val mutex = Mutex()
     private var lease: ModelMemoryLease? = null
-    private val capabilities = ProviderCapabilities(model.contextWindowTokens, model.maxOutputTokens)
+    private val capabilities =
+        ProviderCapabilities(
+            model.contextWindowTokens,
+            model.maxOutputTokens,
+            buildSet {
+                add(Capability.TEXT_GENERATION)
+                add(Capability.STREAMING)
+                if (backend is LiteRtStructuredBackend) add(Capability.STRUCTURED_OUTPUT)
+            },
+        )
 
     init {
         require(bufferCapacity > 0) { "Callback buffer capacity must be positive" }
@@ -124,15 +138,28 @@ public class LiteRtProvider(
         )
     }
 
+    public override suspend fun checkConstraint(constraint: JsonOutputConstraint): ConstraintSupport {
+        currentCoroutineContext().ensureActive()
+        return when {
+            JsonConstraintRequirement.WIDE_INTEGER in constraint.requirements ->
+                ConstraintSupport.Unsupported(ConstraintUnsupportedReason.UNSUPPORTED_RANGE)
+            JsonConstraintRequirement.CHARACTER in constraint.requirements ->
+                ConstraintSupport.Unsupported(ConstraintUnsupportedReason.UNSUPPORTED_FEATURE)
+            backend !is LiteRtStructuredBackend ->
+                ConstraintSupport.Unsupported(ConstraintUnsupportedReason.UNAVAILABLE_BACKEND)
+            else -> ConstraintSupport.Supported
+        }
+    }
+
     public override suspend fun countTokens(request: GenerationRequest): TokenCount =
         mutex.withLock {
             requireReady()
+            if (!supportsRequest(request)) throw exception(FailureReason.INVALID_REQUEST)
             resources.withExecution {
                 when (
                     val result =
                         awaitOperation<TokenCount> { resolve, reject ->
-                            backend.countTokens(
-                                request.prompt,
+                            val callback =
                                 object : LiteRtTokenCountCallback {
                                     override fun onCount(
                                         tokens: Int,
@@ -146,8 +173,13 @@ public class LiteRtProvider(
                                     }
 
                                     override fun onFailure(reason: FailureReason) = reject(reason)
-                                },
-                            )
+                                }
+                            val constraint = request.outputConstraint
+                            if (constraint == null) {
+                                backend.countTokens(request.prompt, callback)
+                            } else {
+                                (backend as LiteRtStructuredBackend).countStructuredTokens(request.prompt, constraint.schemaJson, callback)
+                            }
                         }
                 ) {
                     is NativeResult.Success -> result.value
@@ -203,16 +235,25 @@ public class LiteRtProvider(
                     launch {
                         mutex.withLock {
                             requireReady()
-                            if (request.maxOutputTokens > model.maxOutputTokens ||
-                                !capabilities.features.containsAll(request.requiredCapabilities)
-                            ) {
+                            if (!supportsRequest(request)) {
                                 callback.onFailure(FailureReason.INVALID_REQUEST)
                                 return@withLock
                             }
                             resources.withExecution {
                                 var started = false
                                 try {
-                                    val operation = backend.stream(request.prompt, request.maxOutputTokens, callback)
+                                    val constraint = request.outputConstraint
+                                    val operation =
+                                        if (constraint == null) {
+                                            backend.stream(request.prompt, request.maxOutputTokens, callback)
+                                        } else {
+                                            (backend as LiteRtStructuredBackend).streamStructured(
+                                                request.prompt,
+                                                constraint.schemaJson,
+                                                request.maxOutputTokens,
+                                                callback,
+                                            )
+                                        }
                                     started = true
                                     slot.install(operation)
                                     done.await()
@@ -260,6 +301,11 @@ public class LiteRtProvider(
         }
         return result
     }
+
+    private suspend fun supportsRequest(request: GenerationRequest): Boolean =
+        request.maxOutputTokens <= model.maxOutputTokens &&
+            capabilities.features.containsAll(request.requiredCapabilities) &&
+            (request.outputConstraint?.let { checkConstraint(it) == ConstraintSupport.Supported } ?: true)
 
     private fun releaseMemory() {
         lease?.close()

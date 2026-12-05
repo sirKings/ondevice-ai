@@ -99,7 +99,10 @@ class GeminiProviderTest {
             val status = provider.status()
             assertIs<ProviderAvailability.Available>(status.availability)
             assertEquals(4_096, status.capabilities.contextWindowTokens)
-            assertEquals(setOf(Capability.TEXT_GENERATION, Capability.STREAMING), status.capabilities.features)
+            assertEquals(
+                setOf(Capability.TEXT_GENERATION, Capability.STREAMING, Capability.STRUCTURED_OUTPUT),
+                status.capabilities.features,
+            )
             assertEquals(0, requests)
             assertEquals(0, authorizationCalls)
             provider.close()

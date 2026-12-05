@@ -42,6 +42,11 @@ abstract interface dev.ondevice.ai.litert/LiteRtStreamCallback { // dev.ondevice
     abstract fun onFailure(dev.ondevice.ai.core/FailureReason) // dev.ondevice.ai.litert/LiteRtStreamCallback.onFailure|onFailure(dev.ondevice.ai.core.FailureReason){}[0]
 }
 
+abstract interface dev.ondevice.ai.litert/LiteRtStructuredBackend : dev.ondevice.ai.litert/LiteRtBackend { // dev.ondevice.ai.litert/LiteRtStructuredBackend|null[0]
+    abstract fun countStructuredTokens(kotlin/String, kotlin/String, dev.ondevice.ai.litert/LiteRtTokenCountCallback): dev.ondevice.ai.litert/LiteRtOperation // dev.ondevice.ai.litert/LiteRtStructuredBackend.countStructuredTokens|countStructuredTokens(kotlin.String;kotlin.String;dev.ondevice.ai.litert.LiteRtTokenCountCallback){}[0]
+    abstract fun streamStructured(kotlin/String, kotlin/String, kotlin/Int, dev.ondevice.ai.litert/LiteRtStreamCallback): dev.ondevice.ai.litert/LiteRtOperation // dev.ondevice.ai.litert/LiteRtStructuredBackend.streamStructured|streamStructured(kotlin.String;kotlin.String;kotlin.Int;dev.ondevice.ai.litert.LiteRtStreamCallback){}[0]
+}
+
 abstract interface dev.ondevice.ai.litert/LiteRtTokenCountCallback { // dev.ondevice.ai.litert/LiteRtTokenCountCallback|null[0]
     abstract fun onCount(kotlin/Int, kotlin/Boolean) // dev.ondevice.ai.litert/LiteRtTokenCountCallback.onCount|onCount(kotlin.Int;kotlin.Boolean){}[0]
     abstract fun onFailure(dev.ondevice.ai.core/FailureReason) // dev.ondevice.ai.litert/LiteRtTokenCountCallback.onFailure|onFailure(dev.ondevice.ai.core.FailureReason){}[0]
@@ -60,7 +65,7 @@ final class dev.ondevice.ai.litert/LiteRtModel { // dev.ondevice.ai.litert/LiteR
         final fun <get-path>(): kotlin/String // dev.ondevice.ai.litert/LiteRtModel.path.<get-path>|<get-path>(){}[0]
 }
 
-final class dev.ondevice.ai.litert/LiteRtProvider : dev.ondevice.ai.core/InferenceProvider { // dev.ondevice.ai.litert/LiteRtProvider|null[0]
+final class dev.ondevice.ai.litert/LiteRtProvider : dev.ondevice.ai.core/ConstrainedInferenceProvider { // dev.ondevice.ai.litert/LiteRtProvider|null[0]
     constructor <init>(dev.ondevice.ai.litert/LiteRtBackend, dev.ondevice.ai.litert/LiteRtModel, dev.ondevice.ai.resources/LocalInferenceResources, dev.ondevice.ai.core/ProviderId = ..., kotlin/Int = ..., kotlin/Int = ...) // dev.ondevice.ai.litert/LiteRtProvider.<init>|<init>(dev.ondevice.ai.litert.LiteRtBackend;dev.ondevice.ai.litert.LiteRtModel;dev.ondevice.ai.resources.LocalInferenceResources;dev.ondevice.ai.core.ProviderId;kotlin.Int;kotlin.Int){}[0]
 
     final val descriptor // dev.ondevice.ai.litert/LiteRtProvider.descriptor|{}descriptor[0]
@@ -71,6 +76,7 @@ final class dev.ondevice.ai.litert/LiteRtProvider : dev.ondevice.ai.core/Inferen
         final fun <get-state>(): kotlinx.coroutines.flow/StateFlow<dev.ondevice.ai.litert/LiteRtModelState> // dev.ondevice.ai.litert/LiteRtProvider.state.<get-state>|<get-state>(){}[0]
 
     final fun stream(dev.ondevice.ai.core/GenerationRequest): kotlinx.coroutines.flow/Flow<dev.ondevice.ai.core/ProviderEvent> // dev.ondevice.ai.litert/LiteRtProvider.stream|stream(dev.ondevice.ai.core.GenerationRequest){}[0]
+    final suspend fun checkConstraint(dev.ondevice.ai.core/JsonOutputConstraint): dev.ondevice.ai.core/ConstraintSupport // dev.ondevice.ai.litert/LiteRtProvider.checkConstraint|checkConstraint(dev.ondevice.ai.core.JsonOutputConstraint){}[0]
     final suspend fun countTokens(dev.ondevice.ai.core/GenerationRequest): dev.ondevice.ai.core/TokenCount // dev.ondevice.ai.litert/LiteRtProvider.countTokens|countTokens(dev.ondevice.ai.core.GenerationRequest){}[0]
     final suspend fun load(): dev.ondevice.ai.core/InferenceResult<kotlin/Unit> // dev.ondevice.ai.litert/LiteRtProvider.load|load(){}[0]
     final suspend fun status(): dev.ondevice.ai.core/ProviderStatus // dev.ondevice.ai.litert/LiteRtProvider.status|status(){}[0]

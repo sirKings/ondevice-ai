@@ -6,7 +6,7 @@
 // - Show declarations: true
 
 // Library unique name: <dev.ondevice.ai:adapter-gemini>
-final class dev.ondevice.ai.gemini/GeminiProvider : dev.ondevice.ai.core/InferenceProvider, kotlin/AutoCloseable { // dev.ondevice.ai.gemini/GeminiProvider|null[0]
+final class dev.ondevice.ai.gemini/GeminiProvider : dev.ondevice.ai.core/ConstrainedInferenceProvider, kotlin/AutoCloseable { // dev.ondevice.ai.gemini/GeminiProvider|null[0]
     constructor <init>(io.ktor.client/HttpClient, kotlin/String, kotlin/String, kotlin/Int, kotlin.coroutines/SuspendFunction0<kotlin/String>, dev.ondevice.ai.core/ProviderId = ..., dev.ondevice.ai.gemini/GeminiResponseLimits = ..., kotlinx.coroutines/CoroutineDispatcher = ..., kotlin/Int = ...) // dev.ondevice.ai.gemini/GeminiProvider.<init>|<init>(io.ktor.client.HttpClient;kotlin.String;kotlin.String;kotlin.Int;kotlin.coroutines.SuspendFunction0<kotlin.String>;dev.ondevice.ai.core.ProviderId;dev.ondevice.ai.gemini.GeminiResponseLimits;kotlinx.coroutines.CoroutineDispatcher;kotlin.Int){}[0]
 
     final val descriptor // dev.ondevice.ai.gemini/GeminiProvider.descriptor|{}descriptor[0]
@@ -15,6 +15,7 @@ final class dev.ondevice.ai.gemini/GeminiProvider : dev.ondevice.ai.core/Inferen
     final fun close() // dev.ondevice.ai.gemini/GeminiProvider.close|close(){}[0]
     final fun stream(dev.ondevice.ai.core/GenerationRequest): kotlinx.coroutines.flow/Flow<dev.ondevice.ai.core/ProviderEvent> // dev.ondevice.ai.gemini/GeminiProvider.stream|stream(dev.ondevice.ai.core.GenerationRequest){}[0]
     final fun toString(): kotlin/String // dev.ondevice.ai.gemini/GeminiProvider.toString|toString(){}[0]
+    final suspend fun checkConstraint(dev.ondevice.ai.core/JsonOutputConstraint): dev.ondevice.ai.core/ConstraintSupport // dev.ondevice.ai.gemini/GeminiProvider.checkConstraint|checkConstraint(dev.ondevice.ai.core.JsonOutputConstraint){}[0]
     final suspend fun countTokens(dev.ondevice.ai.core/GenerationRequest): dev.ondevice.ai.core/TokenCount // dev.ondevice.ai.gemini/GeminiProvider.countTokens|countTokens(dev.ondevice.ai.core.GenerationRequest){}[0]
     final suspend fun status(): dev.ondevice.ai.core/ProviderStatus // dev.ondevice.ai.gemini/GeminiProvider.status|status(){}[0]
 }
