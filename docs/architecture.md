@@ -92,8 +92,11 @@ Token usage can be unknown; chunks are never counted as tokens.
 
 StructuredAi composes the existing router with a strict portable output contract.
 Its compact schema and instructions are part of the prompt, so provider preflight
-counts them. This initial facade uses prompt generation; native constraints require
-separate backend schema negotiation and are not advertised by this path.
+counts them. Validated-prompt mode preserves that behavior. Native-required mode
+also attaches a bounded JsonOutputConstraint. Authorization precedes the optional
+ConstrainedInferenceProvider compatibility query; a capability flag alone cannot
+authorize silent schema loss. Unsupported schemas are rejected before token counting.
+The mode never downgrades to text, including during corrections.
 
 Only normal provider completion can reach decoding. The bounded reader rejects
 duplicate decoded keys, malformed Unicode/numbers, excessive size/depth/nodes, and
@@ -108,6 +111,12 @@ Self-correction after a normally completed invalid response is separately bounde
 and pinned to that provider, with fresh eligibility/context checks and no fallback.
 It cannot introduce a cloud destination. Refusal, protocol/transport failures,
 cancellation, and budget exhaustion bypass this correction loop.
+
+Native-required mode disables syntax repair and retains independent final
+validation. LiteRT, Gemini, and Apple configure actual backend constraints; ML Kit
+retains its validated-prompt path. Schema-aware token counts remain estimated.
+Apple final content must be complete, not merely an auto-closed preview. Native
+integer/Char, Unicode-identity, and OS-version restrictions are explicit.
 
 StructuredAi performs decoding and the application predicate on its processing
 dispatcher. No partial typed values are emitted. Cancellation and unexpected

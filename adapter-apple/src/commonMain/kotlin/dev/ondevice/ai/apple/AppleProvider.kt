@@ -1,9 +1,14 @@
 package dev.ondevice.ai.apple
 
+import dev.ondevice.ai.core.Capability
+import dev.ondevice.ai.core.ConstrainedInferenceProvider
+import dev.ondevice.ai.core.ConstraintSupport
+import dev.ondevice.ai.core.ConstraintUnsupportedReason
 import dev.ondevice.ai.core.ExecutionLocation
 import dev.ondevice.ai.core.FailureReason
 import dev.ondevice.ai.core.GenerationRequest
-import dev.ondevice.ai.core.InferenceProvider
+import dev.ondevice.ai.core.JsonConstraintRequirement
+import dev.ondevice.ai.core.JsonOutputConstraint
 import dev.ondevice.ai.core.ProviderAvailability
 import dev.ondevice.ai.core.ProviderCapabilities
 import dev.ondevice.ai.core.ProviderDescriptor
@@ -43,7 +48,7 @@ public class AppleProvider(
     private val backend: AppleBackend,
     private val bufferCapacity: Int = 8,
     private val maximumResponseCharacters: Int = 262_144,
-) : InferenceProvider {
+) : ConstrainedInferenceProvider {
     private val mode: AppleModelMode = backend.mode
 
     public override val descriptor: ProviderDescriptor =
@@ -74,7 +79,15 @@ public class AppleProvider(
                             resolve(
                                 ProviderStatus(
                                     availability.toCore(),
-                                    ProviderCapabilities(contextWindowTokens),
+                                    ProviderCapabilities(
+                                        contextWindowTokens,
+                                        features =
+                                            if (backend is AppleStructuredBackend) {
+                                                setOf(Capability.TEXT_GENERATION, Capability.STREAMING, Capability.STRUCTURED_OUTPUT)
+                                            } else {
+                                                setOf(Capability.TEXT_GENERATION, Capability.STREAMING)
+                                            },
+                                    ),
                                 ),
                             )
                         }
@@ -86,13 +99,40 @@ public class AppleProvider(
         }
     }
 
+    public override suspend fun checkConstraint(constraint: JsonOutputConstraint): ConstraintSupport {
+        currentCoroutineContext().ensureActive()
+        checkMode()
+        if (JsonConstraintRequirement.WIDE_INTEGER in constraint.requirements) {
+            return ConstraintSupport.Unsupported(ConstraintUnsupportedReason.UNSUPPORTED_RANGE)
+        }
+        if (JsonConstraintRequirement.CHARACTER in constraint.requirements) {
+            return ConstraintSupport.Unsupported(ConstraintUnsupportedReason.UNSUPPORTED_FEATURE)
+        }
+        val structured =
+            backend as? AppleStructuredBackend
+                ?: return ConstraintSupport.Unsupported(ConstraintUnsupportedReason.UNAVAILABLE_BACKEND)
+        return awaitOperation { resolve, reject ->
+            structured.checkSchema(
+                constraint.schemaJson,
+                object : AppleSchemaCallback {
+                    override fun onSupported() = resolve(ConstraintSupport.Supported)
+
+                    override fun onUnsupported(reason: ConstraintUnsupportedReason) = resolve(ConstraintSupport.Unsupported(reason))
+
+                    override fun onFailure(reason: FailureReason) = reject(reason)
+                },
+            )
+        }
+    }
+
     /** Counts the fresh text request; native exactness is preserved in the result. */
     public override suspend fun countTokens(request: GenerationRequest): TokenCount {
         currentCoroutineContext().ensureActive()
         checkMode()
+        val constraint = request.outputConstraint
+        if (constraint != null) requireSupported(constraint)
         return awaitOperation { resolve, reject ->
-            backend.countTokens(
-                request.prompt,
+            val callback =
                 object : AppleTokenCountCallback {
                     override fun onCount(
                         tokens: Int,
@@ -106,8 +146,12 @@ public class AppleProvider(
                     }
 
                     override fun onFailure(reason: FailureReason) = reject(reason)
-                },
-            )
+                }
+            if (constraint == null) {
+                backend.countTokens(request.prompt, callback)
+            } else {
+                (backend as AppleStructuredBackend).countStructuredTokens(request.prompt, constraint.schemaJson, callback)
+            }
         }
     }
 
@@ -116,6 +160,8 @@ public class AppleProvider(
         callbackFlow {
             currentCoroutineContext().ensureActive()
             checkMode()
+            val constraint = request.outputConstraint
+            if (constraint != null) requireSupported(constraint)
             val slot = OperationSlot()
             val terminal = MutableStateFlow(false)
 
@@ -164,7 +210,18 @@ public class AppleProvider(
                 }
 
             try {
-                slot.install(backend.stream(request.prompt, request.maxOutputTokens, callback))
+                slot.install(
+                    if (constraint == null) {
+                        backend.stream(request.prompt, request.maxOutputTokens, callback)
+                    } else {
+                        (backend as AppleStructuredBackend).streamStructured(
+                            request.prompt,
+                            constraint.schemaJson,
+                            request.maxOutputTokens,
+                            callback,
+                        )
+                    },
+                )
             } catch (failure: Throwable) {
                 slot.close()
                 throw failure
@@ -203,6 +260,10 @@ public class AppleProvider(
     }
 
     private fun exception(reason: FailureReason): ProviderException = ProviderException(ProviderFailure(descriptor.id, reason))
+
+    private suspend fun requireSupported(constraint: JsonOutputConstraint) {
+        if (checkConstraint(constraint) !is ConstraintSupport.Supported) throw exception(FailureReason.INVALID_REQUEST)
+    }
 
     private fun checkMode() {
         if (backend.mode != mode) throw exception(FailureReason.PROTOCOL_VIOLATION)

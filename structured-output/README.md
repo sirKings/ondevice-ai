@@ -2,8 +2,9 @@
 
 This module derives a bounded JSON Schema from `kotlinx.serialization` descriptors,
 strictly validates completed JSON, and offers typed prompt generation through the
-existing local/cloud router. Native guided decoding is a separate adapter stage;
-this module does not advertise prompt instructions as native constraints.
+existing local/cloud router. Explicit native-required mode negotiates compatible
+constraints before counting or generation; the default remains validated prompt
+generation.
 
 ```kotlin
 @Serializable
@@ -97,13 +98,51 @@ correction count, and whether syntax repair was used. Usage is not summed across
 attempts. The application predicate can enforce domain rules after deserialization;
 exceptions from that predicate propagate rather than requesting another generation.
 
-## Native guidance follow-up
+## Native required mode
 
-Native support needs explicit per-backend schema negotiation and final-content
-handling. Apple `GeneratedContent` represents numbers as `Double` and can round
-integers outside the safe integer range; partial previews may serialize as closed
-JSON while remaining incomplete. ML Kit's pinned typed API requires its own
-generated class metadata. LiteRT requires both a constraint provider and a request
-constraint, and Gemini ignores some schema keywords. These differences must not
-be silently hidden behind a generic native capability. The shared validator remains
-mandatory when native bridges are added.
+```kotlin
+val result = ai.generate<StudyCard>(
+    "Create a card about photosynthesis",
+    options = StructuredGenerationOptions(mode = StructuredGenerationMode.NATIVE_REQUIRED),
+)
+```
+
+The schema converts to the core's closed `JsonOutputConstraint` vocabulary. It
+contains objects with explicit requiredness, homogeneous arrays, string enums,
+booleans, bounded integers/numbers, and nullable values. It has fixed limits of
+depth 16, 512 nodes, 128 total properties, 256 enum values, and 32,768 rendered
+characters. This API does not accept arbitrary JSON Schema keywords.
+
+The router checks exact schema compatibility after remote authorization and before
+token counting. A capability flag alone is insufficient: the provider must implement
+the native-constraint contract. Unsupported providers are excluded; a permitted
+compatible provider can be selected under the original routing policy. Native-required
+mode never removes the constraint or switches to prompt mode. Corrections keep the
+same constraint and originating provider. Syntax repair is disabled in this mode,
+even if the decoding options otherwise enable it; independent final validation
+and application validation still run.
+
+Current integrations:
+
+- LiteRT-LM configures LLGuidance on the conversation and passes the JSON schema
+  into per-request native decoding on Android and iOS.
+- Gemini sends `responseMimeType` and `responseJsonSchema` through the authenticated
+  proxy. The proxy must forward both fields without weakening them.
+- Apple constructs runtime DynamicGenerationSchema values for on-device Foundation
+  Models and PCC. Nullable schemas need iOS 26.4+; PCC needs iOS 27+ and its existing
+  eligibility/entitlement. Auto-closed preview JSON is never treated as a complete
+  result: the bridge collects and checks the final native content.
+- The pinned ML Kit API needs its own generated class metadata, so it remains on
+  the validated-prompt path and rejects arbitrary native-schema requests.
+
+All current native adapters reject `Char` constraints and integer schemas permitting
+values outside ±9,007,199,254,740,991. Consequently the full Kotlin `Long` schema
+uses validated prompt mode; use an appropriate `Int` or an explicit string wire
+representation for portable native guidance. Apple additionally rejects distinct
+property/enum spellings that Swift treats as canonically equivalent. The LiteRT C
+bridge preserves their exact UTF-8 identity.
+
+Schema-aware counts remain explicitly estimated, including the schema and framing
+allowance. Deterministic tests and SDK builds verify request configuration and
+completion rules; licensed-model, eligible-device, and cloud/proxy acceptance tests
+remain required before production support claims.

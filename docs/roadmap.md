@@ -50,9 +50,12 @@ to future embeddings/compression and validate measured memory limits on devices.
 
 Implemented shared stages include bounded descriptor-derived schemas, strict
 duplicate-aware JSON parsing, independent validation, conservative syntax repair,
-and a typed prompt-generation facade with provider-pinned corrections. These do
-not claim native constrained decoding. See the [profile decision](decisions/0002-structured-output-profile.md)
-for backend fidelity and completeness requirements.
+and a typed generation facade with provider-pinned corrections. Native-required
+mode now negotiates a bounded closed schema profile and configures LiteRT, Gemini,
+and Apple native decoding. ML Kit retains its validated-prompt path. Wide integer,
+Char, OS-version, and Apple Unicode restrictions are explicit; real-model/device
+acceptance remains open. See the [profile decision](decisions/0002-structured-output-profile.md)
+for fidelity and completeness requirements.
 
 Derive a documented schema subset from `kotlinx.serialization`, translate it to
 native constraints where supported, validate final results, and allow bounded

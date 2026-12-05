@@ -58,6 +58,19 @@ embed/sign the dynamic CLiteRTLM framework in the final iOS app; a package build
 alone does not prove application embedding or real-device inference. Verify both
 in the application acceptance tests. No weights are distributed by this package.
 
+## Native schema guidance
+
+Both companion products implement the optional structured backend protocols.
+Foundation Models uses runtime dynamic schemas and validates final completeness;
+LiteRT configures native grammar guidance at conversation and request level.
+The shared `OnDeviceAIConstraints` helper reads a bounded whitelist without
+collapsing duplicate or canonically equivalent JSON names. LiteRT preserves exact
+UTF-8 identity; Foundation Models rejects ambiguous Swift string identities.
+
+Schema construction, compatibility checks, and syntax tests require no model
+weights or cloud requests. Successful generation, numerical fidelity on devices,
+and the configured Gemini proxy/PCC entitlement still need acceptance testing.
+
 ## Swift tests
 
 In this directory, select an installed ARM64 iOS simulator and run:

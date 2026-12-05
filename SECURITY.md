@@ -42,6 +42,12 @@ Output failure descriptions omit generated values and unknown property names.
 Application serializers and validation predicates remain trusted code, and schema
 conformance does not establish factual correctness or application authorization.
 
+Native-required requests use a closed schema vocabulary and explicit compatibility
+checks after privacy authorization. Unsupported constraints never become plain-text
+requests implicitly. Native output is still untrusted and validated before typed
+success; incomplete Apple previews and unsafe numerical ranges are not accepted
+as proof of a valid completed result.
+
 No persistent conversation storage, analytics exporter, or model weights are
 bundled. Applicable OWASP MASVS/MASTG controls must be reviewed when those
 components are added. Shared unit-test coverage does not establish a mobile

@@ -29,13 +29,20 @@ public abstract interface class dev/ondevice/ai/apple/AppleOperation {
 	public abstract fun cancel ()V
 }
 
-public final class dev/ondevice/ai/apple/AppleProvider : dev/ondevice/ai/core/InferenceProvider {
+public final class dev/ondevice/ai/apple/AppleProvider : dev/ondevice/ai/core/ConstrainedInferenceProvider {
 	public fun <init> (Ldev/ondevice/ai/apple/AppleBackend;II)V
 	public synthetic fun <init> (Ldev/ondevice/ai/apple/AppleBackend;IIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun checkConstraint (Ldev/ondevice/ai/core/JsonOutputConstraint;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun countTokens (Ldev/ondevice/ai/core/GenerationRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getDescriptor ()Ldev/ondevice/ai/core/ProviderDescriptor;
 	public fun status (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun stream (Ldev/ondevice/ai/core/GenerationRequest;)Lkotlinx/coroutines/flow/Flow;
+}
+
+public abstract interface class dev/ondevice/ai/apple/AppleSchemaCallback {
+	public abstract fun onFailure (Ldev/ondevice/ai/core/FailureReason;)V
+	public abstract fun onSupported ()V
+	public abstract fun onUnsupported (Ldev/ondevice/ai/core/ConstraintUnsupportedReason;)V
 }
 
 public abstract interface class dev/ondevice/ai/apple/AppleStatusCallback {
@@ -47,6 +54,12 @@ public abstract interface class dev/ondevice/ai/apple/AppleStreamCallback {
 	public abstract fun onCompleted (II)V
 	public abstract fun onFailure (Ldev/ondevice/ai/core/FailureReason;)V
 	public abstract fun onSnapshot (Ljava/lang/String;)V
+}
+
+public abstract interface class dev/ondevice/ai/apple/AppleStructuredBackend : dev/ondevice/ai/apple/AppleBackend {
+	public abstract fun checkSchema (Ljava/lang/String;Ldev/ondevice/ai/apple/AppleSchemaCallback;)Ldev/ondevice/ai/apple/AppleOperation;
+	public abstract fun countStructuredTokens (Ljava/lang/String;Ljava/lang/String;Ldev/ondevice/ai/apple/AppleTokenCountCallback;)Ldev/ondevice/ai/apple/AppleOperation;
+	public abstract fun streamStructured (Ljava/lang/String;Ljava/lang/String;ILdev/ondevice/ai/apple/AppleStreamCallback;)Ldev/ondevice/ai/apple/AppleOperation;
 }
 
 public abstract interface class dev/ondevice/ai/apple/AppleTokenCountCallback {

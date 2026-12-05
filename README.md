@@ -20,6 +20,7 @@ Publication coordinates (`dev.ondevice.ai`) are provisional; nothing is publishe
 - Shared estimated-memory admission and cancellable execution limits for local workloads.
 - Explicit downloaded-model load/unload and bounded LiteRT-LM CPU inference bindings.
 - Typed prompt generation, descriptor-derived schemas, strict validation, and bounded syntax repair/correction.
+- Explicit native schema negotiation and constrained decoding paths for LiteRT, Gemini, and Apple.
 
 The [Apple companion](apple/README.md) compiles against the real SDK, with simulator
 tests for the bridge and eligibility/error handling. Live inference on eligible
@@ -35,8 +36,9 @@ model/device envelope remains a production-release validation requirement.
 The [model store](model-management/README.md) manages trusted manifests and model
 files independently of runtime ownership. The [structured-output module](structured-output/README.md)
 validates completed JSON before Kotlin deserialization and pins bounded corrections
-to their original provider. Native guided decoding with schema negotiation,
-persistent sessions/compression, offline RAG, and production telemetry remain
+to their original provider. Its native-required mode uses a documented bounded
+schema profile and never silently downgrades unsupported schemas. Persistent
+sessions/compression, offline RAG, and production telemetry remain
 subsequent work.
 
 ## API example

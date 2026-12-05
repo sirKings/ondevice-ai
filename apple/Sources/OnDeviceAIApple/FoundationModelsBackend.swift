@@ -1,6 +1,7 @@
 import Foundation
 import FoundationModels
 import OnDeviceAI
+import OnDeviceAIConstraints
 
 /// Native Foundation Models integration for the shared Kotlin provider.
 ///
@@ -8,7 +9,7 @@ import OnDeviceAI
 /// implicit provider switching. PCC needs the host application's managed entitlement.
 /// Pass `privateCloudComputeEntitlementGranted: true` only after configuring that
 /// entitlement; the flag cannot grant access that Apple has not assigned.
-public final class FoundationModelsBackend: NSObject, AppleBackend {
+public final class FoundationModelsBackend: NSObject, AppleStructuredBackend {
     public let mode: AppleModelMode
     private let entitlementGranted: Bool
 
@@ -80,6 +81,79 @@ public final class FoundationModelsBackend: NSObject, AppleBackend {
         }
     }
 
+    public func checkSchema(schemaJson: String, callback: AppleSchemaCallback) -> AppleOperation {
+        startTask {
+            do {
+                _ = try self.prepareSchema(schemaJson)
+                try Task.checkCancellation()
+                callback.onSupported()
+            } catch let failure as NativeConstraintFailure {
+                if !Task.isCancelled { callback.onUnsupported(reason: failure.reason) }
+            } catch {
+                if !Task.isCancelled { callback.onFailure(reason: safeFailureReason(error)) }
+            }
+        }
+    }
+
+    public func countStructuredTokens(prompt: String, schemaJson: String, callback: AppleTokenCountCallback) -> AppleOperation {
+        startTask {
+            do {
+                _ = try self.prepareSchema(schemaJson)
+                let status = try await self.readStatus()
+                try requireAvailable(status.availability)
+                let count = try estimatedStructuredTokens(prompt: prompt, schemaJson: schemaJson)
+                try Task.checkCancellation()
+                callback.onCount(tokens: count, exact: false)
+            } catch {
+                if !Task.isCancelled { callback.onFailure(reason: safeFailureReason(error)) }
+            }
+        }
+    }
+
+    public func streamStructured(prompt: String, schemaJson: String, maxOutputTokens: Int32, callback: AppleStreamCallback) -> AppleOperation {
+        startTask {
+            do {
+                guard maxOutputTokens > 0 else { throw NativeFailure(reason: .invalidRequest) }
+                let prepared = try self.prepareSchema(schemaJson)
+                let status = try await self.readStatus()
+                try requireAvailable(status.availability)
+                try Task.checkCancellation()
+                if self.mode == .onDevice, #available(iOS 26.0, macOS 26.0, *) {
+                    let schema = try foundationModelSchema(prepared, supportsNull: Self.supportsNull)
+                    let session = LanguageModelSession(model: SystemLanguageModel.default)
+                    try await self.forwardStructured(session: session, schema: schema, prompt: prompt, maxOutputTokens: maxOutputTokens, callback: callback)
+                } else if self.mode == .privateCloudCompute, #available(iOS 27.0, macOS 27.0, *) {
+                    let schema = try foundationModelSchema(prepared, supportsNull: true)
+                    let session = LanguageModelSession(model: PrivateCloudComputeLanguageModel())
+                    try await self.forwardStructured(session: session, schema: schema, prompt: prompt, maxOutputTokens: maxOutputTokens, callback: callback)
+                } else { throw NativeFailure(reason: .unavailable) }
+            } catch {
+                if !Task.isCancelled { callback.onFailure(reason: safeFailureReason(error)) }
+            }
+        }
+    }
+
+    private static var supportsNull: Bool {
+        if #available(iOS 26.4, macOS 26.4, *) { return true }
+        return false
+    }
+
+    private func prepareSchema(_ json: String) throws -> NativeConstraintSchema {
+        let parsed = try NativeConstraintSchema(json: json)
+        if mode == .privateCloudCompute {
+            guard entitlementGranted else { throw NativeConstraintFailure(.unavailableBackend) }
+            guard #available(iOS 27.0, macOS 27.0, *) else { throw NativeConstraintFailure(.unavailableBackend) }
+        } else {
+            guard #available(iOS 26.0, macOS 26.0, *) else { throw NativeConstraintFailure(.unavailableBackend) }
+        }
+        if #available(iOS 26.0, macOS 26.0, *) {
+            do { _ = try foundationModelSchema(parsed, supportsNull: Self.supportsNull) }
+            catch let failure as NativeConstraintFailure { throw failure }
+            catch { throw NativeConstraintFailure(.unsupportedShape) }
+        }
+        return parsed
+    }
+
     private func readStatus() async throws -> NativeStatus {
         try Task.checkCancellation()
         if mode == .onDevice {
@@ -143,6 +217,32 @@ public final class FoundationModelsBackend: NSObject, AppleBackend {
             callback.onCompleted(inputTokens: -1, outputTokens: -1)
         }
     }
+
+    @available(iOS 26.0, macOS 26.0, *)
+    private func forwardStructured(
+        session: LanguageModelSession,
+        schema: GenerationSchema,
+        prompt: String,
+        maxOutputTokens: Int32,
+        callback: AppleStreamCallback
+    ) async throws {
+        let stream = session.streamResponse(to: prompt, schema: schema, includeSchemaInPrompt: true, options: GenerationOptions(maximumResponseTokens: Int(maxOutputTokens)))
+        for try await snapshot in stream {
+            try Task.checkCancellation()
+            callback.onSnapshot(text: snapshot.rawContent.jsonString)
+        }
+        let final = try await stream.collect()
+        try Task.checkCancellation()
+        callback.onSnapshot(text: try completeStructuredJSON(final.rawContent))
+        if #available(iOS 27.0, macOS 27.0, *) {
+            let usage = final.usage
+            guard let input = Int32(exactly: usage.input.totalTokenCount),
+                  let output = Int32(exactly: usage.output.totalTokenCount), input >= 0, output >= 0 else {
+                throw NativeFailure(reason: .protocolViolation)
+            }
+            callback.onCompleted(inputTokens: input, outputTokens: output)
+        } else { callback.onCompleted(inputTokens: -1, outputTokens: -1) }
+    }
 }
 
 /// Convenience construction for Swift hosts; Kotlin callers use `AppleProvider` directly.
@@ -172,7 +272,7 @@ private struct NativeStatus {
     let capacity: Int32
 }
 
-private struct NativeFailure: Error {
+internal struct NativeFailure: Error {
     let reason: FailureReason
 }
 
@@ -207,6 +307,7 @@ private func requireAvailable(_ availability: AppleAvailability) throws {
 internal func estimatedInputTokens(_ prompt: String) -> Int { prompt.utf8.count }
 
 internal func safeFailureReason(_ error: Error) -> FailureReason {
+    if error is NativeConstraintFailure { return .invalidRequest }
     if let failure = error as? NativeFailure { return failure.reason }
     if error is URLError { return .network }
 

@@ -1,12 +1,13 @@
 import Foundation
 import OnDeviceAI
+import OnDeviceAIConstraints
 
 /// CPU inference for an app-installed `.litertlm` model using LiteRT-LM 0.20.0.
 ///
 /// Give each provider its own backend. Operations run on a serial worker, and
 /// cancellation drains native work before the shared provider can release memory.
 /// This backend performs no model downloads and makes no network requests.
-public final class LiteRTNativeBackend: NSObject, LiteRtBackend {
+public final class LiteRTNativeBackend: NSObject, LiteRtStructuredBackend {
     private let runtime: LiteRTNativeAPI
     private let worker: DispatchQueue
     private var engine: LiteRTEngineHandle?
@@ -99,20 +100,38 @@ public final class LiteRTNativeBackend: NSObject, LiteRtBackend {
     // Kotlin's aggregate Objective-C export disambiguates this parameter from
     // AppleBackend's callback selector. Keep that spelling at the SPI boundary.
     public func countTokens(prompt: String, callback_ callback: LiteRtTokenCountCallback) -> LiteRtOperation {
+        count(prompt: prompt, schemaJson: nil, callback: callback)
+    }
+
+    public func countStructuredTokens(prompt: String, schemaJson: String, callback: LiteRtTokenCountCallback) -> LiteRtOperation {
+        countStructuredTokens(prompt: prompt, schemaJson: schemaJson, callback_: callback)
+    }
+
+    public func countStructuredTokens(prompt: String, schemaJson: String, callback_ callback: LiteRtTokenCountCallback) -> LiteRtOperation {
+        count(prompt: prompt, schemaJson: schemaJson, callback: callback)
+    }
+
+    private func count(prompt: String, schemaJson: String?, callback: LiteRtTokenCountCallback) -> LiteRtOperation {
         let operation = LiteRTNativeOperation()
         worker.async {
             var tokens: Int32 = 0
             var failure: FailureReason?
             do {
+                if let schemaJson { _ = try NativeConstraintSchema(json: schemaJson) }
                 guard !operation.isCancelled else { throw LiteRTRuntimeFailure(.unavailable) }
                 guard let engine = self.engine, self.quarantined.isEmpty else {
                     throw LiteRTRuntimeFailure(.unavailable)
                 }
                 let message = try liteRTUserMessage(prompt)
-                let conversation = try self.runtime.createConversation(engine: engine)
+                let conversation = try self.runtime.createConversation(engine: engine, schemaJson: schemaJson)
                 defer { self.runtime.deleteConversation(conversation) }
                 let rendered = try self.runtime.renderInput(conversation: conversation, message: message)
                 tokens = try self.runtime.tokenize(engine: engine, text: rendered)
+                if let schemaJson {
+                    let estimated = Int64(tokens) + Int64(schemaJson.utf8.count) + 64
+                    guard let bounded = Int32(exactly: estimated) else { throw LiteRTRuntimeFailure(.invalidRequest) }
+                    tokens = bounded
+                }
             } catch {
                 failure = liteRTFailureReason(error)
             }
@@ -133,6 +152,18 @@ public final class LiteRTNativeBackend: NSObject, LiteRtBackend {
     }
 
     public func stream(prompt: String, maxOutputTokens: Int32, callback_ callback: LiteRtStreamCallback) -> LiteRtOperation {
+        generate(prompt: prompt, schemaJson: nil, maxOutputTokens: maxOutputTokens, callback: callback)
+    }
+
+    public func streamStructured(prompt: String, schemaJson: String, maxOutputTokens: Int32, callback: LiteRtStreamCallback) -> LiteRtOperation {
+        streamStructured(prompt: prompt, schemaJson: schemaJson, maxOutputTokens: maxOutputTokens, callback_: callback)
+    }
+
+    public func streamStructured(prompt: String, schemaJson: String, maxOutputTokens: Int32, callback_ callback: LiteRtStreamCallback) -> LiteRtOperation {
+        generate(prompt: prompt, schemaJson: schemaJson, maxOutputTokens: maxOutputTokens, callback: callback)
+    }
+
+    private func generate(prompt: String, schemaJson: String?, maxOutputTokens: Int32, callback: LiteRtStreamCallback) -> LiteRtOperation {
         let operation = LiteRTNativeOperation()
         worker.async {
             var conversation: LiteRTConversationHandle?
@@ -140,6 +171,7 @@ public final class LiteRTNativeBackend: NSObject, LiteRtBackend {
             var failure: FailureReason?
             var startAttempted = false
             do {
+                if let schemaJson { _ = try NativeConstraintSchema(json: schemaJson) }
                 guard !operation.isCancelled else { throw LiteRTRuntimeFailure(.unavailable) }
                 guard let engine = self.engine, let model = self.loadedModel, self.quarantined.isEmpty else {
                     throw LiteRTRuntimeFailure(.unavailable)
@@ -148,7 +180,7 @@ public final class LiteRTNativeBackend: NSObject, LiteRtBackend {
                     throw LiteRTRuntimeFailure(.invalidRequest)
                 }
                 let message = try liteRTUserMessage(prompt)
-                let created = try self.runtime.createConversation(engine: engine)
+                let created = try self.runtime.createConversation(engine: engine, schemaJson: schemaJson)
                 conversation = created
                 let streamState = LiteRTStreamState(operation: operation, callback: callback)
                 state = streamState
@@ -159,6 +191,7 @@ public final class LiteRTNativeBackend: NSObject, LiteRtBackend {
                     conversation: created,
                     message: message,
                     maxOutputTokens: maxOutputTokens,
+                    schemaJson: schemaJson,
                     receive: { streamState.receive($0) }
                 )
                 // Never overlap cancel with send_message_stream. Cancellation

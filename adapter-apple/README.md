@@ -49,6 +49,25 @@ Swift operations are independent, using one session per generation. There is no
 shared model-memory scheduler in this adapter; the runtime's future resource
 coordination remains a separate milestone.
 
+## Native guided schemas
+
+`AppleStructuredBackend` is an optional extension of the original callback SPI.
+It provides schema compatibility, schema-aware counting, and native structured
+streaming without changing existing backend implementations. The provider reports
+structured capability only for this extension and retains text streaming.
+
+The Swift companion maps the bounded core schema vocabulary to runtime
+DynamicGenerationSchema values for both on-device Foundation Models and PCC.
+Required and nullable fields remain independent. Nullable schemas need iOS 26.4+;
+PCC retains its iOS 27+, eligibility, and entitlement requirements. Current adapters
+reject wide integers, Char constraints, and Foundation Models schemas with
+canonically equivalent property/enum spellings that Swift cannot distinguish.
+
+Structured previews replace previous JSON; they are provisional even if their JSON
+looks closed. The bridge collects the final native response and requires complete
+content before completion. Counts include the prompt, schema, and framing as explicit
+estimates. Typed success still requires the shared strict parser and validator.
+
 ## Build and verification
 
 From the repository root, run:

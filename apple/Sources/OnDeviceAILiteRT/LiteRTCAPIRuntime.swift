@@ -1,6 +1,7 @@
 import CLiteRTLM
 import Foundation
 import OnDeviceAI
+import OnDeviceAIConstraints
 
 internal final class LiteRTEngineHandle {
     let raw: OpaquePointer
@@ -23,7 +24,7 @@ internal struct LiteRTNativeChunk {
 internal protocol LiteRTNativeAPI: AnyObject {
     func createEngine(model: LiteRtModel) throws -> LiteRTEngineHandle
     func deleteEngine(_ engine: LiteRTEngineHandle)
-    func createConversation(engine: LiteRTEngineHandle) throws -> LiteRTConversationHandle
+    func createConversation(engine: LiteRTEngineHandle, schemaJson: String?) throws -> LiteRTConversationHandle
     func deleteConversation(_ conversation: LiteRTConversationHandle)
     func renderInput(conversation: LiteRTConversationHandle, message: String) throws -> String
     func tokenize(engine: LiteRTEngineHandle, text: String) throws -> Int32
@@ -31,6 +32,7 @@ internal protocol LiteRTNativeAPI: AnyObject {
         conversation: LiteRTConversationHandle,
         message: String,
         maxOutputTokens: Int32,
+        schemaJson: String?,
         receive: @escaping (LiteRTNativeChunk) -> Void
     ) throws
     func cancel(_ conversation: LiteRTConversationHandle)
@@ -60,23 +62,38 @@ internal final class LiteRTCAPIRuntime: LiteRTNativeAPI {
         litert_lm_engine_delete(engine.raw)
     }
 
-    func createConversation(engine: LiteRTEngineHandle) throws -> LiteRTConversationHandle {
-        var config: OpaquePointer?
-        try checked(litert_lm_conversation_config_create(&config))
-        guard let config else { throw LiteRTRuntimeFailure(.protocolViolation) }
+    func createConversation(engine: LiteRTEngineHandle, schemaJson: String?) throws -> LiteRTConversationHandle {
+        let config = try Self.conversationConfig(schemaJson: schemaJson)
         defer { litert_lm_conversation_config_delete(config) }
-        try checked(litert_lm_conversation_config_set_tools(config, "[]"))
-        try checked(litert_lm_conversation_config_set_stream_tool_calls(config, false, nil))
-        var thinking: OpaquePointer?
-        try checked(litert_lm_thinking_config_create(&thinking))
-        guard let thinking else { throw LiteRTRuntimeFailure(.protocolViolation) }
-        defer { litert_lm_thinking_config_delete(thinking) }
-        try checked(litert_lm_thinking_config_set_enable_thinking(thinking, false))
-        try checked(litert_lm_conversation_config_set_thinking_config(config, thinking))
         var conversation: OpaquePointer?
         try checked(litert_lm_conversation_create(engine.raw, config, &conversation))
         guard let conversation else { throw LiteRTRuntimeFailure(.protocolViolation) }
         return LiteRTConversationHandle(conversation)
+    }
+
+    internal static func conversationConfig(schemaJson: String?) throws -> OpaquePointer {
+        if let schemaJson { _ = try NativeConstraintSchema(json: schemaJson) }
+        var config: OpaquePointer?
+        try checked(litert_lm_conversation_config_create(&config))
+        guard let config else { throw LiteRTRuntimeFailure(.protocolViolation) }
+        do {
+            try checked(litert_lm_conversation_config_set_tools(config, "[]"))
+            try checked(litert_lm_conversation_config_set_stream_tool_calls(config, false, nil))
+            if schemaJson != nil {
+                try checked(litert_lm_conversation_config_set_enable_constrained_decoding(config, true))
+                try checked(litert_lm_conversation_config_set_constraint_provider(config, kLiteRtLmConstraintProviderTypeLlGuidance))
+            }
+            var thinking: OpaquePointer?
+            try checked(litert_lm_thinking_config_create(&thinking))
+            guard let thinking else { throw LiteRTRuntimeFailure(.protocolViolation) }
+            defer { litert_lm_thinking_config_delete(thinking) }
+            try checked(litert_lm_thinking_config_set_enable_thinking(thinking, false))
+            try checked(litert_lm_conversation_config_set_thinking_config(config, thinking))
+            return config
+        } catch {
+            litert_lm_conversation_config_delete(config)
+            throw error
+        }
     }
 
     func deleteConversation(_ conversation: LiteRTConversationHandle) {
@@ -110,19 +127,35 @@ internal final class LiteRTCAPIRuntime: LiteRTNativeAPI {
         conversation: LiteRTConversationHandle,
         message: String,
         maxOutputTokens: Int32,
+        schemaJson: String?,
         receive: @escaping (LiteRTNativeChunk) -> Void
     ) throws {
-        var args: OpaquePointer?
-        try checked(litert_lm_conversation_optional_args_create(&args))
-        guard let args else { throw LiteRTRuntimeFailure(.protocolViolation) }
+        let args = try Self.conversationArgs(maxOutputTokens: maxOutputTokens, schemaJson: schemaJson)
         defer { litert_lm_conversation_optional_args_delete(args) }
-        try checked(litert_lm_conversation_optional_args_set_max_output_tokens(args, maxOutputTokens))
         let context = LiteRTCStreamContext(receive: receive)
         conversation.callbackContext = context
         try checked(litert_lm_conversation_send_message_stream(
             conversation.raw, message, nil, args, liteRTCStreamCallback,
             Unmanaged.passUnretained(context).toOpaque()
         ))
+    }
+
+    internal static func conversationArgs(maxOutputTokens: Int32, schemaJson: String?) throws -> OpaquePointer {
+        guard maxOutputTokens > 0 else { throw LiteRTRuntimeFailure(.invalidRequest) }
+        if let schemaJson { _ = try NativeConstraintSchema(json: schemaJson) }
+        var args: OpaquePointer?
+        try checked(litert_lm_conversation_optional_args_create(&args))
+        guard let args else { throw LiteRTRuntimeFailure(.protocolViolation) }
+        do {
+            try checked(litert_lm_conversation_optional_args_set_max_output_tokens(args, maxOutputTokens))
+            if let schemaJson {
+                try checked(litert_lm_conversation_optional_args_set_constraint(args, kLiteRtLmConstraintTypeJsonSchema, schemaJson))
+            }
+            return args
+        } catch {
+            litert_lm_conversation_optional_args_delete(args)
+            throw error
+        }
     }
 
     func cancel(_ conversation: LiteRTConversationHandle) {
@@ -190,7 +223,8 @@ internal struct LiteRTRuntimeFailure: Error {
 }
 
 internal func liteRTFailureReason(_ error: Error) -> FailureReason {
-    (error as? LiteRTRuntimeFailure)?.reason ?? .protocolViolation
+    if error is NativeConstraintFailure { return .invalidRequest }
+    return (error as? LiteRTRuntimeFailure)?.reason ?? .protocolViolation
 }
 
 private func checked(_ status: LiteRtLmStatusCode) throws {

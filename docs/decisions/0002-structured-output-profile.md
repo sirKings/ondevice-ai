@@ -1,6 +1,6 @@
 # Structured output: strict portable profile before native bridges
 
-Status: shared engine implemented; native negotiation remains separate work.
+Status: shared engine and bounded native negotiation implemented; device acceptance remains open.
 
 Typed success requires a normally completed provider response, bounded strict JSON
 parsing, independent schema validation, and successful Kotlin deserialization.
@@ -35,10 +35,19 @@ Native guidance cannot safely be represented as one unconditional capability:
   merely supplying a schema can otherwise be ignored.
 - Gemini documents unsupported or ignored JSON Schema keywords.
 
-The initial `StructuredAi` therefore uses explicitly described prompt generation
-and the strict shared engine. Future native bridges need a schema compatibility
-result, no silently discarded constraints, schema-aware context accounting, and
-complete final-content handling. Final shared validation remains mandatory.
+`StructuredAi` retains explicitly described validated-prompt generation and adds
+native-required mode. Its closed typed vocabulary prevents arbitrary unsupported
+keywords from being dropped. Authorization precedes compatibility checks; rejected
+schemas never become plain-text requests. LiteRT, Gemini, and Apple bridge actual
+native constraints, use explicit schema-aware count estimates, and preserve final
+shared validation. Native-required mode disables syntax repair. ML Kit's pinned
+runtime-schema limitation remains explicit.
+
+All current native adapters reject Char and integer ranges outside the safe
+53-bit integer envelope. The C bridge preserves Unicode byte identity; Foundation
+Models rejects canonically equivalent property/enum names that Swift treats as
+equal. Apple checks collected final completeness rather than trusting previews.
+Licensed-model/device and cloud/proxy acceptance tests remain production gates.
 
 Self-correction is a distinct operation after normal generation, not transport
 fallback. It is bounded, uses the same provider, repeats routing preflight, and

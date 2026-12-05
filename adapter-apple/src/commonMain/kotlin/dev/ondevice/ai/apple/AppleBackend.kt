@@ -1,5 +1,6 @@
 package dev.ondevice.ai.apple
 
+import dev.ondevice.ai.core.ConstraintUnsupportedReason
 import dev.ondevice.ai.core.FailureReason
 
 /** The execution destination is fixed for a backend's lifetime. PCC is remote. */
@@ -82,4 +83,34 @@ public interface AppleBackend {
         maxOutputTokens: Int,
         callback: AppleStreamCallback,
     ): AppleOperation
+}
+
+/** Optional runtime-schema support. Existing text-only Swift implementations remain valid. */
+public interface AppleStructuredBackend : AppleBackend {
+    public fun checkSchema(
+        schemaJson: String,
+        callback: AppleSchemaCallback,
+    ): AppleOperation
+
+    public fun countStructuredTokens(
+        prompt: String,
+        schemaJson: String,
+        callback: AppleTokenCountCallback,
+    ): AppleOperation
+
+    /** Emits replaceable JSON previews and a complete final JSON snapshot before completion. */
+    public fun streamStructured(
+        prompt: String,
+        schemaJson: String,
+        maxOutputTokens: Int,
+        callback: AppleStreamCallback,
+    ): AppleOperation
+}
+
+public interface AppleSchemaCallback {
+    public fun onSupported()
+
+    public fun onUnsupported(reason: ConstraintUnsupportedReason)
+
+    public fun onFailure(reason: FailureReason)
 }

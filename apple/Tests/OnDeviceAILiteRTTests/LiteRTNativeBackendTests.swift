@@ -1,9 +1,109 @@
 import Foundation
+import CLiteRTLM
 import OnDeviceAI
 @testable import OnDeviceAILiteRT
 import XCTest
 
 final class LiteRTNativeBackendTests: XCTestCase {
+    func testStructuredCPathPreservesCanonicalEquivalentJsonWireNames() async {
+        let runtime = FakeRuntime()
+        let backend = LiteRTNativeBackend(runtime: runtime)
+        let schema = #"{"type":"object","properties":{"é":{"type":"string","enum":["é","e\u0301"]},"e\u0301":{"type":"boolean"}},"required":["é"],"additionalProperties":false}"#
+        await load(backend)
+        let finished = expectation(description: "distinct wire names accepted")
+        _ = backend.countStructuredTokens(prompt: "input", schemaJson: schema, callback: TokenCountSpy(count: { _, exact in
+            XCTAssertFalse(exact)
+            XCTAssertEqual(runtime.conversationSchema.map { Array($0.utf8) }, Array(schema.utf8))
+            finished.fulfill()
+        }))
+        await fulfillment(of: [finished], timeout: 2)
+        await unload(backend)
+    }
+
+    func testPinnedCAPIConstructsConstrainedConfigurationAndPerRequestSchemaWithoutWeights() throws {
+        let schema = #"{"type":"string"}"#
+        let config = try LiteRTCAPIRuntime.conversationConfig(schemaJson: schema)
+        defer { litert_lm_conversation_config_delete(config) }
+        let args = try LiteRTCAPIRuntime.conversationArgs(maxOutputTokens: 17, schemaJson: schema)
+        defer { litert_lm_conversation_optional_args_delete(args) }
+        XCTAssertThrowsError(try LiteRTCAPIRuntime.conversationConfig(schemaJson: #"{"type":"string","pattern":".*"}"#))
+        XCTAssertThrowsError(try LiteRTCAPIRuntime.conversationArgs(maxOutputTokens: 0, schemaJson: schema))
+    }
+
+    func testStructuredCountingIncludesSchemaAndUsesConstrainedConversation() async {
+        let runtime = FakeRuntime()
+        let backend = LiteRTNativeBackend(runtime: runtime)
+        let schema = #"{"type":"string"}"#
+        await load(backend)
+        let finished = expectation(description: "structured count")
+        _ = backend.countStructuredTokens(prompt: "input", schemaJson: schema, callback: TokenCountSpy(count: { tokens, exact in
+            XCTAssertEqual(tokens, Int32(1 + schema.utf8.count + 64))
+            XCTAssertFalse(exact)
+            XCTAssertEqual(runtime.conversationSchema, schema)
+            XCTAssertEqual(runtime.events.last, "deleteConversation")
+            finished.fulfill()
+        }))
+        await fulfillment(of: [finished], timeout: 2)
+        await unload(backend)
+    }
+
+    func testStructuredStreamConfiguresSchemaAtConversationAndRequestBoundaries() async {
+        let runtime = FakeRuntime()
+        let backend = LiteRTNativeBackend(runtime: runtime)
+        let schema = #"{"type":"string"}"#
+        runtime.chunks = [text("\"Ada\"", final: true)]
+        await load(backend)
+        let finished = expectation(description: "structured stream")
+        var deltas: [String] = []
+        _ = backend.streamStructured(prompt: "input", schemaJson: schema, maxOutputTokens: 17, callback: StreamSpy(delta: { deltas.append($0) }, completed: { _, _ in
+            XCTAssertEqual(deltas, ["\"Ada\""])
+            XCTAssertEqual(runtime.conversationSchema, schema)
+            XCTAssertEqual(runtime.requestSchema, schema)
+            XCTAssertEqual(Array(runtime.events.suffix(2)), ["wait", "deleteConversation"])
+            finished.fulfill()
+        }))
+        await fulfillment(of: [finished], timeout: 2)
+        await unload(backend)
+    }
+
+    func testUnsupportedStructuredSchemasNeverReachNativeRuntimeOrTextPath() async {
+        let runtime = FakeRuntime()
+        let backend = LiteRTNativeBackend(runtime: runtime)
+        await load(backend)
+        let counted = expectation(description: "count rejected")
+        let streamed = expectation(description: "stream rejected")
+        let schema = #"{"type":"integer","minimum":-9223372036854775808,"maximum":9223372036854775807}"#
+        _ = backend.countStructuredTokens(prompt: "private", schemaJson: schema, callback: TokenCountSpy(failure: { reason in
+            XCTAssertEqual(reason, .invalidRequest)
+            counted.fulfill()
+        }))
+        _ = backend.streamStructured(prompt: "private", schemaJson: schema, maxOutputTokens: 17, callback: StreamSpy(failure: { reason in
+            XCTAssertEqual(reason, .invalidRequest)
+            streamed.fulfill()
+        }))
+        await fulfillment(of: [counted, streamed], timeout: 2)
+        XCTAssertEqual(runtime.events, ["createEngine"])
+        await unload(backend)
+    }
+
+    func testStructuredCancellationDrainsBeforeTerminalAndDeletion() async {
+        let runtime = FakeRuntime()
+        let backend = LiteRTNativeBackend(runtime: runtime)
+        let started = expectation(description: "structured start")
+        runtime.onStart = { started.fulfill() }
+        await load(backend)
+        let finished = expectation(description: "structured cancellation")
+        let operation = backend.streamStructured(prompt: "input", schemaJson: #"{"type":"boolean"}"#, maxOutputTokens: 17, callback: StreamSpy(failure: { reason in
+            XCTAssertEqual(reason, .unavailable)
+            XCTAssertEqual(Array(runtime.events.suffix(3)), ["cancel", "wait", "deleteConversation"])
+            finished.fulfill()
+        }))
+        await fulfillment(of: [started], timeout: 2)
+        operation.cancel()
+        await fulfillment(of: [finished], timeout: 2)
+        await unload(backend)
+    }
+
     func testPinnedNativeBinaryImportsAndLinksWithoutModelWeights() throws {
         try LiteRTCAPIRuntime.requireSupportedAPI()
     }
@@ -303,6 +403,8 @@ private final class FakeRuntime: LiteRTNativeAPI {
     var onCreateEngine: (() -> Void)?
     var onStart: (() -> Void)?
     var onWait: (() -> Void)?
+    var conversationSchema: String?
+    var requestSchema: String?
     private var receive: ((LiteRTNativeChunk) -> Void)?
 
     func record(_ value: String) { lock.lock(); storedEvents.append(value); lock.unlock() }
@@ -316,8 +418,9 @@ private final class FakeRuntime: LiteRTNativeAPI {
 
     func deleteEngine(_ engine: LiteRTEngineHandle) { record("deleteEngine") }
 
-    func createConversation(engine: LiteRTEngineHandle) throws -> LiteRTConversationHandle {
+    func createConversation(engine: LiteRTEngineHandle, schemaJson: String?) throws -> LiteRTConversationHandle {
         record("createConversation")
+        conversationSchema = schemaJson
         return LiteRTConversationHandle(OpaquePointer(bitPattern: 2)!)
     }
 
@@ -337,8 +440,9 @@ private final class FakeRuntime: LiteRTNativeAPI {
         return tokenCount
     }
 
-    func startStream(conversation: LiteRTConversationHandle, message: String, maxOutputTokens: Int32, receive: @escaping (LiteRTNativeChunk) -> Void) throws {
+    func startStream(conversation: LiteRTConversationHandle, message: String, maxOutputTokens: Int32, schemaJson: String?, receive: @escaping (LiteRTNativeChunk) -> Void) throws {
         record("start:\(maxOutputTokens)")
+        requestSchema = schemaJson
         self.receive = receive
         onStart?()
         if let startError { throw startError }
