@@ -1,0 +1,835 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <dev.ondevice.ai:retrieval>
+final enum class dev.ondevice.ai.retrieval/EmbeddingPurpose : kotlin/Enum<dev.ondevice.ai.retrieval/EmbeddingPurpose> { // dev.ondevice.ai.retrieval/EmbeddingPurpose|null[0]
+    enum entry DOCUMENT // dev.ondevice.ai.retrieval/EmbeddingPurpose.DOCUMENT|null[0]
+    enum entry QUERY // dev.ondevice.ai.retrieval/EmbeddingPurpose.QUERY|null[0]
+
+    final val entries // dev.ondevice.ai.retrieval/EmbeddingPurpose.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.ondevice.ai.retrieval/EmbeddingPurpose> // dev.ondevice.ai.retrieval/EmbeddingPurpose.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.ondevice.ai.retrieval/EmbeddingPurpose // dev.ondevice.ai.retrieval/EmbeddingPurpose.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.ondevice.ai.retrieval/EmbeddingPurpose> // dev.ondevice.ai.retrieval/EmbeddingPurpose.values|values#static(){}[0]
+}
+
+final enum class dev.ondevice.ai.retrieval/VectorStorageFailureReason : kotlin/Enum<dev.ondevice.ai.retrieval/VectorStorageFailureReason> { // dev.ondevice.ai.retrieval/VectorStorageFailureReason|null[0]
+    enum entry CLOSED // dev.ondevice.ai.retrieval/VectorStorageFailureReason.CLOSED|null[0]
+    enum entry CORRUPT // dev.ondevice.ai.retrieval/VectorStorageFailureReason.CORRUPT|null[0]
+    enum entry IO // dev.ondevice.ai.retrieval/VectorStorageFailureReason.IO|null[0]
+    enum entry LIMIT_EXCEEDED // dev.ondevice.ai.retrieval/VectorStorageFailureReason.LIMIT_EXCEEDED|null[0]
+
+    final val entries // dev.ondevice.ai.retrieval/VectorStorageFailureReason.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.ondevice.ai.retrieval/VectorStorageFailureReason> // dev.ondevice.ai.retrieval/VectorStorageFailureReason.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.ondevice.ai.retrieval/VectorStorageFailureReason // dev.ondevice.ai.retrieval/VectorStorageFailureReason.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.ondevice.ai.retrieval/VectorStorageFailureReason> // dev.ondevice.ai.retrieval/VectorStorageFailureReason.values|values#static(){}[0]
+}
+
+abstract interface dev.ondevice.ai.retrieval/EmbeddingProvider { // dev.ondevice.ai.retrieval/EmbeddingProvider|null[0]
+    abstract val descriptor // dev.ondevice.ai.retrieval/EmbeddingProvider.descriptor|{}descriptor[0]
+        abstract fun <get-descriptor>(): dev.ondevice.ai.core/ProviderDescriptor // dev.ondevice.ai.retrieval/EmbeddingProvider.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+    abstract val profile // dev.ondevice.ai.retrieval/EmbeddingProvider.profile|{}profile[0]
+        abstract fun <get-profile>(): dev.ondevice.ai.retrieval/EmbeddingProfile // dev.ondevice.ai.retrieval/EmbeddingProvider.profile.<get-profile>|<get-profile>(){}[0]
+
+    abstract suspend fun embed(dev.ondevice.ai.retrieval/EmbeddingRequest): kotlin.collections/List<dev.ondevice.ai.retrieval/EmbeddingVector> // dev.ondevice.ai.retrieval/EmbeddingProvider.embed|embed(dev.ondevice.ai.retrieval.EmbeddingRequest){}[0]
+    abstract suspend fun status(): dev.ondevice.ai.retrieval/EmbeddingStatus // dev.ondevice.ai.retrieval/EmbeddingProvider.status|status(){}[0]
+}
+
+abstract interface dev.ondevice.ai.retrieval/VectorStore { // dev.ondevice.ai.retrieval/VectorStore|null[0]
+    abstract suspend fun create(dev.ondevice.ai.retrieval/IndexSnapshot): dev.ondevice.ai.retrieval/IndexWriteResult // dev.ondevice.ai.retrieval/VectorStore.create|create(dev.ondevice.ai.retrieval.IndexSnapshot){}[0]
+    abstract suspend fun delete(dev.ondevice.ai.retrieval/IndexId, dev.ondevice.ai.retrieval/IndexVersion): dev.ondevice.ai.retrieval/IndexDeleteResult // dev.ondevice.ai.retrieval/VectorStore.delete|delete(dev.ondevice.ai.retrieval.IndexId;dev.ondevice.ai.retrieval.IndexVersion){}[0]
+    abstract suspend fun load(dev.ondevice.ai.retrieval/IndexId): dev.ondevice.ai.retrieval/IndexSnapshot? // dev.ondevice.ai.retrieval/VectorStore.load|load(dev.ondevice.ai.retrieval.IndexId){}[0]
+    abstract suspend fun loadDocument(dev.ondevice.ai.retrieval/IndexId, dev.ondevice.ai.retrieval/IndexVersion, dev.ondevice.ai.retrieval/DocumentId): dev.ondevice.ai.retrieval/DocumentReadResult // dev.ondevice.ai.retrieval/VectorStore.loadDocument|loadDocument(dev.ondevice.ai.retrieval.IndexId;dev.ondevice.ai.retrieval.IndexVersion;dev.ondevice.ai.retrieval.DocumentId){}[0]
+    abstract suspend fun removeDocument(dev.ondevice.ai.retrieval/IndexId, dev.ondevice.ai.retrieval/IndexVersion, dev.ondevice.ai.retrieval/DocumentId): dev.ondevice.ai.retrieval/IndexWriteResult // dev.ondevice.ai.retrieval/VectorStore.removeDocument|removeDocument(dev.ondevice.ai.retrieval.IndexId;dev.ondevice.ai.retrieval.IndexVersion;dev.ondevice.ai.retrieval.DocumentId){}[0]
+    abstract suspend fun replace(dev.ondevice.ai.retrieval/IndexId, dev.ondevice.ai.retrieval/IndexVersion, dev.ondevice.ai.retrieval/IndexedDocument): dev.ondevice.ai.retrieval/IndexWriteResult // dev.ondevice.ai.retrieval/VectorStore.replace|replace(dev.ondevice.ai.retrieval.IndexId;dev.ondevice.ai.retrieval.IndexVersion;dev.ondevice.ai.retrieval.IndexedDocument){}[0]
+    abstract suspend fun search(dev.ondevice.ai.retrieval/IndexId, dev.ondevice.ai.retrieval/IndexVersion, dev.ondevice.ai.retrieval/EmbeddingVector, kotlin/Int, kotlin/Double = ...): dev.ondevice.ai.retrieval/VectorSearchResult // dev.ondevice.ai.retrieval/VectorStore.search|search(dev.ondevice.ai.retrieval.IndexId;dev.ondevice.ai.retrieval.IndexVersion;dev.ondevice.ai.retrieval.EmbeddingVector;kotlin.Int;kotlin.Double){}[0]
+}
+
+sealed interface <#A: out kotlin/Any?> dev.ondevice.ai.retrieval/RagResult { // dev.ondevice.ai.retrieval/RagResult|null[0]
+    final class <#A1: kotlin/Any?> Success : dev.ondevice.ai.retrieval/RagResult<#A1> { // dev.ondevice.ai.retrieval/RagResult.Success|null[0]
+        constructor <init>(#A1) // dev.ondevice.ai.retrieval/RagResult.Success.<init>|<init>(1:0){}[0]
+
+        final val value // dev.ondevice.ai.retrieval/RagResult.Success.value|{}value[0]
+            final fun <get-value>(): #A1 // dev.ondevice.ai.retrieval/RagResult.Success.value.<get-value>|<get-value>(){}[0]
+
+        final fun component1(): #A1 // dev.ondevice.ai.retrieval/RagResult.Success.component1|component1(){}[0]
+        final fun copy(#A1 = ...): dev.ondevice.ai.retrieval/RagResult.Success<#A1> // dev.ondevice.ai.retrieval/RagResult.Success.copy|copy(1:0){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/RagResult.Success.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/RagResult.Success.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/RagResult.Success.toString|toString(){}[0]
+    }
+
+    final class Failure : dev.ondevice.ai.retrieval/RagResult<kotlin/Nothing> { // dev.ondevice.ai.retrieval/RagResult.Failure|null[0]
+        constructor <init>(dev.ondevice.ai.retrieval/RagFailure) // dev.ondevice.ai.retrieval/RagResult.Failure.<init>|<init>(dev.ondevice.ai.retrieval.RagFailure){}[0]
+
+        final val error // dev.ondevice.ai.retrieval/RagResult.Failure.error|{}error[0]
+            final fun <get-error>(): dev.ondevice.ai.retrieval/RagFailure // dev.ondevice.ai.retrieval/RagResult.Failure.error.<get-error>|<get-error>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.retrieval/RagFailure // dev.ondevice.ai.retrieval/RagResult.Failure.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.retrieval/RagFailure = ...): dev.ondevice.ai.retrieval/RagResult.Failure // dev.ondevice.ai.retrieval/RagResult.Failure.copy|copy(dev.ondevice.ai.retrieval.RagFailure){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/RagResult.Failure.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/RagResult.Failure.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/RagResult.Failure.toString|toString(){}[0]
+    }
+}
+
+sealed interface <#A: out kotlin/Any?> dev.ondevice.ai.retrieval/RetrievalResult { // dev.ondevice.ai.retrieval/RetrievalResult|null[0]
+    final class <#A1: kotlin/Any?> Success : dev.ondevice.ai.retrieval/RetrievalResult<#A1> { // dev.ondevice.ai.retrieval/RetrievalResult.Success|null[0]
+        constructor <init>(#A1) // dev.ondevice.ai.retrieval/RetrievalResult.Success.<init>|<init>(1:0){}[0]
+
+        final val value // dev.ondevice.ai.retrieval/RetrievalResult.Success.value|{}value[0]
+            final fun <get-value>(): #A1 // dev.ondevice.ai.retrieval/RetrievalResult.Success.value.<get-value>|<get-value>(){}[0]
+
+        final fun component1(): #A1 // dev.ondevice.ai.retrieval/RetrievalResult.Success.component1|component1(){}[0]
+        final fun copy(#A1 = ...): dev.ondevice.ai.retrieval/RetrievalResult.Success<#A1> // dev.ondevice.ai.retrieval/RetrievalResult.Success.copy|copy(1:0){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/RetrievalResult.Success.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/RetrievalResult.Success.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/RetrievalResult.Success.toString|toString(){}[0]
+    }
+
+    final class Failure : dev.ondevice.ai.retrieval/RetrievalResult<kotlin/Nothing> { // dev.ondevice.ai.retrieval/RetrievalResult.Failure|null[0]
+        constructor <init>(dev.ondevice.ai.retrieval/RetrievalFailure) // dev.ondevice.ai.retrieval/RetrievalResult.Failure.<init>|<init>(dev.ondevice.ai.retrieval.RetrievalFailure){}[0]
+
+        final val error // dev.ondevice.ai.retrieval/RetrievalResult.Failure.error|{}error[0]
+            final fun <get-error>(): dev.ondevice.ai.retrieval/RetrievalFailure // dev.ondevice.ai.retrieval/RetrievalResult.Failure.error.<get-error>|<get-error>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.retrieval/RetrievalFailure // dev.ondevice.ai.retrieval/RetrievalResult.Failure.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.retrieval/RetrievalFailure = ...): dev.ondevice.ai.retrieval/RetrievalResult.Failure // dev.ondevice.ai.retrieval/RetrievalResult.Failure.copy|copy(dev.ondevice.ai.retrieval.RetrievalFailure){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/RetrievalResult.Failure.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/RetrievalResult.Failure.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/RetrievalResult.Failure.toString|toString(){}[0]
+    }
+}
+
+sealed interface dev.ondevice.ai.retrieval/DocumentReadResult { // dev.ondevice.ai.retrieval/DocumentReadResult|null[0]
+    final class Conflict : dev.ondevice.ai.retrieval/DocumentReadResult { // dev.ondevice.ai.retrieval/DocumentReadResult.Conflict|null[0]
+        constructor <init>(dev.ondevice.ai.retrieval/IndexVersion?) // dev.ondevice.ai.retrieval/DocumentReadResult.Conflict.<init>|<init>(dev.ondevice.ai.retrieval.IndexVersion?){}[0]
+
+        final val currentVersion // dev.ondevice.ai.retrieval/DocumentReadResult.Conflict.currentVersion|{}currentVersion[0]
+            final fun <get-currentVersion>(): dev.ondevice.ai.retrieval/IndexVersion? // dev.ondevice.ai.retrieval/DocumentReadResult.Conflict.currentVersion.<get-currentVersion>|<get-currentVersion>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.retrieval/IndexVersion? // dev.ondevice.ai.retrieval/DocumentReadResult.Conflict.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.retrieval/IndexVersion? = ...): dev.ondevice.ai.retrieval/DocumentReadResult.Conflict // dev.ondevice.ai.retrieval/DocumentReadResult.Conflict.copy|copy(dev.ondevice.ai.retrieval.IndexVersion?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/DocumentReadResult.Conflict.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/DocumentReadResult.Conflict.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/DocumentReadResult.Conflict.toString|toString(){}[0]
+    }
+
+    final class Found : dev.ondevice.ai.retrieval/DocumentReadResult { // dev.ondevice.ai.retrieval/DocumentReadResult.Found|null[0]
+        constructor <init>(dev.ondevice.ai.retrieval/IndexedDocument?) // dev.ondevice.ai.retrieval/DocumentReadResult.Found.<init>|<init>(dev.ondevice.ai.retrieval.IndexedDocument?){}[0]
+
+        final val document // dev.ondevice.ai.retrieval/DocumentReadResult.Found.document|{}document[0]
+            final fun <get-document>(): dev.ondevice.ai.retrieval/IndexedDocument? // dev.ondevice.ai.retrieval/DocumentReadResult.Found.document.<get-document>|<get-document>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.retrieval/IndexedDocument? // dev.ondevice.ai.retrieval/DocumentReadResult.Found.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.retrieval/IndexedDocument? = ...): dev.ondevice.ai.retrieval/DocumentReadResult.Found // dev.ondevice.ai.retrieval/DocumentReadResult.Found.copy|copy(dev.ondevice.ai.retrieval.IndexedDocument?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/DocumentReadResult.Found.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/DocumentReadResult.Found.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/DocumentReadResult.Found.toString|toString(){}[0]
+    }
+}
+
+sealed interface dev.ondevice.ai.retrieval/IndexDeleteResult { // dev.ondevice.ai.retrieval/IndexDeleteResult|null[0]
+    final class Conflict : dev.ondevice.ai.retrieval/IndexDeleteResult { // dev.ondevice.ai.retrieval/IndexDeleteResult.Conflict|null[0]
+        constructor <init>(dev.ondevice.ai.retrieval/IndexVersion?) // dev.ondevice.ai.retrieval/IndexDeleteResult.Conflict.<init>|<init>(dev.ondevice.ai.retrieval.IndexVersion?){}[0]
+
+        final val currentVersion // dev.ondevice.ai.retrieval/IndexDeleteResult.Conflict.currentVersion|{}currentVersion[0]
+            final fun <get-currentVersion>(): dev.ondevice.ai.retrieval/IndexVersion? // dev.ondevice.ai.retrieval/IndexDeleteResult.Conflict.currentVersion.<get-currentVersion>|<get-currentVersion>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.retrieval/IndexVersion? // dev.ondevice.ai.retrieval/IndexDeleteResult.Conflict.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.retrieval/IndexVersion? = ...): dev.ondevice.ai.retrieval/IndexDeleteResult.Conflict // dev.ondevice.ai.retrieval/IndexDeleteResult.Conflict.copy|copy(dev.ondevice.ai.retrieval.IndexVersion?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/IndexDeleteResult.Conflict.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/IndexDeleteResult.Conflict.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/IndexDeleteResult.Conflict.toString|toString(){}[0]
+    }
+
+    final object Deleted : dev.ondevice.ai.retrieval/IndexDeleteResult { // dev.ondevice.ai.retrieval/IndexDeleteResult.Deleted|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/IndexDeleteResult.Deleted.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/IndexDeleteResult.Deleted.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/IndexDeleteResult.Deleted.toString|toString(){}[0]
+    }
+}
+
+sealed interface dev.ondevice.ai.retrieval/IndexWriteResult { // dev.ondevice.ai.retrieval/IndexWriteResult|null[0]
+    final class Applied : dev.ondevice.ai.retrieval/IndexWriteResult { // dev.ondevice.ai.retrieval/IndexWriteResult.Applied|null[0]
+        constructor <init>(dev.ondevice.ai.retrieval/IndexSnapshot) // dev.ondevice.ai.retrieval/IndexWriteResult.Applied.<init>|<init>(dev.ondevice.ai.retrieval.IndexSnapshot){}[0]
+
+        final val snapshot // dev.ondevice.ai.retrieval/IndexWriteResult.Applied.snapshot|{}snapshot[0]
+            final fun <get-snapshot>(): dev.ondevice.ai.retrieval/IndexSnapshot // dev.ondevice.ai.retrieval/IndexWriteResult.Applied.snapshot.<get-snapshot>|<get-snapshot>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.retrieval/IndexSnapshot // dev.ondevice.ai.retrieval/IndexWriteResult.Applied.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.retrieval/IndexSnapshot = ...): dev.ondevice.ai.retrieval/IndexWriteResult.Applied // dev.ondevice.ai.retrieval/IndexWriteResult.Applied.copy|copy(dev.ondevice.ai.retrieval.IndexSnapshot){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/IndexWriteResult.Applied.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/IndexWriteResult.Applied.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/IndexWriteResult.Applied.toString|toString(){}[0]
+    }
+
+    final class Conflict : dev.ondevice.ai.retrieval/IndexWriteResult { // dev.ondevice.ai.retrieval/IndexWriteResult.Conflict|null[0]
+        constructor <init>(dev.ondevice.ai.retrieval/IndexVersion?) // dev.ondevice.ai.retrieval/IndexWriteResult.Conflict.<init>|<init>(dev.ondevice.ai.retrieval.IndexVersion?){}[0]
+
+        final val currentVersion // dev.ondevice.ai.retrieval/IndexWriteResult.Conflict.currentVersion|{}currentVersion[0]
+            final fun <get-currentVersion>(): dev.ondevice.ai.retrieval/IndexVersion? // dev.ondevice.ai.retrieval/IndexWriteResult.Conflict.currentVersion.<get-currentVersion>|<get-currentVersion>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.retrieval/IndexVersion? // dev.ondevice.ai.retrieval/IndexWriteResult.Conflict.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.retrieval/IndexVersion? = ...): dev.ondevice.ai.retrieval/IndexWriteResult.Conflict // dev.ondevice.ai.retrieval/IndexWriteResult.Conflict.copy|copy(dev.ondevice.ai.retrieval.IndexVersion?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/IndexWriteResult.Conflict.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/IndexWriteResult.Conflict.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/IndexWriteResult.Conflict.toString|toString(){}[0]
+    }
+}
+
+sealed interface dev.ondevice.ai.retrieval/RagContextResult { // dev.ondevice.ai.retrieval/RagContextResult|null[0]
+    final class Fitted : dev.ondevice.ai.retrieval/RagContextResult { // dev.ondevice.ai.retrieval/RagContextResult.Fitted|null[0]
+        constructor <init>(dev.ondevice.ai.retrieval/RagContext) // dev.ondevice.ai.retrieval/RagContextResult.Fitted.<init>|<init>(dev.ondevice.ai.retrieval.RagContext){}[0]
+
+        final val context // dev.ondevice.ai.retrieval/RagContextResult.Fitted.context|{}context[0]
+            final fun <get-context>(): dev.ondevice.ai.retrieval/RagContext // dev.ondevice.ai.retrieval/RagContextResult.Fitted.context.<get-context>|<get-context>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.retrieval/RagContext // dev.ondevice.ai.retrieval/RagContextResult.Fitted.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.retrieval/RagContext = ...): dev.ondevice.ai.retrieval/RagContextResult.Fitted // dev.ondevice.ai.retrieval/RagContextResult.Fitted.copy|copy(dev.ondevice.ai.retrieval.RagContext){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/RagContextResult.Fitted.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/RagContextResult.Fitted.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/RagContextResult.Fitted.toString|toString(){}[0]
+    }
+
+    final object TooLarge : dev.ondevice.ai.retrieval/RagContextResult { // dev.ondevice.ai.retrieval/RagContextResult.TooLarge|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/RagContextResult.TooLarge.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/RagContextResult.TooLarge.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/RagContextResult.TooLarge.toString|toString(){}[0]
+    }
+}
+
+sealed interface dev.ondevice.ai.retrieval/RagEvent { // dev.ondevice.ai.retrieval/RagEvent|null[0]
+    final class AttemptFailed : dev.ondevice.ai.retrieval/RagEvent { // dev.ondevice.ai.retrieval/RagEvent.AttemptFailed|null[0]
+        constructor <init>(dev.ondevice.ai.core/InferenceAttempt, dev.ondevice.ai.core/ProviderFailure, kotlin/Boolean) // dev.ondevice.ai.retrieval/RagEvent.AttemptFailed.<init>|<init>(dev.ondevice.ai.core.InferenceAttempt;dev.ondevice.ai.core.ProviderFailure;kotlin.Boolean){}[0]
+
+        final val attempt // dev.ondevice.ai.retrieval/RagEvent.AttemptFailed.attempt|{}attempt[0]
+            final fun <get-attempt>(): dev.ondevice.ai.core/InferenceAttempt // dev.ondevice.ai.retrieval/RagEvent.AttemptFailed.attempt.<get-attempt>|<get-attempt>(){}[0]
+        final val failure // dev.ondevice.ai.retrieval/RagEvent.AttemptFailed.failure|{}failure[0]
+            final fun <get-failure>(): dev.ondevice.ai.core/ProviderFailure // dev.ondevice.ai.retrieval/RagEvent.AttemptFailed.failure.<get-failure>|<get-failure>(){}[0]
+        final val willFallback // dev.ondevice.ai.retrieval/RagEvent.AttemptFailed.willFallback|{}willFallback[0]
+            final fun <get-willFallback>(): kotlin/Boolean // dev.ondevice.ai.retrieval/RagEvent.AttemptFailed.willFallback.<get-willFallback>|<get-willFallback>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.core/InferenceAttempt // dev.ondevice.ai.retrieval/RagEvent.AttemptFailed.component1|component1(){}[0]
+        final fun component2(): dev.ondevice.ai.core/ProviderFailure // dev.ondevice.ai.retrieval/RagEvent.AttemptFailed.component2|component2(){}[0]
+        final fun component3(): kotlin/Boolean // dev.ondevice.ai.retrieval/RagEvent.AttemptFailed.component3|component3(){}[0]
+        final fun copy(dev.ondevice.ai.core/InferenceAttempt = ..., dev.ondevice.ai.core/ProviderFailure = ..., kotlin/Boolean = ...): dev.ondevice.ai.retrieval/RagEvent.AttemptFailed // dev.ondevice.ai.retrieval/RagEvent.AttemptFailed.copy|copy(dev.ondevice.ai.core.InferenceAttempt;dev.ondevice.ai.core.ProviderFailure;kotlin.Boolean){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/RagEvent.AttemptFailed.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/RagEvent.AttemptFailed.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/RagEvent.AttemptFailed.toString|toString(){}[0]
+    }
+
+    final class AttemptStarted : dev.ondevice.ai.retrieval/RagEvent { // dev.ondevice.ai.retrieval/RagEvent.AttemptStarted|null[0]
+        constructor <init>(dev.ondevice.ai.core/InferenceAttempt) // dev.ondevice.ai.retrieval/RagEvent.AttemptStarted.<init>|<init>(dev.ondevice.ai.core.InferenceAttempt){}[0]
+
+        final val attempt // dev.ondevice.ai.retrieval/RagEvent.AttemptStarted.attempt|{}attempt[0]
+            final fun <get-attempt>(): dev.ondevice.ai.core/InferenceAttempt // dev.ondevice.ai.retrieval/RagEvent.AttemptStarted.attempt.<get-attempt>|<get-attempt>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.core/InferenceAttempt // dev.ondevice.ai.retrieval/RagEvent.AttemptStarted.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.core/InferenceAttempt = ...): dev.ondevice.ai.retrieval/RagEvent.AttemptStarted // dev.ondevice.ai.retrieval/RagEvent.AttemptStarted.copy|copy(dev.ondevice.ai.core.InferenceAttempt){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/RagEvent.AttemptStarted.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/RagEvent.AttemptStarted.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/RagEvent.AttemptStarted.toString|toString(){}[0]
+    }
+
+    final class Completed : dev.ondevice.ai.retrieval/RagEvent { // dev.ondevice.ai.retrieval/RagEvent.Completed|null[0]
+        constructor <init>(dev.ondevice.ai.retrieval/RagResponse) // dev.ondevice.ai.retrieval/RagEvent.Completed.<init>|<init>(dev.ondevice.ai.retrieval.RagResponse){}[0]
+
+        final val response // dev.ondevice.ai.retrieval/RagEvent.Completed.response|{}response[0]
+            final fun <get-response>(): dev.ondevice.ai.retrieval/RagResponse // dev.ondevice.ai.retrieval/RagEvent.Completed.response.<get-response>|<get-response>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.retrieval/RagResponse // dev.ondevice.ai.retrieval/RagEvent.Completed.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.retrieval/RagResponse = ...): dev.ondevice.ai.retrieval/RagEvent.Completed // dev.ondevice.ai.retrieval/RagEvent.Completed.copy|copy(dev.ondevice.ai.retrieval.RagResponse){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/RagEvent.Completed.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/RagEvent.Completed.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/RagEvent.Completed.toString|toString(){}[0]
+    }
+
+    final class Failed : dev.ondevice.ai.retrieval/RagEvent { // dev.ondevice.ai.retrieval/RagEvent.Failed|null[0]
+        constructor <init>(dev.ondevice.ai.retrieval/RagFailure) // dev.ondevice.ai.retrieval/RagEvent.Failed.<init>|<init>(dev.ondevice.ai.retrieval.RagFailure){}[0]
+
+        final val error // dev.ondevice.ai.retrieval/RagEvent.Failed.error|{}error[0]
+            final fun <get-error>(): dev.ondevice.ai.retrieval/RagFailure // dev.ondevice.ai.retrieval/RagEvent.Failed.error.<get-error>|<get-error>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.retrieval/RagFailure // dev.ondevice.ai.retrieval/RagEvent.Failed.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.retrieval/RagFailure = ...): dev.ondevice.ai.retrieval/RagEvent.Failed // dev.ondevice.ai.retrieval/RagEvent.Failed.copy|copy(dev.ondevice.ai.retrieval.RagFailure){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/RagEvent.Failed.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/RagEvent.Failed.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/RagEvent.Failed.toString|toString(){}[0]
+    }
+
+    final class TextUpdated : dev.ondevice.ai.retrieval/RagEvent { // dev.ondevice.ai.retrieval/RagEvent.TextUpdated|null[0]
+        constructor <init>(dev.ondevice.ai.core/InferenceAttempt, kotlin/String) // dev.ondevice.ai.retrieval/RagEvent.TextUpdated.<init>|<init>(dev.ondevice.ai.core.InferenceAttempt;kotlin.String){}[0]
+
+        final val attempt // dev.ondevice.ai.retrieval/RagEvent.TextUpdated.attempt|{}attempt[0]
+            final fun <get-attempt>(): dev.ondevice.ai.core/InferenceAttempt // dev.ondevice.ai.retrieval/RagEvent.TextUpdated.attempt.<get-attempt>|<get-attempt>(){}[0]
+        final val text // dev.ondevice.ai.retrieval/RagEvent.TextUpdated.text|{}text[0]
+            final fun <get-text>(): kotlin/String // dev.ondevice.ai.retrieval/RagEvent.TextUpdated.text.<get-text>|<get-text>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.core/InferenceAttempt // dev.ondevice.ai.retrieval/RagEvent.TextUpdated.component1|component1(){}[0]
+        final fun component2(): kotlin/String // dev.ondevice.ai.retrieval/RagEvent.TextUpdated.component2|component2(){}[0]
+        final fun copy(dev.ondevice.ai.core/InferenceAttempt = ..., kotlin/String = ...): dev.ondevice.ai.retrieval/RagEvent.TextUpdated // dev.ondevice.ai.retrieval/RagEvent.TextUpdated.copy|copy(dev.ondevice.ai.core.InferenceAttempt;kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/RagEvent.TextUpdated.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/RagEvent.TextUpdated.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/RagEvent.TextUpdated.toString|toString(){}[0]
+    }
+}
+
+sealed interface dev.ondevice.ai.retrieval/RagFailure { // dev.ondevice.ai.retrieval/RagFailure|null[0]
+    final class Inference : dev.ondevice.ai.retrieval/RagFailure { // dev.ondevice.ai.retrieval/RagFailure.Inference|null[0]
+        constructor <init>(dev.ondevice.ai.core/InferenceFailure) // dev.ondevice.ai.retrieval/RagFailure.Inference.<init>|<init>(dev.ondevice.ai.core.InferenceFailure){}[0]
+
+        final val error // dev.ondevice.ai.retrieval/RagFailure.Inference.error|{}error[0]
+            final fun <get-error>(): dev.ondevice.ai.core/InferenceFailure // dev.ondevice.ai.retrieval/RagFailure.Inference.error.<get-error>|<get-error>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.core/InferenceFailure // dev.ondevice.ai.retrieval/RagFailure.Inference.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.core/InferenceFailure = ...): dev.ondevice.ai.retrieval/RagFailure.Inference // dev.ondevice.ai.retrieval/RagFailure.Inference.copy|copy(dev.ondevice.ai.core.InferenceFailure){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/RagFailure.Inference.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/RagFailure.Inference.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/RagFailure.Inference.toString|toString(){}[0]
+    }
+
+    final class Retrieval : dev.ondevice.ai.retrieval/RagFailure { // dev.ondevice.ai.retrieval/RagFailure.Retrieval|null[0]
+        constructor <init>(dev.ondevice.ai.retrieval/RetrievalFailure) // dev.ondevice.ai.retrieval/RagFailure.Retrieval.<init>|<init>(dev.ondevice.ai.retrieval.RetrievalFailure){}[0]
+
+        final val error // dev.ondevice.ai.retrieval/RagFailure.Retrieval.error|{}error[0]
+            final fun <get-error>(): dev.ondevice.ai.retrieval/RetrievalFailure // dev.ondevice.ai.retrieval/RagFailure.Retrieval.error.<get-error>|<get-error>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.retrieval/RetrievalFailure // dev.ondevice.ai.retrieval/RagFailure.Retrieval.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.retrieval/RetrievalFailure = ...): dev.ondevice.ai.retrieval/RagFailure.Retrieval // dev.ondevice.ai.retrieval/RagFailure.Retrieval.copy|copy(dev.ondevice.ai.retrieval.RetrievalFailure){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/RagFailure.Retrieval.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/RagFailure.Retrieval.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/RagFailure.Retrieval.toString|toString(){}[0]
+    }
+
+    final object InvalidOutput : dev.ondevice.ai.retrieval/RagFailure { // dev.ondevice.ai.retrieval/RagFailure.InvalidOutput|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/RagFailure.InvalidOutput.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/RagFailure.InvalidOutput.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/RagFailure.InvalidOutput.toString|toString(){}[0]
+    }
+
+    final object OutputLimit : dev.ondevice.ai.retrieval/RagFailure { // dev.ondevice.ai.retrieval/RagFailure.OutputLimit|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/RagFailure.OutputLimit.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/RagFailure.OutputLimit.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/RagFailure.OutputLimit.toString|toString(){}[0]
+    }
+}
+
+sealed interface dev.ondevice.ai.retrieval/RetrievalFailure { // dev.ondevice.ai.retrieval/RetrievalFailure|null[0]
+    final class Conflict : dev.ondevice.ai.retrieval/RetrievalFailure { // dev.ondevice.ai.retrieval/RetrievalFailure.Conflict|null[0]
+        constructor <init>(dev.ondevice.ai.retrieval/IndexVersion?) // dev.ondevice.ai.retrieval/RetrievalFailure.Conflict.<init>|<init>(dev.ondevice.ai.retrieval.IndexVersion?){}[0]
+
+        final val currentVersion // dev.ondevice.ai.retrieval/RetrievalFailure.Conflict.currentVersion|{}currentVersion[0]
+            final fun <get-currentVersion>(): dev.ondevice.ai.retrieval/IndexVersion? // dev.ondevice.ai.retrieval/RetrievalFailure.Conflict.currentVersion.<get-currentVersion>|<get-currentVersion>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.retrieval/IndexVersion? // dev.ondevice.ai.retrieval/RetrievalFailure.Conflict.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.retrieval/IndexVersion? = ...): dev.ondevice.ai.retrieval/RetrievalFailure.Conflict // dev.ondevice.ai.retrieval/RetrievalFailure.Conflict.copy|copy(dev.ondevice.ai.retrieval.IndexVersion?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/RetrievalFailure.Conflict.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/RetrievalFailure.Conflict.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/RetrievalFailure.Conflict.toString|toString(){}[0]
+    }
+
+    final class Embedding : dev.ondevice.ai.retrieval/RetrievalFailure { // dev.ondevice.ai.retrieval/RetrievalFailure.Embedding|null[0]
+        constructor <init>(dev.ondevice.ai.core/ProviderFailure) // dev.ondevice.ai.retrieval/RetrievalFailure.Embedding.<init>|<init>(dev.ondevice.ai.core.ProviderFailure){}[0]
+
+        final val failure // dev.ondevice.ai.retrieval/RetrievalFailure.Embedding.failure|{}failure[0]
+            final fun <get-failure>(): dev.ondevice.ai.core/ProviderFailure // dev.ondevice.ai.retrieval/RetrievalFailure.Embedding.failure.<get-failure>|<get-failure>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.core/ProviderFailure // dev.ondevice.ai.retrieval/RetrievalFailure.Embedding.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.core/ProviderFailure = ...): dev.ondevice.ai.retrieval/RetrievalFailure.Embedding // dev.ondevice.ai.retrieval/RetrievalFailure.Embedding.copy|copy(dev.ondevice.ai.core.ProviderFailure){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/RetrievalFailure.Embedding.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/RetrievalFailure.Embedding.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/RetrievalFailure.Embedding.toString|toString(){}[0]
+    }
+
+    final class Storage : dev.ondevice.ai.retrieval/RetrievalFailure { // dev.ondevice.ai.retrieval/RetrievalFailure.Storage|null[0]
+        constructor <init>(dev.ondevice.ai.retrieval/VectorStorageFailureReason) // dev.ondevice.ai.retrieval/RetrievalFailure.Storage.<init>|<init>(dev.ondevice.ai.retrieval.VectorStorageFailureReason){}[0]
+
+        final val reason // dev.ondevice.ai.retrieval/RetrievalFailure.Storage.reason|{}reason[0]
+            final fun <get-reason>(): dev.ondevice.ai.retrieval/VectorStorageFailureReason // dev.ondevice.ai.retrieval/RetrievalFailure.Storage.reason.<get-reason>|<get-reason>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.retrieval/VectorStorageFailureReason // dev.ondevice.ai.retrieval/RetrievalFailure.Storage.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.retrieval/VectorStorageFailureReason = ...): dev.ondevice.ai.retrieval/RetrievalFailure.Storage // dev.ondevice.ai.retrieval/RetrievalFailure.Storage.copy|copy(dev.ondevice.ai.retrieval.VectorStorageFailureReason){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/RetrievalFailure.Storage.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/RetrievalFailure.Storage.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/RetrievalFailure.Storage.toString|toString(){}[0]
+    }
+
+    final class Unavailable : dev.ondevice.ai.retrieval/RetrievalFailure { // dev.ondevice.ai.retrieval/RetrievalFailure.Unavailable|null[0]
+        constructor <init>(dev.ondevice.ai.core/UnavailableReason) // dev.ondevice.ai.retrieval/RetrievalFailure.Unavailable.<init>|<init>(dev.ondevice.ai.core.UnavailableReason){}[0]
+
+        final val reason // dev.ondevice.ai.retrieval/RetrievalFailure.Unavailable.reason|{}reason[0]
+            final fun <get-reason>(): dev.ondevice.ai.core/UnavailableReason // dev.ondevice.ai.retrieval/RetrievalFailure.Unavailable.reason.<get-reason>|<get-reason>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.core/UnavailableReason // dev.ondevice.ai.retrieval/RetrievalFailure.Unavailable.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.core/UnavailableReason = ...): dev.ondevice.ai.retrieval/RetrievalFailure.Unavailable // dev.ondevice.ai.retrieval/RetrievalFailure.Unavailable.copy|copy(dev.ondevice.ai.core.UnavailableReason){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/RetrievalFailure.Unavailable.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/RetrievalFailure.Unavailable.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/RetrievalFailure.Unavailable.toString|toString(){}[0]
+    }
+
+    final object AlreadyExists : dev.ondevice.ai.retrieval/RetrievalFailure { // dev.ondevice.ai.retrieval/RetrievalFailure.AlreadyExists|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/RetrievalFailure.AlreadyExists.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/RetrievalFailure.AlreadyExists.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/RetrievalFailure.AlreadyExists.toString|toString(){}[0]
+    }
+
+    final object IncompatibleProfile : dev.ondevice.ai.retrieval/RetrievalFailure { // dev.ondevice.ai.retrieval/RetrievalFailure.IncompatibleProfile|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/RetrievalFailure.IncompatibleProfile.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/RetrievalFailure.IncompatibleProfile.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/RetrievalFailure.IncompatibleProfile.toString|toString(){}[0]
+    }
+
+    final object InputLimit : dev.ondevice.ai.retrieval/RetrievalFailure { // dev.ondevice.ai.retrieval/RetrievalFailure.InputLimit|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/RetrievalFailure.InputLimit.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/RetrievalFailure.InputLimit.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/RetrievalFailure.InputLimit.toString|toString(){}[0]
+    }
+
+    final object LocalEmbeddingRequired : dev.ondevice.ai.retrieval/RetrievalFailure { // dev.ondevice.ai.retrieval/RetrievalFailure.LocalEmbeddingRequired|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/RetrievalFailure.LocalEmbeddingRequired.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/RetrievalFailure.LocalEmbeddingRequired.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/RetrievalFailure.LocalEmbeddingRequired.toString|toString(){}[0]
+    }
+
+    final object NotFound : dev.ondevice.ai.retrieval/RetrievalFailure { // dev.ondevice.ai.retrieval/RetrievalFailure.NotFound|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/RetrievalFailure.NotFound.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/RetrievalFailure.NotFound.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/RetrievalFailure.NotFound.toString|toString(){}[0]
+    }
+}
+
+sealed interface dev.ondevice.ai.retrieval/VectorSearchResult { // dev.ondevice.ai.retrieval/VectorSearchResult|null[0]
+    final class Conflict : dev.ondevice.ai.retrieval/VectorSearchResult { // dev.ondevice.ai.retrieval/VectorSearchResult.Conflict|null[0]
+        constructor <init>(dev.ondevice.ai.retrieval/IndexVersion?) // dev.ondevice.ai.retrieval/VectorSearchResult.Conflict.<init>|<init>(dev.ondevice.ai.retrieval.IndexVersion?){}[0]
+
+        final val currentVersion // dev.ondevice.ai.retrieval/VectorSearchResult.Conflict.currentVersion|{}currentVersion[0]
+            final fun <get-currentVersion>(): dev.ondevice.ai.retrieval/IndexVersion? // dev.ondevice.ai.retrieval/VectorSearchResult.Conflict.currentVersion.<get-currentVersion>|<get-currentVersion>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.retrieval/IndexVersion? // dev.ondevice.ai.retrieval/VectorSearchResult.Conflict.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.retrieval/IndexVersion? = ...): dev.ondevice.ai.retrieval/VectorSearchResult.Conflict // dev.ondevice.ai.retrieval/VectorSearchResult.Conflict.copy|copy(dev.ondevice.ai.retrieval.IndexVersion?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/VectorSearchResult.Conflict.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/VectorSearchResult.Conflict.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/VectorSearchResult.Conflict.toString|toString(){}[0]
+    }
+
+    final class Found : dev.ondevice.ai.retrieval/VectorSearchResult { // dev.ondevice.ai.retrieval/VectorSearchResult.Found|null[0]
+        constructor <init>(dev.ondevice.ai.retrieval/RetrievalMatches) // dev.ondevice.ai.retrieval/VectorSearchResult.Found.<init>|<init>(dev.ondevice.ai.retrieval.RetrievalMatches){}[0]
+
+        final val result // dev.ondevice.ai.retrieval/VectorSearchResult.Found.result|{}result[0]
+            final fun <get-result>(): dev.ondevice.ai.retrieval/RetrievalMatches // dev.ondevice.ai.retrieval/VectorSearchResult.Found.result.<get-result>|<get-result>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.retrieval/RetrievalMatches // dev.ondevice.ai.retrieval/VectorSearchResult.Found.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.retrieval/RetrievalMatches = ...): dev.ondevice.ai.retrieval/VectorSearchResult.Found // dev.ondevice.ai.retrieval/VectorSearchResult.Found.copy|copy(dev.ondevice.ai.retrieval.RetrievalMatches){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/VectorSearchResult.Found.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/VectorSearchResult.Found.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/VectorSearchResult.Found.toString|toString(){}[0]
+    }
+}
+
+final class dev.ondevice.ai.retrieval/CharacterTextChunker { // dev.ondevice.ai.retrieval/CharacterTextChunker|null[0]
+    constructor <init>(dev.ondevice.ai.retrieval/ChunkingProfile = ...) // dev.ondevice.ai.retrieval/CharacterTextChunker.<init>|<init>(dev.ondevice.ai.retrieval.ChunkingProfile){}[0]
+
+    final val profile // dev.ondevice.ai.retrieval/CharacterTextChunker.profile|{}profile[0]
+        final fun <get-profile>(): dev.ondevice.ai.retrieval/ChunkingProfile // dev.ondevice.ai.retrieval/CharacterTextChunker.profile.<get-profile>|<get-profile>(){}[0]
+
+    final fun chunk(dev.ondevice.ai.retrieval/SourceDocument): kotlin.collections/List<dev.ondevice.ai.retrieval/TextChunk> // dev.ondevice.ai.retrieval/CharacterTextChunker.chunk|chunk(dev.ondevice.ai.retrieval.SourceDocument){}[0]
+}
+
+final class dev.ondevice.ai.retrieval/ChunkingLimitException : kotlin/IllegalArgumentException { // dev.ondevice.ai.retrieval/ChunkingLimitException|null[0]
+    constructor <init>() // dev.ondevice.ai.retrieval/ChunkingLimitException.<init>|<init>(){}[0]
+}
+
+final class dev.ondevice.ai.retrieval/ChunkingProfile { // dev.ondevice.ai.retrieval/ChunkingProfile|null[0]
+    constructor <init>(kotlin/Int = ..., kotlin/Int = ...) // dev.ondevice.ai.retrieval/ChunkingProfile.<init>|<init>(kotlin.Int;kotlin.Int){}[0]
+
+    final val maxCodePoints // dev.ondevice.ai.retrieval/ChunkingProfile.maxCodePoints|{}maxCodePoints[0]
+        final fun <get-maxCodePoints>(): kotlin/Int // dev.ondevice.ai.retrieval/ChunkingProfile.maxCodePoints.<get-maxCodePoints>|<get-maxCodePoints>(){}[0]
+    final val overlapCodePoints // dev.ondevice.ai.retrieval/ChunkingProfile.overlapCodePoints|{}overlapCodePoints[0]
+        final fun <get-overlapCodePoints>(): kotlin/Int // dev.ondevice.ai.retrieval/ChunkingProfile.overlapCodePoints.<get-overlapCodePoints>|<get-overlapCodePoints>(){}[0]
+
+    final fun component1(): kotlin/Int // dev.ondevice.ai.retrieval/ChunkingProfile.component1|component1(){}[0]
+    final fun component2(): kotlin/Int // dev.ondevice.ai.retrieval/ChunkingProfile.component2|component2(){}[0]
+    final fun copy(kotlin/Int = ..., kotlin/Int = ...): dev.ondevice.ai.retrieval/ChunkingProfile // dev.ondevice.ai.retrieval/ChunkingProfile.copy|copy(kotlin.Int;kotlin.Int){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/ChunkingProfile.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/ChunkingProfile.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/ChunkingProfile.toString|toString(){}[0]
+}
+
+final class dev.ondevice.ai.retrieval/DocumentId { // dev.ondevice.ai.retrieval/DocumentId|null[0]
+    constructor <init>(kotlin/String) // dev.ondevice.ai.retrieval/DocumentId.<init>|<init>(kotlin.String){}[0]
+
+    final val value // dev.ondevice.ai.retrieval/DocumentId.value|{}value[0]
+        final fun <get-value>(): kotlin/String // dev.ondevice.ai.retrieval/DocumentId.value.<get-value>|<get-value>(){}[0]
+
+    final fun component1(): kotlin/String // dev.ondevice.ai.retrieval/DocumentId.component1|component1(){}[0]
+    final fun copy(kotlin/String = ...): dev.ondevice.ai.retrieval/DocumentId // dev.ondevice.ai.retrieval/DocumentId.copy|copy(kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/DocumentId.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/DocumentId.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/DocumentId.toString|toString(){}[0]
+}
+
+final class dev.ondevice.ai.retrieval/EmbeddedChunk { // dev.ondevice.ai.retrieval/EmbeddedChunk|null[0]
+    constructor <init>(dev.ondevice.ai.retrieval/TextChunk, dev.ondevice.ai.retrieval/EmbeddingVector) // dev.ondevice.ai.retrieval/EmbeddedChunk.<init>|<init>(dev.ondevice.ai.retrieval.TextChunk;dev.ondevice.ai.retrieval.EmbeddingVector){}[0]
+
+    final val source // dev.ondevice.ai.retrieval/EmbeddedChunk.source|{}source[0]
+        final fun <get-source>(): dev.ondevice.ai.retrieval/TextChunk // dev.ondevice.ai.retrieval/EmbeddedChunk.source.<get-source>|<get-source>(){}[0]
+    final val vector // dev.ondevice.ai.retrieval/EmbeddedChunk.vector|{}vector[0]
+        final fun <get-vector>(): dev.ondevice.ai.retrieval/EmbeddingVector // dev.ondevice.ai.retrieval/EmbeddedChunk.vector.<get-vector>|<get-vector>(){}[0]
+}
+
+final class dev.ondevice.ai.retrieval/EmbeddingProfile { // dev.ondevice.ai.retrieval/EmbeddingProfile|null[0]
+    constructor <init>(kotlin/String, kotlin/String, kotlin/Int, kotlin/String, kotlin/String, kotlin/String) // dev.ondevice.ai.retrieval/EmbeddingProfile.<init>|<init>(kotlin.String;kotlin.String;kotlin.Int;kotlin.String;kotlin.String;kotlin.String){}[0]
+
+    final val dimensions // dev.ondevice.ai.retrieval/EmbeddingProfile.dimensions|{}dimensions[0]
+        final fun <get-dimensions>(): kotlin/Int // dev.ondevice.ai.retrieval/EmbeddingProfile.dimensions.<get-dimensions>|<get-dimensions>(){}[0]
+    final val documentFormatVersion // dev.ondevice.ai.retrieval/EmbeddingProfile.documentFormatVersion|{}documentFormatVersion[0]
+        final fun <get-documentFormatVersion>(): kotlin/String // dev.ondevice.ai.retrieval/EmbeddingProfile.documentFormatVersion.<get-documentFormatVersion>|<get-documentFormatVersion>(){}[0]
+    final val modelId // dev.ondevice.ai.retrieval/EmbeddingProfile.modelId|{}modelId[0]
+        final fun <get-modelId>(): kotlin/String // dev.ondevice.ai.retrieval/EmbeddingProfile.modelId.<get-modelId>|<get-modelId>(){}[0]
+    final val modelRevision // dev.ondevice.ai.retrieval/EmbeddingProfile.modelRevision|{}modelRevision[0]
+        final fun <get-modelRevision>(): kotlin/String // dev.ondevice.ai.retrieval/EmbeddingProfile.modelRevision.<get-modelRevision>|<get-modelRevision>(){}[0]
+    final val preprocessingVersion // dev.ondevice.ai.retrieval/EmbeddingProfile.preprocessingVersion|{}preprocessingVersion[0]
+        final fun <get-preprocessingVersion>(): kotlin/String // dev.ondevice.ai.retrieval/EmbeddingProfile.preprocessingVersion.<get-preprocessingVersion>|<get-preprocessingVersion>(){}[0]
+    final val queryFormatVersion // dev.ondevice.ai.retrieval/EmbeddingProfile.queryFormatVersion|{}queryFormatVersion[0]
+        final fun <get-queryFormatVersion>(): kotlin/String // dev.ondevice.ai.retrieval/EmbeddingProfile.queryFormatVersion.<get-queryFormatVersion>|<get-queryFormatVersion>(){}[0]
+
+    final fun component1(): kotlin/String // dev.ondevice.ai.retrieval/EmbeddingProfile.component1|component1(){}[0]
+    final fun component2(): kotlin/String // dev.ondevice.ai.retrieval/EmbeddingProfile.component2|component2(){}[0]
+    final fun component3(): kotlin/Int // dev.ondevice.ai.retrieval/EmbeddingProfile.component3|component3(){}[0]
+    final fun component4(): kotlin/String // dev.ondevice.ai.retrieval/EmbeddingProfile.component4|component4(){}[0]
+    final fun component5(): kotlin/String // dev.ondevice.ai.retrieval/EmbeddingProfile.component5|component5(){}[0]
+    final fun component6(): kotlin/String // dev.ondevice.ai.retrieval/EmbeddingProfile.component6|component6(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ..., kotlin/Int = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ...): dev.ondevice.ai.retrieval/EmbeddingProfile // dev.ondevice.ai.retrieval/EmbeddingProfile.copy|copy(kotlin.String;kotlin.String;kotlin.Int;kotlin.String;kotlin.String;kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/EmbeddingProfile.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/EmbeddingProfile.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/EmbeddingProfile.toString|toString(){}[0]
+}
+
+final class dev.ondevice.ai.retrieval/EmbeddingRequest { // dev.ondevice.ai.retrieval/EmbeddingRequest|null[0]
+    constructor <init>(dev.ondevice.ai.retrieval/EmbeddingPurpose, kotlin.collections/List<kotlin/String>) // dev.ondevice.ai.retrieval/EmbeddingRequest.<init>|<init>(dev.ondevice.ai.retrieval.EmbeddingPurpose;kotlin.collections.List<kotlin.String>){}[0]
+
+    final val purpose // dev.ondevice.ai.retrieval/EmbeddingRequest.purpose|{}purpose[0]
+        final fun <get-purpose>(): dev.ondevice.ai.retrieval/EmbeddingPurpose // dev.ondevice.ai.retrieval/EmbeddingRequest.purpose.<get-purpose>|<get-purpose>(){}[0]
+    final val texts // dev.ondevice.ai.retrieval/EmbeddingRequest.texts|{}texts[0]
+        final fun <get-texts>(): kotlin.collections/List<kotlin/String> // dev.ondevice.ai.retrieval/EmbeddingRequest.texts.<get-texts>|<get-texts>(){}[0]
+
+    final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/EmbeddingRequest.toString|toString(){}[0]
+}
+
+final class dev.ondevice.ai.retrieval/EmbeddingStatus { // dev.ondevice.ai.retrieval/EmbeddingStatus|null[0]
+    constructor <init>(dev.ondevice.ai.core/ProviderAvailability, kotlin/Int, kotlin/Int) // dev.ondevice.ai.retrieval/EmbeddingStatus.<init>|<init>(dev.ondevice.ai.core.ProviderAvailability;kotlin.Int;kotlin.Int){}[0]
+
+    final val availability // dev.ondevice.ai.retrieval/EmbeddingStatus.availability|{}availability[0]
+        final fun <get-availability>(): dev.ondevice.ai.core/ProviderAvailability // dev.ondevice.ai.retrieval/EmbeddingStatus.availability.<get-availability>|<get-availability>(){}[0]
+    final val maxBatchSize // dev.ondevice.ai.retrieval/EmbeddingStatus.maxBatchSize|{}maxBatchSize[0]
+        final fun <get-maxBatchSize>(): kotlin/Int // dev.ondevice.ai.retrieval/EmbeddingStatus.maxBatchSize.<get-maxBatchSize>|<get-maxBatchSize>(){}[0]
+    final val maxInputCodePoints // dev.ondevice.ai.retrieval/EmbeddingStatus.maxInputCodePoints|{}maxInputCodePoints[0]
+        final fun <get-maxInputCodePoints>(): kotlin/Int // dev.ondevice.ai.retrieval/EmbeddingStatus.maxInputCodePoints.<get-maxInputCodePoints>|<get-maxInputCodePoints>(){}[0]
+
+    final fun component1(): dev.ondevice.ai.core/ProviderAvailability // dev.ondevice.ai.retrieval/EmbeddingStatus.component1|component1(){}[0]
+    final fun component2(): kotlin/Int // dev.ondevice.ai.retrieval/EmbeddingStatus.component2|component2(){}[0]
+    final fun component3(): kotlin/Int // dev.ondevice.ai.retrieval/EmbeddingStatus.component3|component3(){}[0]
+    final fun copy(dev.ondevice.ai.core/ProviderAvailability = ..., kotlin/Int = ..., kotlin/Int = ...): dev.ondevice.ai.retrieval/EmbeddingStatus // dev.ondevice.ai.retrieval/EmbeddingStatus.copy|copy(dev.ondevice.ai.core.ProviderAvailability;kotlin.Int;kotlin.Int){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/EmbeddingStatus.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/EmbeddingStatus.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/EmbeddingStatus.toString|toString(){}[0]
+}
+
+final class dev.ondevice.ai.retrieval/EmbeddingVector { // dev.ondevice.ai.retrieval/EmbeddingVector|null[0]
+    constructor <init>(kotlin/FloatArray) // dev.ondevice.ai.retrieval/EmbeddingVector.<init>|<init>(kotlin.FloatArray){}[0]
+
+    final val size // dev.ondevice.ai.retrieval/EmbeddingVector.size|{}size[0]
+        final fun <get-size>(): kotlin/Int // dev.ondevice.ai.retrieval/EmbeddingVector.size.<get-size>|<get-size>(){}[0]
+
+    final fun get(kotlin/Int): kotlin/Float // dev.ondevice.ai.retrieval/EmbeddingVector.get|get(kotlin.Int){}[0]
+    final fun toFloatArray(): kotlin/FloatArray // dev.ondevice.ai.retrieval/EmbeddingVector.toFloatArray|toFloatArray(){}[0]
+    final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/EmbeddingVector.toString|toString(){}[0]
+}
+
+final class dev.ondevice.ai.retrieval/ExactCosineRanking { // dev.ondevice.ai.retrieval/ExactCosineRanking|null[0]
+    constructor <init>(dev.ondevice.ai.retrieval/EmbeddingVector, kotlin/Int, kotlin/Double = ...) // dev.ondevice.ai.retrieval/ExactCosineRanking.<init>|<init>(dev.ondevice.ai.retrieval.EmbeddingVector;kotlin.Int;kotlin.Double){}[0]
+
+    final fun matches(): kotlin.collections/List<dev.ondevice.ai.retrieval/RetrievalMatch> // dev.ondevice.ai.retrieval/ExactCosineRanking.matches|matches(){}[0]
+    final fun offer(dev.ondevice.ai.retrieval/DocumentId, kotlin/String, kotlin/String, dev.ondevice.ai.retrieval/TextChunk, dev.ondevice.ai.retrieval/EmbeddingVector) // dev.ondevice.ai.retrieval/ExactCosineRanking.offer|offer(dev.ondevice.ai.retrieval.DocumentId;kotlin.String;kotlin.String;dev.ondevice.ai.retrieval.TextChunk;dev.ondevice.ai.retrieval.EmbeddingVector){}[0]
+}
+
+final class dev.ondevice.ai.retrieval/IndexId { // dev.ondevice.ai.retrieval/IndexId|null[0]
+    constructor <init>(kotlin/String) // dev.ondevice.ai.retrieval/IndexId.<init>|<init>(kotlin.String){}[0]
+
+    final val value // dev.ondevice.ai.retrieval/IndexId.value|{}value[0]
+        final fun <get-value>(): kotlin/String // dev.ondevice.ai.retrieval/IndexId.value.<get-value>|<get-value>(){}[0]
+
+    final fun component1(): kotlin/String // dev.ondevice.ai.retrieval/IndexId.component1|component1(){}[0]
+    final fun copy(kotlin/String = ...): dev.ondevice.ai.retrieval/IndexId // dev.ondevice.ai.retrieval/IndexId.copy|copy(kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/IndexId.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/IndexId.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/IndexId.toString|toString(){}[0]
+}
+
+final class dev.ondevice.ai.retrieval/IndexProfile { // dev.ondevice.ai.retrieval/IndexProfile|null[0]
+    constructor <init>(dev.ondevice.ai.retrieval/EmbeddingProfile, dev.ondevice.ai.retrieval/ChunkingProfile = ...) // dev.ondevice.ai.retrieval/IndexProfile.<init>|<init>(dev.ondevice.ai.retrieval.EmbeddingProfile;dev.ondevice.ai.retrieval.ChunkingProfile){}[0]
+
+    final val chunking // dev.ondevice.ai.retrieval/IndexProfile.chunking|{}chunking[0]
+        final fun <get-chunking>(): dev.ondevice.ai.retrieval/ChunkingProfile // dev.ondevice.ai.retrieval/IndexProfile.chunking.<get-chunking>|<get-chunking>(){}[0]
+    final val embedding // dev.ondevice.ai.retrieval/IndexProfile.embedding|{}embedding[0]
+        final fun <get-embedding>(): dev.ondevice.ai.retrieval/EmbeddingProfile // dev.ondevice.ai.retrieval/IndexProfile.embedding.<get-embedding>|<get-embedding>(){}[0]
+    final val fingerprint // dev.ondevice.ai.retrieval/IndexProfile.fingerprint|{}fingerprint[0]
+        final fun <get-fingerprint>(): kotlin/String // dev.ondevice.ai.retrieval/IndexProfile.fingerprint.<get-fingerprint>|<get-fingerprint>(){}[0]
+
+    final fun component1(): dev.ondevice.ai.retrieval/EmbeddingProfile // dev.ondevice.ai.retrieval/IndexProfile.component1|component1(){}[0]
+    final fun component2(): dev.ondevice.ai.retrieval/ChunkingProfile // dev.ondevice.ai.retrieval/IndexProfile.component2|component2(){}[0]
+    final fun copy(dev.ondevice.ai.retrieval/EmbeddingProfile = ..., dev.ondevice.ai.retrieval/ChunkingProfile = ...): dev.ondevice.ai.retrieval/IndexProfile // dev.ondevice.ai.retrieval/IndexProfile.copy|copy(dev.ondevice.ai.retrieval.EmbeddingProfile;dev.ondevice.ai.retrieval.ChunkingProfile){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/IndexProfile.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/IndexProfile.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/IndexProfile.toString|toString(){}[0]
+}
+
+final class dev.ondevice.ai.retrieval/IndexSnapshot { // dev.ondevice.ai.retrieval/IndexSnapshot|null[0]
+    constructor <init>(dev.ondevice.ai.retrieval/IndexId, dev.ondevice.ai.retrieval/IndexVersion, dev.ondevice.ai.retrieval/IndexProfile, kotlin/Int = ..., kotlin/Int = ...) // dev.ondevice.ai.retrieval/IndexSnapshot.<init>|<init>(dev.ondevice.ai.retrieval.IndexId;dev.ondevice.ai.retrieval.IndexVersion;dev.ondevice.ai.retrieval.IndexProfile;kotlin.Int;kotlin.Int){}[0]
+
+    final val chunkCount // dev.ondevice.ai.retrieval/IndexSnapshot.chunkCount|{}chunkCount[0]
+        final fun <get-chunkCount>(): kotlin/Int // dev.ondevice.ai.retrieval/IndexSnapshot.chunkCount.<get-chunkCount>|<get-chunkCount>(){}[0]
+    final val documentCount // dev.ondevice.ai.retrieval/IndexSnapshot.documentCount|{}documentCount[0]
+        final fun <get-documentCount>(): kotlin/Int // dev.ondevice.ai.retrieval/IndexSnapshot.documentCount.<get-documentCount>|<get-documentCount>(){}[0]
+    final val id // dev.ondevice.ai.retrieval/IndexSnapshot.id|{}id[0]
+        final fun <get-id>(): dev.ondevice.ai.retrieval/IndexId // dev.ondevice.ai.retrieval/IndexSnapshot.id.<get-id>|<get-id>(){}[0]
+    final val profile // dev.ondevice.ai.retrieval/IndexSnapshot.profile|{}profile[0]
+        final fun <get-profile>(): dev.ondevice.ai.retrieval/IndexProfile // dev.ondevice.ai.retrieval/IndexSnapshot.profile.<get-profile>|<get-profile>(){}[0]
+    final val version // dev.ondevice.ai.retrieval/IndexSnapshot.version|{}version[0]
+        final fun <get-version>(): dev.ondevice.ai.retrieval/IndexVersion // dev.ondevice.ai.retrieval/IndexSnapshot.version.<get-version>|<get-version>(){}[0]
+
+    final fun component1(): dev.ondevice.ai.retrieval/IndexId // dev.ondevice.ai.retrieval/IndexSnapshot.component1|component1(){}[0]
+    final fun component2(): dev.ondevice.ai.retrieval/IndexVersion // dev.ondevice.ai.retrieval/IndexSnapshot.component2|component2(){}[0]
+    final fun component3(): dev.ondevice.ai.retrieval/IndexProfile // dev.ondevice.ai.retrieval/IndexSnapshot.component3|component3(){}[0]
+    final fun component4(): kotlin/Int // dev.ondevice.ai.retrieval/IndexSnapshot.component4|component4(){}[0]
+    final fun component5(): kotlin/Int // dev.ondevice.ai.retrieval/IndexSnapshot.component5|component5(){}[0]
+    final fun copy(dev.ondevice.ai.retrieval/IndexId = ..., dev.ondevice.ai.retrieval/IndexVersion = ..., dev.ondevice.ai.retrieval/IndexProfile = ..., kotlin/Int = ..., kotlin/Int = ...): dev.ondevice.ai.retrieval/IndexSnapshot // dev.ondevice.ai.retrieval/IndexSnapshot.copy|copy(dev.ondevice.ai.retrieval.IndexId;dev.ondevice.ai.retrieval.IndexVersion;dev.ondevice.ai.retrieval.IndexProfile;kotlin.Int;kotlin.Int){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/IndexSnapshot.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/IndexSnapshot.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/IndexSnapshot.toString|toString(){}[0]
+}
+
+final class dev.ondevice.ai.retrieval/IndexVersion { // dev.ondevice.ai.retrieval/IndexVersion|null[0]
+    constructor <init>(kotlin/String, kotlin/Long) // dev.ondevice.ai.retrieval/IndexVersion.<init>|<init>(kotlin.String;kotlin.Long){}[0]
+
+    final val generation // dev.ondevice.ai.retrieval/IndexVersion.generation|{}generation[0]
+        final fun <get-generation>(): kotlin/String // dev.ondevice.ai.retrieval/IndexVersion.generation.<get-generation>|<get-generation>(){}[0]
+    final val revision // dev.ondevice.ai.retrieval/IndexVersion.revision|{}revision[0]
+        final fun <get-revision>(): kotlin/Long // dev.ondevice.ai.retrieval/IndexVersion.revision.<get-revision>|<get-revision>(){}[0]
+
+    final fun component1(): kotlin/String // dev.ondevice.ai.retrieval/IndexVersion.component1|component1(){}[0]
+    final fun component2(): kotlin/Long // dev.ondevice.ai.retrieval/IndexVersion.component2|component2(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/Long = ...): dev.ondevice.ai.retrieval/IndexVersion // dev.ondevice.ai.retrieval/IndexVersion.copy|copy(kotlin.String;kotlin.Long){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/IndexVersion.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/IndexVersion.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/IndexVersion.toString|toString(){}[0]
+}
+
+final class dev.ondevice.ai.retrieval/IndexedDocument { // dev.ondevice.ai.retrieval/IndexedDocument|null[0]
+    constructor <init>(dev.ondevice.ai.retrieval/DocumentId, kotlin/String, kotlin/String, kotlin/Int, kotlin.collections/List<dev.ondevice.ai.retrieval/EmbeddedChunk>) // dev.ondevice.ai.retrieval/IndexedDocument.<init>|<init>(dev.ondevice.ai.retrieval.DocumentId;kotlin.String;kotlin.String;kotlin.Int;kotlin.collections.List<dev.ondevice.ai.retrieval.EmbeddedChunk>){}[0]
+
+    final val chunks // dev.ondevice.ai.retrieval/IndexedDocument.chunks|{}chunks[0]
+        final fun <get-chunks>(): kotlin.collections/List<dev.ondevice.ai.retrieval/EmbeddedChunk> // dev.ondevice.ai.retrieval/IndexedDocument.chunks.<get-chunks>|<get-chunks>(){}[0]
+    final val id // dev.ondevice.ai.retrieval/IndexedDocument.id|{}id[0]
+        final fun <get-id>(): dev.ondevice.ai.retrieval/DocumentId // dev.ondevice.ai.retrieval/IndexedDocument.id.<get-id>|<get-id>(){}[0]
+    final val revision // dev.ondevice.ai.retrieval/IndexedDocument.revision|{}revision[0]
+        final fun <get-revision>(): kotlin/String // dev.ondevice.ai.retrieval/IndexedDocument.revision.<get-revision>|<get-revision>(){}[0]
+    final val sourceCharacters // dev.ondevice.ai.retrieval/IndexedDocument.sourceCharacters|{}sourceCharacters[0]
+        final fun <get-sourceCharacters>(): kotlin/Int // dev.ondevice.ai.retrieval/IndexedDocument.sourceCharacters.<get-sourceCharacters>|<get-sourceCharacters>(){}[0]
+    final val sourceDigest // dev.ondevice.ai.retrieval/IndexedDocument.sourceDigest|{}sourceDigest[0]
+        final fun <get-sourceDigest>(): kotlin/String // dev.ondevice.ai.retrieval/IndexedDocument.sourceDigest.<get-sourceDigest>|<get-sourceDigest>(){}[0]
+
+    final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/IndexedDocument.toString|toString(){}[0]
+}
+
+final class dev.ondevice.ai.retrieval/IndexingReport { // dev.ondevice.ai.retrieval/IndexingReport|null[0]
+    constructor <init>(dev.ondevice.ai.retrieval/IndexSnapshot, dev.ondevice.ai.retrieval/DocumentId, kotlin/Int, kotlin/Int, kotlin/Boolean) // dev.ondevice.ai.retrieval/IndexingReport.<init>|<init>(dev.ondevice.ai.retrieval.IndexSnapshot;dev.ondevice.ai.retrieval.DocumentId;kotlin.Int;kotlin.Int;kotlin.Boolean){}[0]
+
+    final val chunkCount // dev.ondevice.ai.retrieval/IndexingReport.chunkCount|{}chunkCount[0]
+        final fun <get-chunkCount>(): kotlin/Int // dev.ondevice.ai.retrieval/IndexingReport.chunkCount.<get-chunkCount>|<get-chunkCount>(){}[0]
+    final val document // dev.ondevice.ai.retrieval/IndexingReport.document|{}document[0]
+        final fun <get-document>(): dev.ondevice.ai.retrieval/DocumentId // dev.ondevice.ai.retrieval/IndexingReport.document.<get-document>|<get-document>(){}[0]
+    final val embeddedChunkCount // dev.ondevice.ai.retrieval/IndexingReport.embeddedChunkCount|{}embeddedChunkCount[0]
+        final fun <get-embeddedChunkCount>(): kotlin/Int // dev.ondevice.ai.retrieval/IndexingReport.embeddedChunkCount.<get-embeddedChunkCount>|<get-embeddedChunkCount>(){}[0]
+    final val snapshot // dev.ondevice.ai.retrieval/IndexingReport.snapshot|{}snapshot[0]
+        final fun <get-snapshot>(): dev.ondevice.ai.retrieval/IndexSnapshot // dev.ondevice.ai.retrieval/IndexingReport.snapshot.<get-snapshot>|<get-snapshot>(){}[0]
+    final val unchanged // dev.ondevice.ai.retrieval/IndexingReport.unchanged|{}unchanged[0]
+        final fun <get-unchanged>(): kotlin/Boolean // dev.ondevice.ai.retrieval/IndexingReport.unchanged.<get-unchanged>|<get-unchanged>(){}[0]
+
+    final fun component1(): dev.ondevice.ai.retrieval/IndexSnapshot // dev.ondevice.ai.retrieval/IndexingReport.component1|component1(){}[0]
+    final fun component2(): dev.ondevice.ai.retrieval/DocumentId // dev.ondevice.ai.retrieval/IndexingReport.component2|component2(){}[0]
+    final fun component3(): kotlin/Int // dev.ondevice.ai.retrieval/IndexingReport.component3|component3(){}[0]
+    final fun component4(): kotlin/Int // dev.ondevice.ai.retrieval/IndexingReport.component4|component4(){}[0]
+    final fun component5(): kotlin/Boolean // dev.ondevice.ai.retrieval/IndexingReport.component5|component5(){}[0]
+    final fun copy(dev.ondevice.ai.retrieval/IndexSnapshot = ..., dev.ondevice.ai.retrieval/DocumentId = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Boolean = ...): dev.ondevice.ai.retrieval/IndexingReport // dev.ondevice.ai.retrieval/IndexingReport.copy|copy(dev.ondevice.ai.retrieval.IndexSnapshot;dev.ondevice.ai.retrieval.DocumentId;kotlin.Int;kotlin.Int;kotlin.Boolean){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.retrieval/IndexingReport.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.ondevice.ai.retrieval/IndexingReport.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/IndexingReport.toString|toString(){}[0]
+}
+
+final class dev.ondevice.ai.retrieval/MemoryVectorStore : dev.ondevice.ai.retrieval/VectorStore { // dev.ondevice.ai.retrieval/MemoryVectorStore|null[0]
+    constructor <init>(kotlinx.coroutines/CoroutineDispatcher = ...) // dev.ondevice.ai.retrieval/MemoryVectorStore.<init>|<init>(kotlinx.coroutines.CoroutineDispatcher){}[0]
+
+    final suspend fun create(dev.ondevice.ai.retrieval/IndexSnapshot): dev.ondevice.ai.retrieval/IndexWriteResult // dev.ondevice.ai.retrieval/MemoryVectorStore.create|create(dev.ondevice.ai.retrieval.IndexSnapshot){}[0]
+    final suspend fun delete(dev.ondevice.ai.retrieval/IndexId, dev.ondevice.ai.retrieval/IndexVersion): dev.ondevice.ai.retrieval/IndexDeleteResult // dev.ondevice.ai.retrieval/MemoryVectorStore.delete|delete(dev.ondevice.ai.retrieval.IndexId;dev.ondevice.ai.retrieval.IndexVersion){}[0]
+    final suspend fun load(dev.ondevice.ai.retrieval/IndexId): dev.ondevice.ai.retrieval/IndexSnapshot? // dev.ondevice.ai.retrieval/MemoryVectorStore.load|load(dev.ondevice.ai.retrieval.IndexId){}[0]
+    final suspend fun loadDocument(dev.ondevice.ai.retrieval/IndexId, dev.ondevice.ai.retrieval/IndexVersion, dev.ondevice.ai.retrieval/DocumentId): dev.ondevice.ai.retrieval/DocumentReadResult // dev.ondevice.ai.retrieval/MemoryVectorStore.loadDocument|loadDocument(dev.ondevice.ai.retrieval.IndexId;dev.ondevice.ai.retrieval.IndexVersion;dev.ondevice.ai.retrieval.DocumentId){}[0]
+    final suspend fun removeDocument(dev.ondevice.ai.retrieval/IndexId, dev.ondevice.ai.retrieval/IndexVersion, dev.ondevice.ai.retrieval/DocumentId): dev.ondevice.ai.retrieval/IndexWriteResult // dev.ondevice.ai.retrieval/MemoryVectorStore.removeDocument|removeDocument(dev.ondevice.ai.retrieval.IndexId;dev.ondevice.ai.retrieval.IndexVersion;dev.ondevice.ai.retrieval.DocumentId){}[0]
+    final suspend fun replace(dev.ondevice.ai.retrieval/IndexId, dev.ondevice.ai.retrieval/IndexVersion, dev.ondevice.ai.retrieval/IndexedDocument): dev.ondevice.ai.retrieval/IndexWriteResult // dev.ondevice.ai.retrieval/MemoryVectorStore.replace|replace(dev.ondevice.ai.retrieval.IndexId;dev.ondevice.ai.retrieval.IndexVersion;dev.ondevice.ai.retrieval.IndexedDocument){}[0]
+    final suspend fun search(dev.ondevice.ai.retrieval/IndexId, dev.ondevice.ai.retrieval/IndexVersion, dev.ondevice.ai.retrieval/EmbeddingVector, kotlin/Int, kotlin/Double): dev.ondevice.ai.retrieval/VectorSearchResult // dev.ondevice.ai.retrieval/MemoryVectorStore.search|search(dev.ondevice.ai.retrieval.IndexId;dev.ondevice.ai.retrieval.IndexVersion;dev.ondevice.ai.retrieval.EmbeddingVector;kotlin.Int;kotlin.Double){}[0]
+}
+
+final class dev.ondevice.ai.retrieval/OfflineRetriever { // dev.ondevice.ai.retrieval/OfflineRetriever|null[0]
+    constructor <init>(dev.ondevice.ai.retrieval/IndexId, dev.ondevice.ai.retrieval/VectorStore, dev.ondevice.ai.retrieval/EmbeddingProvider, dev.ondevice.ai.retrieval/ChunkingProfile = ..., kotlinx.coroutines/CoroutineDispatcher = ..., kotlin/Function0<kotlin/String> = ...) // dev.ondevice.ai.retrieval/OfflineRetriever.<init>|<init>(dev.ondevice.ai.retrieval.IndexId;dev.ondevice.ai.retrieval.VectorStore;dev.ondevice.ai.retrieval.EmbeddingProvider;dev.ondevice.ai.retrieval.ChunkingProfile;kotlinx.coroutines.CoroutineDispatcher;kotlin.Function0<kotlin.String>){}[0]
+
+    final val id // dev.ondevice.ai.retrieval/OfflineRetriever.id|{}id[0]
+        final fun <get-id>(): dev.ondevice.ai.retrieval/IndexId // dev.ondevice.ai.retrieval/OfflineRetriever.id.<get-id>|<get-id>(){}[0]
+    final val profile // dev.ondevice.ai.retrieval/OfflineRetriever.profile|{}profile[0]
+        final fun <get-profile>(): dev.ondevice.ai.retrieval/IndexProfile // dev.ondevice.ai.retrieval/OfflineRetriever.profile.<get-profile>|<get-profile>(){}[0]
+
+    final suspend fun create(): dev.ondevice.ai.retrieval/RetrievalResult<dev.ondevice.ai.retrieval/IndexSnapshot> // dev.ondevice.ai.retrieval/OfflineRetriever.create|create(){}[0]
+    final suspend fun delete(): dev.ondevice.ai.retrieval/RetrievalResult<kotlin/Unit> // dev.ondevice.ai.retrieval/OfflineRetriever.delete|delete(){}[0]
+    final suspend fun index(dev.ondevice.ai.retrieval/SourceDocument): dev.ondevice.ai.retrieval/RetrievalResult<dev.ondevice.ai.retrieval/IndexingReport> // dev.ondevice.ai.retrieval/OfflineRetriever.index|index(dev.ondevice.ai.retrieval.SourceDocument){}[0]
+    final suspend fun remove(dev.ondevice.ai.retrieval/DocumentId): dev.ondevice.ai.retrieval/RetrievalResult<dev.ondevice.ai.retrieval/IndexSnapshot> // dev.ondevice.ai.retrieval/OfflineRetriever.remove|remove(dev.ondevice.ai.retrieval.DocumentId){}[0]
+    final suspend fun resume(): dev.ondevice.ai.retrieval/RetrievalResult<dev.ondevice.ai.retrieval/IndexSnapshot> // dev.ondevice.ai.retrieval/OfflineRetriever.resume|resume(){}[0]
+    final suspend fun retrieve(kotlin/String, kotlin/Int = ..., kotlin/Double = ...): dev.ondevice.ai.retrieval/RetrievalResult<dev.ondevice.ai.retrieval/RetrievalMatches> // dev.ondevice.ai.retrieval/OfflineRetriever.retrieve|retrieve(kotlin.String;kotlin.Int;kotlin.Double){}[0]
+    final suspend fun snapshot(): dev.ondevice.ai.retrieval/RetrievalResult<dev.ondevice.ai.retrieval/IndexSnapshot> // dev.ondevice.ai.retrieval/OfflineRetriever.snapshot|snapshot(){}[0]
+}
+
+final class dev.ondevice.ai.retrieval/RagAi { // dev.ondevice.ai.retrieval/RagAi|null[0]
+    constructor <init>(dev.ondevice.ai.retrieval/OfflineRetriever, kotlin.collections/List<dev.ondevice.ai.core/InferenceProvider>, dev.ondevice.ai.retrieval/RetrievalContextBuilder = ..., dev.ondevice.ai.retrieval/RagOptions = ..., kotlinx.coroutines/CoroutineDispatcher = ...) // dev.ondevice.ai.retrieval/RagAi.<init>|<init>(dev.ondevice.ai.retrieval.OfflineRetriever;kotlin.collections.List<dev.ondevice.ai.core.InferenceProvider>;dev.ondevice.ai.retrieval.RetrievalContextBuilder;dev.ondevice.ai.retrieval.RagOptions;kotlinx.coroutines.CoroutineDispatcher){}[0]
+
+    final fun stream(kotlin/String, kotlin/String = ..., dev.ondevice.ai.routing/RoutingPolicy = ...): kotlinx.coroutines.flow/Flow<dev.ondevice.ai.retrieval/RagEvent> // dev.ondevice.ai.retrieval/RagAi.stream|stream(kotlin.String;kotlin.String;dev.ondevice.ai.routing.RoutingPolicy){}[0]
+    final suspend fun generate(kotlin/String, kotlin/String = ..., dev.ondevice.ai.routing/RoutingPolicy = ...): dev.ondevice.ai.retrieval/RagResult<dev.ondevice.ai.retrieval/RagResponse> // dev.ondevice.ai.retrieval/RagAi.generate|generate(kotlin.String;kotlin.String;dev.ondevice.ai.routing.RoutingPolicy){}[0]
+}
+
+final class dev.ondevice.ai.retrieval/RagContext { // dev.ondevice.ai.retrieval/RagContext|null[0]
+    constructor <init>(dev.ondevice.ai.core/GenerationRequest, kotlin.collections/List<dev.ondevice.ai.retrieval/RetrievalMatch>, dev.ondevice.ai.core/TokenCount, kotlin/Int, dev.ondevice.ai.retrieval/IndexId, dev.ondevice.ai.retrieval/IndexVersion) // dev.ondevice.ai.retrieval/RagContext.<init>|<init>(dev.ondevice.ai.core.GenerationRequest;kotlin.collections.List<dev.ondevice.ai.retrieval.RetrievalMatch>;dev.ondevice.ai.core.TokenCount;kotlin.Int;dev.ondevice.ai.retrieval.IndexId;dev.ondevice.ai.retrieval.IndexVersion){}[0]
+
+    final val citations // dev.ondevice.ai.retrieval/RagContext.citations|{}citations[0]
+        final fun <get-citations>(): kotlin.collections/List<dev.ondevice.ai.retrieval/RetrievalMatch> // dev.ondevice.ai.retrieval/RagContext.citations.<get-citations>|<get-citations>(){}[0]
+    final val countAttempts // dev.ondevice.ai.retrieval/RagContext.countAttempts|{}countAttempts[0]
+        final fun <get-countAttempts>(): kotlin/Int // dev.ondevice.ai.retrieval/RagContext.countAttempts.<get-countAttempts>|<get-countAttempts>(){}[0]
+    final val index // dev.ondevice.ai.retrieval/RagContext.index|{}index[0]
+        final fun <get-index>(): dev.ondevice.ai.retrieval/IndexId // dev.ondevice.ai.retrieval/RagContext.index.<get-index>|<get-index>(){}[0]
+    final val inputTokens // dev.ondevice.ai.retrieval/RagContext.inputTokens|{}inputTokens[0]
+        final fun <get-inputTokens>(): dev.ondevice.ai.core/TokenCount // dev.ondevice.ai.retrieval/RagContext.inputTokens.<get-inputTokens>|<get-inputTokens>(){}[0]
+    final val request // dev.ondevice.ai.retrieval/RagContext.request|{}request[0]
+        final fun <get-request>(): dev.ondevice.ai.core/GenerationRequest // dev.ondevice.ai.retrieval/RagContext.request.<get-request>|<get-request>(){}[0]
+    final val version // dev.ondevice.ai.retrieval/RagContext.version|{}version[0]
+        final fun <get-version>(): dev.ondevice.ai.retrieval/IndexVersion // dev.ondevice.ai.retrieval/RagContext.version.<get-version>|<get-version>(){}[0]
+}
+
+final class dev.ondevice.ai.retrieval/RagContextOptions { // dev.ondevice.ai.retrieval/RagContextOptions|null[0]
+    constructor <init>(kotlin/Int = ..., kotlin/Int = ...) // dev.ondevice.ai.retrieval/RagContextOptions.<init>|<init>(kotlin.Int;kotlin.Int){}[0]
+
+    final val maxCountAttempts // dev.ondevice.ai.retrieval/RagContextOptions.maxCountAttempts|{}maxCountAttempts[0]
+        final fun <get-maxCountAttempts>(): kotlin/Int // dev.ondevice.ai.retrieval/RagContextOptions.maxCountAttempts.<get-maxCountAttempts>|<get-maxCountAttempts>(){}[0]
+    final val maxPromptCharacters // dev.ondevice.ai.retrieval/RagContextOptions.maxPromptCharacters|{}maxPromptCharacters[0]
+        final fun <get-maxPromptCharacters>(): kotlin/Int // dev.ondevice.ai.retrieval/RagContextOptions.maxPromptCharacters.<get-maxPromptCharacters>|<get-maxPromptCharacters>(){}[0]
+}
+
+final class dev.ondevice.ai.retrieval/RagOptions { // dev.ondevice.ai.retrieval/RagOptions|null[0]
+    constructor <init>(kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Double = ...) // dev.ondevice.ai.retrieval/RagOptions.<init>|<init>(kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Double){}[0]
+
+    final val maxOutputTokens // dev.ondevice.ai.retrieval/RagOptions.maxOutputTokens|{}maxOutputTokens[0]
+        final fun <get-maxOutputTokens>(): kotlin/Int // dev.ondevice.ai.retrieval/RagOptions.maxOutputTokens.<get-maxOutputTokens>|<get-maxOutputTokens>(){}[0]
+    final val maxResponseCharacters // dev.ondevice.ai.retrieval/RagOptions.maxResponseCharacters|{}maxResponseCharacters[0]
+        final fun <get-maxResponseCharacters>(): kotlin/Int // dev.ondevice.ai.retrieval/RagOptions.maxResponseCharacters.<get-maxResponseCharacters>|<get-maxResponseCharacters>(){}[0]
+    final val minimumScore // dev.ondevice.ai.retrieval/RagOptions.minimumScore|{}minimumScore[0]
+        final fun <get-minimumScore>(): kotlin/Double // dev.ondevice.ai.retrieval/RagOptions.minimumScore.<get-minimumScore>|<get-minimumScore>(){}[0]
+    final val passages // dev.ondevice.ai.retrieval/RagOptions.passages|{}passages[0]
+        final fun <get-passages>(): kotlin/Int // dev.ondevice.ai.retrieval/RagOptions.passages.<get-passages>|<get-passages>(){}[0]
+}
+
+final class dev.ondevice.ai.retrieval/RagResponse { // dev.ondevice.ai.retrieval/RagResponse|null[0]
+    constructor <init>(dev.ondevice.ai.core/TextResponse, dev.ondevice.ai.retrieval/RagContext) // dev.ondevice.ai.retrieval/RagResponse.<init>|<init>(dev.ondevice.ai.core.TextResponse;dev.ondevice.ai.retrieval.RagContext){}[0]
+
+    final val context // dev.ondevice.ai.retrieval/RagResponse.context|{}context[0]
+        final fun <get-context>(): dev.ondevice.ai.retrieval/RagContext // dev.ondevice.ai.retrieval/RagResponse.context.<get-context>|<get-context>(){}[0]
+    final val response // dev.ondevice.ai.retrieval/RagResponse.response|{}response[0]
+        final fun <get-response>(): dev.ondevice.ai.core/TextResponse // dev.ondevice.ai.retrieval/RagResponse.response.<get-response>|<get-response>(){}[0]
+}
+
+final class dev.ondevice.ai.retrieval/RetrievalContextBuilder { // dev.ondevice.ai.retrieval/RetrievalContextBuilder|null[0]
+    constructor <init>(dev.ondevice.ai.retrieval/RagContextOptions = ...) // dev.ondevice.ai.retrieval/RetrievalContextBuilder.<init>|<init>(dev.ondevice.ai.retrieval.RagContextOptions){}[0]
+
+    final suspend fun build(kotlin/String, kotlin/String, dev.ondevice.ai.retrieval/RetrievalMatches, kotlin/Int, dev.ondevice.ai.core/ProviderCapabilities, kotlin/Int, kotlin.coroutines/SuspendFunction1<dev.ondevice.ai.core/GenerationRequest, dev.ondevice.ai.core/TokenCount>): dev.ondevice.ai.retrieval/RagContextResult // dev.ondevice.ai.retrieval/RetrievalContextBuilder.build|build(kotlin.String;kotlin.String;dev.ondevice.ai.retrieval.RetrievalMatches;kotlin.Int;dev.ondevice.ai.core.ProviderCapabilities;kotlin.Int;kotlin.coroutines.SuspendFunction1<dev.ondevice.ai.core.GenerationRequest,dev.ondevice.ai.core.TokenCount>){}[0]
+}
+
+final class dev.ondevice.ai.retrieval/RetrievalMatch { // dev.ondevice.ai.retrieval/RetrievalMatch|null[0]
+    constructor <init>(dev.ondevice.ai.retrieval/DocumentId, kotlin/String, kotlin/String, dev.ondevice.ai.retrieval/TextChunk, kotlin/Double) // dev.ondevice.ai.retrieval/RetrievalMatch.<init>|<init>(dev.ondevice.ai.retrieval.DocumentId;kotlin.String;kotlin.String;dev.ondevice.ai.retrieval.TextChunk;kotlin.Double){}[0]
+
+    final val chunk // dev.ondevice.ai.retrieval/RetrievalMatch.chunk|{}chunk[0]
+        final fun <get-chunk>(): dev.ondevice.ai.retrieval/TextChunk // dev.ondevice.ai.retrieval/RetrievalMatch.chunk.<get-chunk>|<get-chunk>(){}[0]
+    final val documentId // dev.ondevice.ai.retrieval/RetrievalMatch.documentId|{}documentId[0]
+        final fun <get-documentId>(): dev.ondevice.ai.retrieval/DocumentId // dev.ondevice.ai.retrieval/RetrievalMatch.documentId.<get-documentId>|<get-documentId>(){}[0]
+    final val documentRevision // dev.ondevice.ai.retrieval/RetrievalMatch.documentRevision|{}documentRevision[0]
+        final fun <get-documentRevision>(): kotlin/String // dev.ondevice.ai.retrieval/RetrievalMatch.documentRevision.<get-documentRevision>|<get-documentRevision>(){}[0]
+    final val score // dev.ondevice.ai.retrieval/RetrievalMatch.score|{}score[0]
+        final fun <get-score>(): kotlin/Double // dev.ondevice.ai.retrieval/RetrievalMatch.score.<get-score>|<get-score>(){}[0]
+    final val sourceDigest // dev.ondevice.ai.retrieval/RetrievalMatch.sourceDigest|{}sourceDigest[0]
+        final fun <get-sourceDigest>(): kotlin/String // dev.ondevice.ai.retrieval/RetrievalMatch.sourceDigest.<get-sourceDigest>|<get-sourceDigest>(){}[0]
+
+    final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/RetrievalMatch.toString|toString(){}[0]
+}
+
+final class dev.ondevice.ai.retrieval/RetrievalMatches { // dev.ondevice.ai.retrieval/RetrievalMatches|null[0]
+    constructor <init>(dev.ondevice.ai.retrieval/IndexId, dev.ondevice.ai.retrieval/IndexVersion, kotlin.collections/List<dev.ondevice.ai.retrieval/RetrievalMatch>) // dev.ondevice.ai.retrieval/RetrievalMatches.<init>|<init>(dev.ondevice.ai.retrieval.IndexId;dev.ondevice.ai.retrieval.IndexVersion;kotlin.collections.List<dev.ondevice.ai.retrieval.RetrievalMatch>){}[0]
+
+    final val index // dev.ondevice.ai.retrieval/RetrievalMatches.index|{}index[0]
+        final fun <get-index>(): dev.ondevice.ai.retrieval/IndexId // dev.ondevice.ai.retrieval/RetrievalMatches.index.<get-index>|<get-index>(){}[0]
+    final val matches // dev.ondevice.ai.retrieval/RetrievalMatches.matches|{}matches[0]
+        final fun <get-matches>(): kotlin.collections/List<dev.ondevice.ai.retrieval/RetrievalMatch> // dev.ondevice.ai.retrieval/RetrievalMatches.matches.<get-matches>|<get-matches>(){}[0]
+    final val version // dev.ondevice.ai.retrieval/RetrievalMatches.version|{}version[0]
+        final fun <get-version>(): dev.ondevice.ai.retrieval/IndexVersion // dev.ondevice.ai.retrieval/RetrievalMatches.version.<get-version>|<get-version>(){}[0]
+}
+
+final class dev.ondevice.ai.retrieval/SourceDocument { // dev.ondevice.ai.retrieval/SourceDocument|null[0]
+    constructor <init>(dev.ondevice.ai.retrieval/DocumentId, kotlin/String, kotlin/String) // dev.ondevice.ai.retrieval/SourceDocument.<init>|<init>(dev.ondevice.ai.retrieval.DocumentId;kotlin.String;kotlin.String){}[0]
+
+    final val digest // dev.ondevice.ai.retrieval/SourceDocument.digest|{}digest[0]
+        final fun <get-digest>(): kotlin/String // dev.ondevice.ai.retrieval/SourceDocument.digest.<get-digest>|<get-digest>(){}[0]
+    final val id // dev.ondevice.ai.retrieval/SourceDocument.id|{}id[0]
+        final fun <get-id>(): dev.ondevice.ai.retrieval/DocumentId // dev.ondevice.ai.retrieval/SourceDocument.id.<get-id>|<get-id>(){}[0]
+    final val revision // dev.ondevice.ai.retrieval/SourceDocument.revision|{}revision[0]
+        final fun <get-revision>(): kotlin/String // dev.ondevice.ai.retrieval/SourceDocument.revision.<get-revision>|<get-revision>(){}[0]
+    final val text // dev.ondevice.ai.retrieval/SourceDocument.text|{}text[0]
+        final fun <get-text>(): kotlin/String // dev.ondevice.ai.retrieval/SourceDocument.text.<get-text>|<get-text>(){}[0]
+
+    final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/SourceDocument.toString|toString(){}[0]
+}
+
+final class dev.ondevice.ai.retrieval/TextChunk { // dev.ondevice.ai.retrieval/TextChunk|null[0]
+    constructor <init>(kotlin/String, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/String) // dev.ondevice.ai.retrieval/TextChunk.<init>|<init>(kotlin.String;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.String){}[0]
+
+    final val endOffset // dev.ondevice.ai.retrieval/TextChunk.endOffset|{}endOffset[0]
+        final fun <get-endOffset>(): kotlin/Int // dev.ondevice.ai.retrieval/TextChunk.endOffset.<get-endOffset>|<get-endOffset>(){}[0]
+    final val id // dev.ondevice.ai.retrieval/TextChunk.id|{}id[0]
+        final fun <get-id>(): kotlin/String // dev.ondevice.ai.retrieval/TextChunk.id.<get-id>|<get-id>(){}[0]
+    final val ordinal // dev.ondevice.ai.retrieval/TextChunk.ordinal|{}ordinal[0]
+        final fun <get-ordinal>(): kotlin/Int // dev.ondevice.ai.retrieval/TextChunk.ordinal.<get-ordinal>|<get-ordinal>(){}[0]
+    final val startOffset // dev.ondevice.ai.retrieval/TextChunk.startOffset|{}startOffset[0]
+        final fun <get-startOffset>(): kotlin/Int // dev.ondevice.ai.retrieval/TextChunk.startOffset.<get-startOffset>|<get-startOffset>(){}[0]
+    final val text // dev.ondevice.ai.retrieval/TextChunk.text|{}text[0]
+        final fun <get-text>(): kotlin/String // dev.ondevice.ai.retrieval/TextChunk.text.<get-text>|<get-text>(){}[0]
+
+    final fun toString(): kotlin/String // dev.ondevice.ai.retrieval/TextChunk.toString|toString(){}[0]
+}
+
+final class dev.ondevice.ai.retrieval/VectorStorageException : kotlin/Exception { // dev.ondevice.ai.retrieval/VectorStorageException|null[0]
+    constructor <init>(dev.ondevice.ai.retrieval/VectorStorageFailureReason) // dev.ondevice.ai.retrieval/VectorStorageException.<init>|<init>(dev.ondevice.ai.retrieval.VectorStorageFailureReason){}[0]
+
+    final val reason // dev.ondevice.ai.retrieval/VectorStorageException.reason|{}reason[0]
+        final fun <get-reason>(): dev.ondevice.ai.retrieval/VectorStorageFailureReason // dev.ondevice.ai.retrieval/VectorStorageException.reason.<get-reason>|<get-reason>(){}[0]
+}
+
+final fun dev.ondevice.ai.retrieval/canonicalChunkId(dev.ondevice.ai.retrieval/DocumentId, kotlin/String, dev.ondevice.ai.retrieval/ChunkingProfile, kotlin/Int, kotlin/Int, kotlin/Int): kotlin/String // dev.ondevice.ai.retrieval/canonicalChunkId|canonicalChunkId(dev.ondevice.ai.retrieval.DocumentId;kotlin.String;dev.ondevice.ai.retrieval.ChunkingProfile;kotlin.Int;kotlin.Int;kotlin.Int){}[0]
+final fun dev.ondevice.ai.retrieval/sourceTextDigest(kotlin/String): kotlin/String // dev.ondevice.ai.retrieval/sourceTextDigest|sourceTextDigest(kotlin.String){}[0]
+final fun dev.ondevice.ai.retrieval/validateIndexedDocument(dev.ondevice.ai.retrieval/IndexProfile, dev.ondevice.ai.retrieval/IndexedDocument) // dev.ondevice.ai.retrieval/validateIndexedDocument|validateIndexedDocument(dev.ondevice.ai.retrieval.IndexProfile;dev.ondevice.ai.retrieval.IndexedDocument){}[0]

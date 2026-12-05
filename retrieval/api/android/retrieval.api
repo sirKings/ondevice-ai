@@ -1,0 +1,710 @@
+public final class dev/ondevice/ai/retrieval/CharacterTextChunker {
+	public fun <init> ()V
+	public fun <init> (Ldev/ondevice/ai/retrieval/ChunkingProfile;)V
+	public synthetic fun <init> (Ldev/ondevice/ai/retrieval/ChunkingProfile;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun chunk (Ldev/ondevice/ai/retrieval/SourceDocument;)Ljava/util/List;
+	public final fun getProfile ()Ldev/ondevice/ai/retrieval/ChunkingProfile;
+}
+
+public final class dev/ondevice/ai/retrieval/CharacterTextChunkerKt {
+	public static final fun canonicalChunkId (Ldev/ondevice/ai/retrieval/DocumentId;Ljava/lang/String;Ldev/ondevice/ai/retrieval/ChunkingProfile;III)Ljava/lang/String;
+	public static final fun validateIndexedDocument (Ldev/ondevice/ai/retrieval/IndexProfile;Ldev/ondevice/ai/retrieval/IndexedDocument;)V
+}
+
+public final class dev/ondevice/ai/retrieval/ChunkingLimitException : java/lang/IllegalArgumentException {
+	public fun <init> ()V
+}
+
+public final class dev/ondevice/ai/retrieval/ChunkingProfile {
+	public fun <init> ()V
+	public fun <init> (II)V
+	public synthetic fun <init> (IIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun copy (II)Ldev/ondevice/ai/retrieval/ChunkingProfile;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/retrieval/ChunkingProfile;IIILjava/lang/Object;)Ldev/ondevice/ai/retrieval/ChunkingProfile;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMaxCodePoints ()I
+	public final fun getOverlapCodePoints ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/DocumentId {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/ondevice/ai/retrieval/DocumentId;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/retrieval/DocumentId;Ljava/lang/String;ILjava/lang/Object;)Ldev/ondevice/ai/retrieval/DocumentId;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/ondevice/ai/retrieval/DocumentReadResult {
+}
+
+public final class dev/ondevice/ai/retrieval/DocumentReadResult$Conflict : dev/ondevice/ai/retrieval/DocumentReadResult {
+	public fun <init> (Ldev/ondevice/ai/retrieval/IndexVersion;)V
+	public final fun component1 ()Ldev/ondevice/ai/retrieval/IndexVersion;
+	public final fun copy (Ldev/ondevice/ai/retrieval/IndexVersion;)Ldev/ondevice/ai/retrieval/DocumentReadResult$Conflict;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/retrieval/DocumentReadResult$Conflict;Ldev/ondevice/ai/retrieval/IndexVersion;ILjava/lang/Object;)Ldev/ondevice/ai/retrieval/DocumentReadResult$Conflict;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCurrentVersion ()Ldev/ondevice/ai/retrieval/IndexVersion;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/DocumentReadResult$Found : dev/ondevice/ai/retrieval/DocumentReadResult {
+	public fun <init> (Ldev/ondevice/ai/retrieval/IndexedDocument;)V
+	public final fun component1 ()Ldev/ondevice/ai/retrieval/IndexedDocument;
+	public final fun copy (Ldev/ondevice/ai/retrieval/IndexedDocument;)Ldev/ondevice/ai/retrieval/DocumentReadResult$Found;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/retrieval/DocumentReadResult$Found;Ldev/ondevice/ai/retrieval/IndexedDocument;ILjava/lang/Object;)Ldev/ondevice/ai/retrieval/DocumentReadResult$Found;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDocument ()Ldev/ondevice/ai/retrieval/IndexedDocument;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/EmbeddedChunk {
+	public fun <init> (Ldev/ondevice/ai/retrieval/TextChunk;Ldev/ondevice/ai/retrieval/EmbeddingVector;)V
+	public final fun getSource ()Ldev/ondevice/ai/retrieval/TextChunk;
+	public final fun getVector ()Ldev/ondevice/ai/retrieval/EmbeddingVector;
+}
+
+public final class dev/ondevice/ai/retrieval/EmbeddingProfile {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()I
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/ondevice/ai/retrieval/EmbeddingProfile;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/retrieval/EmbeddingProfile;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/ondevice/ai/retrieval/EmbeddingProfile;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDimensions ()I
+	public final fun getDocumentFormatVersion ()Ljava/lang/String;
+	public final fun getModelId ()Ljava/lang/String;
+	public final fun getModelRevision ()Ljava/lang/String;
+	public final fun getPreprocessingVersion ()Ljava/lang/String;
+	public final fun getQueryFormatVersion ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/ondevice/ai/retrieval/EmbeddingProvider {
+	public abstract fun embed (Ldev/ondevice/ai/retrieval/EmbeddingRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getDescriptor ()Ldev/ondevice/ai/core/ProviderDescriptor;
+	public abstract fun getProfile ()Ldev/ondevice/ai/retrieval/EmbeddingProfile;
+	public abstract fun status (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class dev/ondevice/ai/retrieval/EmbeddingPurpose : java/lang/Enum {
+	public static final field DOCUMENT Ldev/ondevice/ai/retrieval/EmbeddingPurpose;
+	public static final field QUERY Ldev/ondevice/ai/retrieval/EmbeddingPurpose;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/ondevice/ai/retrieval/EmbeddingPurpose;
+	public static fun values ()[Ldev/ondevice/ai/retrieval/EmbeddingPurpose;
+}
+
+public final class dev/ondevice/ai/retrieval/EmbeddingRequest {
+	public fun <init> (Ldev/ondevice/ai/retrieval/EmbeddingPurpose;Ljava/util/List;)V
+	public final fun getPurpose ()Ldev/ondevice/ai/retrieval/EmbeddingPurpose;
+	public final fun getTexts ()Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/EmbeddingStatus {
+	public fun <init> (Ldev/ondevice/ai/core/ProviderAvailability;II)V
+	public final fun component1 ()Ldev/ondevice/ai/core/ProviderAvailability;
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun copy (Ldev/ondevice/ai/core/ProviderAvailability;II)Ldev/ondevice/ai/retrieval/EmbeddingStatus;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/retrieval/EmbeddingStatus;Ldev/ondevice/ai/core/ProviderAvailability;IIILjava/lang/Object;)Ldev/ondevice/ai/retrieval/EmbeddingStatus;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAvailability ()Ldev/ondevice/ai/core/ProviderAvailability;
+	public final fun getMaxBatchSize ()I
+	public final fun getMaxInputCodePoints ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/EmbeddingVector {
+	public fun <init> ([F)V
+	public final fun get (I)F
+	public final fun getSize ()I
+	public final fun toFloatArray ()[F
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/ExactCosineRanking {
+	public fun <init> (Ldev/ondevice/ai/retrieval/EmbeddingVector;ID)V
+	public synthetic fun <init> (Ldev/ondevice/ai/retrieval/EmbeddingVector;IDILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun matches ()Ljava/util/List;
+	public final fun offer (Ldev/ondevice/ai/retrieval/DocumentId;Ljava/lang/String;Ljava/lang/String;Ldev/ondevice/ai/retrieval/TextChunk;Ldev/ondevice/ai/retrieval/EmbeddingVector;)V
+}
+
+public abstract interface class dev/ondevice/ai/retrieval/IndexDeleteResult {
+}
+
+public final class dev/ondevice/ai/retrieval/IndexDeleteResult$Conflict : dev/ondevice/ai/retrieval/IndexDeleteResult {
+	public fun <init> (Ldev/ondevice/ai/retrieval/IndexVersion;)V
+	public final fun component1 ()Ldev/ondevice/ai/retrieval/IndexVersion;
+	public final fun copy (Ldev/ondevice/ai/retrieval/IndexVersion;)Ldev/ondevice/ai/retrieval/IndexDeleteResult$Conflict;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/retrieval/IndexDeleteResult$Conflict;Ldev/ondevice/ai/retrieval/IndexVersion;ILjava/lang/Object;)Ldev/ondevice/ai/retrieval/IndexDeleteResult$Conflict;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCurrentVersion ()Ldev/ondevice/ai/retrieval/IndexVersion;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/IndexDeleteResult$Deleted : dev/ondevice/ai/retrieval/IndexDeleteResult {
+	public static final field INSTANCE Ldev/ondevice/ai/retrieval/IndexDeleteResult$Deleted;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/IndexId {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/ondevice/ai/retrieval/IndexId;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/retrieval/IndexId;Ljava/lang/String;ILjava/lang/Object;)Ldev/ondevice/ai/retrieval/IndexId;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/IndexProfile {
+	public fun <init> (Ldev/ondevice/ai/retrieval/EmbeddingProfile;Ldev/ondevice/ai/retrieval/ChunkingProfile;)V
+	public synthetic fun <init> (Ldev/ondevice/ai/retrieval/EmbeddingProfile;Ldev/ondevice/ai/retrieval/ChunkingProfile;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/ondevice/ai/retrieval/EmbeddingProfile;
+	public final fun component2 ()Ldev/ondevice/ai/retrieval/ChunkingProfile;
+	public final fun copy (Ldev/ondevice/ai/retrieval/EmbeddingProfile;Ldev/ondevice/ai/retrieval/ChunkingProfile;)Ldev/ondevice/ai/retrieval/IndexProfile;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/retrieval/IndexProfile;Ldev/ondevice/ai/retrieval/EmbeddingProfile;Ldev/ondevice/ai/retrieval/ChunkingProfile;ILjava/lang/Object;)Ldev/ondevice/ai/retrieval/IndexProfile;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChunking ()Ldev/ondevice/ai/retrieval/ChunkingProfile;
+	public final fun getEmbedding ()Ldev/ondevice/ai/retrieval/EmbeddingProfile;
+	public final fun getFingerprint ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/IndexSnapshot {
+	public fun <init> (Ldev/ondevice/ai/retrieval/IndexId;Ldev/ondevice/ai/retrieval/IndexVersion;Ldev/ondevice/ai/retrieval/IndexProfile;II)V
+	public synthetic fun <init> (Ldev/ondevice/ai/retrieval/IndexId;Ldev/ondevice/ai/retrieval/IndexVersion;Ldev/ondevice/ai/retrieval/IndexProfile;IIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/ondevice/ai/retrieval/IndexId;
+	public final fun component2 ()Ldev/ondevice/ai/retrieval/IndexVersion;
+	public final fun component3 ()Ldev/ondevice/ai/retrieval/IndexProfile;
+	public final fun component4 ()I
+	public final fun component5 ()I
+	public final fun copy (Ldev/ondevice/ai/retrieval/IndexId;Ldev/ondevice/ai/retrieval/IndexVersion;Ldev/ondevice/ai/retrieval/IndexProfile;II)Ldev/ondevice/ai/retrieval/IndexSnapshot;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/retrieval/IndexSnapshot;Ldev/ondevice/ai/retrieval/IndexId;Ldev/ondevice/ai/retrieval/IndexVersion;Ldev/ondevice/ai/retrieval/IndexProfile;IIILjava/lang/Object;)Ldev/ondevice/ai/retrieval/IndexSnapshot;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChunkCount ()I
+	public final fun getDocumentCount ()I
+	public final fun getId ()Ldev/ondevice/ai/retrieval/IndexId;
+	public final fun getProfile ()Ldev/ondevice/ai/retrieval/IndexProfile;
+	public final fun getVersion ()Ldev/ondevice/ai/retrieval/IndexVersion;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/IndexVersion {
+	public fun <init> (Ljava/lang/String;J)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()J
+	public final fun copy (Ljava/lang/String;J)Ldev/ondevice/ai/retrieval/IndexVersion;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/retrieval/IndexVersion;Ljava/lang/String;JILjava/lang/Object;)Ldev/ondevice/ai/retrieval/IndexVersion;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getGeneration ()Ljava/lang/String;
+	public final fun getRevision ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/ondevice/ai/retrieval/IndexWriteResult {
+}
+
+public final class dev/ondevice/ai/retrieval/IndexWriteResult$Applied : dev/ondevice/ai/retrieval/IndexWriteResult {
+	public fun <init> (Ldev/ondevice/ai/retrieval/IndexSnapshot;)V
+	public final fun component1 ()Ldev/ondevice/ai/retrieval/IndexSnapshot;
+	public final fun copy (Ldev/ondevice/ai/retrieval/IndexSnapshot;)Ldev/ondevice/ai/retrieval/IndexWriteResult$Applied;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/retrieval/IndexWriteResult$Applied;Ldev/ondevice/ai/retrieval/IndexSnapshot;ILjava/lang/Object;)Ldev/ondevice/ai/retrieval/IndexWriteResult$Applied;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSnapshot ()Ldev/ondevice/ai/retrieval/IndexSnapshot;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/IndexWriteResult$Conflict : dev/ondevice/ai/retrieval/IndexWriteResult {
+	public fun <init> (Ldev/ondevice/ai/retrieval/IndexVersion;)V
+	public final fun component1 ()Ldev/ondevice/ai/retrieval/IndexVersion;
+	public final fun copy (Ldev/ondevice/ai/retrieval/IndexVersion;)Ldev/ondevice/ai/retrieval/IndexWriteResult$Conflict;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/retrieval/IndexWriteResult$Conflict;Ldev/ondevice/ai/retrieval/IndexVersion;ILjava/lang/Object;)Ldev/ondevice/ai/retrieval/IndexWriteResult$Conflict;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCurrentVersion ()Ldev/ondevice/ai/retrieval/IndexVersion;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/IndexedDocument {
+	public fun <init> (Ldev/ondevice/ai/retrieval/DocumentId;Ljava/lang/String;Ljava/lang/String;ILjava/util/List;)V
+	public final fun getChunks ()Ljava/util/List;
+	public final fun getId ()Ldev/ondevice/ai/retrieval/DocumentId;
+	public final fun getRevision ()Ljava/lang/String;
+	public final fun getSourceCharacters ()I
+	public final fun getSourceDigest ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/IndexingReport {
+	public fun <init> (Ldev/ondevice/ai/retrieval/IndexSnapshot;Ldev/ondevice/ai/retrieval/DocumentId;IIZ)V
+	public final fun component1 ()Ldev/ondevice/ai/retrieval/IndexSnapshot;
+	public final fun component2 ()Ldev/ondevice/ai/retrieval/DocumentId;
+	public final fun component3 ()I
+	public final fun component4 ()I
+	public final fun component5 ()Z
+	public final fun copy (Ldev/ondevice/ai/retrieval/IndexSnapshot;Ldev/ondevice/ai/retrieval/DocumentId;IIZ)Ldev/ondevice/ai/retrieval/IndexingReport;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/retrieval/IndexingReport;Ldev/ondevice/ai/retrieval/IndexSnapshot;Ldev/ondevice/ai/retrieval/DocumentId;IIZILjava/lang/Object;)Ldev/ondevice/ai/retrieval/IndexingReport;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChunkCount ()I
+	public final fun getDocument ()Ldev/ondevice/ai/retrieval/DocumentId;
+	public final fun getEmbeddedChunkCount ()I
+	public final fun getSnapshot ()Ldev/ondevice/ai/retrieval/IndexSnapshot;
+	public final fun getUnchanged ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/MemoryVectorStore : dev/ondevice/ai/retrieval/VectorStore {
+	public fun <init> ()V
+	public fun <init> (Lkotlinx/coroutines/CoroutineDispatcher;)V
+	public synthetic fun <init> (Lkotlinx/coroutines/CoroutineDispatcher;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun create (Ldev/ondevice/ai/retrieval/IndexSnapshot;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun delete (Ldev/ondevice/ai/retrieval/IndexId;Ldev/ondevice/ai/retrieval/IndexVersion;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun load (Ldev/ondevice/ai/retrieval/IndexId;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun loadDocument (Ldev/ondevice/ai/retrieval/IndexId;Ldev/ondevice/ai/retrieval/IndexVersion;Ldev/ondevice/ai/retrieval/DocumentId;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun removeDocument (Ldev/ondevice/ai/retrieval/IndexId;Ldev/ondevice/ai/retrieval/IndexVersion;Ldev/ondevice/ai/retrieval/DocumentId;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun replace (Ldev/ondevice/ai/retrieval/IndexId;Ldev/ondevice/ai/retrieval/IndexVersion;Ldev/ondevice/ai/retrieval/IndexedDocument;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun search (Ldev/ondevice/ai/retrieval/IndexId;Ldev/ondevice/ai/retrieval/IndexVersion;Ldev/ondevice/ai/retrieval/EmbeddingVector;IDLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class dev/ondevice/ai/retrieval/OfflineRetriever {
+	public fun <init> (Ldev/ondevice/ai/retrieval/IndexId;Ldev/ondevice/ai/retrieval/VectorStore;Ldev/ondevice/ai/retrieval/EmbeddingProvider;Ldev/ondevice/ai/retrieval/ChunkingProfile;Lkotlinx/coroutines/CoroutineDispatcher;Lkotlin/jvm/functions/Function0;)V
+	public synthetic fun <init> (Ldev/ondevice/ai/retrieval/IndexId;Ldev/ondevice/ai/retrieval/VectorStore;Ldev/ondevice/ai/retrieval/EmbeddingProvider;Ldev/ondevice/ai/retrieval/ChunkingProfile;Lkotlinx/coroutines/CoroutineDispatcher;Lkotlin/jvm/functions/Function0;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun create (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun delete (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getId ()Ldev/ondevice/ai/retrieval/IndexId;
+	public final fun getProfile ()Ldev/ondevice/ai/retrieval/IndexProfile;
+	public final fun index (Ldev/ondevice/ai/retrieval/SourceDocument;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun remove (Ldev/ondevice/ai/retrieval/DocumentId;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun resume (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun retrieve (Ljava/lang/String;IDLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun retrieve$default (Ldev/ondevice/ai/retrieval/OfflineRetriever;Ljava/lang/String;IDLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun snapshot (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class dev/ondevice/ai/retrieval/RagAi {
+	public fun <init> (Ldev/ondevice/ai/retrieval/OfflineRetriever;Ljava/util/List;Ldev/ondevice/ai/retrieval/RetrievalContextBuilder;Ldev/ondevice/ai/retrieval/RagOptions;Lkotlinx/coroutines/CoroutineDispatcher;)V
+	public synthetic fun <init> (Ldev/ondevice/ai/retrieval/OfflineRetriever;Ljava/util/List;Ldev/ondevice/ai/retrieval/RetrievalContextBuilder;Ldev/ondevice/ai/retrieval/RagOptions;Lkotlinx/coroutines/CoroutineDispatcher;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun generate (Ljava/lang/String;Ljava/lang/String;Ldev/ondevice/ai/routing/RoutingPolicy;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun generate$default (Ldev/ondevice/ai/retrieval/RagAi;Ljava/lang/String;Ljava/lang/String;Ldev/ondevice/ai/routing/RoutingPolicy;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun stream (Ljava/lang/String;Ljava/lang/String;Ldev/ondevice/ai/routing/RoutingPolicy;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun stream$default (Ldev/ondevice/ai/retrieval/RagAi;Ljava/lang/String;Ljava/lang/String;Ldev/ondevice/ai/routing/RoutingPolicy;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+}
+
+public final class dev/ondevice/ai/retrieval/RagContext {
+	public fun <init> (Ldev/ondevice/ai/core/GenerationRequest;Ljava/util/List;Ldev/ondevice/ai/core/TokenCount;ILdev/ondevice/ai/retrieval/IndexId;Ldev/ondevice/ai/retrieval/IndexVersion;)V
+	public final fun getCitations ()Ljava/util/List;
+	public final fun getCountAttempts ()I
+	public final fun getIndex ()Ldev/ondevice/ai/retrieval/IndexId;
+	public final fun getInputTokens ()Ldev/ondevice/ai/core/TokenCount;
+	public final fun getRequest ()Ldev/ondevice/ai/core/GenerationRequest;
+	public final fun getVersion ()Ldev/ondevice/ai/retrieval/IndexVersion;
+}
+
+public final class dev/ondevice/ai/retrieval/RagContextOptions {
+	public fun <init> ()V
+	public fun <init> (II)V
+	public synthetic fun <init> (IIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getMaxCountAttempts ()I
+	public final fun getMaxPromptCharacters ()I
+}
+
+public abstract interface class dev/ondevice/ai/retrieval/RagContextResult {
+}
+
+public final class dev/ondevice/ai/retrieval/RagContextResult$Fitted : dev/ondevice/ai/retrieval/RagContextResult {
+	public fun <init> (Ldev/ondevice/ai/retrieval/RagContext;)V
+	public final fun component1 ()Ldev/ondevice/ai/retrieval/RagContext;
+	public final fun copy (Ldev/ondevice/ai/retrieval/RagContext;)Ldev/ondevice/ai/retrieval/RagContextResult$Fitted;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/retrieval/RagContextResult$Fitted;Ldev/ondevice/ai/retrieval/RagContext;ILjava/lang/Object;)Ldev/ondevice/ai/retrieval/RagContextResult$Fitted;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContext ()Ldev/ondevice/ai/retrieval/RagContext;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/RagContextResult$TooLarge : dev/ondevice/ai/retrieval/RagContextResult {
+	public static final field INSTANCE Ldev/ondevice/ai/retrieval/RagContextResult$TooLarge;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/ondevice/ai/retrieval/RagEvent {
+}
+
+public final class dev/ondevice/ai/retrieval/RagEvent$AttemptFailed : dev/ondevice/ai/retrieval/RagEvent {
+	public fun <init> (Ldev/ondevice/ai/core/InferenceAttempt;Ldev/ondevice/ai/core/ProviderFailure;Z)V
+	public final fun component1 ()Ldev/ondevice/ai/core/InferenceAttempt;
+	public final fun component2 ()Ldev/ondevice/ai/core/ProviderFailure;
+	public final fun component3 ()Z
+	public final fun copy (Ldev/ondevice/ai/core/InferenceAttempt;Ldev/ondevice/ai/core/ProviderFailure;Z)Ldev/ondevice/ai/retrieval/RagEvent$AttemptFailed;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/retrieval/RagEvent$AttemptFailed;Ldev/ondevice/ai/core/InferenceAttempt;Ldev/ondevice/ai/core/ProviderFailure;ZILjava/lang/Object;)Ldev/ondevice/ai/retrieval/RagEvent$AttemptFailed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttempt ()Ldev/ondevice/ai/core/InferenceAttempt;
+	public final fun getFailure ()Ldev/ondevice/ai/core/ProviderFailure;
+	public final fun getWillFallback ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/RagEvent$AttemptStarted : dev/ondevice/ai/retrieval/RagEvent {
+	public fun <init> (Ldev/ondevice/ai/core/InferenceAttempt;)V
+	public final fun component1 ()Ldev/ondevice/ai/core/InferenceAttempt;
+	public final fun copy (Ldev/ondevice/ai/core/InferenceAttempt;)Ldev/ondevice/ai/retrieval/RagEvent$AttemptStarted;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/retrieval/RagEvent$AttemptStarted;Ldev/ondevice/ai/core/InferenceAttempt;ILjava/lang/Object;)Ldev/ondevice/ai/retrieval/RagEvent$AttemptStarted;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttempt ()Ldev/ondevice/ai/core/InferenceAttempt;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/RagEvent$Completed : dev/ondevice/ai/retrieval/RagEvent {
+	public fun <init> (Ldev/ondevice/ai/retrieval/RagResponse;)V
+	public final fun component1 ()Ldev/ondevice/ai/retrieval/RagResponse;
+	public final fun copy (Ldev/ondevice/ai/retrieval/RagResponse;)Ldev/ondevice/ai/retrieval/RagEvent$Completed;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/retrieval/RagEvent$Completed;Ldev/ondevice/ai/retrieval/RagResponse;ILjava/lang/Object;)Ldev/ondevice/ai/retrieval/RagEvent$Completed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getResponse ()Ldev/ondevice/ai/retrieval/RagResponse;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/RagEvent$Failed : dev/ondevice/ai/retrieval/RagEvent {
+	public fun <init> (Ldev/ondevice/ai/retrieval/RagFailure;)V
+	public final fun component1 ()Ldev/ondevice/ai/retrieval/RagFailure;
+	public final fun copy (Ldev/ondevice/ai/retrieval/RagFailure;)Ldev/ondevice/ai/retrieval/RagEvent$Failed;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/retrieval/RagEvent$Failed;Ldev/ondevice/ai/retrieval/RagFailure;ILjava/lang/Object;)Ldev/ondevice/ai/retrieval/RagEvent$Failed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Ldev/ondevice/ai/retrieval/RagFailure;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/RagEvent$TextUpdated : dev/ondevice/ai/retrieval/RagEvent {
+	public fun <init> (Ldev/ondevice/ai/core/InferenceAttempt;Ljava/lang/String;)V
+	public final fun component1 ()Ldev/ondevice/ai/core/InferenceAttempt;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ldev/ondevice/ai/core/InferenceAttempt;Ljava/lang/String;)Ldev/ondevice/ai/retrieval/RagEvent$TextUpdated;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/retrieval/RagEvent$TextUpdated;Ldev/ondevice/ai/core/InferenceAttempt;Ljava/lang/String;ILjava/lang/Object;)Ldev/ondevice/ai/retrieval/RagEvent$TextUpdated;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttempt ()Ldev/ondevice/ai/core/InferenceAttempt;
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/ondevice/ai/retrieval/RagFailure {
+}
+
+public final class dev/ondevice/ai/retrieval/RagFailure$Inference : dev/ondevice/ai/retrieval/RagFailure {
+	public fun <init> (Ldev/ondevice/ai/core/InferenceFailure;)V
+	public final fun component1 ()Ldev/ondevice/ai/core/InferenceFailure;
+	public final fun copy (Ldev/ondevice/ai/core/InferenceFailure;)Ldev/ondevice/ai/retrieval/RagFailure$Inference;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/retrieval/RagFailure$Inference;Ldev/ondevice/ai/core/InferenceFailure;ILjava/lang/Object;)Ldev/ondevice/ai/retrieval/RagFailure$Inference;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Ldev/ondevice/ai/core/InferenceFailure;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/RagFailure$InvalidOutput : dev/ondevice/ai/retrieval/RagFailure {
+	public static final field INSTANCE Ldev/ondevice/ai/retrieval/RagFailure$InvalidOutput;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/RagFailure$OutputLimit : dev/ondevice/ai/retrieval/RagFailure {
+	public static final field INSTANCE Ldev/ondevice/ai/retrieval/RagFailure$OutputLimit;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/RagFailure$Retrieval : dev/ondevice/ai/retrieval/RagFailure {
+	public fun <init> (Ldev/ondevice/ai/retrieval/RetrievalFailure;)V
+	public final fun component1 ()Ldev/ondevice/ai/retrieval/RetrievalFailure;
+	public final fun copy (Ldev/ondevice/ai/retrieval/RetrievalFailure;)Ldev/ondevice/ai/retrieval/RagFailure$Retrieval;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/retrieval/RagFailure$Retrieval;Ldev/ondevice/ai/retrieval/RetrievalFailure;ILjava/lang/Object;)Ldev/ondevice/ai/retrieval/RagFailure$Retrieval;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Ldev/ondevice/ai/retrieval/RetrievalFailure;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/RagOptions {
+	public fun <init> ()V
+	public fun <init> (IIID)V
+	public synthetic fun <init> (IIIDILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getMaxOutputTokens ()I
+	public final fun getMaxResponseCharacters ()I
+	public final fun getMinimumScore ()D
+	public final fun getPassages ()I
+}
+
+public final class dev/ondevice/ai/retrieval/RagResponse {
+	public fun <init> (Ldev/ondevice/ai/core/TextResponse;Ldev/ondevice/ai/retrieval/RagContext;)V
+	public final fun getContext ()Ldev/ondevice/ai/retrieval/RagContext;
+	public final fun getResponse ()Ldev/ondevice/ai/core/TextResponse;
+}
+
+public abstract interface class dev/ondevice/ai/retrieval/RagResult {
+}
+
+public final class dev/ondevice/ai/retrieval/RagResult$Failure : dev/ondevice/ai/retrieval/RagResult {
+	public fun <init> (Ldev/ondevice/ai/retrieval/RagFailure;)V
+	public final fun component1 ()Ldev/ondevice/ai/retrieval/RagFailure;
+	public final fun copy (Ldev/ondevice/ai/retrieval/RagFailure;)Ldev/ondevice/ai/retrieval/RagResult$Failure;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/retrieval/RagResult$Failure;Ldev/ondevice/ai/retrieval/RagFailure;ILjava/lang/Object;)Ldev/ondevice/ai/retrieval/RagResult$Failure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Ldev/ondevice/ai/retrieval/RagFailure;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/RagResult$Success : dev/ondevice/ai/retrieval/RagResult {
+	public fun <init> (Ljava/lang/Object;)V
+	public final fun component1 ()Ljava/lang/Object;
+	public final fun copy (Ljava/lang/Object;)Ldev/ondevice/ai/retrieval/RagResult$Success;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/retrieval/RagResult$Success;Ljava/lang/Object;ILjava/lang/Object;)Ldev/ondevice/ai/retrieval/RagResult$Success;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/RetrievalContextBuilder {
+	public fun <init> ()V
+	public fun <init> (Ldev/ondevice/ai/retrieval/RagContextOptions;)V
+	public synthetic fun <init> (Ldev/ondevice/ai/retrieval/RagContextOptions;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun build (Ljava/lang/String;Ljava/lang/String;Ldev/ondevice/ai/retrieval/RetrievalMatches;ILdev/ondevice/ai/core/ProviderCapabilities;ILkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class dev/ondevice/ai/retrieval/RetrievalFailure {
+}
+
+public final class dev/ondevice/ai/retrieval/RetrievalFailure$AlreadyExists : dev/ondevice/ai/retrieval/RetrievalFailure {
+	public static final field INSTANCE Ldev/ondevice/ai/retrieval/RetrievalFailure$AlreadyExists;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/RetrievalFailure$Conflict : dev/ondevice/ai/retrieval/RetrievalFailure {
+	public fun <init> (Ldev/ondevice/ai/retrieval/IndexVersion;)V
+	public final fun component1 ()Ldev/ondevice/ai/retrieval/IndexVersion;
+	public final fun copy (Ldev/ondevice/ai/retrieval/IndexVersion;)Ldev/ondevice/ai/retrieval/RetrievalFailure$Conflict;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/retrieval/RetrievalFailure$Conflict;Ldev/ondevice/ai/retrieval/IndexVersion;ILjava/lang/Object;)Ldev/ondevice/ai/retrieval/RetrievalFailure$Conflict;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCurrentVersion ()Ldev/ondevice/ai/retrieval/IndexVersion;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/RetrievalFailure$Embedding : dev/ondevice/ai/retrieval/RetrievalFailure {
+	public fun <init> (Ldev/ondevice/ai/core/ProviderFailure;)V
+	public final fun component1 ()Ldev/ondevice/ai/core/ProviderFailure;
+	public final fun copy (Ldev/ondevice/ai/core/ProviderFailure;)Ldev/ondevice/ai/retrieval/RetrievalFailure$Embedding;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/retrieval/RetrievalFailure$Embedding;Ldev/ondevice/ai/core/ProviderFailure;ILjava/lang/Object;)Ldev/ondevice/ai/retrieval/RetrievalFailure$Embedding;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFailure ()Ldev/ondevice/ai/core/ProviderFailure;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/RetrievalFailure$IncompatibleProfile : dev/ondevice/ai/retrieval/RetrievalFailure {
+	public static final field INSTANCE Ldev/ondevice/ai/retrieval/RetrievalFailure$IncompatibleProfile;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/RetrievalFailure$InputLimit : dev/ondevice/ai/retrieval/RetrievalFailure {
+	public static final field INSTANCE Ldev/ondevice/ai/retrieval/RetrievalFailure$InputLimit;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/RetrievalFailure$LocalEmbeddingRequired : dev/ondevice/ai/retrieval/RetrievalFailure {
+	public static final field INSTANCE Ldev/ondevice/ai/retrieval/RetrievalFailure$LocalEmbeddingRequired;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/RetrievalFailure$NotFound : dev/ondevice/ai/retrieval/RetrievalFailure {
+	public static final field INSTANCE Ldev/ondevice/ai/retrieval/RetrievalFailure$NotFound;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/RetrievalFailure$Storage : dev/ondevice/ai/retrieval/RetrievalFailure {
+	public fun <init> (Ldev/ondevice/ai/retrieval/VectorStorageFailureReason;)V
+	public final fun component1 ()Ldev/ondevice/ai/retrieval/VectorStorageFailureReason;
+	public final fun copy (Ldev/ondevice/ai/retrieval/VectorStorageFailureReason;)Ldev/ondevice/ai/retrieval/RetrievalFailure$Storage;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/retrieval/RetrievalFailure$Storage;Ldev/ondevice/ai/retrieval/VectorStorageFailureReason;ILjava/lang/Object;)Ldev/ondevice/ai/retrieval/RetrievalFailure$Storage;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Ldev/ondevice/ai/retrieval/VectorStorageFailureReason;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/RetrievalFailure$Unavailable : dev/ondevice/ai/retrieval/RetrievalFailure {
+	public fun <init> (Ldev/ondevice/ai/core/UnavailableReason;)V
+	public final fun component1 ()Ldev/ondevice/ai/core/UnavailableReason;
+	public final fun copy (Ldev/ondevice/ai/core/UnavailableReason;)Ldev/ondevice/ai/retrieval/RetrievalFailure$Unavailable;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/retrieval/RetrievalFailure$Unavailable;Ldev/ondevice/ai/core/UnavailableReason;ILjava/lang/Object;)Ldev/ondevice/ai/retrieval/RetrievalFailure$Unavailable;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Ldev/ondevice/ai/core/UnavailableReason;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/RetrievalMatch {
+	public fun <init> (Ldev/ondevice/ai/retrieval/DocumentId;Ljava/lang/String;Ljava/lang/String;Ldev/ondevice/ai/retrieval/TextChunk;D)V
+	public final fun getChunk ()Ldev/ondevice/ai/retrieval/TextChunk;
+	public final fun getDocumentId ()Ldev/ondevice/ai/retrieval/DocumentId;
+	public final fun getDocumentRevision ()Ljava/lang/String;
+	public final fun getScore ()D
+	public final fun getSourceDigest ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/RetrievalMatches {
+	public fun <init> (Ldev/ondevice/ai/retrieval/IndexId;Ldev/ondevice/ai/retrieval/IndexVersion;Ljava/util/List;)V
+	public final fun getIndex ()Ldev/ondevice/ai/retrieval/IndexId;
+	public final fun getMatches ()Ljava/util/List;
+	public final fun getVersion ()Ldev/ondevice/ai/retrieval/IndexVersion;
+}
+
+public final class dev/ondevice/ai/retrieval/RetrievalModelKt {
+	public static final fun sourceTextDigest (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public abstract interface class dev/ondevice/ai/retrieval/RetrievalResult {
+}
+
+public final class dev/ondevice/ai/retrieval/RetrievalResult$Failure : dev/ondevice/ai/retrieval/RetrievalResult {
+	public fun <init> (Ldev/ondevice/ai/retrieval/RetrievalFailure;)V
+	public final fun component1 ()Ldev/ondevice/ai/retrieval/RetrievalFailure;
+	public final fun copy (Ldev/ondevice/ai/retrieval/RetrievalFailure;)Ldev/ondevice/ai/retrieval/RetrievalResult$Failure;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/retrieval/RetrievalResult$Failure;Ldev/ondevice/ai/retrieval/RetrievalFailure;ILjava/lang/Object;)Ldev/ondevice/ai/retrieval/RetrievalResult$Failure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Ldev/ondevice/ai/retrieval/RetrievalFailure;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/RetrievalResult$Success : dev/ondevice/ai/retrieval/RetrievalResult {
+	public fun <init> (Ljava/lang/Object;)V
+	public final fun component1 ()Ljava/lang/Object;
+	public final fun copy (Ljava/lang/Object;)Ldev/ondevice/ai/retrieval/RetrievalResult$Success;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/retrieval/RetrievalResult$Success;Ljava/lang/Object;ILjava/lang/Object;)Ldev/ondevice/ai/retrieval/RetrievalResult$Success;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/SourceDocument {
+	public fun <init> (Ldev/ondevice/ai/retrieval/DocumentId;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun getDigest ()Ljava/lang/String;
+	public final fun getId ()Ldev/ondevice/ai/retrieval/DocumentId;
+	public final fun getRevision ()Ljava/lang/String;
+	public final fun getText ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/TextChunk {
+	public fun <init> (Ljava/lang/String;IIILjava/lang/String;)V
+	public final fun getEndOffset ()I
+	public final fun getId ()Ljava/lang/String;
+	public final fun getOrdinal ()I
+	public final fun getStartOffset ()I
+	public final fun getText ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/ondevice/ai/retrieval/VectorSearchResult {
+}
+
+public final class dev/ondevice/ai/retrieval/VectorSearchResult$Conflict : dev/ondevice/ai/retrieval/VectorSearchResult {
+	public fun <init> (Ldev/ondevice/ai/retrieval/IndexVersion;)V
+	public final fun component1 ()Ldev/ondevice/ai/retrieval/IndexVersion;
+	public final fun copy (Ldev/ondevice/ai/retrieval/IndexVersion;)Ldev/ondevice/ai/retrieval/VectorSearchResult$Conflict;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/retrieval/VectorSearchResult$Conflict;Ldev/ondevice/ai/retrieval/IndexVersion;ILjava/lang/Object;)Ldev/ondevice/ai/retrieval/VectorSearchResult$Conflict;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCurrentVersion ()Ldev/ondevice/ai/retrieval/IndexVersion;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/VectorSearchResult$Found : dev/ondevice/ai/retrieval/VectorSearchResult {
+	public fun <init> (Ldev/ondevice/ai/retrieval/RetrievalMatches;)V
+	public final fun component1 ()Ldev/ondevice/ai/retrieval/RetrievalMatches;
+	public final fun copy (Ldev/ondevice/ai/retrieval/RetrievalMatches;)Ldev/ondevice/ai/retrieval/VectorSearchResult$Found;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/retrieval/VectorSearchResult$Found;Ldev/ondevice/ai/retrieval/RetrievalMatches;ILjava/lang/Object;)Ldev/ondevice/ai/retrieval/VectorSearchResult$Found;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getResult ()Ldev/ondevice/ai/retrieval/RetrievalMatches;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/retrieval/VectorStorageException : java/lang/Exception {
+	public fun <init> (Ldev/ondevice/ai/retrieval/VectorStorageFailureReason;)V
+	public final fun getReason ()Ldev/ondevice/ai/retrieval/VectorStorageFailureReason;
+}
+
+public final class dev/ondevice/ai/retrieval/VectorStorageFailureReason : java/lang/Enum {
+	public static final field CLOSED Ldev/ondevice/ai/retrieval/VectorStorageFailureReason;
+	public static final field CORRUPT Ldev/ondevice/ai/retrieval/VectorStorageFailureReason;
+	public static final field IO Ldev/ondevice/ai/retrieval/VectorStorageFailureReason;
+	public static final field LIMIT_EXCEEDED Ldev/ondevice/ai/retrieval/VectorStorageFailureReason;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/ondevice/ai/retrieval/VectorStorageFailureReason;
+	public static fun values ()[Ldev/ondevice/ai/retrieval/VectorStorageFailureReason;
+}
+
+public abstract interface class dev/ondevice/ai/retrieval/VectorStore {
+	public abstract fun create (Ldev/ondevice/ai/retrieval/IndexSnapshot;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun delete (Ldev/ondevice/ai/retrieval/IndexId;Ldev/ondevice/ai/retrieval/IndexVersion;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun load (Ldev/ondevice/ai/retrieval/IndexId;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun loadDocument (Ldev/ondevice/ai/retrieval/IndexId;Ldev/ondevice/ai/retrieval/IndexVersion;Ldev/ondevice/ai/retrieval/DocumentId;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun removeDocument (Ldev/ondevice/ai/retrieval/IndexId;Ldev/ondevice/ai/retrieval/IndexVersion;Ldev/ondevice/ai/retrieval/DocumentId;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun replace (Ldev/ondevice/ai/retrieval/IndexId;Ldev/ondevice/ai/retrieval/IndexVersion;Ldev/ondevice/ai/retrieval/IndexedDocument;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun search (Ldev/ondevice/ai/retrieval/IndexId;Ldev/ondevice/ai/retrieval/IndexVersion;Ldev/ondevice/ai/retrieval/EmbeddingVector;IDLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun search$default (Ldev/ondevice/ai/retrieval/VectorStore;Ldev/ondevice/ai/retrieval/IndexId;Ldev/ondevice/ai/retrieval/IndexVersion;Ldev/ondevice/ai/retrieval/EmbeddingVector;IDLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class dev/ondevice/ai/retrieval/VectorStore$DefaultImpls {
+	public static synthetic fun search$default (Ldev/ondevice/ai/retrieval/VectorStore;Ldev/ondevice/ai/retrieval/IndexId;Ldev/ondevice/ai/retrieval/IndexVersion;Ldev/ondevice/ai/retrieval/EmbeddingVector;IDLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+

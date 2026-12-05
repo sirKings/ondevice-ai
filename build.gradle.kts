@@ -32,6 +32,7 @@ dependencies {
     kover(project(":structured-output"))
     kover(project(":sessions"))
     kover(project(":session-storage-sqldelight"))
+    kover(project(":retrieval"))
 }
 
 kover {
