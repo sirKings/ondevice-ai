@@ -1,0 +1,459 @@
+public abstract interface class dev/ondevice/ai/sessions/ChatEvent {
+}
+
+public final class dev/ondevice/ai/sessions/ChatEvent$AttemptFailed : dev/ondevice/ai/sessions/ChatEvent {
+	public fun <init> (Ldev/ondevice/ai/core/InferenceAttempt;Ldev/ondevice/ai/core/ProviderFailure;Z)V
+	public final fun component1 ()Ldev/ondevice/ai/core/InferenceAttempt;
+	public final fun component2 ()Ldev/ondevice/ai/core/ProviderFailure;
+	public final fun component3 ()Z
+	public final fun copy (Ldev/ondevice/ai/core/InferenceAttempt;Ldev/ondevice/ai/core/ProviderFailure;Z)Ldev/ondevice/ai/sessions/ChatEvent$AttemptFailed;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/sessions/ChatEvent$AttemptFailed;Ldev/ondevice/ai/core/InferenceAttempt;Ldev/ondevice/ai/core/ProviderFailure;ZILjava/lang/Object;)Ldev/ondevice/ai/sessions/ChatEvent$AttemptFailed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttempt ()Ldev/ondevice/ai/core/InferenceAttempt;
+	public final fun getFailure ()Ldev/ondevice/ai/core/ProviderFailure;
+	public final fun getWillFallback ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/sessions/ChatEvent$AttemptStarted : dev/ondevice/ai/sessions/ChatEvent {
+	public fun <init> (Ldev/ondevice/ai/core/InferenceAttempt;)V
+	public final fun component1 ()Ldev/ondevice/ai/core/InferenceAttempt;
+	public final fun copy (Ldev/ondevice/ai/core/InferenceAttempt;)Ldev/ondevice/ai/sessions/ChatEvent$AttemptStarted;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/sessions/ChatEvent$AttemptStarted;Ldev/ondevice/ai/core/InferenceAttempt;ILjava/lang/Object;)Ldev/ondevice/ai/sessions/ChatEvent$AttemptStarted;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttempt ()Ldev/ondevice/ai/core/InferenceAttempt;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/sessions/ChatEvent$Completed : dev/ondevice/ai/sessions/ChatEvent {
+	public fun <init> (Ldev/ondevice/ai/sessions/ChatResponse;)V
+	public final fun component1 ()Ldev/ondevice/ai/sessions/ChatResponse;
+	public final fun copy (Ldev/ondevice/ai/sessions/ChatResponse;)Ldev/ondevice/ai/sessions/ChatEvent$Completed;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/sessions/ChatEvent$Completed;Ldev/ondevice/ai/sessions/ChatResponse;ILjava/lang/Object;)Ldev/ondevice/ai/sessions/ChatEvent$Completed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getResponse ()Ldev/ondevice/ai/sessions/ChatResponse;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/sessions/ChatEvent$Failed : dev/ondevice/ai/sessions/ChatEvent {
+	public fun <init> (Ldev/ondevice/ai/sessions/SessionFailure;)V
+	public final fun component1 ()Ldev/ondevice/ai/sessions/SessionFailure;
+	public final fun copy (Ldev/ondevice/ai/sessions/SessionFailure;)Ldev/ondevice/ai/sessions/ChatEvent$Failed;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/sessions/ChatEvent$Failed;Ldev/ondevice/ai/sessions/SessionFailure;ILjava/lang/Object;)Ldev/ondevice/ai/sessions/ChatEvent$Failed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Ldev/ondevice/ai/sessions/SessionFailure;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/sessions/ChatEvent$TextUpdated : dev/ondevice/ai/sessions/ChatEvent {
+	public fun <init> (Ldev/ondevice/ai/core/InferenceAttempt;Ljava/lang/String;)V
+	public final fun component1 ()Ldev/ondevice/ai/core/InferenceAttempt;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ldev/ondevice/ai/core/InferenceAttempt;Ljava/lang/String;)Ldev/ondevice/ai/sessions/ChatEvent$TextUpdated;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/sessions/ChatEvent$TextUpdated;Ldev/ondevice/ai/core/InferenceAttempt;Ljava/lang/String;ILjava/lang/Object;)Ldev/ondevice/ai/sessions/ChatEvent$TextUpdated;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttempt ()Ldev/ondevice/ai/core/InferenceAttempt;
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/sessions/ChatOptions {
+	public fun <init> ()V
+	public fun <init> (III)V
+	public synthetic fun <init> (IIIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getEventBufferCapacity ()I
+	public final fun getMaxOutputTokens ()I
+	public final fun getMaxResponseCharacters ()I
+}
+
+public final class dev/ondevice/ai/sessions/ChatResponse {
+	public fun <init> (Ldev/ondevice/ai/sessions/ChatTurn;Ldev/ondevice/ai/sessions/SessionVersion;Ldev/ondevice/ai/sessions/ContextSelection;Z)V
+	public final fun component1 ()Ldev/ondevice/ai/sessions/ChatTurn;
+	public final fun component2 ()Ldev/ondevice/ai/sessions/SessionVersion;
+	public final fun component3 ()Ldev/ondevice/ai/sessions/ContextSelection;
+	public final fun component4 ()Z
+	public final fun copy (Ldev/ondevice/ai/sessions/ChatTurn;Ldev/ondevice/ai/sessions/SessionVersion;Ldev/ondevice/ai/sessions/ContextSelection;Z)Ldev/ondevice/ai/sessions/ChatResponse;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/sessions/ChatResponse;Ldev/ondevice/ai/sessions/ChatTurn;Ldev/ondevice/ai/sessions/SessionVersion;Ldev/ondevice/ai/sessions/ContextSelection;ZILjava/lang/Object;)Ldev/ondevice/ai/sessions/ChatResponse;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContext ()Ldev/ondevice/ai/sessions/ContextSelection;
+	public final fun getReplayed ()Z
+	public final fun getTurn ()Ldev/ondevice/ai/sessions/ChatTurn;
+	public final fun getVersion ()Ldev/ondevice/ai/sessions/SessionVersion;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/sessions/ChatSession {
+	public fun <init> (Ldev/ondevice/ai/sessions/SessionId;Ldev/ondevice/ai/sessions/SessionStore;Ljava/util/List;Ldev/ondevice/ai/sessions/ContextPlanner;Ldev/ondevice/ai/sessions/ChatOptions;Lkotlinx/coroutines/CoroutineDispatcher;Lkotlin/jvm/functions/Function0;)V
+	public synthetic fun <init> (Ldev/ondevice/ai/sessions/SessionId;Ldev/ondevice/ai/sessions/SessionStore;Ljava/util/List;Ldev/ondevice/ai/sessions/ContextPlanner;Ldev/ondevice/ai/sessions/ChatOptions;Lkotlinx/coroutines/CoroutineDispatcher;Lkotlin/jvm/functions/Function0;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun clearSummary (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun compress (Ldev/ondevice/ai/sessions/LocalSessionCompressor;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun create (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun create$default (Ldev/ondevice/ai/sessions/ChatSession;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun delete (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getId ()Ldev/ondevice/ai/sessions/SessionId;
+	public final fun resume (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun send (Ljava/lang/String;Ldev/ondevice/ai/sessions/ChatTurnId;Ldev/ondevice/ai/routing/RoutingPolicy;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun send$default (Ldev/ondevice/ai/sessions/ChatSession;Ljava/lang/String;Ldev/ondevice/ai/sessions/ChatTurnId;Ldev/ondevice/ai/routing/RoutingPolicy;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun snapshot (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun stream (Ljava/lang/String;Ldev/ondevice/ai/sessions/ChatTurnId;Ldev/ondevice/ai/routing/RoutingPolicy;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun stream$default (Ldev/ondevice/ai/sessions/ChatSession;Ljava/lang/String;Ldev/ondevice/ai/sessions/ChatTurnId;Ldev/ondevice/ai/routing/RoutingPolicy;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+}
+
+public final class dev/ondevice/ai/sessions/ChatTurn {
+	public fun <init> (Ldev/ondevice/ai/sessions/ChatTurnId;JLjava/lang/String;Ljava/lang/String;Ldev/ondevice/ai/core/InferenceAttempt;Ljava/lang/Integer;Ljava/lang/Integer;)V
+	public synthetic fun <init> (Ldev/ondevice/ai/sessions/ChatTurnId;JLjava/lang/String;Ljava/lang/String;Ldev/ondevice/ai/core/InferenceAttempt;Ljava/lang/Integer;Ljava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getAssistantText ()Ljava/lang/String;
+	public final fun getAttempt ()Ldev/ondevice/ai/core/InferenceAttempt;
+	public final fun getId ()Ldev/ondevice/ai/sessions/ChatTurnId;
+	public final fun getInputTokens ()Ljava/lang/Integer;
+	public final fun getOutputTokens ()Ljava/lang/Integer;
+	public final fun getSequence ()J
+	public final fun getUserText ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/sessions/ChatTurnId {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/ondevice/ai/sessions/ChatTurnId;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/sessions/ChatTurnId;Ljava/lang/String;ILjava/lang/Object;)Ldev/ondevice/ai/sessions/ChatTurnId;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/sessions/CompressionOptions {
+	public fun <init> ()V
+	public fun <init> (IIIIIIILjava/lang/String;)V
+	public synthetic fun <init> (IIIIIIILjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getKeepRecentTurns ()I
+	public final fun getMaxCountAttempts ()I
+	public final fun getMaxInputCharacters ()I
+	public final fun getMaxOutputCharacters ()I
+	public final fun getMaxOutputTokens ()I
+	public final fun getMaxTurnsPerPass ()I
+	public final fun getSafetyMarginTokens ()I
+	public final fun getSummarizerVersion ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/sessions/ContextOptions {
+	public fun <init> ()V
+	public fun <init> (II)V
+	public synthetic fun <init> (IIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getMaxCandidateCharacters ()I
+	public final fun getMaxCountAttempts ()I
+}
+
+public final class dev/ondevice/ai/sessions/ContextPlan {
+	public fun <init> (Ldev/ondevice/ai/core/GenerationRequest;Ldev/ondevice/ai/sessions/ContextSelection;)V
+	public final fun getRequest ()Ldev/ondevice/ai/core/GenerationRequest;
+	public final fun getSelection ()Ldev/ondevice/ai/sessions/ContextSelection;
+}
+
+public abstract interface class dev/ondevice/ai/sessions/ContextPlanResult {
+}
+
+public final class dev/ondevice/ai/sessions/ContextPlanResult$Fitted : dev/ondevice/ai/sessions/ContextPlanResult {
+	public fun <init> (Ldev/ondevice/ai/sessions/ContextPlan;)V
+	public final fun component1 ()Ldev/ondevice/ai/sessions/ContextPlan;
+	public final fun copy (Ldev/ondevice/ai/sessions/ContextPlan;)Ldev/ondevice/ai/sessions/ContextPlanResult$Fitted;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/sessions/ContextPlanResult$Fitted;Ldev/ondevice/ai/sessions/ContextPlan;ILjava/lang/Object;)Ldev/ondevice/ai/sessions/ContextPlanResult$Fitted;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPlan ()Ldev/ondevice/ai/sessions/ContextPlan;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/sessions/ContextPlanResult$TooLarge : dev/ondevice/ai/sessions/ContextPlanResult {
+	public static final field INSTANCE Ldev/ondevice/ai/sessions/ContextPlanResult$TooLarge;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/ondevice/ai/sessions/ContextPlanner {
+	public abstract fun plan (Ldev/ondevice/ai/sessions/SessionSnapshot;Ljava/lang/String;ILdev/ondevice/ai/core/ProviderCapabilities;ILkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class dev/ondevice/ai/sessions/ContextSelection {
+	public fun <init> (Ljava/lang/Long;IIZILdev/ondevice/ai/core/TokenCount;)V
+	public final fun component1 ()Ljava/lang/Long;
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun component4 ()Z
+	public final fun component5 ()I
+	public final fun component6 ()Ldev/ondevice/ai/core/TokenCount;
+	public final fun copy (Ljava/lang/Long;IIZILdev/ondevice/ai/core/TokenCount;)Ldev/ondevice/ai/sessions/ContextSelection;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/sessions/ContextSelection;Ljava/lang/Long;IIZILdev/ondevice/ai/core/TokenCount;ILjava/lang/Object;)Ldev/ondevice/ai/sessions/ContextSelection;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCountAttempts ()I
+	public final fun getFirstRetainedSequence ()Ljava/lang/Long;
+	public final fun getInputTokens ()Ldev/ondevice/ai/core/TokenCount;
+	public final fun getOmittedTurnCount ()I
+	public final fun getRetainedTurnCount ()I
+	public final fun getSummaryUsed ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/sessions/LocalSessionCompressor {
+	public fun <init> (Ljava/util/List;Ldev/ondevice/ai/sessions/CompressionOptions;Lkotlinx/coroutines/CoroutineDispatcher;)V
+	public synthetic fun <init> (Ljava/util/List;Ldev/ondevice/ai/sessions/CompressionOptions;Lkotlinx/coroutines/CoroutineDispatcher;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun summarize (Ldev/ondevice/ai/sessions/SessionSnapshot;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class dev/ondevice/ai/sessions/MemorySessionStore : dev/ondevice/ai/sessions/SessionStore {
+	public fun <init> ()V
+	public fun <init> (Lkotlinx/coroutines/CoroutineDispatcher;)V
+	public synthetic fun <init> (Lkotlinx/coroutines/CoroutineDispatcher;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun append (Ldev/ondevice/ai/sessions/SessionId;Ldev/ondevice/ai/sessions/SessionVersion;Ldev/ondevice/ai/sessions/ChatTurn;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun create (Ldev/ondevice/ai/sessions/SessionSnapshot;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun delete (Ldev/ondevice/ai/sessions/SessionId;Ldev/ondevice/ai/sessions/SessionVersion;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun load (Ldev/ondevice/ai/sessions/SessionId;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun replaceSummary (Ldev/ondevice/ai/sessions/SessionId;Ldev/ondevice/ai/sessions/SessionVersion;Ldev/ondevice/ai/sessions/SessionSummary;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class dev/ondevice/ai/sessions/RollingContextPlanner : dev/ondevice/ai/sessions/ContextPlanner {
+	public fun <init> ()V
+	public fun <init> (Ldev/ondevice/ai/sessions/ContextOptions;)V
+	public synthetic fun <init> (Ldev/ondevice/ai/sessions/ContextOptions;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun plan (Ldev/ondevice/ai/sessions/SessionSnapshot;Ljava/lang/String;ILdev/ondevice/ai/core/ProviderCapabilities;ILkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class dev/ondevice/ai/sessions/SessionDeleteResult {
+}
+
+public final class dev/ondevice/ai/sessions/SessionDeleteResult$Conflict : dev/ondevice/ai/sessions/SessionDeleteResult {
+	public fun <init> (Ldev/ondevice/ai/sessions/SessionVersion;)V
+	public final fun component1 ()Ldev/ondevice/ai/sessions/SessionVersion;
+	public final fun copy (Ldev/ondevice/ai/sessions/SessionVersion;)Ldev/ondevice/ai/sessions/SessionDeleteResult$Conflict;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/sessions/SessionDeleteResult$Conflict;Ldev/ondevice/ai/sessions/SessionVersion;ILjava/lang/Object;)Ldev/ondevice/ai/sessions/SessionDeleteResult$Conflict;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCurrentVersion ()Ldev/ondevice/ai/sessions/SessionVersion;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/sessions/SessionDeleteResult$Deleted : dev/ondevice/ai/sessions/SessionDeleteResult {
+	public static final field INSTANCE Ldev/ondevice/ai/sessions/SessionDeleteResult$Deleted;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/ondevice/ai/sessions/SessionFailure {
+}
+
+public final class dev/ondevice/ai/sessions/SessionFailure$AlreadyExists : dev/ondevice/ai/sessions/SessionFailure {
+	public static final field INSTANCE Ldev/ondevice/ai/sessions/SessionFailure$AlreadyExists;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/sessions/SessionFailure$Conflict : dev/ondevice/ai/sessions/SessionFailure {
+	public fun <init> (Ldev/ondevice/ai/sessions/SessionVersion;)V
+	public final fun component1 ()Ldev/ondevice/ai/sessions/SessionVersion;
+	public final fun copy (Ldev/ondevice/ai/sessions/SessionVersion;)Ldev/ondevice/ai/sessions/SessionFailure$Conflict;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/sessions/SessionFailure$Conflict;Ldev/ondevice/ai/sessions/SessionVersion;ILjava/lang/Object;)Ldev/ondevice/ai/sessions/SessionFailure$Conflict;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCurrentVersion ()Ldev/ondevice/ai/sessions/SessionVersion;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/sessions/SessionFailure$HistoryLimit : dev/ondevice/ai/sessions/SessionFailure {
+	public static final field INSTANCE Ldev/ondevice/ai/sessions/SessionFailure$HistoryLimit;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/sessions/SessionFailure$IdempotencyConflict : dev/ondevice/ai/sessions/SessionFailure {
+	public static final field INSTANCE Ldev/ondevice/ai/sessions/SessionFailure$IdempotencyConflict;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/sessions/SessionFailure$Inference : dev/ondevice/ai/sessions/SessionFailure {
+	public fun <init> (Ldev/ondevice/ai/core/InferenceFailure;)V
+	public final fun component1 ()Ldev/ondevice/ai/core/InferenceFailure;
+	public final fun copy (Ldev/ondevice/ai/core/InferenceFailure;)Ldev/ondevice/ai/sessions/SessionFailure$Inference;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/sessions/SessionFailure$Inference;Ldev/ondevice/ai/core/InferenceFailure;ILjava/lang/Object;)Ldev/ondevice/ai/sessions/SessionFailure$Inference;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Ldev/ondevice/ai/core/InferenceFailure;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/sessions/SessionFailure$InvalidOutput : dev/ondevice/ai/sessions/SessionFailure {
+	public static final field INSTANCE Ldev/ondevice/ai/sessions/SessionFailure$InvalidOutput;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/sessions/SessionFailure$NotFound : dev/ondevice/ai/sessions/SessionFailure {
+	public static final field INSTANCE Ldev/ondevice/ai/sessions/SessionFailure$NotFound;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/sessions/SessionFailure$OutputLimit : dev/ondevice/ai/sessions/SessionFailure {
+	public static final field INSTANCE Ldev/ondevice/ai/sessions/SessionFailure$OutputLimit;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/sessions/SessionFailure$SlowConsumer : dev/ondevice/ai/sessions/SessionFailure {
+	public static final field INSTANCE Ldev/ondevice/ai/sessions/SessionFailure$SlowConsumer;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/sessions/SessionFailure$Storage : dev/ondevice/ai/sessions/SessionFailure {
+	public fun <init> (Ldev/ondevice/ai/sessions/SessionStorageFailureReason;)V
+	public final fun component1 ()Ldev/ondevice/ai/sessions/SessionStorageFailureReason;
+	public final fun copy (Ldev/ondevice/ai/sessions/SessionStorageFailureReason;)Ldev/ondevice/ai/sessions/SessionFailure$Storage;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/sessions/SessionFailure$Storage;Ldev/ondevice/ai/sessions/SessionStorageFailureReason;ILjava/lang/Object;)Ldev/ondevice/ai/sessions/SessionFailure$Storage;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Ldev/ondevice/ai/sessions/SessionStorageFailureReason;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/sessions/SessionId {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/ondevice/ai/sessions/SessionId;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/sessions/SessionId;Ljava/lang/String;ILjava/lang/Object;)Ldev/ondevice/ai/sessions/SessionId;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/sessions/SessionModelKt {
+	public static final fun sessionSourceDigest (Ldev/ondevice/ai/sessions/SessionId;Ljava/lang/String;Ljava/util/List;J)Ljava/lang/String;
+}
+
+public abstract interface class dev/ondevice/ai/sessions/SessionResult {
+}
+
+public final class dev/ondevice/ai/sessions/SessionResult$Failure : dev/ondevice/ai/sessions/SessionResult {
+	public fun <init> (Ldev/ondevice/ai/sessions/SessionFailure;)V
+	public final fun component1 ()Ldev/ondevice/ai/sessions/SessionFailure;
+	public final fun copy (Ldev/ondevice/ai/sessions/SessionFailure;)Ldev/ondevice/ai/sessions/SessionResult$Failure;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/sessions/SessionResult$Failure;Ldev/ondevice/ai/sessions/SessionFailure;ILjava/lang/Object;)Ldev/ondevice/ai/sessions/SessionResult$Failure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Ldev/ondevice/ai/sessions/SessionFailure;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/sessions/SessionResult$Success : dev/ondevice/ai/sessions/SessionResult {
+	public fun <init> (Ljava/lang/Object;)V
+	public final fun component1 ()Ljava/lang/Object;
+	public final fun copy (Ljava/lang/Object;)Ldev/ondevice/ai/sessions/SessionResult$Success;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/sessions/SessionResult$Success;Ljava/lang/Object;ILjava/lang/Object;)Ldev/ondevice/ai/sessions/SessionResult$Success;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/sessions/SessionSnapshot {
+	public fun <init> (Ldev/ondevice/ai/sessions/SessionId;Ldev/ondevice/ai/sessions/SessionVersion;Ljava/lang/String;Ljava/util/List;Ldev/ondevice/ai/sessions/SessionSummary;)V
+	public synthetic fun <init> (Ldev/ondevice/ai/sessions/SessionId;Ldev/ondevice/ai/sessions/SessionVersion;Ljava/lang/String;Ljava/util/List;Ldev/ondevice/ai/sessions/SessionSummary;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun appending (Ldev/ondevice/ai/sessions/ChatTurn;)Ldev/ondevice/ai/sessions/SessionSnapshot;
+	public final fun getId ()Ldev/ondevice/ai/sessions/SessionId;
+	public final fun getInstructions ()Ljava/lang/String;
+	public final fun getSummary ()Ldev/ondevice/ai/sessions/SessionSummary;
+	public final fun getTurns ()Ljava/util/List;
+	public final fun getVersion ()Ldev/ondevice/ai/sessions/SessionVersion;
+	public final fun withSummary (Ldev/ondevice/ai/sessions/SessionSummary;)Ldev/ondevice/ai/sessions/SessionSnapshot;
+}
+
+public final class dev/ondevice/ai/sessions/SessionStorageException : java/lang/Exception {
+	public fun <init> (Ldev/ondevice/ai/sessions/SessionStorageFailureReason;)V
+	public final fun getReason ()Ldev/ondevice/ai/sessions/SessionStorageFailureReason;
+}
+
+public final class dev/ondevice/ai/sessions/SessionStorageFailureReason : java/lang/Enum {
+	public static final field CLOSED Ldev/ondevice/ai/sessions/SessionStorageFailureReason;
+	public static final field CORRUPT Ldev/ondevice/ai/sessions/SessionStorageFailureReason;
+	public static final field IO Ldev/ondevice/ai/sessions/SessionStorageFailureReason;
+	public static final field LIMIT_EXCEEDED Ldev/ondevice/ai/sessions/SessionStorageFailureReason;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/ondevice/ai/sessions/SessionStorageFailureReason;
+	public static fun values ()[Ldev/ondevice/ai/sessions/SessionStorageFailureReason;
+}
+
+public abstract interface class dev/ondevice/ai/sessions/SessionStore {
+	public abstract fun append (Ldev/ondevice/ai/sessions/SessionId;Ldev/ondevice/ai/sessions/SessionVersion;Ldev/ondevice/ai/sessions/ChatTurn;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun create (Ldev/ondevice/ai/sessions/SessionSnapshot;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun delete (Ldev/ondevice/ai/sessions/SessionId;Ldev/ondevice/ai/sessions/SessionVersion;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun load (Ldev/ondevice/ai/sessions/SessionId;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun replaceSummary (Ldev/ondevice/ai/sessions/SessionId;Ldev/ondevice/ai/sessions/SessionVersion;Ldev/ondevice/ai/sessions/SessionSummary;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class dev/ondevice/ai/sessions/SessionSummary {
+	public fun <init> (Ljava/lang/String;JLdev/ondevice/ai/sessions/SessionVersion;Ljava/lang/String;Ldev/ondevice/ai/core/ProviderDescriptor;Ljava/lang/String;Ldev/ondevice/ai/sessions/SessionVersion;)V
+	public synthetic fun <init> (Ljava/lang/String;JLdev/ondevice/ai/sessions/SessionVersion;Ljava/lang/String;Ldev/ondevice/ai/core/ProviderDescriptor;Ljava/lang/String;Ldev/ondevice/ai/sessions/SessionVersion;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getCoveredThrough ()J
+	public final fun getPreviousSummarySourceVersion ()Ldev/ondevice/ai/sessions/SessionVersion;
+	public final fun getProvider ()Ldev/ondevice/ai/core/ProviderDescriptor;
+	public final fun getSourceDigest ()Ljava/lang/String;
+	public final fun getSourceVersion ()Ldev/ondevice/ai/sessions/SessionVersion;
+	public final fun getSummarizerVersion ()Ljava/lang/String;
+	public final fun getText ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/sessions/SessionVersion {
+	public fun <init> (Ljava/lang/String;J)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()J
+	public final fun copy (Ljava/lang/String;J)Ldev/ondevice/ai/sessions/SessionVersion;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/sessions/SessionVersion;Ljava/lang/String;JILjava/lang/Object;)Ldev/ondevice/ai/sessions/SessionVersion;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getGeneration ()Ljava/lang/String;
+	public final fun getRevision ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/ondevice/ai/sessions/SessionWriteResult {
+}
+
+public final class dev/ondevice/ai/sessions/SessionWriteResult$Applied : dev/ondevice/ai/sessions/SessionWriteResult {
+	public fun <init> (Ldev/ondevice/ai/sessions/SessionSnapshot;)V
+	public final fun component1 ()Ldev/ondevice/ai/sessions/SessionSnapshot;
+	public final fun copy (Ldev/ondevice/ai/sessions/SessionSnapshot;)Ldev/ondevice/ai/sessions/SessionWriteResult$Applied;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/sessions/SessionWriteResult$Applied;Ldev/ondevice/ai/sessions/SessionSnapshot;ILjava/lang/Object;)Ldev/ondevice/ai/sessions/SessionWriteResult$Applied;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSnapshot ()Ldev/ondevice/ai/sessions/SessionSnapshot;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/sessions/SessionWriteResult$Conflict : dev/ondevice/ai/sessions/SessionWriteResult {
+	public fun <init> (Ldev/ondevice/ai/sessions/SessionVersion;)V
+	public final fun component1 ()Ldev/ondevice/ai/sessions/SessionVersion;
+	public final fun copy (Ldev/ondevice/ai/sessions/SessionVersion;)Ldev/ondevice/ai/sessions/SessionWriteResult$Conflict;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/sessions/SessionWriteResult$Conflict;Ldev/ondevice/ai/sessions/SessionVersion;ILjava/lang/Object;)Ldev/ondevice/ai/sessions/SessionWriteResult$Conflict;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCurrentVersion ()Ldev/ondevice/ai/sessions/SessionVersion;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+

@@ -1,0 +1,534 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <dev.ondevice.ai:sessions>
+final enum class dev.ondevice.ai.sessions/SessionStorageFailureReason : kotlin/Enum<dev.ondevice.ai.sessions/SessionStorageFailureReason> { // dev.ondevice.ai.sessions/SessionStorageFailureReason|null[0]
+    enum entry CLOSED // dev.ondevice.ai.sessions/SessionStorageFailureReason.CLOSED|null[0]
+    enum entry CORRUPT // dev.ondevice.ai.sessions/SessionStorageFailureReason.CORRUPT|null[0]
+    enum entry IO // dev.ondevice.ai.sessions/SessionStorageFailureReason.IO|null[0]
+    enum entry LIMIT_EXCEEDED // dev.ondevice.ai.sessions/SessionStorageFailureReason.LIMIT_EXCEEDED|null[0]
+
+    final val entries // dev.ondevice.ai.sessions/SessionStorageFailureReason.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.ondevice.ai.sessions/SessionStorageFailureReason> // dev.ondevice.ai.sessions/SessionStorageFailureReason.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.ondevice.ai.sessions/SessionStorageFailureReason // dev.ondevice.ai.sessions/SessionStorageFailureReason.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.ondevice.ai.sessions/SessionStorageFailureReason> // dev.ondevice.ai.sessions/SessionStorageFailureReason.values|values#static(){}[0]
+}
+
+abstract interface dev.ondevice.ai.sessions/ContextPlanner { // dev.ondevice.ai.sessions/ContextPlanner|null[0]
+    abstract suspend fun plan(dev.ondevice.ai.sessions/SessionSnapshot, kotlin/String, kotlin/Int, dev.ondevice.ai.core/ProviderCapabilities, kotlin/Int, kotlin.coroutines/SuspendFunction1<dev.ondevice.ai.core/GenerationRequest, dev.ondevice.ai.core/TokenCount>): dev.ondevice.ai.sessions/ContextPlanResult // dev.ondevice.ai.sessions/ContextPlanner.plan|plan(dev.ondevice.ai.sessions.SessionSnapshot;kotlin.String;kotlin.Int;dev.ondevice.ai.core.ProviderCapabilities;kotlin.Int;kotlin.coroutines.SuspendFunction1<dev.ondevice.ai.core.GenerationRequest,dev.ondevice.ai.core.TokenCount>){}[0]
+}
+
+abstract interface dev.ondevice.ai.sessions/SessionStore { // dev.ondevice.ai.sessions/SessionStore|null[0]
+    abstract suspend fun append(dev.ondevice.ai.sessions/SessionId, dev.ondevice.ai.sessions/SessionVersion, dev.ondevice.ai.sessions/ChatTurn): dev.ondevice.ai.sessions/SessionWriteResult // dev.ondevice.ai.sessions/SessionStore.append|append(dev.ondevice.ai.sessions.SessionId;dev.ondevice.ai.sessions.SessionVersion;dev.ondevice.ai.sessions.ChatTurn){}[0]
+    abstract suspend fun create(dev.ondevice.ai.sessions/SessionSnapshot): dev.ondevice.ai.sessions/SessionWriteResult // dev.ondevice.ai.sessions/SessionStore.create|create(dev.ondevice.ai.sessions.SessionSnapshot){}[0]
+    abstract suspend fun delete(dev.ondevice.ai.sessions/SessionId, dev.ondevice.ai.sessions/SessionVersion): dev.ondevice.ai.sessions/SessionDeleteResult // dev.ondevice.ai.sessions/SessionStore.delete|delete(dev.ondevice.ai.sessions.SessionId;dev.ondevice.ai.sessions.SessionVersion){}[0]
+    abstract suspend fun load(dev.ondevice.ai.sessions/SessionId): dev.ondevice.ai.sessions/SessionSnapshot? // dev.ondevice.ai.sessions/SessionStore.load|load(dev.ondevice.ai.sessions.SessionId){}[0]
+    abstract suspend fun replaceSummary(dev.ondevice.ai.sessions/SessionId, dev.ondevice.ai.sessions/SessionVersion, dev.ondevice.ai.sessions/SessionSummary?): dev.ondevice.ai.sessions/SessionWriteResult // dev.ondevice.ai.sessions/SessionStore.replaceSummary|replaceSummary(dev.ondevice.ai.sessions.SessionId;dev.ondevice.ai.sessions.SessionVersion;dev.ondevice.ai.sessions.SessionSummary?){}[0]
+}
+
+sealed interface <#A: out kotlin/Any?> dev.ondevice.ai.sessions/SessionResult { // dev.ondevice.ai.sessions/SessionResult|null[0]
+    final class <#A1: kotlin/Any?> Success : dev.ondevice.ai.sessions/SessionResult<#A1> { // dev.ondevice.ai.sessions/SessionResult.Success|null[0]
+        constructor <init>(#A1) // dev.ondevice.ai.sessions/SessionResult.Success.<init>|<init>(1:0){}[0]
+
+        final val value // dev.ondevice.ai.sessions/SessionResult.Success.value|{}value[0]
+            final fun <get-value>(): #A1 // dev.ondevice.ai.sessions/SessionResult.Success.value.<get-value>|<get-value>(){}[0]
+
+        final fun component1(): #A1 // dev.ondevice.ai.sessions/SessionResult.Success.component1|component1(){}[0]
+        final fun copy(#A1 = ...): dev.ondevice.ai.sessions/SessionResult.Success<#A1> // dev.ondevice.ai.sessions/SessionResult.Success.copy|copy(1:0){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.sessions/SessionResult.Success.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.sessions/SessionResult.Success.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.sessions/SessionResult.Success.toString|toString(){}[0]
+    }
+
+    final class Failure : dev.ondevice.ai.sessions/SessionResult<kotlin/Nothing> { // dev.ondevice.ai.sessions/SessionResult.Failure|null[0]
+        constructor <init>(dev.ondevice.ai.sessions/SessionFailure) // dev.ondevice.ai.sessions/SessionResult.Failure.<init>|<init>(dev.ondevice.ai.sessions.SessionFailure){}[0]
+
+        final val error // dev.ondevice.ai.sessions/SessionResult.Failure.error|{}error[0]
+            final fun <get-error>(): dev.ondevice.ai.sessions/SessionFailure // dev.ondevice.ai.sessions/SessionResult.Failure.error.<get-error>|<get-error>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.sessions/SessionFailure // dev.ondevice.ai.sessions/SessionResult.Failure.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.sessions/SessionFailure = ...): dev.ondevice.ai.sessions/SessionResult.Failure // dev.ondevice.ai.sessions/SessionResult.Failure.copy|copy(dev.ondevice.ai.sessions.SessionFailure){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.sessions/SessionResult.Failure.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.sessions/SessionResult.Failure.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.sessions/SessionResult.Failure.toString|toString(){}[0]
+    }
+}
+
+sealed interface dev.ondevice.ai.sessions/ChatEvent { // dev.ondevice.ai.sessions/ChatEvent|null[0]
+    final class AttemptFailed : dev.ondevice.ai.sessions/ChatEvent { // dev.ondevice.ai.sessions/ChatEvent.AttemptFailed|null[0]
+        constructor <init>(dev.ondevice.ai.core/InferenceAttempt, dev.ondevice.ai.core/ProviderFailure, kotlin/Boolean) // dev.ondevice.ai.sessions/ChatEvent.AttemptFailed.<init>|<init>(dev.ondevice.ai.core.InferenceAttempt;dev.ondevice.ai.core.ProviderFailure;kotlin.Boolean){}[0]
+
+        final val attempt // dev.ondevice.ai.sessions/ChatEvent.AttemptFailed.attempt|{}attempt[0]
+            final fun <get-attempt>(): dev.ondevice.ai.core/InferenceAttempt // dev.ondevice.ai.sessions/ChatEvent.AttemptFailed.attempt.<get-attempt>|<get-attempt>(){}[0]
+        final val failure // dev.ondevice.ai.sessions/ChatEvent.AttemptFailed.failure|{}failure[0]
+            final fun <get-failure>(): dev.ondevice.ai.core/ProviderFailure // dev.ondevice.ai.sessions/ChatEvent.AttemptFailed.failure.<get-failure>|<get-failure>(){}[0]
+        final val willFallback // dev.ondevice.ai.sessions/ChatEvent.AttemptFailed.willFallback|{}willFallback[0]
+            final fun <get-willFallback>(): kotlin/Boolean // dev.ondevice.ai.sessions/ChatEvent.AttemptFailed.willFallback.<get-willFallback>|<get-willFallback>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.core/InferenceAttempt // dev.ondevice.ai.sessions/ChatEvent.AttemptFailed.component1|component1(){}[0]
+        final fun component2(): dev.ondevice.ai.core/ProviderFailure // dev.ondevice.ai.sessions/ChatEvent.AttemptFailed.component2|component2(){}[0]
+        final fun component3(): kotlin/Boolean // dev.ondevice.ai.sessions/ChatEvent.AttemptFailed.component3|component3(){}[0]
+        final fun copy(dev.ondevice.ai.core/InferenceAttempt = ..., dev.ondevice.ai.core/ProviderFailure = ..., kotlin/Boolean = ...): dev.ondevice.ai.sessions/ChatEvent.AttemptFailed // dev.ondevice.ai.sessions/ChatEvent.AttemptFailed.copy|copy(dev.ondevice.ai.core.InferenceAttempt;dev.ondevice.ai.core.ProviderFailure;kotlin.Boolean){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.sessions/ChatEvent.AttemptFailed.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.sessions/ChatEvent.AttemptFailed.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.sessions/ChatEvent.AttemptFailed.toString|toString(){}[0]
+    }
+
+    final class AttemptStarted : dev.ondevice.ai.sessions/ChatEvent { // dev.ondevice.ai.sessions/ChatEvent.AttemptStarted|null[0]
+        constructor <init>(dev.ondevice.ai.core/InferenceAttempt) // dev.ondevice.ai.sessions/ChatEvent.AttemptStarted.<init>|<init>(dev.ondevice.ai.core.InferenceAttempt){}[0]
+
+        final val attempt // dev.ondevice.ai.sessions/ChatEvent.AttemptStarted.attempt|{}attempt[0]
+            final fun <get-attempt>(): dev.ondevice.ai.core/InferenceAttempt // dev.ondevice.ai.sessions/ChatEvent.AttemptStarted.attempt.<get-attempt>|<get-attempt>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.core/InferenceAttempt // dev.ondevice.ai.sessions/ChatEvent.AttemptStarted.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.core/InferenceAttempt = ...): dev.ondevice.ai.sessions/ChatEvent.AttemptStarted // dev.ondevice.ai.sessions/ChatEvent.AttemptStarted.copy|copy(dev.ondevice.ai.core.InferenceAttempt){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.sessions/ChatEvent.AttemptStarted.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.sessions/ChatEvent.AttemptStarted.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.sessions/ChatEvent.AttemptStarted.toString|toString(){}[0]
+    }
+
+    final class Completed : dev.ondevice.ai.sessions/ChatEvent { // dev.ondevice.ai.sessions/ChatEvent.Completed|null[0]
+        constructor <init>(dev.ondevice.ai.sessions/ChatResponse) // dev.ondevice.ai.sessions/ChatEvent.Completed.<init>|<init>(dev.ondevice.ai.sessions.ChatResponse){}[0]
+
+        final val response // dev.ondevice.ai.sessions/ChatEvent.Completed.response|{}response[0]
+            final fun <get-response>(): dev.ondevice.ai.sessions/ChatResponse // dev.ondevice.ai.sessions/ChatEvent.Completed.response.<get-response>|<get-response>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.sessions/ChatResponse // dev.ondevice.ai.sessions/ChatEvent.Completed.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.sessions/ChatResponse = ...): dev.ondevice.ai.sessions/ChatEvent.Completed // dev.ondevice.ai.sessions/ChatEvent.Completed.copy|copy(dev.ondevice.ai.sessions.ChatResponse){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.sessions/ChatEvent.Completed.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.sessions/ChatEvent.Completed.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.sessions/ChatEvent.Completed.toString|toString(){}[0]
+    }
+
+    final class Failed : dev.ondevice.ai.sessions/ChatEvent { // dev.ondevice.ai.sessions/ChatEvent.Failed|null[0]
+        constructor <init>(dev.ondevice.ai.sessions/SessionFailure) // dev.ondevice.ai.sessions/ChatEvent.Failed.<init>|<init>(dev.ondevice.ai.sessions.SessionFailure){}[0]
+
+        final val error // dev.ondevice.ai.sessions/ChatEvent.Failed.error|{}error[0]
+            final fun <get-error>(): dev.ondevice.ai.sessions/SessionFailure // dev.ondevice.ai.sessions/ChatEvent.Failed.error.<get-error>|<get-error>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.sessions/SessionFailure // dev.ondevice.ai.sessions/ChatEvent.Failed.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.sessions/SessionFailure = ...): dev.ondevice.ai.sessions/ChatEvent.Failed // dev.ondevice.ai.sessions/ChatEvent.Failed.copy|copy(dev.ondevice.ai.sessions.SessionFailure){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.sessions/ChatEvent.Failed.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.sessions/ChatEvent.Failed.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.sessions/ChatEvent.Failed.toString|toString(){}[0]
+    }
+
+    final class TextUpdated : dev.ondevice.ai.sessions/ChatEvent { // dev.ondevice.ai.sessions/ChatEvent.TextUpdated|null[0]
+        constructor <init>(dev.ondevice.ai.core/InferenceAttempt, kotlin/String) // dev.ondevice.ai.sessions/ChatEvent.TextUpdated.<init>|<init>(dev.ondevice.ai.core.InferenceAttempt;kotlin.String){}[0]
+
+        final val attempt // dev.ondevice.ai.sessions/ChatEvent.TextUpdated.attempt|{}attempt[0]
+            final fun <get-attempt>(): dev.ondevice.ai.core/InferenceAttempt // dev.ondevice.ai.sessions/ChatEvent.TextUpdated.attempt.<get-attempt>|<get-attempt>(){}[0]
+        final val text // dev.ondevice.ai.sessions/ChatEvent.TextUpdated.text|{}text[0]
+            final fun <get-text>(): kotlin/String // dev.ondevice.ai.sessions/ChatEvent.TextUpdated.text.<get-text>|<get-text>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.core/InferenceAttempt // dev.ondevice.ai.sessions/ChatEvent.TextUpdated.component1|component1(){}[0]
+        final fun component2(): kotlin/String // dev.ondevice.ai.sessions/ChatEvent.TextUpdated.component2|component2(){}[0]
+        final fun copy(dev.ondevice.ai.core/InferenceAttempt = ..., kotlin/String = ...): dev.ondevice.ai.sessions/ChatEvent.TextUpdated // dev.ondevice.ai.sessions/ChatEvent.TextUpdated.copy|copy(dev.ondevice.ai.core.InferenceAttempt;kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.sessions/ChatEvent.TextUpdated.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.sessions/ChatEvent.TextUpdated.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.sessions/ChatEvent.TextUpdated.toString|toString(){}[0]
+    }
+}
+
+sealed interface dev.ondevice.ai.sessions/ContextPlanResult { // dev.ondevice.ai.sessions/ContextPlanResult|null[0]
+    final class Fitted : dev.ondevice.ai.sessions/ContextPlanResult { // dev.ondevice.ai.sessions/ContextPlanResult.Fitted|null[0]
+        constructor <init>(dev.ondevice.ai.sessions/ContextPlan) // dev.ondevice.ai.sessions/ContextPlanResult.Fitted.<init>|<init>(dev.ondevice.ai.sessions.ContextPlan){}[0]
+
+        final val plan // dev.ondevice.ai.sessions/ContextPlanResult.Fitted.plan|{}plan[0]
+            final fun <get-plan>(): dev.ondevice.ai.sessions/ContextPlan // dev.ondevice.ai.sessions/ContextPlanResult.Fitted.plan.<get-plan>|<get-plan>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.sessions/ContextPlan // dev.ondevice.ai.sessions/ContextPlanResult.Fitted.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.sessions/ContextPlan = ...): dev.ondevice.ai.sessions/ContextPlanResult.Fitted // dev.ondevice.ai.sessions/ContextPlanResult.Fitted.copy|copy(dev.ondevice.ai.sessions.ContextPlan){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.sessions/ContextPlanResult.Fitted.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.sessions/ContextPlanResult.Fitted.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.sessions/ContextPlanResult.Fitted.toString|toString(){}[0]
+    }
+
+    final object TooLarge : dev.ondevice.ai.sessions/ContextPlanResult { // dev.ondevice.ai.sessions/ContextPlanResult.TooLarge|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.sessions/ContextPlanResult.TooLarge.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.sessions/ContextPlanResult.TooLarge.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.sessions/ContextPlanResult.TooLarge.toString|toString(){}[0]
+    }
+}
+
+sealed interface dev.ondevice.ai.sessions/SessionDeleteResult { // dev.ondevice.ai.sessions/SessionDeleteResult|null[0]
+    final class Conflict : dev.ondevice.ai.sessions/SessionDeleteResult { // dev.ondevice.ai.sessions/SessionDeleteResult.Conflict|null[0]
+        constructor <init>(dev.ondevice.ai.sessions/SessionVersion?) // dev.ondevice.ai.sessions/SessionDeleteResult.Conflict.<init>|<init>(dev.ondevice.ai.sessions.SessionVersion?){}[0]
+
+        final val currentVersion // dev.ondevice.ai.sessions/SessionDeleteResult.Conflict.currentVersion|{}currentVersion[0]
+            final fun <get-currentVersion>(): dev.ondevice.ai.sessions/SessionVersion? // dev.ondevice.ai.sessions/SessionDeleteResult.Conflict.currentVersion.<get-currentVersion>|<get-currentVersion>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.sessions/SessionVersion? // dev.ondevice.ai.sessions/SessionDeleteResult.Conflict.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.sessions/SessionVersion? = ...): dev.ondevice.ai.sessions/SessionDeleteResult.Conflict // dev.ondevice.ai.sessions/SessionDeleteResult.Conflict.copy|copy(dev.ondevice.ai.sessions.SessionVersion?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.sessions/SessionDeleteResult.Conflict.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.sessions/SessionDeleteResult.Conflict.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.sessions/SessionDeleteResult.Conflict.toString|toString(){}[0]
+    }
+
+    final object Deleted : dev.ondevice.ai.sessions/SessionDeleteResult { // dev.ondevice.ai.sessions/SessionDeleteResult.Deleted|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.sessions/SessionDeleteResult.Deleted.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.sessions/SessionDeleteResult.Deleted.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.sessions/SessionDeleteResult.Deleted.toString|toString(){}[0]
+    }
+}
+
+sealed interface dev.ondevice.ai.sessions/SessionFailure { // dev.ondevice.ai.sessions/SessionFailure|null[0]
+    final class Conflict : dev.ondevice.ai.sessions/SessionFailure { // dev.ondevice.ai.sessions/SessionFailure.Conflict|null[0]
+        constructor <init>(dev.ondevice.ai.sessions/SessionVersion?) // dev.ondevice.ai.sessions/SessionFailure.Conflict.<init>|<init>(dev.ondevice.ai.sessions.SessionVersion?){}[0]
+
+        final val currentVersion // dev.ondevice.ai.sessions/SessionFailure.Conflict.currentVersion|{}currentVersion[0]
+            final fun <get-currentVersion>(): dev.ondevice.ai.sessions/SessionVersion? // dev.ondevice.ai.sessions/SessionFailure.Conflict.currentVersion.<get-currentVersion>|<get-currentVersion>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.sessions/SessionVersion? // dev.ondevice.ai.sessions/SessionFailure.Conflict.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.sessions/SessionVersion? = ...): dev.ondevice.ai.sessions/SessionFailure.Conflict // dev.ondevice.ai.sessions/SessionFailure.Conflict.copy|copy(dev.ondevice.ai.sessions.SessionVersion?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.sessions/SessionFailure.Conflict.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.sessions/SessionFailure.Conflict.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.sessions/SessionFailure.Conflict.toString|toString(){}[0]
+    }
+
+    final class Inference : dev.ondevice.ai.sessions/SessionFailure { // dev.ondevice.ai.sessions/SessionFailure.Inference|null[0]
+        constructor <init>(dev.ondevice.ai.core/InferenceFailure) // dev.ondevice.ai.sessions/SessionFailure.Inference.<init>|<init>(dev.ondevice.ai.core.InferenceFailure){}[0]
+
+        final val error // dev.ondevice.ai.sessions/SessionFailure.Inference.error|{}error[0]
+            final fun <get-error>(): dev.ondevice.ai.core/InferenceFailure // dev.ondevice.ai.sessions/SessionFailure.Inference.error.<get-error>|<get-error>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.core/InferenceFailure // dev.ondevice.ai.sessions/SessionFailure.Inference.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.core/InferenceFailure = ...): dev.ondevice.ai.sessions/SessionFailure.Inference // dev.ondevice.ai.sessions/SessionFailure.Inference.copy|copy(dev.ondevice.ai.core.InferenceFailure){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.sessions/SessionFailure.Inference.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.sessions/SessionFailure.Inference.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.sessions/SessionFailure.Inference.toString|toString(){}[0]
+    }
+
+    final class Storage : dev.ondevice.ai.sessions/SessionFailure { // dev.ondevice.ai.sessions/SessionFailure.Storage|null[0]
+        constructor <init>(dev.ondevice.ai.sessions/SessionStorageFailureReason) // dev.ondevice.ai.sessions/SessionFailure.Storage.<init>|<init>(dev.ondevice.ai.sessions.SessionStorageFailureReason){}[0]
+
+        final val reason // dev.ondevice.ai.sessions/SessionFailure.Storage.reason|{}reason[0]
+            final fun <get-reason>(): dev.ondevice.ai.sessions/SessionStorageFailureReason // dev.ondevice.ai.sessions/SessionFailure.Storage.reason.<get-reason>|<get-reason>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.sessions/SessionStorageFailureReason // dev.ondevice.ai.sessions/SessionFailure.Storage.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.sessions/SessionStorageFailureReason = ...): dev.ondevice.ai.sessions/SessionFailure.Storage // dev.ondevice.ai.sessions/SessionFailure.Storage.copy|copy(dev.ondevice.ai.sessions.SessionStorageFailureReason){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.sessions/SessionFailure.Storage.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.sessions/SessionFailure.Storage.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.sessions/SessionFailure.Storage.toString|toString(){}[0]
+    }
+
+    final object AlreadyExists : dev.ondevice.ai.sessions/SessionFailure { // dev.ondevice.ai.sessions/SessionFailure.AlreadyExists|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.sessions/SessionFailure.AlreadyExists.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.sessions/SessionFailure.AlreadyExists.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.sessions/SessionFailure.AlreadyExists.toString|toString(){}[0]
+    }
+
+    final object HistoryLimit : dev.ondevice.ai.sessions/SessionFailure { // dev.ondevice.ai.sessions/SessionFailure.HistoryLimit|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.sessions/SessionFailure.HistoryLimit.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.sessions/SessionFailure.HistoryLimit.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.sessions/SessionFailure.HistoryLimit.toString|toString(){}[0]
+    }
+
+    final object IdempotencyConflict : dev.ondevice.ai.sessions/SessionFailure { // dev.ondevice.ai.sessions/SessionFailure.IdempotencyConflict|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.sessions/SessionFailure.IdempotencyConflict.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.sessions/SessionFailure.IdempotencyConflict.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.sessions/SessionFailure.IdempotencyConflict.toString|toString(){}[0]
+    }
+
+    final object InvalidOutput : dev.ondevice.ai.sessions/SessionFailure { // dev.ondevice.ai.sessions/SessionFailure.InvalidOutput|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.sessions/SessionFailure.InvalidOutput.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.sessions/SessionFailure.InvalidOutput.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.sessions/SessionFailure.InvalidOutput.toString|toString(){}[0]
+    }
+
+    final object NotFound : dev.ondevice.ai.sessions/SessionFailure { // dev.ondevice.ai.sessions/SessionFailure.NotFound|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.sessions/SessionFailure.NotFound.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.sessions/SessionFailure.NotFound.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.sessions/SessionFailure.NotFound.toString|toString(){}[0]
+    }
+
+    final object OutputLimit : dev.ondevice.ai.sessions/SessionFailure { // dev.ondevice.ai.sessions/SessionFailure.OutputLimit|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.sessions/SessionFailure.OutputLimit.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.sessions/SessionFailure.OutputLimit.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.sessions/SessionFailure.OutputLimit.toString|toString(){}[0]
+    }
+
+    final object SlowConsumer : dev.ondevice.ai.sessions/SessionFailure { // dev.ondevice.ai.sessions/SessionFailure.SlowConsumer|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.sessions/SessionFailure.SlowConsumer.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.sessions/SessionFailure.SlowConsumer.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.sessions/SessionFailure.SlowConsumer.toString|toString(){}[0]
+    }
+}
+
+sealed interface dev.ondevice.ai.sessions/SessionWriteResult { // dev.ondevice.ai.sessions/SessionWriteResult|null[0]
+    final class Applied : dev.ondevice.ai.sessions/SessionWriteResult { // dev.ondevice.ai.sessions/SessionWriteResult.Applied|null[0]
+        constructor <init>(dev.ondevice.ai.sessions/SessionSnapshot) // dev.ondevice.ai.sessions/SessionWriteResult.Applied.<init>|<init>(dev.ondevice.ai.sessions.SessionSnapshot){}[0]
+
+        final val snapshot // dev.ondevice.ai.sessions/SessionWriteResult.Applied.snapshot|{}snapshot[0]
+            final fun <get-snapshot>(): dev.ondevice.ai.sessions/SessionSnapshot // dev.ondevice.ai.sessions/SessionWriteResult.Applied.snapshot.<get-snapshot>|<get-snapshot>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.sessions/SessionSnapshot // dev.ondevice.ai.sessions/SessionWriteResult.Applied.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.sessions/SessionSnapshot = ...): dev.ondevice.ai.sessions/SessionWriteResult.Applied // dev.ondevice.ai.sessions/SessionWriteResult.Applied.copy|copy(dev.ondevice.ai.sessions.SessionSnapshot){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.sessions/SessionWriteResult.Applied.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.sessions/SessionWriteResult.Applied.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.sessions/SessionWriteResult.Applied.toString|toString(){}[0]
+    }
+
+    final class Conflict : dev.ondevice.ai.sessions/SessionWriteResult { // dev.ondevice.ai.sessions/SessionWriteResult.Conflict|null[0]
+        constructor <init>(dev.ondevice.ai.sessions/SessionVersion?) // dev.ondevice.ai.sessions/SessionWriteResult.Conflict.<init>|<init>(dev.ondevice.ai.sessions.SessionVersion?){}[0]
+
+        final val currentVersion // dev.ondevice.ai.sessions/SessionWriteResult.Conflict.currentVersion|{}currentVersion[0]
+            final fun <get-currentVersion>(): dev.ondevice.ai.sessions/SessionVersion? // dev.ondevice.ai.sessions/SessionWriteResult.Conflict.currentVersion.<get-currentVersion>|<get-currentVersion>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.sessions/SessionVersion? // dev.ondevice.ai.sessions/SessionWriteResult.Conflict.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.sessions/SessionVersion? = ...): dev.ondevice.ai.sessions/SessionWriteResult.Conflict // dev.ondevice.ai.sessions/SessionWriteResult.Conflict.copy|copy(dev.ondevice.ai.sessions.SessionVersion?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.sessions/SessionWriteResult.Conflict.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.sessions/SessionWriteResult.Conflict.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.sessions/SessionWriteResult.Conflict.toString|toString(){}[0]
+    }
+}
+
+final class dev.ondevice.ai.sessions/ChatOptions { // dev.ondevice.ai.sessions/ChatOptions|null[0]
+    constructor <init>(kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ...) // dev.ondevice.ai.sessions/ChatOptions.<init>|<init>(kotlin.Int;kotlin.Int;kotlin.Int){}[0]
+
+    final val eventBufferCapacity // dev.ondevice.ai.sessions/ChatOptions.eventBufferCapacity|{}eventBufferCapacity[0]
+        final fun <get-eventBufferCapacity>(): kotlin/Int // dev.ondevice.ai.sessions/ChatOptions.eventBufferCapacity.<get-eventBufferCapacity>|<get-eventBufferCapacity>(){}[0]
+    final val maxOutputTokens // dev.ondevice.ai.sessions/ChatOptions.maxOutputTokens|{}maxOutputTokens[0]
+        final fun <get-maxOutputTokens>(): kotlin/Int // dev.ondevice.ai.sessions/ChatOptions.maxOutputTokens.<get-maxOutputTokens>|<get-maxOutputTokens>(){}[0]
+    final val maxResponseCharacters // dev.ondevice.ai.sessions/ChatOptions.maxResponseCharacters|{}maxResponseCharacters[0]
+        final fun <get-maxResponseCharacters>(): kotlin/Int // dev.ondevice.ai.sessions/ChatOptions.maxResponseCharacters.<get-maxResponseCharacters>|<get-maxResponseCharacters>(){}[0]
+}
+
+final class dev.ondevice.ai.sessions/ChatResponse { // dev.ondevice.ai.sessions/ChatResponse|null[0]
+    constructor <init>(dev.ondevice.ai.sessions/ChatTurn, dev.ondevice.ai.sessions/SessionVersion, dev.ondevice.ai.sessions/ContextSelection?, kotlin/Boolean) // dev.ondevice.ai.sessions/ChatResponse.<init>|<init>(dev.ondevice.ai.sessions.ChatTurn;dev.ondevice.ai.sessions.SessionVersion;dev.ondevice.ai.sessions.ContextSelection?;kotlin.Boolean){}[0]
+
+    final val context // dev.ondevice.ai.sessions/ChatResponse.context|{}context[0]
+        final fun <get-context>(): dev.ondevice.ai.sessions/ContextSelection? // dev.ondevice.ai.sessions/ChatResponse.context.<get-context>|<get-context>(){}[0]
+    final val replayed // dev.ondevice.ai.sessions/ChatResponse.replayed|{}replayed[0]
+        final fun <get-replayed>(): kotlin/Boolean // dev.ondevice.ai.sessions/ChatResponse.replayed.<get-replayed>|<get-replayed>(){}[0]
+    final val turn // dev.ondevice.ai.sessions/ChatResponse.turn|{}turn[0]
+        final fun <get-turn>(): dev.ondevice.ai.sessions/ChatTurn // dev.ondevice.ai.sessions/ChatResponse.turn.<get-turn>|<get-turn>(){}[0]
+    final val version // dev.ondevice.ai.sessions/ChatResponse.version|{}version[0]
+        final fun <get-version>(): dev.ondevice.ai.sessions/SessionVersion // dev.ondevice.ai.sessions/ChatResponse.version.<get-version>|<get-version>(){}[0]
+
+    final fun component1(): dev.ondevice.ai.sessions/ChatTurn // dev.ondevice.ai.sessions/ChatResponse.component1|component1(){}[0]
+    final fun component2(): dev.ondevice.ai.sessions/SessionVersion // dev.ondevice.ai.sessions/ChatResponse.component2|component2(){}[0]
+    final fun component3(): dev.ondevice.ai.sessions/ContextSelection? // dev.ondevice.ai.sessions/ChatResponse.component3|component3(){}[0]
+    final fun component4(): kotlin/Boolean // dev.ondevice.ai.sessions/ChatResponse.component4|component4(){}[0]
+    final fun copy(dev.ondevice.ai.sessions/ChatTurn = ..., dev.ondevice.ai.sessions/SessionVersion = ..., dev.ondevice.ai.sessions/ContextSelection? = ..., kotlin/Boolean = ...): dev.ondevice.ai.sessions/ChatResponse // dev.ondevice.ai.sessions/ChatResponse.copy|copy(dev.ondevice.ai.sessions.ChatTurn;dev.ondevice.ai.sessions.SessionVersion;dev.ondevice.ai.sessions.ContextSelection?;kotlin.Boolean){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.sessions/ChatResponse.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.ondevice.ai.sessions/ChatResponse.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.ondevice.ai.sessions/ChatResponse.toString|toString(){}[0]
+}
+
+final class dev.ondevice.ai.sessions/ChatSession { // dev.ondevice.ai.sessions/ChatSession|null[0]
+    constructor <init>(dev.ondevice.ai.sessions/SessionId, dev.ondevice.ai.sessions/SessionStore, kotlin.collections/List<dev.ondevice.ai.core/InferenceProvider>, dev.ondevice.ai.sessions/ContextPlanner = ..., dev.ondevice.ai.sessions/ChatOptions = ..., kotlinx.coroutines/CoroutineDispatcher = ..., kotlin/Function0<kotlin/String> = ...) // dev.ondevice.ai.sessions/ChatSession.<init>|<init>(dev.ondevice.ai.sessions.SessionId;dev.ondevice.ai.sessions.SessionStore;kotlin.collections.List<dev.ondevice.ai.core.InferenceProvider>;dev.ondevice.ai.sessions.ContextPlanner;dev.ondevice.ai.sessions.ChatOptions;kotlinx.coroutines.CoroutineDispatcher;kotlin.Function0<kotlin.String>){}[0]
+
+    final val id // dev.ondevice.ai.sessions/ChatSession.id|{}id[0]
+        final fun <get-id>(): dev.ondevice.ai.sessions/SessionId // dev.ondevice.ai.sessions/ChatSession.id.<get-id>|<get-id>(){}[0]
+
+    final fun stream(kotlin/String, dev.ondevice.ai.sessions/ChatTurnId = ..., dev.ondevice.ai.routing/RoutingPolicy = ...): kotlinx.coroutines.flow/Flow<dev.ondevice.ai.sessions/ChatEvent> // dev.ondevice.ai.sessions/ChatSession.stream|stream(kotlin.String;dev.ondevice.ai.sessions.ChatTurnId;dev.ondevice.ai.routing.RoutingPolicy){}[0]
+    final suspend fun clearSummary(): dev.ondevice.ai.sessions/SessionResult<dev.ondevice.ai.sessions/SessionSnapshot> // dev.ondevice.ai.sessions/ChatSession.clearSummary|clearSummary(){}[0]
+    final suspend fun compress(dev.ondevice.ai.sessions/LocalSessionCompressor): dev.ondevice.ai.sessions/SessionResult<dev.ondevice.ai.sessions/SessionSnapshot> // dev.ondevice.ai.sessions/ChatSession.compress|compress(dev.ondevice.ai.sessions.LocalSessionCompressor){}[0]
+    final suspend fun create(kotlin/String = ...): dev.ondevice.ai.sessions/SessionResult<dev.ondevice.ai.sessions/SessionSnapshot> // dev.ondevice.ai.sessions/ChatSession.create|create(kotlin.String){}[0]
+    final suspend fun delete(): dev.ondevice.ai.sessions/SessionResult<kotlin/Unit> // dev.ondevice.ai.sessions/ChatSession.delete|delete(){}[0]
+    final suspend fun resume(): dev.ondevice.ai.sessions/SessionResult<dev.ondevice.ai.sessions/SessionSnapshot> // dev.ondevice.ai.sessions/ChatSession.resume|resume(){}[0]
+    final suspend fun send(kotlin/String, dev.ondevice.ai.sessions/ChatTurnId = ..., dev.ondevice.ai.routing/RoutingPolicy = ...): dev.ondevice.ai.sessions/SessionResult<dev.ondevice.ai.sessions/ChatResponse> // dev.ondevice.ai.sessions/ChatSession.send|send(kotlin.String;dev.ondevice.ai.sessions.ChatTurnId;dev.ondevice.ai.routing.RoutingPolicy){}[0]
+    final suspend fun snapshot(): dev.ondevice.ai.sessions/SessionResult<dev.ondevice.ai.sessions/SessionSnapshot> // dev.ondevice.ai.sessions/ChatSession.snapshot|snapshot(){}[0]
+}
+
+final class dev.ondevice.ai.sessions/ChatTurn { // dev.ondevice.ai.sessions/ChatTurn|null[0]
+    constructor <init>(dev.ondevice.ai.sessions/ChatTurnId, kotlin/Long, kotlin/String, kotlin/String, dev.ondevice.ai.core/InferenceAttempt, kotlin/Int? = ..., kotlin/Int? = ...) // dev.ondevice.ai.sessions/ChatTurn.<init>|<init>(dev.ondevice.ai.sessions.ChatTurnId;kotlin.Long;kotlin.String;kotlin.String;dev.ondevice.ai.core.InferenceAttempt;kotlin.Int?;kotlin.Int?){}[0]
+
+    final val assistantText // dev.ondevice.ai.sessions/ChatTurn.assistantText|{}assistantText[0]
+        final fun <get-assistantText>(): kotlin/String // dev.ondevice.ai.sessions/ChatTurn.assistantText.<get-assistantText>|<get-assistantText>(){}[0]
+    final val attempt // dev.ondevice.ai.sessions/ChatTurn.attempt|{}attempt[0]
+        final fun <get-attempt>(): dev.ondevice.ai.core/InferenceAttempt // dev.ondevice.ai.sessions/ChatTurn.attempt.<get-attempt>|<get-attempt>(){}[0]
+    final val id // dev.ondevice.ai.sessions/ChatTurn.id|{}id[0]
+        final fun <get-id>(): dev.ondevice.ai.sessions/ChatTurnId // dev.ondevice.ai.sessions/ChatTurn.id.<get-id>|<get-id>(){}[0]
+    final val inputTokens // dev.ondevice.ai.sessions/ChatTurn.inputTokens|{}inputTokens[0]
+        final fun <get-inputTokens>(): kotlin/Int? // dev.ondevice.ai.sessions/ChatTurn.inputTokens.<get-inputTokens>|<get-inputTokens>(){}[0]
+    final val outputTokens // dev.ondevice.ai.sessions/ChatTurn.outputTokens|{}outputTokens[0]
+        final fun <get-outputTokens>(): kotlin/Int? // dev.ondevice.ai.sessions/ChatTurn.outputTokens.<get-outputTokens>|<get-outputTokens>(){}[0]
+    final val sequence // dev.ondevice.ai.sessions/ChatTurn.sequence|{}sequence[0]
+        final fun <get-sequence>(): kotlin/Long // dev.ondevice.ai.sessions/ChatTurn.sequence.<get-sequence>|<get-sequence>(){}[0]
+    final val userText // dev.ondevice.ai.sessions/ChatTurn.userText|{}userText[0]
+        final fun <get-userText>(): kotlin/String // dev.ondevice.ai.sessions/ChatTurn.userText.<get-userText>|<get-userText>(){}[0]
+}
+
+final class dev.ondevice.ai.sessions/ChatTurnId { // dev.ondevice.ai.sessions/ChatTurnId|null[0]
+    constructor <init>(kotlin/String) // dev.ondevice.ai.sessions/ChatTurnId.<init>|<init>(kotlin.String){}[0]
+
+    final val value // dev.ondevice.ai.sessions/ChatTurnId.value|{}value[0]
+        final fun <get-value>(): kotlin/String // dev.ondevice.ai.sessions/ChatTurnId.value.<get-value>|<get-value>(){}[0]
+
+    final fun component1(): kotlin/String // dev.ondevice.ai.sessions/ChatTurnId.component1|component1(){}[0]
+    final fun copy(kotlin/String = ...): dev.ondevice.ai.sessions/ChatTurnId // dev.ondevice.ai.sessions/ChatTurnId.copy|copy(kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.sessions/ChatTurnId.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.ondevice.ai.sessions/ChatTurnId.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.ondevice.ai.sessions/ChatTurnId.toString|toString(){}[0]
+}
+
+final class dev.ondevice.ai.sessions/CompressionOptions { // dev.ondevice.ai.sessions/CompressionOptions|null[0]
+    constructor <init>(kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/String = ...) // dev.ondevice.ai.sessions/CompressionOptions.<init>|<init>(kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.String){}[0]
+
+    final val keepRecentTurns // dev.ondevice.ai.sessions/CompressionOptions.keepRecentTurns|{}keepRecentTurns[0]
+        final fun <get-keepRecentTurns>(): kotlin/Int // dev.ondevice.ai.sessions/CompressionOptions.keepRecentTurns.<get-keepRecentTurns>|<get-keepRecentTurns>(){}[0]
+    final val maxCountAttempts // dev.ondevice.ai.sessions/CompressionOptions.maxCountAttempts|{}maxCountAttempts[0]
+        final fun <get-maxCountAttempts>(): kotlin/Int // dev.ondevice.ai.sessions/CompressionOptions.maxCountAttempts.<get-maxCountAttempts>|<get-maxCountAttempts>(){}[0]
+    final val maxInputCharacters // dev.ondevice.ai.sessions/CompressionOptions.maxInputCharacters|{}maxInputCharacters[0]
+        final fun <get-maxInputCharacters>(): kotlin/Int // dev.ondevice.ai.sessions/CompressionOptions.maxInputCharacters.<get-maxInputCharacters>|<get-maxInputCharacters>(){}[0]
+    final val maxOutputCharacters // dev.ondevice.ai.sessions/CompressionOptions.maxOutputCharacters|{}maxOutputCharacters[0]
+        final fun <get-maxOutputCharacters>(): kotlin/Int // dev.ondevice.ai.sessions/CompressionOptions.maxOutputCharacters.<get-maxOutputCharacters>|<get-maxOutputCharacters>(){}[0]
+    final val maxOutputTokens // dev.ondevice.ai.sessions/CompressionOptions.maxOutputTokens|{}maxOutputTokens[0]
+        final fun <get-maxOutputTokens>(): kotlin/Int // dev.ondevice.ai.sessions/CompressionOptions.maxOutputTokens.<get-maxOutputTokens>|<get-maxOutputTokens>(){}[0]
+    final val maxTurnsPerPass // dev.ondevice.ai.sessions/CompressionOptions.maxTurnsPerPass|{}maxTurnsPerPass[0]
+        final fun <get-maxTurnsPerPass>(): kotlin/Int // dev.ondevice.ai.sessions/CompressionOptions.maxTurnsPerPass.<get-maxTurnsPerPass>|<get-maxTurnsPerPass>(){}[0]
+    final val safetyMarginTokens // dev.ondevice.ai.sessions/CompressionOptions.safetyMarginTokens|{}safetyMarginTokens[0]
+        final fun <get-safetyMarginTokens>(): kotlin/Int // dev.ondevice.ai.sessions/CompressionOptions.safetyMarginTokens.<get-safetyMarginTokens>|<get-safetyMarginTokens>(){}[0]
+    final val summarizerVersion // dev.ondevice.ai.sessions/CompressionOptions.summarizerVersion|{}summarizerVersion[0]
+        final fun <get-summarizerVersion>(): kotlin/String // dev.ondevice.ai.sessions/CompressionOptions.summarizerVersion.<get-summarizerVersion>|<get-summarizerVersion>(){}[0]
+}
+
+final class dev.ondevice.ai.sessions/ContextOptions { // dev.ondevice.ai.sessions/ContextOptions|null[0]
+    constructor <init>(kotlin/Int = ..., kotlin/Int = ...) // dev.ondevice.ai.sessions/ContextOptions.<init>|<init>(kotlin.Int;kotlin.Int){}[0]
+
+    final val maxCandidateCharacters // dev.ondevice.ai.sessions/ContextOptions.maxCandidateCharacters|{}maxCandidateCharacters[0]
+        final fun <get-maxCandidateCharacters>(): kotlin/Int // dev.ondevice.ai.sessions/ContextOptions.maxCandidateCharacters.<get-maxCandidateCharacters>|<get-maxCandidateCharacters>(){}[0]
+    final val maxCountAttempts // dev.ondevice.ai.sessions/ContextOptions.maxCountAttempts|{}maxCountAttempts[0]
+        final fun <get-maxCountAttempts>(): kotlin/Int // dev.ondevice.ai.sessions/ContextOptions.maxCountAttempts.<get-maxCountAttempts>|<get-maxCountAttempts>(){}[0]
+}
+
+final class dev.ondevice.ai.sessions/ContextPlan { // dev.ondevice.ai.sessions/ContextPlan|null[0]
+    constructor <init>(dev.ondevice.ai.core/GenerationRequest, dev.ondevice.ai.sessions/ContextSelection) // dev.ondevice.ai.sessions/ContextPlan.<init>|<init>(dev.ondevice.ai.core.GenerationRequest;dev.ondevice.ai.sessions.ContextSelection){}[0]
+
+    final val request // dev.ondevice.ai.sessions/ContextPlan.request|{}request[0]
+        final fun <get-request>(): dev.ondevice.ai.core/GenerationRequest // dev.ondevice.ai.sessions/ContextPlan.request.<get-request>|<get-request>(){}[0]
+    final val selection // dev.ondevice.ai.sessions/ContextPlan.selection|{}selection[0]
+        final fun <get-selection>(): dev.ondevice.ai.sessions/ContextSelection // dev.ondevice.ai.sessions/ContextPlan.selection.<get-selection>|<get-selection>(){}[0]
+}
+
+final class dev.ondevice.ai.sessions/ContextSelection { // dev.ondevice.ai.sessions/ContextSelection|null[0]
+    constructor <init>(kotlin/Long?, kotlin/Int, kotlin/Int, kotlin/Boolean, kotlin/Int, dev.ondevice.ai.core/TokenCount) // dev.ondevice.ai.sessions/ContextSelection.<init>|<init>(kotlin.Long?;kotlin.Int;kotlin.Int;kotlin.Boolean;kotlin.Int;dev.ondevice.ai.core.TokenCount){}[0]
+
+    final val countAttempts // dev.ondevice.ai.sessions/ContextSelection.countAttempts|{}countAttempts[0]
+        final fun <get-countAttempts>(): kotlin/Int // dev.ondevice.ai.sessions/ContextSelection.countAttempts.<get-countAttempts>|<get-countAttempts>(){}[0]
+    final val firstRetainedSequence // dev.ondevice.ai.sessions/ContextSelection.firstRetainedSequence|{}firstRetainedSequence[0]
+        final fun <get-firstRetainedSequence>(): kotlin/Long? // dev.ondevice.ai.sessions/ContextSelection.firstRetainedSequence.<get-firstRetainedSequence>|<get-firstRetainedSequence>(){}[0]
+    final val inputTokens // dev.ondevice.ai.sessions/ContextSelection.inputTokens|{}inputTokens[0]
+        final fun <get-inputTokens>(): dev.ondevice.ai.core/TokenCount // dev.ondevice.ai.sessions/ContextSelection.inputTokens.<get-inputTokens>|<get-inputTokens>(){}[0]
+    final val omittedTurnCount // dev.ondevice.ai.sessions/ContextSelection.omittedTurnCount|{}omittedTurnCount[0]
+        final fun <get-omittedTurnCount>(): kotlin/Int // dev.ondevice.ai.sessions/ContextSelection.omittedTurnCount.<get-omittedTurnCount>|<get-omittedTurnCount>(){}[0]
+    final val retainedTurnCount // dev.ondevice.ai.sessions/ContextSelection.retainedTurnCount|{}retainedTurnCount[0]
+        final fun <get-retainedTurnCount>(): kotlin/Int // dev.ondevice.ai.sessions/ContextSelection.retainedTurnCount.<get-retainedTurnCount>|<get-retainedTurnCount>(){}[0]
+    final val summaryUsed // dev.ondevice.ai.sessions/ContextSelection.summaryUsed|{}summaryUsed[0]
+        final fun <get-summaryUsed>(): kotlin/Boolean // dev.ondevice.ai.sessions/ContextSelection.summaryUsed.<get-summaryUsed>|<get-summaryUsed>(){}[0]
+
+    final fun component1(): kotlin/Long? // dev.ondevice.ai.sessions/ContextSelection.component1|component1(){}[0]
+    final fun component2(): kotlin/Int // dev.ondevice.ai.sessions/ContextSelection.component2|component2(){}[0]
+    final fun component3(): kotlin/Int // dev.ondevice.ai.sessions/ContextSelection.component3|component3(){}[0]
+    final fun component4(): kotlin/Boolean // dev.ondevice.ai.sessions/ContextSelection.component4|component4(){}[0]
+    final fun component5(): kotlin/Int // dev.ondevice.ai.sessions/ContextSelection.component5|component5(){}[0]
+    final fun component6(): dev.ondevice.ai.core/TokenCount // dev.ondevice.ai.sessions/ContextSelection.component6|component6(){}[0]
+    final fun copy(kotlin/Long? = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Boolean = ..., kotlin/Int = ..., dev.ondevice.ai.core/TokenCount = ...): dev.ondevice.ai.sessions/ContextSelection // dev.ondevice.ai.sessions/ContextSelection.copy|copy(kotlin.Long?;kotlin.Int;kotlin.Int;kotlin.Boolean;kotlin.Int;dev.ondevice.ai.core.TokenCount){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.sessions/ContextSelection.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.ondevice.ai.sessions/ContextSelection.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.ondevice.ai.sessions/ContextSelection.toString|toString(){}[0]
+}
+
+final class dev.ondevice.ai.sessions/LocalSessionCompressor { // dev.ondevice.ai.sessions/LocalSessionCompressor|null[0]
+    constructor <init>(kotlin.collections/List<dev.ondevice.ai.core/InferenceProvider>, dev.ondevice.ai.sessions/CompressionOptions = ..., kotlinx.coroutines/CoroutineDispatcher = ...) // dev.ondevice.ai.sessions/LocalSessionCompressor.<init>|<init>(kotlin.collections.List<dev.ondevice.ai.core.InferenceProvider>;dev.ondevice.ai.sessions.CompressionOptions;kotlinx.coroutines.CoroutineDispatcher){}[0]
+
+    final suspend fun summarize(dev.ondevice.ai.sessions/SessionSnapshot): dev.ondevice.ai.sessions/SessionResult<dev.ondevice.ai.sessions/SessionSummary?> // dev.ondevice.ai.sessions/LocalSessionCompressor.summarize|summarize(dev.ondevice.ai.sessions.SessionSnapshot){}[0]
+}
+
+final class dev.ondevice.ai.sessions/MemorySessionStore : dev.ondevice.ai.sessions/SessionStore { // dev.ondevice.ai.sessions/MemorySessionStore|null[0]
+    constructor <init>(kotlinx.coroutines/CoroutineDispatcher = ...) // dev.ondevice.ai.sessions/MemorySessionStore.<init>|<init>(kotlinx.coroutines.CoroutineDispatcher){}[0]
+
+    final suspend fun append(dev.ondevice.ai.sessions/SessionId, dev.ondevice.ai.sessions/SessionVersion, dev.ondevice.ai.sessions/ChatTurn): dev.ondevice.ai.sessions/SessionWriteResult // dev.ondevice.ai.sessions/MemorySessionStore.append|append(dev.ondevice.ai.sessions.SessionId;dev.ondevice.ai.sessions.SessionVersion;dev.ondevice.ai.sessions.ChatTurn){}[0]
+    final suspend fun create(dev.ondevice.ai.sessions/SessionSnapshot): dev.ondevice.ai.sessions/SessionWriteResult // dev.ondevice.ai.sessions/MemorySessionStore.create|create(dev.ondevice.ai.sessions.SessionSnapshot){}[0]
+    final suspend fun delete(dev.ondevice.ai.sessions/SessionId, dev.ondevice.ai.sessions/SessionVersion): dev.ondevice.ai.sessions/SessionDeleteResult // dev.ondevice.ai.sessions/MemorySessionStore.delete|delete(dev.ondevice.ai.sessions.SessionId;dev.ondevice.ai.sessions.SessionVersion){}[0]
+    final suspend fun load(dev.ondevice.ai.sessions/SessionId): dev.ondevice.ai.sessions/SessionSnapshot? // dev.ondevice.ai.sessions/MemorySessionStore.load|load(dev.ondevice.ai.sessions.SessionId){}[0]
+    final suspend fun replaceSummary(dev.ondevice.ai.sessions/SessionId, dev.ondevice.ai.sessions/SessionVersion, dev.ondevice.ai.sessions/SessionSummary?): dev.ondevice.ai.sessions/SessionWriteResult // dev.ondevice.ai.sessions/MemorySessionStore.replaceSummary|replaceSummary(dev.ondevice.ai.sessions.SessionId;dev.ondevice.ai.sessions.SessionVersion;dev.ondevice.ai.sessions.SessionSummary?){}[0]
+}
+
+final class dev.ondevice.ai.sessions/RollingContextPlanner : dev.ondevice.ai.sessions/ContextPlanner { // dev.ondevice.ai.sessions/RollingContextPlanner|null[0]
+    constructor <init>(dev.ondevice.ai.sessions/ContextOptions = ...) // dev.ondevice.ai.sessions/RollingContextPlanner.<init>|<init>(dev.ondevice.ai.sessions.ContextOptions){}[0]
+
+    final suspend fun plan(dev.ondevice.ai.sessions/SessionSnapshot, kotlin/String, kotlin/Int, dev.ondevice.ai.core/ProviderCapabilities, kotlin/Int, kotlin.coroutines/SuspendFunction1<dev.ondevice.ai.core/GenerationRequest, dev.ondevice.ai.core/TokenCount>): dev.ondevice.ai.sessions/ContextPlanResult // dev.ondevice.ai.sessions/RollingContextPlanner.plan|plan(dev.ondevice.ai.sessions.SessionSnapshot;kotlin.String;kotlin.Int;dev.ondevice.ai.core.ProviderCapabilities;kotlin.Int;kotlin.coroutines.SuspendFunction1<dev.ondevice.ai.core.GenerationRequest,dev.ondevice.ai.core.TokenCount>){}[0]
+}
+
+final class dev.ondevice.ai.sessions/SessionId { // dev.ondevice.ai.sessions/SessionId|null[0]
+    constructor <init>(kotlin/String) // dev.ondevice.ai.sessions/SessionId.<init>|<init>(kotlin.String){}[0]
+
+    final val value // dev.ondevice.ai.sessions/SessionId.value|{}value[0]
+        final fun <get-value>(): kotlin/String // dev.ondevice.ai.sessions/SessionId.value.<get-value>|<get-value>(){}[0]
+
+    final fun component1(): kotlin/String // dev.ondevice.ai.sessions/SessionId.component1|component1(){}[0]
+    final fun copy(kotlin/String = ...): dev.ondevice.ai.sessions/SessionId // dev.ondevice.ai.sessions/SessionId.copy|copy(kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.sessions/SessionId.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.ondevice.ai.sessions/SessionId.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.ondevice.ai.sessions/SessionId.toString|toString(){}[0]
+}
+
+final class dev.ondevice.ai.sessions/SessionSnapshot { // dev.ondevice.ai.sessions/SessionSnapshot|null[0]
+    constructor <init>(dev.ondevice.ai.sessions/SessionId, dev.ondevice.ai.sessions/SessionVersion, kotlin/String, kotlin.collections/List<dev.ondevice.ai.sessions/ChatTurn> = ..., dev.ondevice.ai.sessions/SessionSummary? = ...) // dev.ondevice.ai.sessions/SessionSnapshot.<init>|<init>(dev.ondevice.ai.sessions.SessionId;dev.ondevice.ai.sessions.SessionVersion;kotlin.String;kotlin.collections.List<dev.ondevice.ai.sessions.ChatTurn>;dev.ondevice.ai.sessions.SessionSummary?){}[0]
+
+    final val id // dev.ondevice.ai.sessions/SessionSnapshot.id|{}id[0]
+        final fun <get-id>(): dev.ondevice.ai.sessions/SessionId // dev.ondevice.ai.sessions/SessionSnapshot.id.<get-id>|<get-id>(){}[0]
+    final val instructions // dev.ondevice.ai.sessions/SessionSnapshot.instructions|{}instructions[0]
+        final fun <get-instructions>(): kotlin/String // dev.ondevice.ai.sessions/SessionSnapshot.instructions.<get-instructions>|<get-instructions>(){}[0]
+    final val summary // dev.ondevice.ai.sessions/SessionSnapshot.summary|{}summary[0]
+        final fun <get-summary>(): dev.ondevice.ai.sessions/SessionSummary? // dev.ondevice.ai.sessions/SessionSnapshot.summary.<get-summary>|<get-summary>(){}[0]
+    final val turns // dev.ondevice.ai.sessions/SessionSnapshot.turns|{}turns[0]
+        final fun <get-turns>(): kotlin.collections/List<dev.ondevice.ai.sessions/ChatTurn> // dev.ondevice.ai.sessions/SessionSnapshot.turns.<get-turns>|<get-turns>(){}[0]
+    final val version // dev.ondevice.ai.sessions/SessionSnapshot.version|{}version[0]
+        final fun <get-version>(): dev.ondevice.ai.sessions/SessionVersion // dev.ondevice.ai.sessions/SessionSnapshot.version.<get-version>|<get-version>(){}[0]
+
+    final fun appending(dev.ondevice.ai.sessions/ChatTurn): dev.ondevice.ai.sessions/SessionSnapshot // dev.ondevice.ai.sessions/SessionSnapshot.appending|appending(dev.ondevice.ai.sessions.ChatTurn){}[0]
+    final fun withSummary(dev.ondevice.ai.sessions/SessionSummary?): dev.ondevice.ai.sessions/SessionSnapshot // dev.ondevice.ai.sessions/SessionSnapshot.withSummary|withSummary(dev.ondevice.ai.sessions.SessionSummary?){}[0]
+}
+
+final class dev.ondevice.ai.sessions/SessionStorageException : kotlin/Exception { // dev.ondevice.ai.sessions/SessionStorageException|null[0]
+    constructor <init>(dev.ondevice.ai.sessions/SessionStorageFailureReason) // dev.ondevice.ai.sessions/SessionStorageException.<init>|<init>(dev.ondevice.ai.sessions.SessionStorageFailureReason){}[0]
+
+    final val reason // dev.ondevice.ai.sessions/SessionStorageException.reason|{}reason[0]
+        final fun <get-reason>(): dev.ondevice.ai.sessions/SessionStorageFailureReason // dev.ondevice.ai.sessions/SessionStorageException.reason.<get-reason>|<get-reason>(){}[0]
+}
+
+final class dev.ondevice.ai.sessions/SessionSummary { // dev.ondevice.ai.sessions/SessionSummary|null[0]
+    constructor <init>(kotlin/String, kotlin/Long, dev.ondevice.ai.sessions/SessionVersion, kotlin/String, dev.ondevice.ai.core/ProviderDescriptor, kotlin/String, dev.ondevice.ai.sessions/SessionVersion? = ...) // dev.ondevice.ai.sessions/SessionSummary.<init>|<init>(kotlin.String;kotlin.Long;dev.ondevice.ai.sessions.SessionVersion;kotlin.String;dev.ondevice.ai.core.ProviderDescriptor;kotlin.String;dev.ondevice.ai.sessions.SessionVersion?){}[0]
+
+    final val coveredThrough // dev.ondevice.ai.sessions/SessionSummary.coveredThrough|{}coveredThrough[0]
+        final fun <get-coveredThrough>(): kotlin/Long // dev.ondevice.ai.sessions/SessionSummary.coveredThrough.<get-coveredThrough>|<get-coveredThrough>(){}[0]
+    final val previousSummarySourceVersion // dev.ondevice.ai.sessions/SessionSummary.previousSummarySourceVersion|{}previousSummarySourceVersion[0]
+        final fun <get-previousSummarySourceVersion>(): dev.ondevice.ai.sessions/SessionVersion? // dev.ondevice.ai.sessions/SessionSummary.previousSummarySourceVersion.<get-previousSummarySourceVersion>|<get-previousSummarySourceVersion>(){}[0]
+    final val provider // dev.ondevice.ai.sessions/SessionSummary.provider|{}provider[0]
+        final fun <get-provider>(): dev.ondevice.ai.core/ProviderDescriptor // dev.ondevice.ai.sessions/SessionSummary.provider.<get-provider>|<get-provider>(){}[0]
+    final val sourceDigest // dev.ondevice.ai.sessions/SessionSummary.sourceDigest|{}sourceDigest[0]
+        final fun <get-sourceDigest>(): kotlin/String // dev.ondevice.ai.sessions/SessionSummary.sourceDigest.<get-sourceDigest>|<get-sourceDigest>(){}[0]
+    final val sourceVersion // dev.ondevice.ai.sessions/SessionSummary.sourceVersion|{}sourceVersion[0]
+        final fun <get-sourceVersion>(): dev.ondevice.ai.sessions/SessionVersion // dev.ondevice.ai.sessions/SessionSummary.sourceVersion.<get-sourceVersion>|<get-sourceVersion>(){}[0]
+    final val summarizerVersion // dev.ondevice.ai.sessions/SessionSummary.summarizerVersion|{}summarizerVersion[0]
+        final fun <get-summarizerVersion>(): kotlin/String // dev.ondevice.ai.sessions/SessionSummary.summarizerVersion.<get-summarizerVersion>|<get-summarizerVersion>(){}[0]
+    final val text // dev.ondevice.ai.sessions/SessionSummary.text|{}text[0]
+        final fun <get-text>(): kotlin/String // dev.ondevice.ai.sessions/SessionSummary.text.<get-text>|<get-text>(){}[0]
+}
+
+final class dev.ondevice.ai.sessions/SessionVersion { // dev.ondevice.ai.sessions/SessionVersion|null[0]
+    constructor <init>(kotlin/String, kotlin/Long) // dev.ondevice.ai.sessions/SessionVersion.<init>|<init>(kotlin.String;kotlin.Long){}[0]
+
+    final val generation // dev.ondevice.ai.sessions/SessionVersion.generation|{}generation[0]
+        final fun <get-generation>(): kotlin/String // dev.ondevice.ai.sessions/SessionVersion.generation.<get-generation>|<get-generation>(){}[0]
+    final val revision // dev.ondevice.ai.sessions/SessionVersion.revision|{}revision[0]
+        final fun <get-revision>(): kotlin/Long // dev.ondevice.ai.sessions/SessionVersion.revision.<get-revision>|<get-revision>(){}[0]
+
+    final fun component1(): kotlin/String // dev.ondevice.ai.sessions/SessionVersion.component1|component1(){}[0]
+    final fun component2(): kotlin/Long // dev.ondevice.ai.sessions/SessionVersion.component2|component2(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/Long = ...): dev.ondevice.ai.sessions/SessionVersion // dev.ondevice.ai.sessions/SessionVersion.copy|copy(kotlin.String;kotlin.Long){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.sessions/SessionVersion.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.ondevice.ai.sessions/SessionVersion.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.ondevice.ai.sessions/SessionVersion.toString|toString(){}[0]
+}
+
+final fun dev.ondevice.ai.sessions/sessionSourceDigest(dev.ondevice.ai.sessions/SessionId, kotlin/String, kotlin.collections/List<dev.ondevice.ai.sessions/ChatTurn>, kotlin/Long): kotlin/String // dev.ondevice.ai.sessions/sessionSourceDigest|sessionSourceDigest(dev.ondevice.ai.sessions.SessionId;kotlin.String;kotlin.collections.List<dev.ondevice.ai.sessions.ChatTurn>;kotlin.Long){}[0]

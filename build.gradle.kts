@@ -29,6 +29,7 @@ dependencies {
     kover(project(":local-resources"))
     kover(project(":adapter-litert"))
     kover(project(":structured-output"))
+    kover(project(":sessions"))
 }
 
 kover {
