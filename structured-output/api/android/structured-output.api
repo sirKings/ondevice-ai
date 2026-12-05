@@ -73,13 +73,24 @@ public final class dev/ondevice/ai/structured/StructuredFailure$InvalidOutput : 
 	public final fun getReason ()Ldev/ondevice/ai/structured/StructuredOutputFailureReason;
 }
 
+public final class dev/ondevice/ai/structured/StructuredGenerationMode : java/lang/Enum {
+	public static final field NATIVE_REQUIRED Ldev/ondevice/ai/structured/StructuredGenerationMode;
+	public static final field VALIDATED_PROMPT Ldev/ondevice/ai/structured/StructuredGenerationMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/ondevice/ai/structured/StructuredGenerationMode;
+	public static fun values ()[Ldev/ondevice/ai/structured/StructuredGenerationMode;
+}
+
 public final class dev/ondevice/ai/structured/StructuredGenerationOptions {
 	public fun <init> ()V
 	public fun <init> (IILdev/ondevice/ai/structured/StructuredDecodingOptions;)V
 	public synthetic fun <init> (IILdev/ondevice/ai/structured/StructuredDecodingOptions;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ldev/ondevice/ai/structured/StructuredGenerationMode;IILdev/ondevice/ai/structured/StructuredDecodingOptions;)V
+	public synthetic fun <init> (Ldev/ondevice/ai/structured/StructuredGenerationMode;IILdev/ondevice/ai/structured/StructuredDecodingOptions;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getDecoding ()Ldev/ondevice/ai/structured/StructuredDecodingOptions;
 	public final fun getMaxCorrectionAttempts ()I
 	public final fun getMaxOutputTokens ()I
+	public final fun getMode ()Ldev/ondevice/ai/structured/StructuredGenerationMode;
 }
 
 public final class dev/ondevice/ai/structured/StructuredOutputFailureReason : java/lang/Enum {
@@ -150,6 +161,7 @@ public final class dev/ondevice/ai/structured/StructuredResult$Success : dev/ond
 
 public final class dev/ondevice/ai/structured/StructuredSchema {
 	public final fun getJsonSchema ()Lkotlinx/serialization/json/JsonObject;
+	public final fun toOutputConstraint ()Ldev/ondevice/ai/core/JsonOutputConstraint;
 	public final fun validate (Lkotlinx/serialization/json/JsonElement;Ldev/ondevice/ai/structured/StructuredOutputLimits;)Ljava/util/List;
 	public static synthetic fun validate$default (Ldev/ondevice/ai/structured/StructuredSchema;Lkotlinx/serialization/json/JsonElement;Ldev/ondevice/ai/structured/StructuredOutputLimits;ILjava/lang/Object;)Ljava/util/List;
 }

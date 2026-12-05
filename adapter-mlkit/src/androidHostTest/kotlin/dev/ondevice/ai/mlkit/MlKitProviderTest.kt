@@ -203,6 +203,23 @@ class MlKitProviderTest {
         }
 
     @Test
+    fun runtimeSchemaConstraintsCannotBeSilentlyDiscardedByTheTextSdk() =
+        runTest {
+            val engine = FakeEngine()
+            val provider = provider(engine)
+            val constraint =
+                dev.ondevice.ai.core
+                    .JsonOutputConstraint(dev.ondevice.ai.core.JsonSchemaValue.Boolean)
+            val request = GenerationRequest("Synthetic prompt", constraint)
+            assertEquals(FailureReason.INVALID_REQUEST, assertFailsWith<ProviderException> { provider.countTokens(request) }.failure.reason)
+            assertEquals(
+                FailureReason.INVALID_REQUEST,
+                assertFailsWith<ProviderException> { provider.stream(request).toList() }.failure.reason,
+            )
+            assertTrue(engine.calls.isEmpty())
+        }
+
+    @Test
     fun negativeNativeCountIsProtocolFailure() =
         runTest {
             val engine = FakeEngine().apply { countBehavior = { -1 } }

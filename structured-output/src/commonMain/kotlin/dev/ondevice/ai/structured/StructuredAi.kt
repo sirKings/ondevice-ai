@@ -4,6 +4,7 @@ import dev.ondevice.ai.core.GenerationRequest
 import dev.ondevice.ai.core.InferenceEvent
 import dev.ondevice.ai.core.InferenceFailure
 import dev.ondevice.ai.core.InferenceProvider
+import dev.ondevice.ai.core.JsonOutputConstraint
 import dev.ondevice.ai.core.ProviderId
 import dev.ondevice.ai.core.TextResponse
 import dev.ondevice.ai.routing.RoutingPolicy
@@ -21,7 +22,7 @@ import kotlinx.serialization.json.JsonPrimitive
 /**
  * Typed prompt generation over the shared privacy-safe runtime.
  *
- * This path requests JSON through the prompt; it does not claim native constrained decoding.
+ * Prompt mode validates text; native-required mode negotiates and enforces a compatible constraint.
  * Only a normally completed, strictly parsed, validated, and deserialized response can succeed.
  * Corrections stay on the provider that produced the invalid response, with fresh preflight and
  * no fallback. Cancellation, serializer programming errors, and validator exceptions propagate.
@@ -53,6 +54,15 @@ public class StructuredAi(
     ): StructuredResult<T> {
         require(prompt.isNotBlank()) { "Prompt must not be blank" }
         currentCoroutineContext().ensureActive()
+        val constraint = if (options.mode == StructuredGenerationMode.NATIVE_REQUIRED) schema.toOutputConstraint() else null
+        val decoding =
+            if (constraint !=
+                null
+            ) {
+                StructuredDecodingOptions(repairSyntax = false, options.decoding.limits)
+            } else {
+                options.decoding
+            }
         val basePrompt = structuredPrompt(prompt, schema.jsonSchema.toString())
         var nextPrompt = basePrompt
         var client = initial
@@ -61,14 +71,14 @@ public class StructuredAi(
         while (true) {
             currentCoroutineContext().ensureActive()
             val response =
-                when (val captured = client.capture(nextPrompt, nextPolicy, options)) {
+                when (val captured = client.capture(nextPrompt, nextPolicy, options, constraint)) {
                     is Captured.Completed -> captured.response
                     is Captured.Failed -> return StructuredResult.Failure(StructuredFailure.Inference(captured.error))
                     Captured.TooLarge -> return invalid(StructuredOutputFailureReason.LIMIT_EXCEEDED, emptyList(), corrections)
                 }
             val decoded =
                 withContext(processingDispatcher) {
-                    when (val result = schema.decode(response.text, options.decoding)) {
+                    when (val result = schema.decode(response.text, decoding)) {
                         is StructuredDecodeResult.Success -> {
                             if (validate(result.value)) {
                                 result
@@ -139,9 +149,16 @@ private suspend fun HybridAi.capture(
     prompt: String,
     policy: RoutingPolicy,
     options: StructuredGenerationOptions,
+    constraint: JsonOutputConstraint?,
 ): Captured {
     var result: Captured? = null
-    stream(GenerationRequest(prompt, options.maxOutputTokens), policy)
+    val request =
+        if (constraint == null) {
+            GenerationRequest(prompt, options.maxOutputTokens)
+        } else {
+            GenerationRequest(prompt, constraint, options.maxOutputTokens)
+        }
+    stream(request, policy)
         .takeWhile { event ->
             if (event is InferenceEvent.TextUpdated && event.text.length > options.decoding.limits.maxCharacters) {
                 result = Captured.TooLarge

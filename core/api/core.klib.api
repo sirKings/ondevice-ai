@@ -19,6 +19,19 @@ final enum class dev.ondevice.ai.core/Capability : kotlin/Enum<dev.ondevice.ai.c
     final fun values(): kotlin/Array<dev.ondevice.ai.core/Capability> // dev.ondevice.ai.core/Capability.values|values#static(){}[0]
 }
 
+final enum class dev.ondevice.ai.core/ConstraintUnsupportedReason : kotlin/Enum<dev.ondevice.ai.core/ConstraintUnsupportedReason> { // dev.ondevice.ai.core/ConstraintUnsupportedReason|null[0]
+    enum entry UNAVAILABLE_BACKEND // dev.ondevice.ai.core/ConstraintUnsupportedReason.UNAVAILABLE_BACKEND|null[0]
+    enum entry UNSUPPORTED_FEATURE // dev.ondevice.ai.core/ConstraintUnsupportedReason.UNSUPPORTED_FEATURE|null[0]
+    enum entry UNSUPPORTED_RANGE // dev.ondevice.ai.core/ConstraintUnsupportedReason.UNSUPPORTED_RANGE|null[0]
+    enum entry UNSUPPORTED_SHAPE // dev.ondevice.ai.core/ConstraintUnsupportedReason.UNSUPPORTED_SHAPE|null[0]
+
+    final val entries // dev.ondevice.ai.core/ConstraintUnsupportedReason.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.ondevice.ai.core/ConstraintUnsupportedReason> // dev.ondevice.ai.core/ConstraintUnsupportedReason.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.ondevice.ai.core/ConstraintUnsupportedReason // dev.ondevice.ai.core/ConstraintUnsupportedReason.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.ondevice.ai.core/ConstraintUnsupportedReason> // dev.ondevice.ai.core/ConstraintUnsupportedReason.values|values#static(){}[0]
+}
+
 final enum class dev.ondevice.ai.core/ExecutionLocation : kotlin/Enum<dev.ondevice.ai.core/ExecutionLocation> { // dev.ondevice.ai.core/ExecutionLocation|null[0]
     enum entry ON_DEVICE // dev.ondevice.ai.core/ExecutionLocation.ON_DEVICE|null[0]
     enum entry REMOTE // dev.ondevice.ai.core/ExecutionLocation.REMOTE|null[0]
@@ -49,7 +62,20 @@ final enum class dev.ondevice.ai.core/FailureReason : kotlin/Enum<dev.ondevice.a
     final fun values(): kotlin/Array<dev.ondevice.ai.core/FailureReason> // dev.ondevice.ai.core/FailureReason.values|values#static(){}[0]
 }
 
+final enum class dev.ondevice.ai.core/JsonConstraintRequirement : kotlin/Enum<dev.ondevice.ai.core/JsonConstraintRequirement> { // dev.ondevice.ai.core/JsonConstraintRequirement|null[0]
+    enum entry CHARACTER // dev.ondevice.ai.core/JsonConstraintRequirement.CHARACTER|null[0]
+    enum entry NULLABLE // dev.ondevice.ai.core/JsonConstraintRequirement.NULLABLE|null[0]
+    enum entry WIDE_INTEGER // dev.ondevice.ai.core/JsonConstraintRequirement.WIDE_INTEGER|null[0]
+
+    final val entries // dev.ondevice.ai.core/JsonConstraintRequirement.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.ondevice.ai.core/JsonConstraintRequirement> // dev.ondevice.ai.core/JsonConstraintRequirement.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.ondevice.ai.core/JsonConstraintRequirement // dev.ondevice.ai.core/JsonConstraintRequirement.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.ondevice.ai.core/JsonConstraintRequirement> // dev.ondevice.ai.core/JsonConstraintRequirement.values|values#static(){}[0]
+}
+
 final enum class dev.ondevice.ai.core/RejectionReason : kotlin/Enum<dev.ondevice.ai.core/RejectionReason> { // dev.ondevice.ai.core/RejectionReason|null[0]
+    enum entry CONSTRAINT_UNSUPPORTED // dev.ondevice.ai.core/RejectionReason.CONSTRAINT_UNSUPPORTED|null[0]
     enum entry CONTEXT_EXCEEDED // dev.ondevice.ai.core/RejectionReason.CONTEXT_EXCEEDED|null[0]
     enum entry MISSING_CAPABILITY // dev.ondevice.ai.core/RejectionReason.MISSING_CAPABILITY|null[0]
     enum entry OUTPUT_LIMIT_EXCEEDED // dev.ondevice.ai.core/RejectionReason.OUTPUT_LIMIT_EXCEEDED|null[0]
@@ -92,6 +118,10 @@ final enum class dev.ondevice.ai.core/UnavailableReason : kotlin/Enum<dev.ondevi
     final fun values(): kotlin/Array<dev.ondevice.ai.core/UnavailableReason> // dev.ondevice.ai.core/UnavailableReason.values|values#static(){}[0]
 }
 
+abstract interface dev.ondevice.ai.core/ConstrainedInferenceProvider : dev.ondevice.ai.core/InferenceProvider { // dev.ondevice.ai.core/ConstrainedInferenceProvider|null[0]
+    abstract suspend fun checkConstraint(dev.ondevice.ai.core/JsonOutputConstraint): dev.ondevice.ai.core/ConstraintSupport // dev.ondevice.ai.core/ConstrainedInferenceProvider.checkConstraint|checkConstraint(dev.ondevice.ai.core.JsonOutputConstraint){}[0]
+}
+
 abstract interface dev.ondevice.ai.core/InferenceProvider { // dev.ondevice.ai.core/InferenceProvider|null[0]
     abstract val descriptor // dev.ondevice.ai.core/InferenceProvider.descriptor|{}descriptor[0]
         abstract fun <get-descriptor>(): dev.ondevice.ai.core/ProviderDescriptor // dev.ondevice.ai.core/InferenceProvider.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
@@ -126,6 +156,27 @@ sealed interface <#A: out kotlin/Any?> dev.ondevice.ai.core/InferenceResult { //
         final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.core/InferenceResult.Failure.equals|equals(kotlin.Any?){}[0]
         final fun hashCode(): kotlin/Int // dev.ondevice.ai.core/InferenceResult.Failure.hashCode|hashCode(){}[0]
         final fun toString(): kotlin/String // dev.ondevice.ai.core/InferenceResult.Failure.toString|toString(){}[0]
+    }
+}
+
+sealed interface dev.ondevice.ai.core/ConstraintSupport { // dev.ondevice.ai.core/ConstraintSupport|null[0]
+    final class Unsupported : dev.ondevice.ai.core/ConstraintSupport { // dev.ondevice.ai.core/ConstraintSupport.Unsupported|null[0]
+        constructor <init>(dev.ondevice.ai.core/ConstraintUnsupportedReason) // dev.ondevice.ai.core/ConstraintSupport.Unsupported.<init>|<init>(dev.ondevice.ai.core.ConstraintUnsupportedReason){}[0]
+
+        final val reason // dev.ondevice.ai.core/ConstraintSupport.Unsupported.reason|{}reason[0]
+            final fun <get-reason>(): dev.ondevice.ai.core/ConstraintUnsupportedReason // dev.ondevice.ai.core/ConstraintSupport.Unsupported.reason.<get-reason>|<get-reason>(){}[0]
+
+        final fun component1(): dev.ondevice.ai.core/ConstraintUnsupportedReason // dev.ondevice.ai.core/ConstraintSupport.Unsupported.component1|component1(){}[0]
+        final fun copy(dev.ondevice.ai.core/ConstraintUnsupportedReason = ...): dev.ondevice.ai.core/ConstraintSupport.Unsupported // dev.ondevice.ai.core/ConstraintSupport.Unsupported.copy|copy(dev.ondevice.ai.core.ConstraintUnsupportedReason){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.core/ConstraintSupport.Unsupported.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.core/ConstraintSupport.Unsupported.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.core/ConstraintSupport.Unsupported.toString|toString(){}[0]
+    }
+
+    final object Supported : dev.ondevice.ai.core/ConstraintSupport { // dev.ondevice.ai.core/ConstraintSupport.Supported|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.core/ConstraintSupport.Supported.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.core/ConstraintSupport.Supported.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.core/ConstraintSupport.Supported.toString|toString(){}[0]
     }
 }
 
@@ -230,6 +281,66 @@ sealed interface dev.ondevice.ai.core/InferenceFailure { // dev.ondevice.ai.core
     }
 }
 
+sealed interface dev.ondevice.ai.core/JsonSchemaValue { // dev.ondevice.ai.core/JsonSchemaValue|null[0]
+    final class Array : dev.ondevice.ai.core/JsonSchemaValue { // dev.ondevice.ai.core/JsonSchemaValue.Array|null[0]
+        constructor <init>(dev.ondevice.ai.core/JsonSchemaValue) // dev.ondevice.ai.core/JsonSchemaValue.Array.<init>|<init>(dev.ondevice.ai.core.JsonSchemaValue){}[0]
+
+        final val items // dev.ondevice.ai.core/JsonSchemaValue.Array.items|{}items[0]
+            final fun <get-items>(): dev.ondevice.ai.core/JsonSchemaValue // dev.ondevice.ai.core/JsonSchemaValue.Array.items.<get-items>|<get-items>(){}[0]
+    }
+
+    final class Integer : dev.ondevice.ai.core/JsonSchemaValue { // dev.ondevice.ai.core/JsonSchemaValue.Integer|null[0]
+        constructor <init>(kotlin/Long, kotlin/Long) // dev.ondevice.ai.core/JsonSchemaValue.Integer.<init>|<init>(kotlin.Long;kotlin.Long){}[0]
+
+        final val maximum // dev.ondevice.ai.core/JsonSchemaValue.Integer.maximum|{}maximum[0]
+            final fun <get-maximum>(): kotlin/Long // dev.ondevice.ai.core/JsonSchemaValue.Integer.maximum.<get-maximum>|<get-maximum>(){}[0]
+        final val minimum // dev.ondevice.ai.core/JsonSchemaValue.Integer.minimum|{}minimum[0]
+            final fun <get-minimum>(): kotlin/Long // dev.ondevice.ai.core/JsonSchemaValue.Integer.minimum.<get-minimum>|<get-minimum>(){}[0]
+    }
+
+    final class Nullable : dev.ondevice.ai.core/JsonSchemaValue { // dev.ondevice.ai.core/JsonSchemaValue.Nullable|null[0]
+        constructor <init>(dev.ondevice.ai.core/JsonSchemaValue) // dev.ondevice.ai.core/JsonSchemaValue.Nullable.<init>|<init>(dev.ondevice.ai.core.JsonSchemaValue){}[0]
+
+        final val value // dev.ondevice.ai.core/JsonSchemaValue.Nullable.value|{}value[0]
+            final fun <get-value>(): dev.ondevice.ai.core/JsonSchemaValue // dev.ondevice.ai.core/JsonSchemaValue.Nullable.value.<get-value>|<get-value>(){}[0]
+    }
+
+    final class Number : dev.ondevice.ai.core/JsonSchemaValue { // dev.ondevice.ai.core/JsonSchemaValue.Number|null[0]
+        constructor <init>(kotlin/Double, kotlin/Double) // dev.ondevice.ai.core/JsonSchemaValue.Number.<init>|<init>(kotlin.Double;kotlin.Double){}[0]
+
+        final val maximum // dev.ondevice.ai.core/JsonSchemaValue.Number.maximum|{}maximum[0]
+            final fun <get-maximum>(): kotlin/Double // dev.ondevice.ai.core/JsonSchemaValue.Number.maximum.<get-maximum>|<get-maximum>(){}[0]
+        final val minimum // dev.ondevice.ai.core/JsonSchemaValue.Number.minimum|{}minimum[0]
+            final fun <get-minimum>(): kotlin/Double // dev.ondevice.ai.core/JsonSchemaValue.Number.minimum.<get-minimum>|<get-minimum>(){}[0]
+    }
+
+    final class Object : dev.ondevice.ai.core/JsonSchemaValue { // dev.ondevice.ai.core/JsonSchemaValue.Object|null[0]
+        constructor <init>(kotlin.collections/List<dev.ondevice.ai.core/JsonSchemaProperty>) // dev.ondevice.ai.core/JsonSchemaValue.Object.<init>|<init>(kotlin.collections.List<dev.ondevice.ai.core.JsonSchemaProperty>){}[0]
+
+        final val properties // dev.ondevice.ai.core/JsonSchemaValue.Object.properties|{}properties[0]
+            final fun <get-properties>(): kotlin.collections/List<dev.ondevice.ai.core/JsonSchemaProperty> // dev.ondevice.ai.core/JsonSchemaValue.Object.properties.<get-properties>|<get-properties>(){}[0]
+    }
+
+    final class String : dev.ondevice.ai.core/JsonSchemaValue { // dev.ondevice.ai.core/JsonSchemaValue.String|null[0]
+        constructor <init>(kotlin.collections/List<kotlin/String> = ...) // dev.ondevice.ai.core/JsonSchemaValue.String.<init>|<init>(kotlin.collections.List<kotlin.String>){}[0]
+
+        final val enumValues // dev.ondevice.ai.core/JsonSchemaValue.String.enumValues|{}enumValues[0]
+            final fun <get-enumValues>(): kotlin.collections/List<kotlin/String> // dev.ondevice.ai.core/JsonSchemaValue.String.enumValues.<get-enumValues>|<get-enumValues>(){}[0]
+    }
+
+    final object Boolean : dev.ondevice.ai.core/JsonSchemaValue { // dev.ondevice.ai.core/JsonSchemaValue.Boolean|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.core/JsonSchemaValue.Boolean.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.core/JsonSchemaValue.Boolean.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.core/JsonSchemaValue.Boolean.toString|toString(){}[0]
+    }
+
+    final object Character : dev.ondevice.ai.core/JsonSchemaValue { // dev.ondevice.ai.core/JsonSchemaValue.Character|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.core/JsonSchemaValue.Character.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.ondevice.ai.core/JsonSchemaValue.Character.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.ondevice.ai.core/JsonSchemaValue.Character.toString|toString(){}[0]
+    }
+}
+
 sealed interface dev.ondevice.ai.core/ProviderAvailability { // dev.ondevice.ai.core/ProviderAvailability|null[0]
     final class Unavailable : dev.ondevice.ai.core/ProviderAvailability { // dev.ondevice.ai.core/ProviderAvailability.Unavailable|null[0]
         constructor <init>(dev.ondevice.ai.core/UnavailableReason) // dev.ondevice.ai.core/ProviderAvailability.Unavailable.<init>|<init>(dev.ondevice.ai.core.UnavailableReason){}[0]
@@ -306,10 +417,13 @@ sealed interface dev.ondevice.ai.core/ProviderEvent { // dev.ondevice.ai.core/Pr
 }
 
 final class dev.ondevice.ai.core/GenerationRequest { // dev.ondevice.ai.core/GenerationRequest|null[0]
+    constructor <init>(kotlin/String, dev.ondevice.ai.core/JsonOutputConstraint, kotlin/Int = ..., kotlin.collections/Set<dev.ondevice.ai.core/Capability> = ...) // dev.ondevice.ai.core/GenerationRequest.<init>|<init>(kotlin.String;dev.ondevice.ai.core.JsonOutputConstraint;kotlin.Int;kotlin.collections.Set<dev.ondevice.ai.core.Capability>){}[0]
     constructor <init>(kotlin/String, kotlin/Int = ..., kotlin.collections/Set<dev.ondevice.ai.core/Capability> = ...) // dev.ondevice.ai.core/GenerationRequest.<init>|<init>(kotlin.String;kotlin.Int;kotlin.collections.Set<dev.ondevice.ai.core.Capability>){}[0]
 
     final val maxOutputTokens // dev.ondevice.ai.core/GenerationRequest.maxOutputTokens|{}maxOutputTokens[0]
         final fun <get-maxOutputTokens>(): kotlin/Int // dev.ondevice.ai.core/GenerationRequest.maxOutputTokens.<get-maxOutputTokens>|<get-maxOutputTokens>(){}[0]
+    final val outputConstraint // dev.ondevice.ai.core/GenerationRequest.outputConstraint|{}outputConstraint[0]
+        final fun <get-outputConstraint>(): dev.ondevice.ai.core/JsonOutputConstraint? // dev.ondevice.ai.core/GenerationRequest.outputConstraint.<get-outputConstraint>|<get-outputConstraint>(){}[0]
     final val prompt // dev.ondevice.ai.core/GenerationRequest.prompt|{}prompt[0]
         final fun <get-prompt>(): kotlin/String // dev.ondevice.ai.core/GenerationRequest.prompt.<get-prompt>|<get-prompt>(){}[0]
     final val requiredCapabilities // dev.ondevice.ai.core/GenerationRequest.requiredCapabilities|{}requiredCapabilities[0]
@@ -333,6 +447,28 @@ final class dev.ondevice.ai.core/InferenceAttempt { // dev.ondevice.ai.core/Infe
     final fun equals(kotlin/Any?): kotlin/Boolean // dev.ondevice.ai.core/InferenceAttempt.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // dev.ondevice.ai.core/InferenceAttempt.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // dev.ondevice.ai.core/InferenceAttempt.toString|toString(){}[0]
+}
+
+final class dev.ondevice.ai.core/JsonOutputConstraint { // dev.ondevice.ai.core/JsonOutputConstraint|null[0]
+    constructor <init>(dev.ondevice.ai.core/JsonSchemaValue) // dev.ondevice.ai.core/JsonOutputConstraint.<init>|<init>(dev.ondevice.ai.core.JsonSchemaValue){}[0]
+
+    final val requirements // dev.ondevice.ai.core/JsonOutputConstraint.requirements|{}requirements[0]
+        final fun <get-requirements>(): kotlin.collections/Set<dev.ondevice.ai.core/JsonConstraintRequirement> // dev.ondevice.ai.core/JsonOutputConstraint.requirements.<get-requirements>|<get-requirements>(){}[0]
+    final val root // dev.ondevice.ai.core/JsonOutputConstraint.root|{}root[0]
+        final fun <get-root>(): dev.ondevice.ai.core/JsonSchemaValue // dev.ondevice.ai.core/JsonOutputConstraint.root.<get-root>|<get-root>(){}[0]
+    final val schemaJson // dev.ondevice.ai.core/JsonOutputConstraint.schemaJson|{}schemaJson[0]
+        final fun <get-schemaJson>(): kotlin/String // dev.ondevice.ai.core/JsonOutputConstraint.schemaJson.<get-schemaJson>|<get-schemaJson>(){}[0]
+}
+
+final class dev.ondevice.ai.core/JsonSchemaProperty { // dev.ondevice.ai.core/JsonSchemaProperty|null[0]
+    constructor <init>(kotlin/String, dev.ondevice.ai.core/JsonSchemaValue, kotlin/Boolean = ...) // dev.ondevice.ai.core/JsonSchemaProperty.<init>|<init>(kotlin.String;dev.ondevice.ai.core.JsonSchemaValue;kotlin.Boolean){}[0]
+
+    final val name // dev.ondevice.ai.core/JsonSchemaProperty.name|{}name[0]
+        final fun <get-name>(): kotlin/String // dev.ondevice.ai.core/JsonSchemaProperty.name.<get-name>|<get-name>(){}[0]
+    final val required // dev.ondevice.ai.core/JsonSchemaProperty.required|{}required[0]
+        final fun <get-required>(): kotlin/Boolean // dev.ondevice.ai.core/JsonSchemaProperty.required.<get-required>|<get-required>(){}[0]
+    final val value // dev.ondevice.ai.core/JsonSchemaProperty.value|{}value[0]
+        final fun <get-value>(): dev.ondevice.ai.core/JsonSchemaValue // dev.ondevice.ai.core/JsonSchemaProperty.value.<get-value>|<get-value>(){}[0]
 }
 
 final class dev.ondevice.ai.core/ProviderCapabilities { // dev.ondevice.ai.core/ProviderCapabilities|null[0]

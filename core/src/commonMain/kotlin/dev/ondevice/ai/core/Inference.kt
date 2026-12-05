@@ -1,12 +1,28 @@
 package dev.ondevice.ai.core
 
 /** Immutable input for the initial text-generation API. */
-public class GenerationRequest(
+public class GenerationRequest private constructor(
     public val prompt: String,
-    public val maxOutputTokens: Int = 256,
-    requiredCapabilities: Set<Capability> = setOf(Capability.TEXT_GENERATION),
+    public val maxOutputTokens: Int,
+    requiredCapabilities: Set<Capability>,
+    public val outputConstraint: JsonOutputConstraint?,
 ) {
-    public val requiredCapabilities: Set<Capability> = requiredCapabilities.toSet() + Capability.TEXT_GENERATION
+    public constructor(
+        prompt: String,
+        maxOutputTokens: Int = 256,
+        requiredCapabilities: Set<Capability> = setOf(Capability.TEXT_GENERATION),
+    ) : this(prompt, maxOutputTokens, requiredCapabilities, null)
+
+    public constructor(
+        prompt: String,
+        outputConstraint: JsonOutputConstraint,
+        maxOutputTokens: Int = 256,
+        requiredCapabilities: Set<Capability> = setOf(Capability.TEXT_GENERATION),
+    ) : this(prompt, maxOutputTokens, requiredCapabilities, outputConstraint)
+
+    public val requiredCapabilities: Set<Capability> =
+        requiredCapabilities.toSet() + Capability.TEXT_GENERATION +
+            if (outputConstraint != null) setOf(Capability.STRUCTURED_OUTPUT) else emptySet()
 
     init {
         require(prompt.isNotBlank()) { "Prompt must not be blank" }
@@ -54,6 +70,7 @@ public enum class RejectionReason {
     CONTEXT_EXCEEDED,
     TOKEN_COUNT_FAILED,
     OUTPUT_LIMIT_EXCEEDED,
+    CONSTRAINT_UNSUPPORTED,
 }
 
 /** Content-free explanation of a routing exclusion. */

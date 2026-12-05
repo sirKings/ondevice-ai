@@ -8,6 +8,41 @@ public final class dev/ondevice/ai/core/Capability : java/lang/Enum {
 	public static fun values ()[Ldev/ondevice/ai/core/Capability;
 }
 
+public abstract interface class dev/ondevice/ai/core/ConstrainedInferenceProvider : dev/ondevice/ai/core/InferenceProvider {
+	public abstract fun checkConstraint (Ldev/ondevice/ai/core/JsonOutputConstraint;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class dev/ondevice/ai/core/ConstraintSupport {
+}
+
+public final class dev/ondevice/ai/core/ConstraintSupport$Supported : dev/ondevice/ai/core/ConstraintSupport {
+	public static final field INSTANCE Ldev/ondevice/ai/core/ConstraintSupport$Supported;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/core/ConstraintSupport$Unsupported : dev/ondevice/ai/core/ConstraintSupport {
+	public fun <init> (Ldev/ondevice/ai/core/ConstraintUnsupportedReason;)V
+	public final fun component1 ()Ldev/ondevice/ai/core/ConstraintUnsupportedReason;
+	public final fun copy (Ldev/ondevice/ai/core/ConstraintUnsupportedReason;)Ldev/ondevice/ai/core/ConstraintSupport$Unsupported;
+	public static synthetic fun copy$default (Ldev/ondevice/ai/core/ConstraintSupport$Unsupported;Ldev/ondevice/ai/core/ConstraintUnsupportedReason;ILjava/lang/Object;)Ldev/ondevice/ai/core/ConstraintSupport$Unsupported;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Ldev/ondevice/ai/core/ConstraintUnsupportedReason;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/core/ConstraintUnsupportedReason : java/lang/Enum {
+	public static final field UNAVAILABLE_BACKEND Ldev/ondevice/ai/core/ConstraintUnsupportedReason;
+	public static final field UNSUPPORTED_FEATURE Ldev/ondevice/ai/core/ConstraintUnsupportedReason;
+	public static final field UNSUPPORTED_RANGE Ldev/ondevice/ai/core/ConstraintUnsupportedReason;
+	public static final field UNSUPPORTED_SHAPE Ldev/ondevice/ai/core/ConstraintUnsupportedReason;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/ondevice/ai/core/ConstraintUnsupportedReason;
+	public static fun values ()[Ldev/ondevice/ai/core/ConstraintUnsupportedReason;
+}
+
 public final class dev/ondevice/ai/core/ExecutionLocation : java/lang/Enum {
 	public static final field ON_DEVICE Ldev/ondevice/ai/core/ExecutionLocation;
 	public static final field REMOTE Ldev/ondevice/ai/core/ExecutionLocation;
@@ -35,7 +70,10 @@ public final class dev/ondevice/ai/core/FailureReason : java/lang/Enum {
 public final class dev/ondevice/ai/core/GenerationRequest {
 	public fun <init> (Ljava/lang/String;ILjava/util/Set;)V
 	public synthetic fun <init> (Ljava/lang/String;ILjava/util/Set;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Ldev/ondevice/ai/core/JsonOutputConstraint;ILjava/util/Set;)V
+	public synthetic fun <init> (Ljava/lang/String;Ldev/ondevice/ai/core/JsonOutputConstraint;ILjava/util/Set;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getMaxOutputTokens ()I
+	public final fun getOutputConstraint ()Ldev/ondevice/ai/core/JsonOutputConstraint;
 	public final fun getPrompt ()Ljava/lang/String;
 	public final fun getRequiredCapabilities ()Ljava/util/Set;
 }
@@ -170,6 +208,81 @@ public final class dev/ondevice/ai/core/InferenceResult$Success : dev/ondevice/a
 	public final fun getValue ()Ljava/lang/Object;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/core/JsonConstraintRequirement : java/lang/Enum {
+	public static final field CHARACTER Ldev/ondevice/ai/core/JsonConstraintRequirement;
+	public static final field NULLABLE Ldev/ondevice/ai/core/JsonConstraintRequirement;
+	public static final field WIDE_INTEGER Ldev/ondevice/ai/core/JsonConstraintRequirement;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/ondevice/ai/core/JsonConstraintRequirement;
+	public static fun values ()[Ldev/ondevice/ai/core/JsonConstraintRequirement;
+}
+
+public final class dev/ondevice/ai/core/JsonOutputConstraint {
+	public fun <init> (Ldev/ondevice/ai/core/JsonSchemaValue;)V
+	public final fun getRequirements ()Ljava/util/Set;
+	public final fun getRoot ()Ldev/ondevice/ai/core/JsonSchemaValue;
+	public final fun getSchemaJson ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/core/JsonSchemaProperty {
+	public fun <init> (Ljava/lang/String;Ldev/ondevice/ai/core/JsonSchemaValue;Z)V
+	public synthetic fun <init> (Ljava/lang/String;Ldev/ondevice/ai/core/JsonSchemaValue;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getName ()Ljava/lang/String;
+	public final fun getRequired ()Z
+	public final fun getValue ()Ldev/ondevice/ai/core/JsonSchemaValue;
+}
+
+public abstract interface class dev/ondevice/ai/core/JsonSchemaValue {
+}
+
+public final class dev/ondevice/ai/core/JsonSchemaValue$Array : dev/ondevice/ai/core/JsonSchemaValue {
+	public fun <init> (Ldev/ondevice/ai/core/JsonSchemaValue;)V
+	public final fun getItems ()Ldev/ondevice/ai/core/JsonSchemaValue;
+}
+
+public final class dev/ondevice/ai/core/JsonSchemaValue$Boolean : dev/ondevice/ai/core/JsonSchemaValue {
+	public static final field INSTANCE Ldev/ondevice/ai/core/JsonSchemaValue$Boolean;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/core/JsonSchemaValue$Character : dev/ondevice/ai/core/JsonSchemaValue {
+	public static final field INSTANCE Ldev/ondevice/ai/core/JsonSchemaValue$Character;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/core/JsonSchemaValue$Integer : dev/ondevice/ai/core/JsonSchemaValue {
+	public fun <init> (JJ)V
+	public final fun getMaximum ()J
+	public final fun getMinimum ()J
+}
+
+public final class dev/ondevice/ai/core/JsonSchemaValue$Nullable : dev/ondevice/ai/core/JsonSchemaValue {
+	public fun <init> (Ldev/ondevice/ai/core/JsonSchemaValue;)V
+	public final fun getValue ()Ldev/ondevice/ai/core/JsonSchemaValue;
+}
+
+public final class dev/ondevice/ai/core/JsonSchemaValue$Number : dev/ondevice/ai/core/JsonSchemaValue {
+	public fun <init> (DD)V
+	public final fun getMaximum ()D
+	public final fun getMinimum ()D
+}
+
+public final class dev/ondevice/ai/core/JsonSchemaValue$Object : dev/ondevice/ai/core/JsonSchemaValue {
+	public fun <init> (Ljava/util/List;)V
+	public final fun getProperties ()Ljava/util/List;
+}
+
+public final class dev/ondevice/ai/core/JsonSchemaValue$String : dev/ondevice/ai/core/JsonSchemaValue {
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getEnumValues ()Ljava/util/List;
 }
 
 public abstract interface class dev/ondevice/ai/core/ProviderAvailability {
@@ -322,6 +435,7 @@ public final class dev/ondevice/ai/core/ProviderStatus {
 }
 
 public final class dev/ondevice/ai/core/RejectionReason : java/lang/Enum {
+	public static final field CONSTRAINT_UNSUPPORTED Ldev/ondevice/ai/core/RejectionReason;
 	public static final field CONTEXT_EXCEEDED Ldev/ondevice/ai/core/RejectionReason;
 	public static final field MISSING_CAPABILITY Ldev/ondevice/ai/core/RejectionReason;
 	public static final field OUTPUT_LIMIT_EXCEEDED Ldev/ondevice/ai/core/RejectionReason;

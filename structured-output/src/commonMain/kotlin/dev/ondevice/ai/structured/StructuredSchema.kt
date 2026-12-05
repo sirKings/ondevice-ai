@@ -1,5 +1,8 @@
 package dev.ondevice.ai.structured
 
+import dev.ondevice.ai.core.JsonOutputConstraint
+import dev.ondevice.ai.core.JsonSchemaProperty
+import dev.ondevice.ai.core.JsonSchemaValue
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.descriptors.PrimitiveKind
@@ -41,6 +44,9 @@ public class StructuredSchema<T> internal constructor(
     public val jsonSchema: JsonObject,
     private val shape: SchemaShape,
 ) {
+    /** Converts the declared wire shape to the bounded native-constraint vocabulary. */
+    public fun toOutputConstraint(): JsonOutputConstraint = JsonOutputConstraint(shape.toNativeValue())
+
     /** Validates a parsed tree without including generated keys or values in issues. */
     public fun validate(
         element: JsonElement,
@@ -51,6 +57,33 @@ public class StructuredSchema<T> internal constructor(
         return validation.issues.toList()
     }
 }
+
+private fun SchemaShape.toNativeValue(): JsonSchemaValue =
+    when (this) {
+        is SchemaShape.Nullable -> JsonSchemaValue.Nullable(value.toNativeValue())
+        is SchemaShape.Object ->
+            JsonSchemaValue.Object(
+                properties.map { JsonSchemaProperty(it.name, it.shape.toNativeValue(), it.required) },
+            )
+        is SchemaShape.Array -> JsonSchemaValue.Array(element.toNativeValue())
+        is SchemaShape.Enum -> JsonSchemaValue.String(names)
+        is SchemaShape.Primitive ->
+            when (kind) {
+                PrimitiveKind.STRING -> JsonSchemaValue.String()
+                PrimitiveKind.CHAR -> JsonSchemaValue.Character
+                PrimitiveKind.BOOLEAN -> JsonSchemaValue.Boolean
+                PrimitiveKind.BYTE -> JsonSchemaValue.Integer(Byte.MIN_VALUE.toLong(), Byte.MAX_VALUE.toLong())
+                PrimitiveKind.SHORT -> JsonSchemaValue.Integer(Short.MIN_VALUE.toLong(), Short.MAX_VALUE.toLong())
+                PrimitiveKind.INT -> JsonSchemaValue.Integer(Int.MIN_VALUE.toLong(), Int.MAX_VALUE.toLong())
+                PrimitiveKind.LONG -> JsonSchemaValue.Integer(Long.MIN_VALUE, Long.MAX_VALUE)
+                PrimitiveKind.FLOAT ->
+                    JsonSchemaValue.Number(
+                        (-Float.MAX_VALUE).toString().toDouble(),
+                        Float.MAX_VALUE.toString().toDouble(),
+                    )
+                PrimitiveKind.DOUBLE -> JsonSchemaValue.Number(-Double.MAX_VALUE, Double.MAX_VALUE)
+            }
+    }
 
 internal sealed interface SchemaShape {
     data class Nullable(

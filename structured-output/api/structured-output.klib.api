@@ -6,6 +6,17 @@
 // - Show declarations: true
 
 // Library unique name: <dev.ondevice.ai:structured-output>
+final enum class dev.ondevice.ai.structured/StructuredGenerationMode : kotlin/Enum<dev.ondevice.ai.structured/StructuredGenerationMode> { // dev.ondevice.ai.structured/StructuredGenerationMode|null[0]
+    enum entry NATIVE_REQUIRED // dev.ondevice.ai.structured/StructuredGenerationMode.NATIVE_REQUIRED|null[0]
+    enum entry VALIDATED_PROMPT // dev.ondevice.ai.structured/StructuredGenerationMode.VALIDATED_PROMPT|null[0]
+
+    final val entries // dev.ondevice.ai.structured/StructuredGenerationMode.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.ondevice.ai.structured/StructuredGenerationMode> // dev.ondevice.ai.structured/StructuredGenerationMode.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.ondevice.ai.structured/StructuredGenerationMode // dev.ondevice.ai.structured/StructuredGenerationMode.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.ondevice.ai.structured/StructuredGenerationMode> // dev.ondevice.ai.structured/StructuredGenerationMode.values|values#static(){}[0]
+}
+
 final enum class dev.ondevice.ai.structured/StructuredOutputFailureReason : kotlin/Enum<dev.ondevice.ai.structured/StructuredOutputFailureReason> { // dev.ondevice.ai.structured/StructuredOutputFailureReason|null[0]
     enum entry APPLICATION_VALIDATION // dev.ondevice.ai.structured/StructuredOutputFailureReason.APPLICATION_VALIDATION|null[0]
     enum entry DESERIALIZATION_FAILED // dev.ondevice.ai.structured/StructuredOutputFailureReason.DESERIALIZATION_FAILED|null[0]
@@ -159,6 +170,7 @@ final class <#A: kotlin/Any?> dev.ondevice.ai.structured/StructuredSchema { // d
     final val jsonSchema // dev.ondevice.ai.structured/StructuredSchema.jsonSchema|{}jsonSchema[0]
         final fun <get-jsonSchema>(): kotlinx.serialization.json/JsonObject // dev.ondevice.ai.structured/StructuredSchema.jsonSchema.<get-jsonSchema>|<get-jsonSchema>(){}[0]
 
+    final fun toOutputConstraint(): dev.ondevice.ai.core/JsonOutputConstraint // dev.ondevice.ai.structured/StructuredSchema.toOutputConstraint|toOutputConstraint(){}[0]
     final fun validate(kotlinx.serialization.json/JsonElement, dev.ondevice.ai.structured/StructuredOutputLimits = ...): kotlin.collections/List<dev.ondevice.ai.structured/ValidationIssue> // dev.ondevice.ai.structured/StructuredSchema.validate|validate(kotlinx.serialization.json.JsonElement;dev.ondevice.ai.structured.StructuredOutputLimits){}[0]
 }
 
@@ -194,6 +206,8 @@ final class dev.ondevice.ai.structured/StructuredDecodingOptions { // dev.ondevi
 }
 
 final class dev.ondevice.ai.structured/StructuredGenerationOptions { // dev.ondevice.ai.structured/StructuredGenerationOptions|null[0]
+    constructor <init>() // dev.ondevice.ai.structured/StructuredGenerationOptions.<init>|<init>(){}[0]
+    constructor <init>(dev.ondevice.ai.structured/StructuredGenerationMode, kotlin/Int = ..., kotlin/Int = ..., dev.ondevice.ai.structured/StructuredDecodingOptions = ...) // dev.ondevice.ai.structured/StructuredGenerationOptions.<init>|<init>(dev.ondevice.ai.structured.StructuredGenerationMode;kotlin.Int;kotlin.Int;dev.ondevice.ai.structured.StructuredDecodingOptions){}[0]
     constructor <init>(kotlin/Int = ..., kotlin/Int = ..., dev.ondevice.ai.structured/StructuredDecodingOptions = ...) // dev.ondevice.ai.structured/StructuredGenerationOptions.<init>|<init>(kotlin.Int;kotlin.Int;dev.ondevice.ai.structured.StructuredDecodingOptions){}[0]
 
     final val decoding // dev.ondevice.ai.structured/StructuredGenerationOptions.decoding|{}decoding[0]
@@ -202,6 +216,8 @@ final class dev.ondevice.ai.structured/StructuredGenerationOptions { // dev.onde
         final fun <get-maxCorrectionAttempts>(): kotlin/Int // dev.ondevice.ai.structured/StructuredGenerationOptions.maxCorrectionAttempts.<get-maxCorrectionAttempts>|<get-maxCorrectionAttempts>(){}[0]
     final val maxOutputTokens // dev.ondevice.ai.structured/StructuredGenerationOptions.maxOutputTokens|{}maxOutputTokens[0]
         final fun <get-maxOutputTokens>(): kotlin/Int // dev.ondevice.ai.structured/StructuredGenerationOptions.maxOutputTokens.<get-maxOutputTokens>|<get-maxOutputTokens>(){}[0]
+    final val mode // dev.ondevice.ai.structured/StructuredGenerationOptions.mode|{}mode[0]
+        final fun <get-mode>(): dev.ondevice.ai.structured/StructuredGenerationMode // dev.ondevice.ai.structured/StructuredGenerationOptions.mode.<get-mode>|<get-mode>(){}[0]
 }
 
 final class dev.ondevice.ai.structured/StructuredOutputLimits { // dev.ondevice.ai.structured/StructuredOutputLimits|null[0]

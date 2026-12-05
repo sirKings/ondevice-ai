@@ -1,5 +1,7 @@
 package dev.ondevice.ai.routing
 
+import dev.ondevice.ai.core.ConstrainedInferenceProvider
+import dev.ondevice.ai.core.ConstraintSupport
 import dev.ondevice.ai.core.ExecutionLocation
 import dev.ondevice.ai.core.FailureReason
 import dev.ondevice.ai.core.GenerationRequest
@@ -116,6 +118,25 @@ public class InferenceRouter(
             if (request.maxOutputTokens > status.capabilities.maxOutputTokens) {
                 rejections += ProviderRejection(descriptor.id, RejectionReason.OUTPUT_LIMIT_EXCEEDED)
                 continue
+            }
+
+            val constraint = request.outputConstraint
+            if (constraint != null) {
+                val support =
+                    try {
+                        if (provider is ConstrainedInferenceProvider) provider.checkConstraint(constraint) else null
+                    } catch (exception: ProviderException) {
+                        currentCoroutineContext().ensureActive()
+                        val failure = checkedFailure(exception.failure, descriptor.id)
+                        if (!failure.permitsFallback) return RoutingDecision.Failed(failure)
+                        rejections += ProviderRejection(descriptor.id, RejectionReason.CONSTRAINT_UNSUPPORTED)
+                        continue
+                    }
+                currentCoroutineContext().ensureActive()
+                if (support !is ConstraintSupport.Supported) {
+                    rejections += ProviderRejection(descriptor.id, RejectionReason.CONSTRAINT_UNSUPPORTED)
+                    continue
+                }
             }
 
             val tokenCount =
