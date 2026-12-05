@@ -30,7 +30,8 @@ jobs:
         run: >-
           ./gradlew jvmTest testAndroidHostTest ktlintCheck checkKotlinAbi
           koverXmlReport koverVerify
-          :session-storage-sqldelight:verifySqlDelightMigration --console=plain
+          :session-storage-sqldelight:verifySqlDelightMigration
+          :retrieval-storage-sqldelight:verifySqlDelightMigration --console=plain
 
   apple-tests:
     runs-on: xcode-27

@@ -33,6 +33,7 @@ dependencies {
     kover(project(":sessions"))
     kover(project(":session-storage-sqldelight"))
     kover(project(":retrieval"))
+    kover(project(":retrieval-storage-sqldelight"))
 }
 
 kover {
@@ -41,6 +42,7 @@ kover {
             excludes {
                 // SQLDelight-generated row and query implementations; the handwritten store remains measured.
                 classes("dev.ondevice.ai.sessions.sqldelight.internal.*")
+                classes("dev.ondevice.ai.retrieval.sqldelight.internal.*")
             }
         }
         total {

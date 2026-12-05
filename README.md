@@ -23,6 +23,8 @@ Publication coordinates (`dev.ondevice.ai`) are provisional; nothing is publishe
 - Explicit native schema negotiation and constrained decoding paths for LiteRT, Gemini, and Apple.
 - Versioned chat sessions, bounded rolling context, and explicit local-only memory compression.
 - Transactional SQLDelight session persistence with complete source turns and summary provenance.
+- Unicode-safe document chunking, local embedding contracts, and versioned exact vector retrieval.
+- Atomic SQLite vector indexing and per-provider budgeted RAG generation with source citations.
 
 The [Apple companion](apple/README.md) compiles against the real SDK, with simulator
 tests for the bridge and eligibility/error handling. Live inference on eligible
@@ -46,7 +48,11 @@ version checks. The optional [SQLDelight store](session-storage-sqldelight/READM
 provides durable SQLite persistence; applications own drivers, encryption, backups,
 and lifecycle scheduling. Session behavior and storage have synthetic tests;
 device lifecycle, recovery, and performance acceptance remain release requirements.
-Offline RAG and production telemetry remain subsequent work.
+The [retrieval engine](retrieval/README.md) provides incremental local indexing,
+exact search, and budgeted RAG generation, with optional
+[SQLite persistence](retrieval-storage-sqldelight/README.md). Native embedding
+adapters and embedding-model quality/device acceptance remain release work.
+Production telemetry remains subsequent work.
 
 ## API example
 
@@ -90,8 +96,9 @@ permission to use it never grants permission to use Gemini. Authorization happen
 before provider status probes and token counting, not just generation.
 
 Providers are trusted integrations: the router cannot prevent a dishonest adapter
-from misreporting its destination. No model weights, cloud credentials, database
-drivers, or telemetry exporters are bundled by these initial modules.
+from misreporting its destination. Applications supply model weights, cloud
+authentication, initialized database drivers, and lifecycle policies. Optional
+storage modules depend on SQLDelight. These modules enable no library telemetry.
 
 ## Building
 

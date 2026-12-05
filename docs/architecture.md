@@ -16,8 +16,10 @@ provisional, with ABI changes exposed through reviewed snapshots.
 Model management separately installs verified app-owned assets; it does not depend
 on the inference core or imply that an inference runtime is loaded. Structured
 output, sessions, and local resource admission are separate portable layers.
-`session-storage-sqldelight` optionally implements the session store boundary;
-offline RAG remains planned. These features depend on portable contracts;
+`session-storage-sqldelight` optionally implements the session store boundary.
+`retrieval` supplies local indexing, exact search, and RAG execution, while
+`retrieval-storage-sqldelight` implements its durable vector-store boundary.
+These features depend on portable contracts;
 the core must not depend on provider SDKs, HTTP clients, or database implementations.
 
 ## Privacy and provider trust
@@ -35,8 +37,8 @@ boundary does not sandbox an integration that lies about its location or interna
 forwards requests. Built-in adapters must be audited against that requirement.
 
 Authorization covers the fully assembled request, including summaries, history,
-schemas, and token counting. Future redaction and retrieval integrations must
-preserve that boundary for every added passage or transformation.
+schemas, retrieved passages, and token counting. Future redaction integrations
+must preserve that boundary for every added passage or transformation.
 No library telemetry is enabled or transmitted by the initial modules.
 
 ## Routing and budgets
@@ -52,7 +54,7 @@ at most context capacity. Arithmetic widens to `Long` before addition. Counts ca
 exact/estimated provenance; estimates remain estimates even with a safety margin.
 The default margin is 64 tokens and can be configured. There is no universal mobile
 context-window constant. Session context and structured generation count their
-complete rendered input. Future retrieval must share the same budget invariant.
+complete rendered input. RAG applies the same invariant to its full cited prompt.
 
 Output capacity is reported separately from total context capacity. Routing
 rejects an output reserve above that provider's cap before token counting. This
@@ -172,6 +174,43 @@ retention policy, and application lifecycle scheduling remain host responsibilit
 Compression is an explicit suspending operation, with no unowned background jobs
 or assumption that Android system models are eligible in the background. Shared
 CPU work and SQL operations use injectable worker dispatchers.
+
+## Offline retrieval and cited generation
+
+Embedding is a separate local-only provider contract with explicit model,
+artifact, preprocessing, document/query-format, and dimension identity. Index
+identity also includes the versioned chunker, vector encoding/normalization, and
+cosine implementation. Descriptors and profiles are pinned before calls and
+checked afterward. Existing text-generation providers do not imply embedding
+support. Native embedding adapters remain separate integration work.
+
+Canonical chunks preserve source text, count Unicode code points, expose UTF-16
+offsets, and bind stable IDs to document identity, source digest, profile, ordinal,
+and offsets. The validator reconstructs the source, verifies every overlap and
+digest, and checks canonical windows and vector dimensions. Digests prove content
+identity rather than authenticity. A revision-only change can reuse embeddings.
+
+Complete documents replace atomically against the index's generation/revision.
+Failed model batches retain the previous searchable document; model work never
+runs inside storage transactions. Coherent exact search scores all vectors with
+Double arithmetic and bounded top-k storage. SQLite validates and pages at most
+one bounded document at a time within one read transaction. It uses strict UTF-8,
+bounded typed metadata, and exact-size finite nonzero Float32 BLOB vectors.
+
+`RagAi` retrieves locally once per cold execution, then privately wraps each text
+provider so routing authorizes it before any source-bearing count. It preserves
+the original retrieval snapshot across fallback, fits whole ranked passages per
+backend, and executes its exact counted request. Mandatory instructions and user
+text cannot be evicted. Context errors during counting can remove passages;
+other operational errors keep normal routing semantics. Partial output is never
+a completed answer. Citations describe supplied context, not claim verification.
+
+Application code supplies source records, native embedding adapters/assets, and
+lifecycle scheduling. The SQLite vector store uses a separate database from the
+session store: SQLite has one schema version per file. Combining them requires an
+explicit application-owned composite schema and migration plan. Source deletion,
+encrypted drivers, backups and their deletion, model/runtime telemetry audit, and
+measured retrieval quality and device limits remain host/release responsibilities.
 
 ## Downloaded-model ownership
 

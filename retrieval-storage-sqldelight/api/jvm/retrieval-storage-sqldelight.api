@@ -1,0 +1,18 @@
+public final class dev/ondevice/ai/retrieval/sqldelight/SqlDelightVectorStore : dev/ondevice/ai/retrieval/VectorStore {
+	public static final field Companion Ldev/ondevice/ai/retrieval/sqldelight/SqlDelightVectorStore$Companion;
+	public fun <init> (Lapp/cash/sqldelight/db/SqlDriver;ZLkotlinx/coroutines/CoroutineDispatcher;)V
+	public synthetic fun <init> (Lapp/cash/sqldelight/db/SqlDriver;ZLkotlinx/coroutines/CoroutineDispatcher;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun create (Ldev/ondevice/ai/retrieval/IndexSnapshot;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun delete (Ldev/ondevice/ai/retrieval/IndexId;Ldev/ondevice/ai/retrieval/IndexVersion;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun load (Ldev/ondevice/ai/retrieval/IndexId;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun loadDocument (Ldev/ondevice/ai/retrieval/IndexId;Ldev/ondevice/ai/retrieval/IndexVersion;Ldev/ondevice/ai/retrieval/DocumentId;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun removeDocument (Ldev/ondevice/ai/retrieval/IndexId;Ldev/ondevice/ai/retrieval/IndexVersion;Ldev/ondevice/ai/retrieval/DocumentId;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun replace (Ldev/ondevice/ai/retrieval/IndexId;Ldev/ondevice/ai/retrieval/IndexVersion;Ldev/ondevice/ai/retrieval/IndexedDocument;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun search (Ldev/ondevice/ai/retrieval/IndexId;Ldev/ondevice/ai/retrieval/IndexVersion;Ldev/ondevice/ai/retrieval/EmbeddingVector;IDLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class dev/ondevice/ai/retrieval/sqldelight/SqlDelightVectorStore$Companion {
+	public final fun getSchema ()Lapp/cash/sqldelight/db/SqlSchema;
+}
+

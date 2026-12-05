@@ -1,0 +1,25 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <dev.ondevice.ai:retrieval-storage-sqldelight>
+final class dev.ondevice.ai.retrieval.sqldelight/SqlDelightVectorStore : dev.ondevice.ai.retrieval/VectorStore { // dev.ondevice.ai.retrieval.sqldelight/SqlDelightVectorStore|null[0]
+    constructor <init>(app.cash.sqldelight.db/SqlDriver, kotlin/Boolean = ..., kotlinx.coroutines/CoroutineDispatcher = ...) // dev.ondevice.ai.retrieval.sqldelight/SqlDelightVectorStore.<init>|<init>(app.cash.sqldelight.db.SqlDriver;kotlin.Boolean;kotlinx.coroutines.CoroutineDispatcher){}[0]
+
+    final suspend fun close() // dev.ondevice.ai.retrieval.sqldelight/SqlDelightVectorStore.close|close(){}[0]
+    final suspend fun create(dev.ondevice.ai.retrieval/IndexSnapshot): dev.ondevice.ai.retrieval/IndexWriteResult // dev.ondevice.ai.retrieval.sqldelight/SqlDelightVectorStore.create|create(dev.ondevice.ai.retrieval.IndexSnapshot){}[0]
+    final suspend fun delete(dev.ondevice.ai.retrieval/IndexId, dev.ondevice.ai.retrieval/IndexVersion): dev.ondevice.ai.retrieval/IndexDeleteResult // dev.ondevice.ai.retrieval.sqldelight/SqlDelightVectorStore.delete|delete(dev.ondevice.ai.retrieval.IndexId;dev.ondevice.ai.retrieval.IndexVersion){}[0]
+    final suspend fun load(dev.ondevice.ai.retrieval/IndexId): dev.ondevice.ai.retrieval/IndexSnapshot? // dev.ondevice.ai.retrieval.sqldelight/SqlDelightVectorStore.load|load(dev.ondevice.ai.retrieval.IndexId){}[0]
+    final suspend fun loadDocument(dev.ondevice.ai.retrieval/IndexId, dev.ondevice.ai.retrieval/IndexVersion, dev.ondevice.ai.retrieval/DocumentId): dev.ondevice.ai.retrieval/DocumentReadResult // dev.ondevice.ai.retrieval.sqldelight/SqlDelightVectorStore.loadDocument|loadDocument(dev.ondevice.ai.retrieval.IndexId;dev.ondevice.ai.retrieval.IndexVersion;dev.ondevice.ai.retrieval.DocumentId){}[0]
+    final suspend fun removeDocument(dev.ondevice.ai.retrieval/IndexId, dev.ondevice.ai.retrieval/IndexVersion, dev.ondevice.ai.retrieval/DocumentId): dev.ondevice.ai.retrieval/IndexWriteResult // dev.ondevice.ai.retrieval.sqldelight/SqlDelightVectorStore.removeDocument|removeDocument(dev.ondevice.ai.retrieval.IndexId;dev.ondevice.ai.retrieval.IndexVersion;dev.ondevice.ai.retrieval.DocumentId){}[0]
+    final suspend fun replace(dev.ondevice.ai.retrieval/IndexId, dev.ondevice.ai.retrieval/IndexVersion, dev.ondevice.ai.retrieval/IndexedDocument): dev.ondevice.ai.retrieval/IndexWriteResult // dev.ondevice.ai.retrieval.sqldelight/SqlDelightVectorStore.replace|replace(dev.ondevice.ai.retrieval.IndexId;dev.ondevice.ai.retrieval.IndexVersion;dev.ondevice.ai.retrieval.IndexedDocument){}[0]
+    final suspend fun search(dev.ondevice.ai.retrieval/IndexId, dev.ondevice.ai.retrieval/IndexVersion, dev.ondevice.ai.retrieval/EmbeddingVector, kotlin/Int, kotlin/Double): dev.ondevice.ai.retrieval/VectorSearchResult // dev.ondevice.ai.retrieval.sqldelight/SqlDelightVectorStore.search|search(dev.ondevice.ai.retrieval.IndexId;dev.ondevice.ai.retrieval.IndexVersion;dev.ondevice.ai.retrieval.EmbeddingVector;kotlin.Int;kotlin.Double){}[0]
+
+    final object Companion { // dev.ondevice.ai.retrieval.sqldelight/SqlDelightVectorStore.Companion|null[0]
+        final val schema // dev.ondevice.ai.retrieval.sqldelight/SqlDelightVectorStore.Companion.schema|{}schema[0]
+            final fun <get-schema>(): app.cash.sqldelight.db/SqlSchema<app.cash.sqldelight.db/QueryResult.Value<kotlin/Unit>> // dev.ondevice.ai.retrieval.sqldelight/SqlDelightVectorStore.Companion.schema.<get-schema>|<get-schema>(){}[0]
+    }
+}

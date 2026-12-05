@@ -88,12 +88,25 @@ assumed eligible in the background.
 
 ## Milestone 5: offline RAG
 
-Accept application-provided records, deterministically chunk them, embed locally,
-incrementally index transactionally, and assemble budgeted context with citations.
-Start with batched exact Kotlin similarity search and SQLite storage; measure a
-supported corpus envelope. Version index identity by embedding model/revision,
-dimensions, preprocessing, chunking, normalization, and metric. Support resumable
-reindexing, atomic replacement, and deletion of all derived artifacts.
+Implemented shared stages accept application-owned text, preserve Unicode source
+offsets in deterministic overlapping chunks, and use a local-only embedding
+provider contract with distinct document/query purposes. Incremental per-document
+indexing reuses unchanged vectors and atomically replaces changed content.
+Memory and SQLDelight stores provide coherent exact cosine search, versioned
+identity, compare-and-set mutations, and deletion. Repeated source submissions
+allow host-managed indexing jobs to resume from committed documents.
+
+`RagAi` retrieves a coherent snapshot, authorizes text providers before counting
+its passages, and assembles a separately budgeted prompt per backend. Source
+citations identify supplied passages; they do not establish generated factual
+accuracy. See [retrieval](../retrieval/README.md).
+
+Native embedding runtime bindings, trusted licensed embedding assets, tokenizer
+and query/document formatting fidelity, input truncation policy, and measured
+model/device retrieval quality remain release requirements. No embedding model
+or native runtime is bundled by the shared engine. Validate the declared corpus
+envelope, Android SQLite driver behavior, lifecycle/cancellation, latency, peak
+memory, energy, and reindex/recovery on target devices before production claims.
 
 ## Production gate
 
