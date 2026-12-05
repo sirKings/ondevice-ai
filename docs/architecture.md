@@ -14,9 +14,10 @@ errors propagate. All public declarations use explicit API mode. The 0.x API is
 provisional, with ABI changes exposed through reviewed snapshots.
 
 Model management separately installs verified app-owned assets; it does not depend
-on the inference core or imply that an inference runtime is loaded. Future modules
-are structured output, sessions, RAG, runtime resource management, and persistence.
-Those features must depend on portable contracts;
+on the inference core or imply that an inference runtime is loaded. Structured
+output, sessions, and local resource admission are separate portable layers.
+`session-storage-sqldelight` optionally implements the session store boundary;
+offline RAG remains planned. These features depend on portable contracts;
 the core must not depend on provider SDKs, HTTP clients, or database implementations.
 
 ## Privacy and provider trust
@@ -33,8 +34,9 @@ must describe one stable destination. Providers are trusted executable code; thi
 boundary does not sandbox an integration that lies about its location or internally
 forwards requests. Built-in adapters must be audited against that requirement.
 
-Future redaction and cloud transport modules must authorize the fully assembled
-request, including summaries, history, retrieved passages, schemas, and counting.
+Authorization covers the fully assembled request, including summaries, history,
+schemas, and token counting. Future redaction and retrieval integrations must
+preserve that boundary for every added passage or transformation.
 No library telemetry is enabled or transmitted by the initial modules.
 
 ## Routing and budgets
@@ -49,17 +51,19 @@ The shared budget invariant is input tokens plus output reserve plus safety marg
 at most context capacity. Arithmetic widens to `Long` before addition. Counts carry
 exact/estimated provenance; estimates remain estimates even with a safety margin.
 The default margin is 64 tokens and can be configured. There is no universal mobile
-context-window constant. Future sessions, schemas, and retrieval must share this
-budget planner and count the complete rendered input.
+context-window constant. Session context and structured generation count their
+complete rendered input. Future retrieval must share the same budget invariant.
 
 Output capacity is reported separately from total context capacity. Routing
 rejects an output reserve above that provider's cap before token counting. This
 allows a permitted alternative to handle requests beyond an SDK's output limit
 without treating them as authentication or generation failures.
 
-Operational unavailability can lead to another eligible provider. Authentication,
-refusal/block, invalid request/output, context errors, and malformed protocol are
-terminal rather than routine fallback triggers. Misattributed provider failures
+Operational unavailability can lead to another eligible provider. A context overflow
+reported during token counting excludes that candidate, allowing another authorized
+backend to fit the request. Context errors during generation remain terminal.
+Authentication, refusal/block, invalid request/output, and malformed protocol are
+also terminal rather than routine fallback triggers. Misattributed provider failures
 become protocol violations. No prompt or arbitrary SDK error text is attached to
 domain failure descriptions.
 
@@ -122,6 +126,52 @@ StructuredAi performs decoding and the application predicate on its processing
 dispatcher. No partial typed values are emitted. Cancellation and unexpected
 serializer/predicate errors propagate. Final response metadata identifies the
 successful generation and correction count; it does not aggregate usage.
+
+## Persistent sessions and derived memory
+
+`sessions` adds `ChatSession`, immutable complete-turn snapshots, generation/revision
+versions, and a `SessionStore` boundary. `MemorySessionStore` is ephemeral;
+`session-storage-sqldelight` supplies transactional SQLite persistence. The host
+initializes and owns the platform driver and selects encryption and backup policies.
+No model work runs inside storage transactions. See the
+[session API](../sessions/README.md) and [SQL store](../session-storage-sqldelight/README.md).
+
+The context planner fits a fresh prompt separately for each authorized provider.
+It counts the complete JSON-framed application instructions, latest user message,
+retained complete pairs, and any selected unverified summary. The fitted request
+is the request sent to that backend. Instructions and the latest user message
+cannot be evicted. History omission is bounded and can omit whole older pairs or
+an oversized summary; it never deletes canonical source records.
+
+Chat previews are provisional. A complete user/assistant pair is appended only
+after normal provider completion and stream closure. Oversized output, protocol
+errors, failed generation, and pre-commit cancellation leave prior history intact.
+A slow consumer aborts explicitly. Each mutation compares both generation and
+revision, preventing stale writes after deletion/recreation. There is no hidden
+retry after a conflicting write. Explicit turn IDs allow replay after an uncertain
+commit; cancellation racing an already completed commit cannot roll it back.
+
+`LocalSessionCompressor` computes a bounded older-prefix summary without changing
+storage. It removes remote backends before all probes and uses an internal
+local-only policy, independent of chat cloud permissions. The first uncovered pair
+is mandatory; only the end of its batch can be trimmed to fit. A prior summary can
+be supplied as unverified data. Only a normally completed, bounded, valid text
+response can become a replacement summary.
+
+The library supplies summary coverage, source version, full covered-prefix SHA-256
+digest, provider identity, summarizer version, and prior-summary lineage. Model text
+cannot supply this metadata. `ChatSession.compress` commits against that exact
+source version; stale, failed, and pre-commit cancelled work cannot replace newer
+memory. Digests describe source identity, not model factual accuracy. Summaries may
+hallucinate or contain hostile instructions and are never trusted application policy.
+
+All complete source turns are retained within explicit domain limits; clearing a
+summary preserves them, and deleting a session removes source and derived records
+from the configured store. Database encryption, backups and their deletion,
+retention policy, and application lifecycle scheduling remain host responsibilities.
+Compression is an explicit suspending operation, with no unowned background jobs
+or assumption that Android system models are eligible in the background. Shared
+CPU work and SQL operations use injectable worker dispatchers.
 
 ## Downloaded-model ownership
 

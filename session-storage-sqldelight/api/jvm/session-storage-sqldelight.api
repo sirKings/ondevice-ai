@@ -1,0 +1,16 @@
+public final class dev/ondevice/ai/sessions/sqldelight/SqlDelightSessionStore : dev/ondevice/ai/sessions/SessionStore {
+	public static final field Companion Ldev/ondevice/ai/sessions/sqldelight/SqlDelightSessionStore$Companion;
+	public fun <init> (Lapp/cash/sqldelight/db/SqlDriver;ZLkotlinx/coroutines/CoroutineDispatcher;)V
+	public synthetic fun <init> (Lapp/cash/sqldelight/db/SqlDriver;ZLkotlinx/coroutines/CoroutineDispatcher;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun append (Ldev/ondevice/ai/sessions/SessionId;Ldev/ondevice/ai/sessions/SessionVersion;Ldev/ondevice/ai/sessions/ChatTurn;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun create (Ldev/ondevice/ai/sessions/SessionSnapshot;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun delete (Ldev/ondevice/ai/sessions/SessionId;Ldev/ondevice/ai/sessions/SessionVersion;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun load (Ldev/ondevice/ai/sessions/SessionId;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun replaceSummary (Ldev/ondevice/ai/sessions/SessionId;Ldev/ondevice/ai/sessions/SessionVersion;Ldev/ondevice/ai/sessions/SessionSummary;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class dev/ondevice/ai/sessions/sqldelight/SqlDelightSessionStore$Companion {
+	public final fun getSchema ()Lapp/cash/sqldelight/db/SqlSchema;
+}
+

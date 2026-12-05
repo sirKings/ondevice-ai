@@ -26,8 +26,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@4c125117fe7c5aed11272ec4213f602f012f89f2 # v5
       - name: Install Android compile SDK
         run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
-      - name: Test, lint, and verify public API and JVM coverage
-        run: ./gradlew jvmTest testAndroidHostTest ktlintCheck checkKotlinAbi koverXmlReport koverVerify --console=plain
+      - name: Test, lint, and verify migrations, public API, and JVM coverage
+        run: >-
+          ./gradlew jvmTest testAndroidHostTest ktlintCheck checkKotlinAbi
+          koverXmlReport koverVerify
+          :session-storage-sqldelight:verifySqlDelightMigration --console=plain
 
   apple-tests:
     runs-on: xcode-27

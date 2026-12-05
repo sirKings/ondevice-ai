@@ -2,6 +2,7 @@ plugins {
     base
     alias(libs.plugins.kotlin.multiplatform) apply false
     alias(libs.plugins.kotlin.serialization) apply false
+    alias(libs.plugins.sqldelight) apply false
     alias(libs.plugins.android.multiplatform) apply false
     alias(libs.plugins.ktlint) apply false
     alias(libs.plugins.kover)
@@ -30,10 +31,17 @@ dependencies {
     kover(project(":adapter-litert"))
     kover(project(":structured-output"))
     kover(project(":sessions"))
+    kover(project(":session-storage-sqldelight"))
 }
 
 kover {
     reports {
+        filters {
+            excludes {
+                // SQLDelight-generated row and query implementations; the handwritten store remains measured.
+                classes("dev.ondevice.ai.sessions.sqldelight.internal.*")
+            }
+        }
         total {
             verify {
                 rule {

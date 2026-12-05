@@ -1,0 +1,23 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <dev.ondevice.ai:session-storage-sqldelight>
+final class dev.ondevice.ai.sessions.sqldelight/SqlDelightSessionStore : dev.ondevice.ai.sessions/SessionStore { // dev.ondevice.ai.sessions.sqldelight/SqlDelightSessionStore|null[0]
+    constructor <init>(app.cash.sqldelight.db/SqlDriver, kotlin/Boolean = ..., kotlinx.coroutines/CoroutineDispatcher = ...) // dev.ondevice.ai.sessions.sqldelight/SqlDelightSessionStore.<init>|<init>(app.cash.sqldelight.db.SqlDriver;kotlin.Boolean;kotlinx.coroutines.CoroutineDispatcher){}[0]
+
+    final suspend fun append(dev.ondevice.ai.sessions/SessionId, dev.ondevice.ai.sessions/SessionVersion, dev.ondevice.ai.sessions/ChatTurn): dev.ondevice.ai.sessions/SessionWriteResult // dev.ondevice.ai.sessions.sqldelight/SqlDelightSessionStore.append|append(dev.ondevice.ai.sessions.SessionId;dev.ondevice.ai.sessions.SessionVersion;dev.ondevice.ai.sessions.ChatTurn){}[0]
+    final suspend fun close() // dev.ondevice.ai.sessions.sqldelight/SqlDelightSessionStore.close|close(){}[0]
+    final suspend fun create(dev.ondevice.ai.sessions/SessionSnapshot): dev.ondevice.ai.sessions/SessionWriteResult // dev.ondevice.ai.sessions.sqldelight/SqlDelightSessionStore.create|create(dev.ondevice.ai.sessions.SessionSnapshot){}[0]
+    final suspend fun delete(dev.ondevice.ai.sessions/SessionId, dev.ondevice.ai.sessions/SessionVersion): dev.ondevice.ai.sessions/SessionDeleteResult // dev.ondevice.ai.sessions.sqldelight/SqlDelightSessionStore.delete|delete(dev.ondevice.ai.sessions.SessionId;dev.ondevice.ai.sessions.SessionVersion){}[0]
+    final suspend fun load(dev.ondevice.ai.sessions/SessionId): dev.ondevice.ai.sessions/SessionSnapshot? // dev.ondevice.ai.sessions.sqldelight/SqlDelightSessionStore.load|load(dev.ondevice.ai.sessions.SessionId){}[0]
+    final suspend fun replaceSummary(dev.ondevice.ai.sessions/SessionId, dev.ondevice.ai.sessions/SessionVersion, dev.ondevice.ai.sessions/SessionSummary?): dev.ondevice.ai.sessions/SessionWriteResult // dev.ondevice.ai.sessions.sqldelight/SqlDelightSessionStore.replaceSummary|replaceSummary(dev.ondevice.ai.sessions.SessionId;dev.ondevice.ai.sessions.SessionVersion;dev.ondevice.ai.sessions.SessionSummary?){}[0]
+
+    final object Companion { // dev.ondevice.ai.sessions.sqldelight/SqlDelightSessionStore.Companion|null[0]
+        final val schema // dev.ondevice.ai.sessions.sqldelight/SqlDelightSessionStore.Companion.schema|{}schema[0]
+            final fun <get-schema>(): app.cash.sqldelight.db/SqlSchema<app.cash.sqldelight.db/QueryResult.Value<kotlin/Unit>> // dev.ondevice.ai.sessions.sqldelight/SqlDelightSessionStore.Companion.schema.<get-schema>|<get-schema>(){}[0]
+    }
+}

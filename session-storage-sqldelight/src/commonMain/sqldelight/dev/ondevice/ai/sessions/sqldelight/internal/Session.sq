@@ -1,0 +1,124 @@
+CREATE TABLE chat_session (
+  id TEXT NOT NULL PRIMARY KEY,
+  generation TEXT NOT NULL,
+  revision INTEGER NOT NULL CHECK (revision >= 0),
+  instructions TEXT NOT NULL
+);
+
+CREATE TABLE chat_turn (
+  session_id TEXT NOT NULL REFERENCES chat_session(id) ON DELETE CASCADE,
+  turn_id TEXT NOT NULL,
+  sequence INTEGER NOT NULL CHECK (sequence BETWEEN 1 AND 10000),
+  user_text TEXT NOT NULL,
+  assistant_text TEXT NOT NULL,
+  request_id TEXT NOT NULL,
+  provider_id TEXT NOT NULL,
+  provider_location TEXT NOT NULL,
+  attempt_number INTEGER NOT NULL,
+  input_tokens INTEGER,
+  output_tokens INTEGER,
+  PRIMARY KEY (session_id, sequence),
+  UNIQUE (session_id, turn_id)
+);
+
+CREATE TABLE chat_summary (
+  session_id TEXT NOT NULL PRIMARY KEY REFERENCES chat_session(id) ON DELETE CASCADE,
+  text TEXT NOT NULL,
+  covered_through INTEGER NOT NULL,
+  source_generation TEXT NOT NULL,
+  source_revision INTEGER NOT NULL,
+  source_digest TEXT NOT NULL,
+  provider_id TEXT NOT NULL,
+  provider_location TEXT NOT NULL,
+  summarizer_version TEXT NOT NULL,
+  previous_generation TEXT,
+  previous_revision INTEGER
+);
+
+insertSession:
+INSERT OR IGNORE INTO chat_session (id, generation, revision, instructions) VALUES (?, ?, ?, ?);
+
+selectSession:
+SELECT CAST(generation AS BLOB) AS generation, revision, CAST(instructions AS BLOB) AS instructions
+FROM chat_session WHERE id = ?;
+
+selectVersion:
+SELECT CAST(generation AS BLOB) AS generation, revision FROM chat_session WHERE id = ?;
+
+selectTurns:
+SELECT CAST(turn_id AS BLOB) AS turn_id, sequence, CAST(user_text AS BLOB) AS user_text,
+ CAST(assistant_text AS BLOB) AS assistant_text, CAST(request_id AS BLOB) AS request_id,
+ CAST(provider_id AS BLOB) AS provider_id, CAST(provider_location AS BLOB) AS provider_location,
+ attempt_number, input_tokens, output_tokens
+FROM chat_turn WHERE session_id = ? ORDER BY sequence;
+
+selectSummary:
+SELECT CAST(text AS BLOB) AS text, covered_through, CAST(source_generation AS BLOB) AS source_generation,
+ source_revision, CAST(source_digest AS BLOB) AS source_digest, CAST(provider_id AS BLOB) AS provider_id,
+ CAST(provider_location AS BLOB) AS provider_location, CAST(summarizer_version AS BLOB) AS summarizer_version,
+ CAST(previous_generation AS BLOB) AS previous_generation, previous_revision
+FROM chat_summary WHERE session_id = ?;
+
+claimVersion:
+UPDATE chat_session SET revision = revision WHERE id = ? AND generation = ? AND revision = ?;
+
+updateRevision:
+UPDATE chat_session SET revision = ? WHERE id = ?;
+
+insertTurn:
+INSERT INTO chat_turn (session_id, turn_id, sequence, user_text, assistant_text, request_id,
+ provider_id, provider_location, attempt_number, input_tokens, output_tokens)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+insertSummary:
+INSERT INTO chat_summary (session_id, text, covered_through, source_generation, source_revision,
+ source_digest, provider_id, provider_location, summarizer_version, previous_generation, previous_revision)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+deleteSummary:
+DELETE FROM chat_summary WHERE session_id = ?;
+
+deleteTurns:
+DELETE FROM chat_turn WHERE session_id = ?;
+
+deleteSession:
+DELETE FROM chat_session WHERE id = ? AND generation = ? AND revision = ?;
+
+changedRows:
+SELECT changes();
+
+boundedTurnCount:
+SELECT count(*) FROM (
+  SELECT 1 FROM chat_turn WHERE session_id = ? LIMIT 10001
+) AS bounded_turns;
+
+storageFootprint:
+SELECT
+ COALESCE((SELECT sum(length(CAST(user_text AS BLOB)) + length(CAST(assistant_text AS BLOB))) FROM chat_turn WHERE session_id = :session_id), 0)
+ + COALESCE((SELECT length(CAST(instructions AS BLOB)) FROM chat_session WHERE id = :session_id), 0)
+ + COALESCE((SELECT length(CAST(text AS BLOB)) FROM chat_summary WHERE session_id = :session_id), 0) AS text_bytes,
+ (SELECT count(*) FROM chat_session WHERE id = :session_id AND
+   (length(CAST(generation AS BLOB)) > 384 OR length(CAST(instructions AS BLOB)) > 98304))
+ + (SELECT count(*) FROM chat_turn WHERE session_id = :session_id AND
+   (length(CAST(turn_id AS BLOB)) > 384 OR length(CAST(user_text AS BLOB)) > 196608
+   OR length(CAST(assistant_text AS BLOB)) > 786432 OR length(CAST(request_id AS BLOB)) > 768
+   OR length(CAST(provider_id AS BLOB)) > 768 OR length(CAST(provider_location AS BLOB)) > 64))
+ + (SELECT count(*) FROM chat_summary WHERE session_id = :session_id AND
+   (length(CAST(text AS BLOB)) > 98304 OR length(CAST(source_generation AS BLOB)) > 384
+   OR length(CAST(source_digest AS BLOB)) > 64 OR length(CAST(provider_id AS BLOB)) > 768
+   OR length(CAST(provider_location AS BLOB)) > 64 OR length(CAST(summarizer_version AS BLOB)) > 384
+   OR length(CAST(previous_generation AS BLOB)) > 384)) AS oversized_rows,
+ (SELECT count(*) FROM chat_session WHERE id = :session_id AND
+   (typeof(generation) != 'text' OR typeof(revision) != 'integer' OR revision < 0 OR typeof(instructions) != 'text'))
+ + (SELECT count(*) FROM chat_turn WHERE session_id = :session_id AND
+   (typeof(turn_id) != 'text' OR typeof(sequence) != 'integer' OR sequence NOT BETWEEN 1 AND 10000 OR typeof(user_text) != 'text'
+   OR typeof(assistant_text) != 'text' OR typeof(request_id) != 'text' OR typeof(provider_id) != 'text'
+   OR typeof(provider_location) != 'text' OR typeof(attempt_number) != 'integer' OR attempt_number NOT BETWEEN 1 AND 2147483647
+   OR (input_tokens IS NOT NULL AND (typeof(input_tokens) != 'integer' OR input_tokens NOT BETWEEN 0 AND 2147483647))
+   OR (output_tokens IS NOT NULL AND (typeof(output_tokens) != 'integer' OR output_tokens NOT BETWEEN 0 AND 2147483647))))
+ + (SELECT count(*) FROM chat_summary WHERE session_id = :session_id AND
+   (typeof(text) != 'text' OR typeof(covered_through) != 'integer' OR covered_through NOT BETWEEN 1 AND 10000 OR typeof(source_generation) != 'text'
+   OR typeof(source_revision) != 'integer' OR source_revision < 0 OR typeof(source_digest) != 'text' OR typeof(provider_id) != 'text'
+   OR typeof(provider_location) != 'text' OR typeof(summarizer_version) != 'text'
+   OR (previous_generation IS NOT NULL AND typeof(previous_generation) != 'text')
+   OR (previous_revision IS NOT NULL AND (typeof(previous_revision) != 'integer' OR previous_revision < 0)))) AS malformed_rows;

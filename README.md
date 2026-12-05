@@ -21,6 +21,8 @@ Publication coordinates (`dev.ondevice.ai`) are provisional; nothing is publishe
 - Explicit downloaded-model load/unload and bounded LiteRT-LM CPU inference bindings.
 - Typed prompt generation, descriptor-derived schemas, strict validation, and bounded syntax repair/correction.
 - Explicit native schema negotiation and constrained decoding paths for LiteRT, Gemini, and Apple.
+- Versioned chat sessions, bounded rolling context, and explicit local-only memory compression.
+- Transactional SQLDelight session persistence with complete source turns and summary provenance.
 
 The [Apple companion](apple/README.md) compiles against the real SDK, with simulator
 tests for the bridge and eligibility/error handling. Live inference on eligible
@@ -37,9 +39,14 @@ The [model store](model-management/README.md) manages trusted manifests and mode
 files independently of runtime ownership. The [structured-output module](structured-output/README.md)
 validates completed JSON before Kotlin deserialization and pins bounded corrections
 to their original provider. Its native-required mode uses a documented bounded
-schema profile and never silently downgrades unsupported schemas. Persistent
-sessions/compression, offline RAG, and production telemetry remain
-subsequent work.
+schema profile and never silently downgrades unsupported schemas. The
+[sessions module](sessions/README.md) persists complete turns through a store
+boundary, fits context per backend, and commits derived local summaries with
+version checks. The optional [SQLDelight store](session-storage-sqldelight/README.md)
+provides durable SQLite persistence; applications own drivers, encryption, backups,
+and lifecycle scheduling. Session behavior and storage have synthetic tests;
+device lifecycle, recovery, and performance acceptance remain release requirements.
+Offline RAG and production telemetry remain subsequent work.
 
 ## API example
 

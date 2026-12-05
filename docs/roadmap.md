@@ -65,11 +65,26 @@ missing semantic values are never silently invented.
 
 ## Milestone 4: persistent sessions and compression
 
-Introduce transactional SQLDelight storage behind interfaces, session revisions,
-serialized turns, retained source messages, derived summaries, retention/deletion,
-and host-provided lifecycle scheduling. Work off the UI thread while respecting
-backend eligibility; Android system inference cannot be assumed to run when the
-app is in the background. Summarization failures cannot corrupt the session.
+Implemented stages include versioned immutable session snapshots, complete-pair
+chat commits, explicit-ID replay, bounded per-provider context fitting, an
+ephemeral reference store, and transactional SQLDelight persistence. The durable
+store retains normalized source turns and derived summaries, checks generation
+and revision atomically, and validates coherent bounded reads. See
+[sessions](../sessions/README.md) and [SQLite storage](../session-storage-sqldelight/README.md).
+
+Explicit local compression now processes bounded older-turn prefixes, retains all
+source messages, records library-owned digest/coverage/lineage, and commits only
+against the exact source version. It never probes or counts through cloud
+providers. Summaries remain unverified model output. Clearing summaries and
+deleting sessions are explicit; automatic retention and background scheduling are
+not provided.
+
+Deterministic session and real SQLite tests cover the implemented contracts.
+Application device tests for foreground/background eligibility, cancellation and
+recovery around durable commits, database/backup encryption, and measured
+latency/memory/energy remain production acceptance work. The host schedules model
+work and owns platform drivers and backups; Android system inference cannot be
+assumed eligible in the background.
 
 ## Milestone 5: offline RAG
 
