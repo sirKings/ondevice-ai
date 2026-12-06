@@ -1,0 +1,30 @@
+# Library examples
+
+[OnDevice AI Lab for Android](android/README.md) is a runnable consumer of the
+library and the application used by its sample UI and device acceptance tests.
+It demonstrates persistent chat, typed structured output, and offline note
+retrieval through the public SDK APIs.
+
+The sample is a separate Gradle build. Open `samples/android` in Android Studio,
+or use the repository wrapper with `-p samples/android`. It consumes the SDK
+through Gradle composite-build substitution; sample application code and its
+models are not published as SDK artifacts.
+
+Start with **Scripted demo** to explore the UI without downloading models. Real
+Android system inference and imported LiteRT/ONNX models are separate, explicit
+choices. The Android example registers local providers only. Cloud routing,
+Gemini, and Apple Private Cloud Compute are not configured in this application.
+There is no iOS sample application yet.
+
+The Android build provides two independent applications:
+
+- **OnDevice AI Lab** (`demo`): the example for users, with package
+  `dev.ondevice.ai.sample`.
+- **OnDevice AI Lab Tests** (`automation`): an isolated test host with package
+  `dev.ondevice.ai.sample.testhost`. Instrumentation refuses to target the user
+  application.
+
+See the [Android guide](android/README.md) for setup, model import, test commands,
+resource ownership, and the limits of the example. The lower-level
+[trained-embedding validation harness](../validation/embeddings/README.md)
+provides independent native numerical and retrieval checks.

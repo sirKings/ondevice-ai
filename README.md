@@ -61,6 +61,11 @@ The first [physical Android result](validation/embeddings/results/pixel-8-androi
 records passing Pixel 8 checks and scoped timing/memory observations.
 Production telemetry remains subsequent work.
 
+The runnable [Android example](samples/android/README.md) combines chat, typed
+study cards, and local note retrieval in one app. Its isolated automation flavor
+exercises the same user interface and SDK workflows. Scripted responses are
+explicitly labelled; real local models are optional and imported separately.
+
 ## API example
 
 The following uses a fake provider and synthetic data. Add `runtime` and `testkit`
