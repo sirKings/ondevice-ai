@@ -115,6 +115,10 @@ The opt-in [MiniLM compatibility harness](../validation/embeddings/README.md)
 now pins a licensed FP32 export, independent Rust-tokenizer/Python-ORT vectors,
 and synthetic retrieval targets. Model-bearing acceptance is separate from
 normal deterministic tests and does not download weights in default CI.
+An initial [Pixel 8 physical run](../validation/embeddings/results/pixel-8-android17-2026-12-06.md)
+now verifies tokens/vectors, retrieval, reload/unload and cancellation/drain on
+Android 17, with debug timing/process-memory observations. Sustained/energy tests,
+broader hardware, 16 KiB-page execution and iOS hardware remain unvalidated.
 No embedding model or native runtime is bundled by the shared retrieval engine.
 Validate the declared corpus
 envelope, Android SQLite driver behavior, lifecycle/cancellation, latency, peak

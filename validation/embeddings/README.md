@@ -158,9 +158,10 @@ On 2026-12-06, using Darwin 25.6.0 on ARM64 and the pinned assets/toolchain:
 - The Swift acceptance package also compiled with metadata-only resources,
   verifying the CI build requires no trained weights.
 
-No physical Android or Apple test device was available. These results establish
-this compatibility profile on the tested host/simulator paths; device performance
-and production model/corpus acceptance remain open.
+At that host/simulator run, no physical test device was available. A subsequent
+[Pixel 8 / Android 17 run](results/pixel-8-android17-2026-12-06.md) passed all four
+physical tests, including cancellation/drain and measured timing/memory snapshots.
+Broader device behavior and production model/corpus acceptance remain open.
 
 ## Scope and interpretation
 

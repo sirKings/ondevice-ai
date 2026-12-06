@@ -57,6 +57,8 @@ bindings with an explicit [ASCII tokenizer profile](embedding-tokenizer/README.m
 An opt-in [trained-model compatibility harness](validation/embeddings/README.md)
 pins MiniLM assets and an independent tokenizer/vector reference. Unicode profiles,
 broader model/corpus quality, and measured device acceptance remain release work.
+The first [physical Android result](validation/embeddings/results/pixel-8-android17-2026-12-06.md)
+records passing Pixel 8 checks and scoped timing/memory observations.
 Production telemetry remains subsequent work.
 
 ## API example
