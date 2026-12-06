@@ -40,6 +40,10 @@ jobs:
         run: >-
           ./gradlew -PembeddingAcceptance=true :adapter-onnx:compileAndroidHostTest
           :adapter-onnx:ktlintCheck --console=plain
+      - name: Compile and lint physical Android acceptance without a device or model
+        run: >-
+          ./gradlew -p validation/embeddings/android :app:compileDebugAndroidTestKotlin
+          :app:ktlintCheck --console=plain
 
   apple-tests:
     runs-on: xcode-27

@@ -110,8 +110,38 @@ The tests' 256 MiB residency reservation is a declared admission estimate, not a
 physical-memory measurement or a recommended production budget. Application device
 acceptance must measure its real model/runtime peaks.
 
+## Physical Android device
+
+For a developer-authorized ARM64 device, use its explicit USB selector from
+`adb devices -l`. A phone can appear twice when both USB and wireless debugging
+are connected; the runner uses only the requested selector.
+
+```sh
+python3 validation/embeddings/run_android.py --serial YOUR_USB_SERIAL
+```
+
+Set `ANDROID_HOME` to the Android SDK if `adb` is not on `PATH`. Assets must have
+already been prepared; this command never downloads a model. It builds and
+installs a separate app and test APK, runs four instrumented tests, collects
+reports from the validation app's private files, and removes the packages it
+installed. It refuses to replace pre-existing validation packages. Neither APK
+requests INTERNET or personal-data permissions, and the runner changes no device
+settings. See the [Android harness](android/README.md) for its scope.
+
+Results and raw instrumentation output are saved under ignored
+`build/device-results`. Reports bind the graph, corpus, reference and tested APK
+hashes; the selected device identifier is not saved. `--skip-build` explicitly
+reuses existing APKs, with fixture provenance still checked. Rebuild after source
+changes; the host source revision alone is not an APK build attestation.
+
+The observational phase takes two warmups followed by ten timed samples for a
+short query and the full 256-token input. It records load/unload duration,
+process PSS/native-heap snapshots, and battery/thermal state. These debug-run
+observations do not measure energy, true peak memory, or sustained performance.
+
 Default CI runs the offline Python tests, compiles/lints the optional Kotlin tests,
-compiles the Swift acceptance package with metadata-only resources, and retains
+compiles/lints the physical Android harness, compiles the Swift acceptance package
+with metadata-only resources, and retains
 the synthetic native tests. It does not run trained-model inference or download
 trained weights. Run model acceptance explicitly when changing the runtime,
 tokenizer, pooling, model profile, or native binding.
