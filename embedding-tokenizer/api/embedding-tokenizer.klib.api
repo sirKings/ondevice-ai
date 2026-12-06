@@ -1,0 +1,55 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <dev.ondevice.ai:embedding-tokenizer>
+final enum class dev.ondevice.ai.tokenizer/TokenizationFailureReason : kotlin/Enum<dev.ondevice.ai.tokenizer/TokenizationFailureReason> { // dev.ondevice.ai.tokenizer/TokenizationFailureReason|null[0]
+    enum entry CONTEXT_EXCEEDED // dev.ondevice.ai.tokenizer/TokenizationFailureReason.CONTEXT_EXCEEDED|null[0]
+    enum entry UNSUPPORTED_TEXT // dev.ondevice.ai.tokenizer/TokenizationFailureReason.UNSUPPORTED_TEXT|null[0]
+
+    final val entries // dev.ondevice.ai.tokenizer/TokenizationFailureReason.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.ondevice.ai.tokenizer/TokenizationFailureReason> // dev.ondevice.ai.tokenizer/TokenizationFailureReason.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.ondevice.ai.tokenizer/TokenizationFailureReason // dev.ondevice.ai.tokenizer/TokenizationFailureReason.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.ondevice.ai.tokenizer/TokenizationFailureReason> // dev.ondevice.ai.tokenizer/TokenizationFailureReason.values|values#static(){}[0]
+}
+
+final class dev.ondevice.ai.tokenizer/BertWordPieceTokenizer { // dev.ondevice.ai.tokenizer/BertWordPieceTokenizer|null[0]
+    constructor <init>(dev.ondevice.ai.tokenizer/WordPieceVocabulary, kotlin/Boolean = ..., kotlin/Int = ...) // dev.ondevice.ai.tokenizer/BertWordPieceTokenizer.<init>|<init>(dev.ondevice.ai.tokenizer.WordPieceVocabulary;kotlin.Boolean;kotlin.Int){}[0]
+
+    final val fingerprint // dev.ondevice.ai.tokenizer/BertWordPieceTokenizer.fingerprint|{}fingerprint[0]
+        final fun <get-fingerprint>(): kotlin/String // dev.ondevice.ai.tokenizer/BertWordPieceTokenizer.fingerprint.<get-fingerprint>|<get-fingerprint>(){}[0]
+    final val vocabulary // dev.ondevice.ai.tokenizer/BertWordPieceTokenizer.vocabulary|{}vocabulary[0]
+        final fun <get-vocabulary>(): dev.ondevice.ai.tokenizer/WordPieceVocabulary // dev.ondevice.ai.tokenizer/BertWordPieceTokenizer.vocabulary.<get-vocabulary>|<get-vocabulary>(){}[0]
+
+    final fun encode(kotlin/String, kotlin/Int): kotlin/LongArray // dev.ondevice.ai.tokenizer/BertWordPieceTokenizer.encode|encode(kotlin.String;kotlin.Int){}[0]
+}
+
+final class dev.ondevice.ai.tokenizer/TokenizationException : kotlin/Exception { // dev.ondevice.ai.tokenizer/TokenizationException|null[0]
+    constructor <init>(dev.ondevice.ai.tokenizer/TokenizationFailureReason) // dev.ondevice.ai.tokenizer/TokenizationException.<init>|<init>(dev.ondevice.ai.tokenizer.TokenizationFailureReason){}[0]
+
+    final val reason // dev.ondevice.ai.tokenizer/TokenizationException.reason|{}reason[0]
+        final fun <get-reason>(): dev.ondevice.ai.tokenizer/TokenizationFailureReason // dev.ondevice.ai.tokenizer/TokenizationException.reason.<get-reason>|<get-reason>(){}[0]
+}
+
+final class dev.ondevice.ai.tokenizer/WordPieceVocabulary { // dev.ondevice.ai.tokenizer/WordPieceVocabulary|null[0]
+    constructor <init>(kotlin.collections/List<kotlin/String>) // dev.ondevice.ai.tokenizer/WordPieceVocabulary.<init>|<init>(kotlin.collections.List<kotlin.String>){}[0]
+
+    final val classificationTokenId // dev.ondevice.ai.tokenizer/WordPieceVocabulary.classificationTokenId|{}classificationTokenId[0]
+        final fun <get-classificationTokenId>(): kotlin/Long // dev.ondevice.ai.tokenizer/WordPieceVocabulary.classificationTokenId.<get-classificationTokenId>|<get-classificationTokenId>(){}[0]
+    final val digest // dev.ondevice.ai.tokenizer/WordPieceVocabulary.digest|{}digest[0]
+        final fun <get-digest>(): kotlin/String // dev.ondevice.ai.tokenizer/WordPieceVocabulary.digest.<get-digest>|<get-digest>(){}[0]
+    final val padTokenId // dev.ondevice.ai.tokenizer/WordPieceVocabulary.padTokenId|{}padTokenId[0]
+        final fun <get-padTokenId>(): kotlin/Long // dev.ondevice.ai.tokenizer/WordPieceVocabulary.padTokenId.<get-padTokenId>|<get-padTokenId>(){}[0]
+    final val separatorTokenId // dev.ondevice.ai.tokenizer/WordPieceVocabulary.separatorTokenId|{}separatorTokenId[0]
+        final fun <get-separatorTokenId>(): kotlin/Long // dev.ondevice.ai.tokenizer/WordPieceVocabulary.separatorTokenId.<get-separatorTokenId>|<get-separatorTokenId>(){}[0]
+    final val tokenCount // dev.ondevice.ai.tokenizer/WordPieceVocabulary.tokenCount|{}tokenCount[0]
+        final fun <get-tokenCount>(): kotlin/Int // dev.ondevice.ai.tokenizer/WordPieceVocabulary.tokenCount.<get-tokenCount>|<get-tokenCount>(){}[0]
+    final val unknownTokenId // dev.ondevice.ai.tokenizer/WordPieceVocabulary.unknownTokenId|{}unknownTokenId[0]
+        final fun <get-unknownTokenId>(): kotlin/Long // dev.ondevice.ai.tokenizer/WordPieceVocabulary.unknownTokenId.<get-unknownTokenId>|<get-unknownTokenId>(){}[0]
+
+    final fun tokenId(kotlin/String): kotlin/Long? // dev.ondevice.ai.tokenizer/WordPieceVocabulary.tokenId|tokenId(kotlin.String){}[0]
+}

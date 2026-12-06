@@ -1,0 +1,32 @@
+public final class dev/ondevice/ai/tokenizer/BertWordPieceTokenizer {
+	public fun <init> (Ldev/ondevice/ai/tokenizer/WordPieceVocabulary;ZI)V
+	public synthetic fun <init> (Ldev/ondevice/ai/tokenizer/WordPieceVocabulary;ZIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun encode (Ljava/lang/String;I)[J
+	public final fun getFingerprint ()Ljava/lang/String;
+	public final fun getVocabulary ()Ldev/ondevice/ai/tokenizer/WordPieceVocabulary;
+}
+
+public final class dev/ondevice/ai/tokenizer/TokenizationException : java/lang/Exception {
+	public fun <init> (Ldev/ondevice/ai/tokenizer/TokenizationFailureReason;)V
+	public final fun getReason ()Ldev/ondevice/ai/tokenizer/TokenizationFailureReason;
+}
+
+public final class dev/ondevice/ai/tokenizer/TokenizationFailureReason : java/lang/Enum {
+	public static final field CONTEXT_EXCEEDED Ldev/ondevice/ai/tokenizer/TokenizationFailureReason;
+	public static final field UNSUPPORTED_TEXT Ldev/ondevice/ai/tokenizer/TokenizationFailureReason;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/ondevice/ai/tokenizer/TokenizationFailureReason;
+	public static fun values ()[Ldev/ondevice/ai/tokenizer/TokenizationFailureReason;
+}
+
+public final class dev/ondevice/ai/tokenizer/WordPieceVocabulary {
+	public fun <init> (Ljava/util/List;)V
+	public final fun getClassificationTokenId ()J
+	public final fun getDigest ()Ljava/lang/String;
+	public final fun getPadTokenId ()J
+	public final fun getSeparatorTokenId ()J
+	public final fun getTokenCount ()I
+	public final fun getUnknownTokenId ()J
+	public final fun tokenId (Ljava/lang/String;)Ljava/lang/Long;
+}
+

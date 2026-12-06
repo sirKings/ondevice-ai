@@ -34,6 +34,7 @@ dependencies {
     kover(project(":session-storage-sqldelight"))
     kover(project(":retrieval"))
     kover(project(":retrieval-storage-sqldelight"))
+    kover(project(":embedding-tokenizer"))
 }
 
 kover {
