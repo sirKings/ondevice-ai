@@ -3,7 +3,6 @@ package dev.ondevice.ai.sample
 import android.app.Application
 import android.content.Context
 import android.os.Build
-import android.util.AtomicFile
 import app.cash.sqldelight.driver.android.AndroidSqliteDriver
 import dev.ondevice.ai.resources.LocalInferenceResources
 import dev.ondevice.ai.retrieval.RagEvent
@@ -19,8 +18,6 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import kotlinx.serialization.builtins.ListSerializer
-import kotlinx.serialization.json.Json
 import java.io.File
 import java.io.InputStream
 
@@ -71,7 +68,7 @@ private class LazyAndroidSampleRuntime(
                     platform,
                     sessions,
                     vectors,
-                    FileSampleNoteStore(File(context.filesDir, "sample-notes.json")),
+                    FileSampleNoteStore(AtomicSampleNoteFile(File(context.filesDir, "sample-notes.json"))),
                     closeStores = {
                         try {
                             sessions.close()
@@ -124,49 +121,5 @@ private class LazyAndroidSampleRuntime(
 
     override suspend fun close() {
         delegate?.close()
-    }
-}
-
-/** Notes are ordinary private application data, independent of derived vectors. */
-private class FileSampleNoteStore(
-    private val file: File,
-) : SampleNoteStore {
-    private val operations = Mutex()
-    private val serializer = ListSerializer(SampleNote.serializer())
-
-    override suspend fun load(): List<SampleNote> = withContext(Dispatchers.IO) { operations.withLock { read() } }
-
-    override suspend fun save(note: SampleNote) =
-        withContext(Dispatchers.IO) {
-            operations.withLock {
-                val existing = read().filterNot { it.id == note.id } + note
-                if (existing.size > 32) throw SampleFailure("This sample supports up to 32 notes.")
-                val atomic = AtomicFile(file)
-                val output = atomic.startWrite()
-                try {
-                    output.write(Json.encodeToString(serializer, existing).encodeToByteArray())
-                    atomic.finishWrite(output)
-                } catch (failure: Throwable) {
-                    atomic.failWrite(output)
-                    throw failure
-                }
-            }
-        }
-
-    private fun read(): List<SampleNote> {
-        if (!file.exists()) return emptyList()
-        if (file.length() > 524_288) throw SampleFailure("Saved notes exceed the sample's storage bound.")
-        return try {
-            val notes =
-                AtomicFile(file).openRead().use {
-                    Json.decodeFromString(serializer, it.readBytes().decodeToString(throwOnInvalidSequence = true))
-                }
-            if (notes.size > 32) throw SampleFailure("Saved notes exceed the sample's storage bound.")
-            notes
-        } catch (failure: SampleFailure) {
-            throw failure
-        } catch (_: Exception) {
-            throw SampleFailure("Saved notes could not be opened.")
-        }
     }
 }
