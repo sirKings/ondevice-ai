@@ -35,7 +35,7 @@ class ModelPackInstallerTest {
             payloads.map { (name, bytes) ->
                 DemoAsset(name, bytes.size.toLong(), sha256(bytes), "example/model", "a".repeat(40), name)
             },
-            DemoTextProfile("text/model.litertlm", 1024, 128, 536870912L, "0.20.0", "Apache-2.0"),
+            DemoTextProfile("text/model.litertlm", 2048, 128, 536870912L, "0.20.0", "Apache-2.0"),
             DemoSearchProfile("search/model.onnx", "search/vocab.txt", 384, 30522, 256, 268435456L, "1.24.3", "Apache-2.0"),
         )
     private val installer = ModelPackInstaller(directory, catalog)

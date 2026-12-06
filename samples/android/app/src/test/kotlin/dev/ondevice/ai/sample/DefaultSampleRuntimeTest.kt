@@ -12,6 +12,8 @@ import dev.ondevice.ai.core.ProviderDescriptor
 import dev.ondevice.ai.core.ProviderEvent
 import dev.ondevice.ai.core.ProviderId
 import dev.ondevice.ai.core.ProviderStatus
+import dev.ondevice.ai.core.TokenAccuracy
+import dev.ondevice.ai.core.TokenBudget
 import dev.ondevice.ai.core.TokenCount
 import dev.ondevice.ai.core.UnavailableReason
 import dev.ondevice.ai.retrieval.EmbeddingProfile
@@ -120,6 +122,72 @@ class DefaultSampleRuntimeTest {
             assertTrue(native.sawConstraint)
             val invalid = runtime(RuntimePlatform(demo = RecordingTextProvider(output = "{\"question\":true,\"answer\":\"text\"}")))
             assertFailsWith<SampleFailure> { invalid.studyCard("Kotlin") }
+        }
+
+    @Test
+    fun nativeStudyCardFitsTheSampleByteBudgetAndLegacyContextRejectsBeforeGeneration() =
+        runTest {
+            val provider = ByteConservativeTextProvider(contextTokens = 2048)
+            val runtime = runtime(RuntimePlatform(downloaded = provider))
+            runtime.selectBackend(TextBackend.DOWNLOADED)
+            val card = runtime.studyCard("Astronomy: Earth's Moon")
+            assertEquals("Question?", card.question)
+            val request = provider.generated.single()
+            assertTrue(request.outputConstraint != null, "Downloaded study cards must reach native constrained generation.")
+            assertEquals(128, request.maxOutputTokens)
+            val count = provider.counted.single().second
+            assertEquals(TokenAccuracy.ESTIMATED, count.accuracy)
+            assertTrue(TokenBudget.fits(count.tokens, request.maxOutputTokens, 2048))
+            assertFalse(TokenBudget.fits(count.tokens, request.maxOutputTokens, 1024))
+
+            val legacy = ByteConservativeTextProvider(contextTokens = 1024)
+            val legacyRuntime = runtime(RuntimePlatform(downloaded = legacy))
+            legacyRuntime.selectBackend(TextBackend.DOWNLOADED)
+            assertFailsWith<SampleFailure> { legacyRuntime.studyCard("Astronomy: Earth's Moon") }
+            assertTrue(
+                legacy.counted
+                    .single()
+                    .first.outputConstraint != null,
+            )
+            assertTrue(legacy.generated.isEmpty(), "An over-budget request must fail preflight before native generation.")
+        }
+
+    @Test
+    fun sampleRagKeepsARealIndexedPassageUnderConservativeByteCounting() =
+        runTest {
+            val provider = ByteConservativeTextProvider(contextTokens = 2048)
+            val runtime = runtime(RuntimePlatform(downloaded = provider))
+            runtime.selectBackend(TextBackend.DOWNLOADED)
+            runtime.addExampleNotes()
+            runtime.indexNotes()
+            val completed =
+                assertIs<RagEvent.Completed>(
+                    runtime.answerNotes("How can I repair a flat bicycle tire with a pump?").toList().last(),
+                )
+            val context = completed.response.context
+            assertTrue(context.citations.isNotEmpty(), "Successful RAG must supply a passage, not silently answer without notes.")
+            val first = context.citations.first()
+            assertEquals("example-cycling", first.documentId.value)
+            assertTrue("bicycle tire" in first.chunk.text)
+            assertTrue(first.chunk.id in provider.generated.single().prompt)
+            assertEquals(context.request.prompt, provider.generated.single().prompt)
+            assertEquals(TokenAccuracy.ESTIMATED, context.inputTokens.accuracy)
+            assertTrue(TokenBudget.fits(context.inputTokens.tokens, 128, 2048))
+
+            val legacy = ByteConservativeTextProvider(contextTokens = 1024)
+            val legacyRuntime = runtime(RuntimePlatform(downloaded = legacy))
+            legacyRuntime.selectBackend(TextBackend.DOWNLOADED)
+            legacyRuntime.addExampleNotes()
+            legacyRuntime.indexNotes()
+            val legacyCompleted =
+                assertIs<RagEvent.Completed>(
+                    legacyRuntime.answerNotes("How can I repair a flat bicycle tire with a pump?").toList().last(),
+                )
+            assertTrue(
+                legacyCompleted.response.context.citations
+                    .isEmpty(),
+                "The old profile could complete text while dropping every source.",
+            )
         }
 
     @Test
@@ -278,6 +346,59 @@ private class NativeTextProvider :
         flow {
             sawConstraint = request.outputConstraint != null
             emit(ProviderEvent.TextDelta("{\"question\":\"Question?\",\"answer\":\"Answer.\"}"))
+            emit(ProviderEvent.Completed())
+        }
+}
+
+/**
+ * Mirrors Android's conservative counter: rendered UTF-8 bytes, native-schema
+ * bytes, and 64 framing tokens. The fixture uses explicit chat markers rather
+ * than claiming the exact production SDK template or an exact tokenizer count.
+ */
+private class ByteConservativeTextProvider(
+    private val contextTokens: Int,
+) : ConstrainedInferenceProvider {
+    override val descriptor = ProviderDescriptor(ProviderId("byte-budget-${nextProviderId++}"), ExecutionLocation.ON_DEVICE)
+    val counted = mutableListOf<Pair<GenerationRequest, TokenCount>>()
+    val generated = mutableListOf<GenerationRequest>()
+
+    override suspend fun status(): ProviderStatus =
+        ProviderStatus(
+            ProviderAvailability.Available,
+            ProviderCapabilities(
+                contextTokens,
+                128,
+                dev.ondevice.ai.core.Capability.entries
+                    .toSet(),
+            ),
+        )
+
+    override suspend fun checkConstraint(constraint: JsonOutputConstraint): ConstraintSupport = ConstraintSupport.Supported
+
+    override suspend fun countTokens(request: GenerationRequest): TokenCount {
+        val rendered = "<|im_start|>user\n${request.prompt}<|im_end|>\n<|im_start|>assistant\n"
+        val schemaBytes =
+            request.outputConstraint
+                ?.schemaJson
+                ?.encodeToByteArray()
+                ?.size ?: 0
+        val count = TokenCount(rendered.encodeToByteArray().size + schemaBytes + 64, TokenAccuracy.ESTIMATED)
+        counted += request to count
+        return count
+    }
+
+    override fun stream(request: GenerationRequest): Flow<ProviderEvent> =
+        flow {
+            generated += request
+            emit(
+                ProviderEvent.TextDelta(
+                    if (request.outputConstraint == null) {
+                        "Patch the bicycle inner tube, then inflate it with a pump."
+                    } else {
+                        "{\"question\":\"Question?\",\"answer\":\"Answer.\"}"
+                    },
+                ),
+            )
             emit(ProviderEvent.Completed())
         }
 }

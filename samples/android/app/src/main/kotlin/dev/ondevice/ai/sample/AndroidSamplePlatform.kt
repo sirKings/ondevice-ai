@@ -224,7 +224,7 @@ private class UnloadedTextProvider : InferenceProvider {
     override val descriptor = ProviderDescriptor(ProviderId("sample-litert"), dev.ondevice.ai.core.ExecutionLocation.ON_DEVICE)
 
     override suspend fun status() =
-        ProviderStatus(ProviderAvailability.Unavailable(UnavailableReason.MODEL_NOT_READY), ProviderCapabilities(1024, 128))
+        ProviderStatus(ProviderAvailability.Unavailable(UnavailableReason.MODEL_NOT_READY), ProviderCapabilities(2048, 128))
 
     override suspend fun countTokens(request: GenerationRequest): TokenCount = throw notReady()
 

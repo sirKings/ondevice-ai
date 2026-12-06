@@ -44,7 +44,7 @@
   ],
   "text": {
     "asset": "text/model.litertlm",
-    "contextTokens": 1024,
+    "contextTokens": 2048,
     "maxOutputTokens": 128,
     "residentBytes": 536870912,
     "runtimeVersion": "0.20.0",
