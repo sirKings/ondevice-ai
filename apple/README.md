@@ -43,6 +43,11 @@ entitlement. Without it, the companion reports missing entitlement and does not
 start a PCC request. Apple's API still enforces actual eligibility. The provider
 always declares PCC as remote; permission to use PCC does not authorize Gemini.
 
+The [native SwiftUI example](../samples/ios/README.md) shows global initialization
+and streaming from Swift. The aggregate framework exports `OnDeviceAi` and the
+[cancellable callback bridge](../apple-bindings/README.md), so Swift screens do
+not need to implement raw Kotlin `Flow` collection.
+
 An existing KMP application should export `adapter-apple` and `core` from its own
 shared framework and compile the Swift implementation against that framework.
 The generated `OnDeviceAI` artifact is the standalone bridge for this checkout.

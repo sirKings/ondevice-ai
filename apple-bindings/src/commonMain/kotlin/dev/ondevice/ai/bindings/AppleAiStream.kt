@@ -68,7 +68,10 @@ public class AppleAiStream internal constructor(
     /** Whether this bridge has been closed. Existing requests may still be draining. */
     public val isClosed: Boolean get() = !owner.isActive
 
-    /** Starts a global-API stream and returns before the first observer callback is dispatched. */
+    /**
+     * Queues a global-API stream on Main. Main-thread callers receive the handle before callbacks;
+     * callers on other threads must allow callbacks to run concurrently with this call.
+     */
     @OptIn(ExperimentalCoroutinesApi::class, DelicateCoroutinesApi::class)
     public fun stream(
         prompt: String,

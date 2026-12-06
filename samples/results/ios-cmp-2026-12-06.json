@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-06T20:56:54.063968+00:00",
+  "status": "passed",
+  "sources": {
+    "swiftBridge": "46c70e71b3035e5c6242cb06b084123d3e22e6b8",
+    "nativeIosSample": "117004cd85235d6b01cdf51d42705460522cf9a4",
+    "cmpSampleAndCi": "abb4619e8a060043bc112bedb4f7259596db125f",
+    "binding": "Recorded revisions and tested binary hashes are not a reproducible-build attestation."
+  },
+  "environment": {
+    "xcode": "27.2",
+    "iosSimulator": "iPhone 17 / iOS 27.0 / arm64",
+    "android": "Pixel 8 / Android 17 / API 37 / arm64-v8a",
+    "androidCompileSdk": "37.1",
+    "kotlin": "2.4.21",
+    "composeMultiplatform": "1.13.0"
+  },
+  "swiftBridge": {
+    "jvm": {
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "kotlinLint": "passed",
+    "publicApiCheck": "passed",
+    "iosSimulator": {
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "nativeIos": {
+    "unitTests": 8,
+    "uiTests": 4,
+    "status": "passed",
+    "appBundleTreeSha256": "db2b4d488b50f8b5f8b19aaf1dc50bccb1203c7f8d7a4f6508791add8c929d1b",
+    "testTranscriptSha256": "003cd3261cd6941106faceacef91f933222c3d82216ac17b45b23ed60b66b24b",
+    "providerModesExercised": [
+      "explicit_scripted_fixture",
+      "explicit_unavailable_fixture"
+    ],
+    "liveFoundationModelsInference": false
+  },
+  "cmp": {
+    "androidHost": {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "iosSimulatorCommon": {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "iosUiTests": 2,
+    "androidUiTests": 2,
+    "status": "passed",
+    "androidApkSha256": {
+      "dev.ondevice.ai.sample.cmp": "224db96f8bfda726efebe4becc19f0825361bf30a989e2fb40dc4bbd1d75e2a4",
+      "dev.ondevice.ai.sample.cmp.test": "1f464101a65846c714e5cbb2495f2e96fecc7bd60aa3ebbe09917854c5973929"
+    },
+    "iosAppBundleTreeSha256": "7c4aeeb8074c7074a713e54cbaf926e453486cfd29c069a62318bf21ceb1d8a6",
+    "iosTestTranscriptSha256": "16514d1e38da8875aa167007c28540fa71e20c572c645be8483015999e13b36b",
+    "androidTestTranscriptSha256": "ac5df46cce8b17ba3695bcbc97eed9b40bc1ee9d12ae531dd6c07cbe73703c1d",
+    "androidLint": "passed_with_sample_and_dependency_warnings",
+    "kotlinLint": "passed",
+    "iosDeviceKotlinCompilation": "passed",
+    "providerMode": "explicit_scripted_offline",
+    "androidAppAndTestInternetPermission": false,
+    "completionScreenshotInspected": true
+  },
+  "hostCoverage": {
+    "scope": "Kotlin SDK JVM/Android host; excludes sample UI, Swift and native model execution",
+    "linePercent": 96.76,
+    "minimumLinePercent": 90,
+    "gate": "passed"
+  },
+  "cleanup": {
+    "androidInstrumentationPackageRemoved": true,
+    "cmpAndroidExampleLeftInstalled": true,
+    "simulatorPolicy": "Runner shuts down and deletes only the exact temporary simulator it created.",
+    "temporarySampleSimulatorsRemainingAfterUiRuns": 0
+  },
+  "scope": [
+    "Deterministic initialization, streaming, prompt validation, safe failures and cancellation/lifecycle integration.",
+    "Native sample wires the real Apple provider by default; simulator UI tests explicitly choose fixtures.",
+    "CMP shares one Kotlin screen/controller across Android and iOS and uses a labelled fixed-response provider.",
+    "No live Apple Foundation Models, PCC, Gemini, downloaded-model inference, factual quality, energy, sustained performance or physical iOS acceptance is established by this run."
+  ],
+  "bundleHashAlgorithm": "SHA-256 over sorted relative UTF-8 file paths + NUL + each file SHA-256 bytes."
+}
