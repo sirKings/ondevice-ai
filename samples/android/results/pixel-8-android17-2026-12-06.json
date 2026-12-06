@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "action": "test",
+  "status": "passed",
+  "abi": "arm64-v8a",
+  "withModels": true,
+  "recordedAt": "2026-12-06T15:45:26.492255+00:00",
+  "phases": {
+    "local-text": {
+      "schemaVersion": 1,
+      "status": "passed",
+      "metrics": {
+        "catalogSha256": "dd08b7db6b93769932411b884c6c17fa8adea1739360313918a02d7e99f64186",
+        "modelAssetsSha256": {
+          "text/model.litertlm": "ccdc5c85735743f081b7d44ca309cab569f76c0f2f0e8e163449a63721969c37",
+          "text/MODEL_CARD.md": "d6ea9850215b2af2856c65050c5bb37dba69d98f21f4a64e6e66c1586345d35c",
+          "search/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+          "search/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "search/MODEL_CARD.md": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+        },
+        "packImportRequired": true,
+        "packImportMillis": 1119,
+        "loadMillis": 517,
+        "secondLoadReservationUnchanged": true,
+        "loadedReservedBytes": 536870912,
+        "promptSha256": "928d357c8d2d730ad68121b00839e128bc7e9077ecde5092c1d6769ce73becd8",
+        "generationMillis": 1400,
+        "persistedAssistantCharacters": 79,
+        "completeTurnPersisted": true,
+        "secondStreamStarted": true,
+        "stopRequestedDuringPreview": true,
+        "previewCharactersAtStop": 5,
+        "cancellationOutcome": "no_additional_canonical_turn",
+        "nativeKernelEntryAssessed": false,
+        "reservedBytesAfterUnload": 0,
+        "cleanupReservedBytes": 0
+      }
+    },
+    "structured": {
+      "schemaVersion": 1,
+      "status": "passed",
+      "metrics": {
+        "catalogSha256": "dd08b7db6b93769932411b884c6c17fa8adea1739360313918a02d7e99f64186",
+        "modelAssetsSha256": {
+          "text/model.litertlm": "ccdc5c85735743f081b7d44ca309cab569f76c0f2f0e8e163449a63721969c37",
+          "text/MODEL_CARD.md": "d6ea9850215b2af2856c65050c5bb37dba69d98f21f4a64e6e66c1586345d35c",
+          "search/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+          "search/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "search/MODEL_CARD.md": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+        },
+        "packImportRequired": false,
+        "topicSha256": "608b07cde97a054fb37f7bb3a4c01520bada93861b7ff8b9987804a55dffcbe9",
+        "requestedMode": "native_required",
+        "generationMillis": 2006,
+        "typedObjectValidated": true,
+        "questionCharacters": 23,
+        "answerCharacters": 12,
+        "tagCount": 3,
+        "semanticAccuracyAssessed": false,
+        "cleanupReservedBytes": 0
+      }
+    },
+    "knowledge": {
+      "schemaVersion": 1,
+      "status": "passed",
+      "metrics": {
+        "catalogSha256": "dd08b7db6b93769932411b884c6c17fa8adea1739360313918a02d7e99f64186",
+        "modelAssetsSha256": {
+          "text/model.litertlm": "ccdc5c85735743f081b7d44ca309cab569f76c0f2f0e8e163449a63721969c37",
+          "text/MODEL_CARD.md": "d6ea9850215b2af2856c65050c5bb37dba69d98f21f4a64e6e66c1586345d35c",
+          "search/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+          "search/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "search/MODEL_CARD.md": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+        },
+        "packImportRequired": false,
+        "loadSearchMillis": 506,
+        "indexMillis": 241,
+        "querySha256": "c4f132440dcd6dc4d8615bdc02e2233a1e4e524f50073102e5f53302f6d32a69",
+        "searchMillis": 73,
+        "firstMatchIsBicycle": true,
+        "indexSurvivedActivityRecreation": true,
+        "reindexedAfterRecreation": false,
+        "persistenceScope": "activity_recreation_and_sqlite_index_resume",
+        "ragGenerationMillis": 4552,
+        "answerCharacters": 492,
+        "suppliedPassageCount": 2,
+        "sourceTitles": [
+          "Bicycle repair",
+          "Garden compost"
+        ],
+        "structuralCompletion": true,
+        "factualAccuracyAssessed": false,
+        "cleanupReservedBytes": 0
+      }
+    },
+    "system": {
+      "schemaVersion": 1,
+      "status": "observed_unavailable",
+      "metrics": {
+        "catalogSha256": "dd08b7db6b93769932411b884c6c17fa8adea1739360313918a02d7e99f64186",
+        "modelAssetsSha256": {
+          "text/model.litertlm": "ccdc5c85735743f081b7d44ca309cab569f76c0f2f0e8e163449a63721969c37",
+          "text/MODEL_CARD.md": "d6ea9850215b2af2856c65050c5bb37dba69d98f21f4a64e6e66c1586345d35c",
+          "search/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+          "search/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "search/MODEL_CARD.md": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+        },
+        "availabilityMillis": 102,
+        "readiness": "unavailable",
+        "downloadRequested": false,
+        "generationAttempted": false,
+        "generationPassed": false,
+        "cleanupReservedBytes": 0
+      }
+    }
+  },
+  "modelPack": {
+    "sha256": "99091a3a0a28e316a43da01e7f82e5bb2e7d6b5044d9407aed892e62add54eb8",
+    "catalogSha256": "dd08b7db6b93769932411b884c6c17fa8adea1739360313918a02d7e99f64186",
+    "modelAssetsSha256": {
+      "text/model.litertlm": "ccdc5c85735743f081b7d44ca309cab569f76c0f2f0e8e163449a63721969c37",
+      "text/MODEL_CARD.md": "d6ea9850215b2af2856c65050c5bb37dba69d98f21f4a64e6e66c1586345d35c",
+      "search/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+      "search/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+      "search/MODEL_CARD.md": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+    }
+  },
+  "apks": {
+    "dev.ondevice.ai.sample.testhost": {
+      "sha256": "ceb367ebbf64bc6d7e8f2c2fa76d80f88df0b62f7314e1f0483b071fc8f4661b"
+    },
+    "dev.ondevice.ai.sample.testhost.test": {
+      "sha256": "580a22bddd7cbf37f5b35a07cd146faa4f51584ccb3b6e3c852592aefeb39ab8"
+    }
+  },
+  "passingTests": 8,
+  "reportErrors": [],
+  "cleanup": {
+    "removedPackages": [
+      "dev.ondevice.ai.sample.testhost.test",
+      "dev.ondevice.ai.sample.testhost"
+    ],
+    "errors": []
+  },
+  "device": {
+    "manufacturer": "Google",
+    "model": "Pixel 8",
+    "androidRelease": "17",
+    "apiLevel": 37,
+    "abi": "arm64-v8a",
+    "pageSizeBytes": 4096,
+    "emulator": false
+  },
+  "provenance": {
+    "appSourceRevision": "75ddd579cca552f4cf6a8773791d2f105532ea11",
+    "runnerSourceRevision": "9b796aeb34201af01a6c57e4e39f2afb70901d5b",
+    "buildConfiguration": "automationDebug, sampleAbi=arm64-v8a, sampleModelTests=true",
+    "compileSdk": 36,
+    "targetSdk": 36,
+    "instrumentationTranscriptSha256": "c34fbfa646e7541935286a53b0e963d63f1aba17cb8b4d52a2de67db196be6d9",
+    "sourceBinding": "Recorded source revisions; APK SHA-256 values identify the tested binaries. This is not a reproducible-build attestation."
+  },
+  "hostValidation": {
+    "sampleUnitTests": 40,
+    "kotlinLint": "passed",
+    "demoAndAutomationApks": "built",
+    "offlineToolingTests": 46
+  },
+  "limitations": [
+    "Four scripted UI checks, three actual downloaded-model workflow checks, and one system-readiness observation; no successful system generation is claimed.",
+    "Activity recreation and SQLite index resume do not establish cold-process or power-loss recovery.",
+    "Single debug-device observations do not establish latency, energy, thermal, peak-memory, or 16 KiB-page production bounds.",
+    "Typed output and completed RAG do not establish semantic or factual accuracy.",
+    "No iOS app, Gemini proxy, or Apple Private Cloud Compute route is exercised by this Android example."
+  ],
+  "demoInstallation": {
+    "package": "dev.ondevice.ai.sample",
+    "apkSha256": "6040505d43c6cb9237d5afede27be88daca8810343982ebbcb9e5026c2bf5279",
+    "modelPackTransfer": {
+      "sizeBytes": 233468229,
+      "sha256": "99091a3a0a28e316a43da01e7f82e5bb2e7d6b5044d9407aed892e62add54eb8",
+      "transport": "adb-shell-no-pty"
+    },
+    "modelImportTriggered": false,
+    "leftInstalled": true,
+    "transferToolSourceRevision": "03117064ea2d3eeca6be372ee92734a82946b031"
+  }
+}

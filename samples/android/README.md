@@ -250,6 +250,10 @@ download are separate actions that may use the network.
 
 ## Tests
 
+The first [Pixel 8 acceptance receipt](results/pixel-8-android17-2026-12-06.md)
+records eight passing checks, including genuine downloaded-model workflows and
+an unavailable system-model observation.
+
 Run unit tests and Kotlin style checks from the repository root:
 
 ```sh
