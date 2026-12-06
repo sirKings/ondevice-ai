@@ -19,6 +19,8 @@ output, sessions, and local resource admission are separate portable layers.
 `session-storage-sqldelight` optionally implements the session store boundary.
 `retrieval` supplies local indexing, exact search, and RAG execution, while
 `retrieval-storage-sqldelight` implements its durable vector-store boundary.
+`embedding-tokenizer` implements a bounded ASCII WordPiece profile;
+`adapter-onnx` composes it with native CPU embeddings and shared resource admission.
 These features depend on portable contracts;
 the core must not depend on provider SDKs, HTTP clients, or database implementations.
 
@@ -182,7 +184,11 @@ artifact, preprocessing, document/query-format, and dimension identity. Index
 identity also includes the versioned chunker, vector encoding/normalization, and
 cosine implementation. Descriptors and profiles are pinned before calls and
 checked afterward. Existing text-generation providers do not imply embedding
-support. Native embedding adapters remain separate integration work.
+support. The optional ONNX adapter supplies separate Android and iOS CPU bindings.
+Its exact token budget includes prefixes, CLS and SEP; unsupported text or overflow
+fails before native work. Shared Double masked-mean/L2 processing and versioned
+preprocessing identity keep platform output semantics aligned. No silent truncation
+or Unicode tokenizer parity is claimed by the initial ASCII profile.
 
 Canonical chunks preserve source text, count Unicode code points, expose UTF-16
 offsets, and bind stable IDs to document identity, source digest, profile, ordinal,
@@ -205,7 +211,7 @@ text cannot be evicted. Context errors during counting can remove passages;
 other operational errors keep normal routing semantics. Partial output is never
 a completed answer. Citations describe supplied context, not claim verification.
 
-Application code supplies source records, native embedding adapters/assets, and
+Application code supplies source records, trusted embedding assets, and
 lifecycle scheduling. The SQLite vector store uses a separate database from the
 session store: SQLite has one schema version per file. Combining them requires an
 explicit application-owned composite schema and migration plan. Source deletion,
@@ -223,6 +229,13 @@ LocalInferenceResources admits caller-estimated resident bytes atomically and
 limits concurrent native operations. Share an instance across cooperating local
 providers. Estimates include weights, KV/context buffers, and native overhead;
 these are admission bounds, not an OS memory guarantee or automatic eviction.
+
+`OnnxEmbeddingProvider` uses the same admission boundary as downloaded text models,
+with explicit load/unload and a content-free status probe. Its Android and Swift
+bindings use the pinned ONNX Runtime CPU SDK, preallocate bounded output tensors,
+and disable SDK telemetry before model creation. Trusted graphs remain required;
+closed input/output validation does not sandbox native graph execution. See the
+[embedding runtime decision](decisions/0003-embedding-runtime.md).
 
 The provider serializes its native lifecycle, creates a fresh conversation for
 each request, and retains its model reservation until confirmed native teardown.

@@ -25,6 +25,7 @@ Publication coordinates (`dev.ondevice.ai`) are provisional; nothing is publishe
 - Transactional SQLDelight session persistence with complete source turns and summary provenance.
 - Unicode-safe document chunking, local embedding contracts, and versioned exact vector retrieval.
 - Atomic SQLite vector indexing and per-provider budgeted RAG generation with source citations.
+- Native ONNX CPU embeddings with exact ASCII WordPiece budgets and shared resource admission.
 
 The [Apple companion](apple/README.md) compiles against the real SDK, with simulator
 tests for the bridge and eligibility/error handling. Live inference on eligible
@@ -50,8 +51,11 @@ and lifecycle scheduling. Session behavior and storage have synthetic tests;
 device lifecycle, recovery, and performance acceptance remain release requirements.
 The [retrieval engine](retrieval/README.md) provides incremental local indexing,
 exact search, and budgeted RAG generation, with optional
-[SQLite persistence](retrieval-storage-sqldelight/README.md). Native embedding
-adapters and embedding-model quality/device acceptance remain release work.
+[SQLite persistence](retrieval-storage-sqldelight/README.md). The
+[native embedding adapter](adapter-onnx/README.md) provides Android and iOS CPU
+bindings with an explicit [ASCII tokenizer profile](embedding-tokenizer/README.md).
+Trained-model compatibility, Unicode profiles, retrieval quality, and measured
+device acceptance remain release work.
 Production telemetry remains subsequent work.
 
 ## API example
@@ -123,7 +127,9 @@ coverage floor; it does not measure native device behavior or model quality.
 Generate the detailed report with `./gradlew koverHtmlReport`.
 
 The Apple Swift companion additionally needs Xcode 27 and an iOS 27 simulator for
-its SDK-level tests. Run `./gradlew :adapter-apple:syncAppleFramework`, followed by
+its SDK-level tests. Prepare the pinned embedding SDK with
+`python3 apple/scripts/prepare-onnx.py`, run
+`./gradlew :adapter-apple:syncAppleFramework`, followed by
 `apple/scripts/test.sh`. The script creates and removes its own test simulator.
 
 ## Design and contribution

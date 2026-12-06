@@ -6,6 +6,10 @@ context for text generation. The API is unreleased. A native embedding adapter,
 model, tokenizer/preprocessing, and their lifecycle are supplied by the host;
 this module does not bundle embedding weights or a native embedding runtime.
 Existing text-generation providers do not automatically provide embeddings.
+The optional [ONNX adapter](../adapter-onnx/README.md) supplies Android and iOS CPU
+bindings with an explicit ASCII WordPiece profile and shared resource admission.
+Applications still supply verified compatible graphs/vocabularies and evaluate
+their model, corpus and target devices.
 
 ## Index and retrieve
 

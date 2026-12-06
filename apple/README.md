@@ -1,4 +1,4 @@
-# Swift companions for Apple models and LiteRT-LM
+# Swift companions for Apple models, LiteRT-LM, and ONNX embeddings
 
 This local Swift package implements `AppleBackend` with Apple's actual Foundation
 Models framework. It builds with the repository's pinned Kotlin bridge and the
@@ -11,6 +11,7 @@ Apple Intelligence-compatible hardware/region, and the managed PCC entitlement.
 From the repository root:
 
 ```sh
+python3 apple/scripts/prepare-onnx.py
 ./gradlew :adapter-apple:syncAppleFramework
 ```
 
@@ -19,6 +20,12 @@ local binary target. Generated frameworks and build directories must not be
 committed. A hosted versioned binary distribution, checksum, signing, and release
 artifact policy are production-release work; this package currently uses a local
 artifact built from this checkout.
+
+The preparation script downloads the official Microsoft ONNX Runtime 1.24.3
+NuGet archive, verifies both archive layers against pinned SHA-256 hashes, and
+extracts its unchanged static XCFramework. An already downloaded official archive
+can be supplied with `--archive`. It retains upstream license notices in the
+`OnDeviceAIOnnx` product. The framework remains ignored build input.
 
 ## Native entry point
 
@@ -58,9 +65,24 @@ embed/sign the dynamic CLiteRTLM framework in the final iOS app; a package build
 alone does not prove application embedding or real-device inference. Verify both
 in the application acceptance tests. No weights are distributed by this package.
 
+## Local embeddings
+
+The separate `OnDeviceAIOnnx` product implements `OnnxEmbeddingBackend` with
+`OnnxNativeBackend()`. Inject it into `OnnxEmbeddingProvider` in shared Kotlin,
+alongside a trusted ONNX graph, matching vocabulary, and the same
+`LocalInferenceResources` used by downloaded text models. See the
+[embedding adapter](../adapter-onnx/README.md) for the closed tensor contract,
+ASCII tokenizer scope, explicit load/unload, and versioned index identity.
+
+The C bridge uses the pinned SDK's CPU path, disables telemetry before session
+creation, validates tensor metadata, and preallocates output. Its per-run stop
+handle remains live until native execution drains. Failed cleanup retains
+ownership for unload retry. Trained-model quality and measured device behavior
+remain acceptance requirements; no embedding weights are included.
+
 ## Native schema guidance
 
-Both companion products implement the optional structured backend protocols.
+The two text-generation companion products implement the optional structured backend protocols.
 Foundation Models uses runtime dynamic schemas and validates final completeness;
 LiteRT configures native grammar guidance at conversation and request level.
 The shared `OnDeviceAIConstraints` helper reads a bounded whitelist without
@@ -86,5 +108,7 @@ The Swift tests verify entitlement gating, provider classification, estimates, a
 safe error mapping without making cloud requests. The common Kotlin suite tests
 operation ownership, cancellation races, buffering, and late/duplicate callbacks.
 Successful model generation and PCC access are not established by simulator tests.
-The LiteRT companion has separate deterministic lifecycle and C-boundary tests;
-run both products with `scripts/test.sh` after building the aggregate bridge.
+The LiteRT and ONNX companions have separate deterministic lifecycle and C-boundary
+tests. Authored weight-free ONNX graphs verify actual native tensor exchange;
+the package also tests linking both native SDKs in one client. Run all products
+with `scripts/test.sh` after preparing the SDK and building the aggregate bridge.

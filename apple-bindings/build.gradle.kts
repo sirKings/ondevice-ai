@@ -13,7 +13,18 @@ kotlin {
         target.binaries.framework {
             baseName = "OnDeviceAI"
             isStatic = true
-            listOf(":core", ":adapter-apple", ":local-resources", ":adapter-litert").forEach { export(project(it)) }
+            listOf(
+                ":core",
+                ":adapter-apple",
+                ":local-resources",
+                ":adapter-litert",
+                ":routing",
+                ":retrieval",
+                ":embedding-tokenizer",
+                ":adapter-onnx",
+            ).forEach {
+                export(project(it))
+            }
             framework.add(this)
         }
     }
@@ -22,6 +33,10 @@ kotlin {
         api(project(":adapter-apple"))
         api(project(":local-resources"))
         api(project(":adapter-litert"))
+        api(project(":routing"))
+        api(project(":retrieval"))
+        api(project(":embedding-tokenizer"))
+        api(project(":adapter-onnx"))
     }
 }
 

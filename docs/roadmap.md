@@ -43,8 +43,9 @@ must be independent. Keep production cloud keys out of mobile artifacts.
 Model management needs trusted manifests, resumable downloads, hash verification,
 atomic installation, disk-space checks, model-license metadata, and safe removal.
 OS-managed assets remain under OS ownership. Shared admission now enforces estimated
-residency and concurrent-operation limits for downloaded providers. Extend integration
-to future embeddings/compression and validate measured memory limits on devices.
+residency and concurrent-operation limits for downloaded text and embedding
+providers. Extend integration to other local workloads and validate measured memory
+limits on devices.
 
 ## Milestone 3: typed structured output
 
@@ -101,10 +102,17 @@ its passages, and assembles a separately budgeted prompt per backend. Source
 citations identify supplied passages; they do not establish generated factual
 accuracy. See [retrieval](../retrieval/README.md).
 
-Native embedding runtime bindings, trusted licensed embedding assets, tokenizer
-and query/document formatting fidelity, input truncation policy, and measured
-model/device retrieval quality remain release requirements. No embedding model
-or native runtime is bundled by the shared engine. Validate the declared corpus
+The optional ONNX CPU adapter now supplies Android and iOS bindings, exact bounded
+ASCII WordPiece preprocessing, explicit task prefixes, shared masked-mean/L2
+pooling, and shared model/execution admission. Native tests execute authored
+weight-free graphs on the Android host and iOS simulator. See the
+[runtime decision](decisions/0003-embedding-runtime.md). It rejects overflow
+without truncation and rejects unsupported source characters.
+
+Trusted licensed embedding assets, trained-model preprocessing parity, Unicode
+profiles, and measured model/device retrieval quality remain release requirements.
+No embedding model or native runtime is bundled by the shared retrieval engine.
+Validate the declared corpus
 envelope, Android SQLite driver behavior, lifecycle/cancellation, latency, peak
 memory, energy, and reindex/recovery on target devices before production claims.
 

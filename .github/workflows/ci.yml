@@ -47,5 +47,6 @@ jobs:
         run: ./gradlew iosSimulatorArm64Test compileKotlinIosArm64 checkKotlinAbi --console=plain
       - name: Build the Swift companions and run simulator tests
         run: |
+          python3 apple/scripts/prepare-onnx.py
           ./gradlew :adapter-apple:syncAppleFramework --console=plain
           apple/scripts/test.sh

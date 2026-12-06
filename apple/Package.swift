@@ -7,9 +7,11 @@ let package = Package(
     products: [
         .library(name: "OnDeviceAIApple", targets: ["OnDeviceAIApple"]),
         .library(name: "OnDeviceAILiteRT", targets: ["OnDeviceAILiteRT"]),
+        .library(name: "OnDeviceAIOnnx", targets: ["OnDeviceAIOnnx"]),
     ],
     targets: [
         .binaryTarget(name: "OnDeviceAI", path: "Frameworks/OnDeviceAI.xcframework"),
+        .binaryTarget(name: "onnxruntime", path: "Frameworks/onnxruntime.xcframework"),
         // Official v0.20.0 artifact: ARM64 iOS devices and ARM64 simulators.
         .binaryTarget(
             name: "CLiteRTLM",
@@ -19,8 +21,13 @@ let package = Package(
         .target(name: "OnDeviceAIConstraints", dependencies: ["OnDeviceAI"]),
         .target(name: "OnDeviceAIApple", dependencies: ["OnDeviceAI", "OnDeviceAIConstraints"]),
         .target(name: "OnDeviceAILiteRT", dependencies: ["OnDeviceAI", "CLiteRTLM", "OnDeviceAIConstraints"]),
+        .target(name: "COnnxBridge", dependencies: ["onnxruntime"], publicHeadersPath: "include",
+                linkerSettings: [.linkedLibrary("c++"), .linkedFramework("Foundation"),
+                                 .linkedFramework("CoreML"), .linkedFramework("Accelerate")]),
+        .target(name: "OnDeviceAIOnnx", dependencies: ["OnDeviceAI", "COnnxBridge"], resources: [.copy("Resources")]),
         .testTarget(name: "OnDeviceAIAppleTests", dependencies: ["OnDeviceAIApple", "OnDeviceAIConstraints"]),
         .testTarget(name: "OnDeviceAILiteRTTests", dependencies: ["OnDeviceAILiteRT", "OnDeviceAIConstraints"]),
+        .testTarget(name: "OnDeviceAIOnnxTests", dependencies: ["OnDeviceAIOnnx", "OnDeviceAILiteRT"], resources: [.copy("Fixtures")]),
     ],
     // Kotlin's Objective-C callback protocols are not Sendable. The bridge explicitly
     // synchronizes operation ownership, and each native stream serializes callbacks.
