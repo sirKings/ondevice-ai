@@ -1,9 +1,9 @@
 # OnDevice AI Lab for Android
 
 A runnable example of the library's public APIs and the application used by its
-sample UI and real-model acceptance tests. Start with a small global streaming
-example, then open the advanced workflows for persistence, structured output,
-and local retrieval.
+sample UI and real-model acceptance tests. Start with a small Firebase Gemini
+streaming example, then open the advanced workflows for persistence, structured
+output, and local retrieval.
 
 This is the `:sample-android` application module in the repository's root Gradle
 build. Its sample classes are not published in the library artifacts. There is
@@ -72,13 +72,17 @@ The helper does not download model weights. Gradle may fetch build dependencies.
 ## Start with global initialization
 
 The launcher [MainActivity](app/src/main/kotlin/dev/ondevice/ai/sample/MainActivity.kt)
-shows the shortest integration: initialize `OnDeviceAi` with the app's scripted
-demo provider, then stream a prompt from a caller-owned coroutine. Fixed responses
-are labelled and no real model or network is used. The screen has no database or
-model setup requirement.
+streams through the global API. Its
+[SampleApplication](app/src/main/kotlin/dev/ondevice/ai/sample/SampleApplication.kt)
+registers one Firebase Gemini provider with explicit remote authorization:
 
 ```kotlin
-OnDeviceAi.initialize(demoProvider, maxOutputTokens = 128)
+val gemini = FirebaseGeminiProvider(firebaseApp = FirebaseApp.initializeApp(this))
+OnDeviceAi.initialize(
+    gemini,
+    policy = preferLocal(allowedCloudProviders = setOf(gemini.descriptor.id)),
+    maxOutputTokens = 1024,
+)
 
 // Inside a caller-owned coroutine:
 OnDeviceAi.stream("Say hello").collect { event ->
@@ -86,10 +90,45 @@ OnDeviceAi.stream("Say hello").collect { event ->
 }
 ```
 
+The configured cloud model is `gemini-3.5-flash-lite`. The screen has no database
+or local-model setup requirement. It sends the prompt to Google's managed
+Firebase/Gemini backend when you choose **Send**; it does not run the model on
+the phone. No custom application proxy or Gemini API secret is needed.
+
 The sample owns its provider and cancels active work when the screen loses the
-foreground. Global initialization neither loads a model nor changes the selected
-privacy policy. Use the [runtime guide](../../runtime/README.md) to configure a
-real provider or an explicit cloud allowlist.
+foreground. Initialization performs no generation. Use the
+[runtime guide](../../runtime/README.md) for configuration ownership and the
+[Firebase adapter guide](../../adapter-gemini-firebase/README.md) for its contract.
+
+### Configure Firebase for the demo
+
+The Firebase project owner supplies the configuration and completes service
+registration. Building the repository and running isolated tests need no cloud
+account configuration.
+
+1. In the existing Firebase project, register the Android application
+   `dev.ondevice.ai.sample` and enable Firebase AI Logic with its Gemini backend.
+2. Place that app's configuration at
+   `samples/android/app/src/demo/google-services.json`. This filename is ignored
+   by Git. It contains Firebase project/app identifiers and a Firebase API key;
+   it is not a Google Gemini API secret. Do not replace it with an AI Studio key.
+3. For local debug execution, the project owner registers the private App Check
+   debug token produced for that installation. Follow the official
+   [App Check debug setup](https://firebase.google.com/docs/ai-logic/app-check).
+   Keep the token and debug build private; do not paste tokens into issues,
+   repository files, or test reports. Production uses Play Integrity attestation.
+4. Sync and run `demoDebug`. The example uses Firebase BoM `35.2.0` and Firebase
+   AI Logic `18.2.0`.
+
+Without the configuration file, the demo still builds but **Send** is disabled
+with a setup notice. There is no scripted fallback. A configured project and
+registered App Check installation are required before live Gemini validation;
+offline tests establish no cloud-service availability or response quality.
+
+The project operator must meet the selected service's
+[eligibility and use terms](https://aistudio.google.com/docs/terms), including its
+age requirements and UK distribution conditions. This example does not create
+accounts, enable billing, or bypass service restrictions.
 
 ## Explore the advanced examples
 
@@ -107,8 +146,9 @@ flow and checking UI behavior. Each text backend has its own saved conversation.
 For real text generation, choose **Android system model** or **Imported LiteRT
 model**. Only the selected provider is registered for each operation. Requests
 use the SDK's `localOnly()` policy; a failed real provider does not switch to the
-scripted provider. No cloud provider, Gemini authentication, or Apple Private
-Cloud Compute route is configured in this sample.
+scripted provider. These advanced workflows register no cloud provider and do
+not share the launcher's Gemini registration. No Apple Private Cloud Compute
+route is configured in this sample.
 
 **Knowledge** saves local notes and offers four idempotent example notes. Import
 the model pack, load the search model, add examples, and select **Index notes**.
@@ -291,9 +331,13 @@ SQLite/JSON data, with application backup disabled and no additional database
 encryption supplied by this example. Clearing one chat affects the selected
 backend's history. Native unloading retains installed models and saved data.
 
-The app has no `INTERNET` permission and configures no cloud destination or
-telemetry export. Host-side model preparation and the explicit OS-managed model
-download are separate actions that may use the network.
+The `demo` app has `INTERNET` permission for the Firebase Gemini launcher. Its
+advanced local workflows configure no remote destination. The isolated
+`automation` app and its instrumentation APK have no `INTERNET` permission;
+Firebase auto-initialization is disabled there and its basic launcher uses
+explicitly labelled scripted output. No SDK telemetry export is configured.
+Host-side model preparation and the explicit OS-managed model download are
+separate actions that may use the network.
 
 ## Tests
 
@@ -331,8 +375,8 @@ Build the isolated host and its default, weight-free UI test APK:
   :sample-android:assembleAutomationDebug :sample-android:assembleAutomationDebugAndroidTest
 ```
 
-The default UI suite exercises the basic global chat screen plus advanced
-scripted streaming and persisted history,
+The default UI suite exercises the basic global chat screen using the
+automation flavor's scripted provider, plus advanced scripted streaming and persisted history,
 cancellation, typed study cards, saved notes, and activity recreation. Real-model
 acceptance is opt-in: it imports the prepared pack through the app, uses actual
 local inference and retrieval, checks release behavior, and observes genuine

@@ -48,7 +48,7 @@ class FakeCommands:
         self.output = passing_output()
         self.instrument_code = 0
         self.package_override = None
-        self.internet = False
+        self.internet_packages = {runner.DEMO}
         self.target = runner.HOST
         self.test_runner = runner.RUNNER
         self.install_failure = None
@@ -79,7 +79,7 @@ class FakeCommands:
                     output += f"native-code: '{self.abi}'\n"
             elif command[2] == "permissions":
                 output = f"package: {package}\n"
-                if self.internet:
+                if package in self.internet_packages:
                     output += "uses-permission: name='android.permission.INTERNET'\n"
             elif command[2] == "xmltree":
                 output = ("E: manifest (line=2)\n  E: instrumentation (line=3)\n"
@@ -443,7 +443,7 @@ class SampleDeviceTests(unittest.TestCase):
         self.assertFalse(self.commands.installed)
 
     def test_apk_identity_network_permission_abi_and_runner_target_are_checked_before_install(self):
-        for field, value in (("package_override", "different.app"), ("internet", True),
+        for field, value in (("package_override", "different.app"), ("internet_packages", {runner.DEMO, runner.HOST}),
                              ("abi", "x86_64"), ("target", runner.DEMO), ("test_runner", "different.Runner")):
             with self.subTest(field=field):
                 original = getattr(self.commands, field)
@@ -452,6 +452,19 @@ class SampleDeviceTests(unittest.TestCase):
                     self.run_action(output=self.root / field)
                 setattr(self.commands, field, original)
         self.assertFalse(any(item[0] == "install" for item in self.adb_arguments()))
+
+    def test_demo_requires_internet_and_both_isolated_packages_reject_it(self):
+        self.commands.internet_packages.clear()
+        with self.assertRaisesRegex(runner.RunnerError, "demo APK must request INTERNET"):
+            self.run_action("install")
+        self.assertFalse(any(item[0] == "install" for item in self.adb_arguments()))
+        self.commands.internet_packages = {runner.DEMO}
+        runner._inspect_apk(self.commands, "aapt", self.apks[runner.DEMO], runner.DEMO, "arm64-v8a")
+        for package in (runner.HOST, runner.TEST):
+            with self.subTest(package=package):
+                self.commands.internet_packages = {runner.DEMO, package}
+                with self.assertRaisesRegex(runner.RunnerError, "Isolated test APKs must not request INTERNET"):
+                    runner._inspect_apk(self.commands, "aapt", self.apks[package], package, "arm64-v8a")
 
     def test_skip_build_still_verifies_apks_and_embedded_model_pack(self):
         with zipfile.ZipFile(self.apks[runner.TEST], "w") as archive:

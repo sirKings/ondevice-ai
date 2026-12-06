@@ -29,6 +29,8 @@ class MainActivity : ComponentActivity() {
                     onSend = chat::send,
                     onStop = chat::stop,
                     onAdvanced = { startActivity(Intent(this, AdvancedExamplesActivity::class.java)) },
+                    isScripted = chat.isScripted,
+                    isConfigured = chat.isConfigured,
                 )
             }
         }

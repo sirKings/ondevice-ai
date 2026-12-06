@@ -2,7 +2,8 @@
 
 [OnDevice AI Lab for Android](android/README.md) is a runnable consumer of the
 library and the application used by its sample UI and device acceptance tests.
-Its launcher shows `OnDeviceAi.initialize(...)` followed by global streaming.
+Its launcher shows `OnDeviceAi.initialize(...)` with Firebase Gemini followed by
+global streaming.
 The **Advanced examples** screen demonstrates persistent chat, typed structured
 output, and offline note retrieval through the public SDK APIs.
 
@@ -13,21 +14,25 @@ Open the repository root in Android Studio and wait for Gradle sync; the
 dependencies on the SDK; sample application code and its models are not
 published as SDK artifacts.
 
-The basic screen uses an explicitly labelled scripted provider, so no model
-download is needed. In **Advanced examples**, start with **Scripted demo** to
-explore the full workflow. Real
-Android system inference and imported LiteRT/ONNX models are separate, explicit
-choices. The Android example registers local providers only. Cloud routing,
-Gemini, and Apple Private Cloud Compute are not configured in this application.
-There is no iOS sample application yet.
+The user-facing launcher's Gemini setup needs the project owner's Firebase
+configuration and App Check registration. No custom proxy or Gemini API secret
+is required. Without configuration the app builds and displays a setup notice;
+it never substitutes a scripted answer for Gemini.
+
+In **Advanced examples**, start with **Scripted demo** to explore local workflows
+without models. Real Android system inference and imported LiteRT/ONNX models
+are separate, explicit choices. Those advanced workflows remain local-only.
+Apple Private Cloud Compute is not configured in this application, and there is
+no iOS sample application yet.
 
 The Android build provides two independent applications:
 
 - **OnDevice AI Lab** (`demo`): the example for users, with package
-  `dev.ondevice.ai.sample`.
+  `dev.ondevice.ai.sample` and network access for its Gemini launcher.
 - **OnDevice AI Lab Tests** (`automation`): an isolated test host with package
-  `dev.ondevice.ai.sample.testhost`. Instrumentation refuses to target the user
-  application.
+  `dev.ondevice.ai.sample.testhost`. Its launcher uses labelled scripted output,
+  Firebase auto-initialization is disabled, and both test APKs have no Internet
+  permission. Instrumentation refuses to target the user application.
 
 See the [Android guide](android/README.md) for setup, model import, test commands,
 resource ownership, and the limits of the example. The lower-level

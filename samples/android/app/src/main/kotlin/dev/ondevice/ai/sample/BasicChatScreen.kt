@@ -33,7 +33,9 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import dev.ondevice.ai.core.FailureReason
 import dev.ondevice.ai.core.InferenceEvent
+import dev.ondevice.ai.core.InferenceFailure
 import dev.ondevice.ai.runtime.OnDeviceAi
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -43,6 +45,9 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+
+internal const val BASIC_SETUP_NOTICE =
+    "Gemini is not configured. Add src/demo/google-services.json and follow the Firebase setup in the sample README."
 
 data class BasicChatState(
     val busy: Boolean = false,
@@ -54,6 +59,8 @@ data class BasicChatState(
 /** Application-owned so recreation cannot start a new request before cancelled native work drains. */
 class BasicChatController(
     private val scope: CoroutineScope,
+    val isScripted: Boolean = BuildConfig.TEST_HOST,
+    val isConfigured: Boolean = true,
 ) {
     private val mutableState = MutableStateFlow(BasicChatState())
     val state = mutableState.asStateFlow()
@@ -61,6 +68,10 @@ class BasicChatController(
 
     fun send(prompt: String) {
         if (mutableState.value.busy || prompt.isBlank()) return
+        if (!isConfigured) {
+            mutableState.update { it.copy(notice = BASIC_SETUP_NOTICE) }
+            return
+        }
         if (prompt.length > 2_000) {
             mutableState.update { it.copy(notice = "Enter a message of up to 2,000 characters.") }
             return
@@ -76,9 +87,14 @@ class BasicChatController(
                             is InferenceEvent.Completed -> {
                                 if (event.response.text.isBlank()) throw SampleFailure("No complete reply was returned.")
                                 completed = true
-                                mutableState.update { it.copy(reply = event.response.text, notice = "Complete scripted response.") }
+                                mutableState.update {
+                                    it.copy(
+                                        reply = event.response.text,
+                                        notice = if (isScripted) "Complete scripted response." else "Gemini response complete.",
+                                    )
+                                }
                             }
-                            is InferenceEvent.Failed -> throw SampleFailure("The example could not finish. Try again.")
+                            is InferenceEvent.Failed -> throw SampleFailure(failureNotice(event.error))
                             else -> Unit
                         }
                     }
@@ -100,6 +116,18 @@ class BasicChatController(
     fun stop() {
         if (active?.isActive == true) active?.cancel()
     }
+
+    private fun failureNotice(error: InferenceFailure): String {
+        if (isScripted) return "The scripted example could not finish. Try again."
+        return when ((error as? InferenceFailure.Provider)?.failure?.reason) {
+            FailureReason.NETWORK -> "Gemini could not be reached. Check your connection and try again."
+            FailureReason.AUTHENTICATION_FAILED -> "Gemini authentication failed. Check Firebase configuration and App Check setup."
+            FailureReason.RATE_LIMITED, FailureReason.QUOTA_EXHAUSTED -> "Gemini request limit reached. Try again later."
+            FailureReason.BLOCKED -> "Gemini declined this request. Try a different message."
+            FailureReason.CONTEXT_EXCEEDED -> "This message exceeds the model context. Try a shorter message."
+            else -> "Gemini could not finish. Check your connection and the Firebase setup in the sample README."
+        }
+    }
 }
 
 @Composable
@@ -108,6 +136,8 @@ fun BasicChatScreen(
     onSend: (String) -> Unit,
     onStop: () -> Unit,
     onAdvanced: () -> Unit,
+    isScripted: Boolean = BuildConfig.TEST_HOST,
+    isConfigured: Boolean = true,
 ) {
     var prompt by rememberSaveable { mutableStateOf("") }
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
@@ -124,7 +154,11 @@ fun BasicChatScreen(
                 Text("Basic chat", style = MaterialTheme.typography.titleMedium)
                 Card(Modifier.fillMaxWidth().testTag("basic_demo_label")) {
                     Text(
-                        "Scripted demo · fixed responses. No model runs and no network is used.",
+                        if (isScripted) {
+                            "Scripted demo · fixed responses. No model runs and no network is used."
+                        } else {
+                            "Gemini cloud · your prompts are sent to Google through Firebase AI Logic. An internet connection is required."
+                        },
                         Modifier.padding(16.dp),
                         style = MaterialTheme.typography.bodyMedium,
                     )
@@ -150,7 +184,7 @@ fun BasicChatScreen(
                             onSend(prompt)
                             prompt = ""
                         },
-                        enabled = !state.busy && prompt.isNotBlank(),
+                        enabled = isConfigured && !state.busy && prompt.isNotBlank(),
                         modifier = Modifier.weight(1f).testTag("basic_send"),
                     ) { Text("Send") }
                     OutlinedButton(
@@ -166,7 +200,7 @@ fun BasicChatScreen(
                         Text(text, Modifier.padding(16.dp), style = MaterialTheme.typography.bodyLarge)
                     }
                 }
-                state.notice?.let {
+                (if (isConfigured) state.notice else BASIC_SETUP_NOTICE)?.let {
                     Text(it, Modifier.testTag("basic_notice").semantics { liveRegion = LiveRegionMode.Polite })
                 }
                 OutlinedButton(onClick = onAdvanced, enabled = !state.busy, modifier = Modifier.fillMaxWidth().testTag("basic_advanced")) {

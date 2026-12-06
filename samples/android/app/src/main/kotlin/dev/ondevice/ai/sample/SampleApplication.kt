@@ -4,9 +4,13 @@ import android.app.Application
 import android.content.Context
 import android.os.Build
 import app.cash.sqldelight.driver.android.AndroidSqliteDriver
+import com.google.firebase.FirebaseApp
+import dev.ondevice.ai.core.InferenceProvider
+import dev.ondevice.ai.gemini.firebase.FirebaseGeminiProvider
 import dev.ondevice.ai.resources.LocalInferenceResources
 import dev.ondevice.ai.retrieval.RagEvent
 import dev.ondevice.ai.retrieval.sqldelight.SqlDelightVectorStore
+import dev.ondevice.ai.routing.localOnly
 import dev.ondevice.ai.routing.preferLocal
 import dev.ondevice.ai.runtime.OnDeviceAi
 import dev.ondevice.ai.sessions.ChatEvent
@@ -27,17 +31,29 @@ import java.io.InputStream
 class SampleApplication : Application() {
     val foreground = ForegroundTracker(Build.VERSION.SDK_INT >= 29)
     private val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-    val basicChat: BasicChatController by lazy { BasicChatController(applicationScope) }
+    private var basicConfigured = BuildConfig.TEST_HOST
+    val basicChat: BasicChatController by lazy {
+        BasicChatController(applicationScope, isScripted = BuildConfig.TEST_HOST, isConfigured = basicConfigured)
+    }
     val runtime: SampleRuntime by lazy { LazyAndroidSampleRuntime(applicationContext, foreground) }
     val controller: SampleController by lazy { SampleController(runtime, applicationScope) }
 
     override fun onCreate() {
         super.onCreate()
-        // Configure once per app process. This explicit scripted provider needs no model or network.
+        // Automation is explicitly scripted and has no network permission. The user app uses Gemini.
+        val gemini: InferenceProvider =
+            if (BuildConfig.TEST_HOST) {
+                DemoInferenceProvider(150)
+            } else {
+                val app = FirebaseApp.initializeApp(this)
+                basicConfigured = app != null
+                app?.let(::installFirebaseAppCheck)
+                FirebaseGeminiProvider(firebaseApp = app, modelName = BuildConfig.GEMINI_MODEL)
+            }
         OnDeviceAi.initialize(
-            provider = DemoInferenceProvider(if (BuildConfig.TEST_HOST) 150 else 70),
-            maxOutputTokens = 128,
-            policy = preferLocal(allowedCloudProviders = setOf())
+            provider = gemini,
+            maxOutputTokens = if (BuildConfig.TEST_HOST) 128 else 1024,
+            policy = if (BuildConfig.TEST_HOST) localOnly() else preferLocal(allowedCloudProviders = setOf(gemini.descriptor.id)),
         )
     }
 }

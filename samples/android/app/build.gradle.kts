@@ -8,6 +8,16 @@ plugins {
 val sampleModelTests = providers.gradleProperty("sampleModelTests").map { it.toBooleanStrict() }.getOrElse(false)
 val sampleAbi = providers.gradleProperty("sampleAbi").orNull
 require(sampleAbi == null || sampleAbi in setOf("arm64-v8a", "x86_64")) { "Unsupported sample ABI" }
+val geminiModel = providers.gradleProperty("sampleGeminiModel").getOrElse("gemini-3.5-flash-lite")
+require(geminiModel.matches(Regex("gemini-[A-Za-z0-9][A-Za-z0-9._-]{0,119}"))) { "Unsupported Gemini model identifier" }
+
+// An unconfigured checkout still builds. Only the demo flavor consumes project configuration.
+if (file("src/demo/google-services.json").isFile) {
+    apply(plugin = "com.google.gms.google-services")
+    tasks.matching { it.name.startsWith("processAutomation") && it.name.endsWith("GoogleServices") }.configureEach {
+        enabled = false
+    }
+}
 
 android {
     namespace = "dev.ondevice.ai.sample"
@@ -18,6 +28,7 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "0.1.0-sample"
+        buildConfigField("String", "GEMINI_MODEL", "\"$geminiModel\"")
         testInstrumentationRunner = "dev.ondevice.ai.sample.SampleTestRunner"
         testInstrumentationRunnerArguments["disableAnalytics"] = "true"
         ndk.abiFilters += if (sampleAbi == null) listOf("arm64-v8a", "x86_64") else listOf(sampleAbi)
@@ -75,6 +86,7 @@ dependencies {
         "adapter-mlkit",
         "adapter-litert",
         "adapter-onnx",
+        "adapter-gemini-firebase",
         "sessions",
         "session-storage-sqldelight",
         "structured-output",
@@ -83,6 +95,9 @@ dependencies {
     implementation("app.cash.sqldelight:android-driver:${libs.versions.sqldelight.get()}")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:${libs.versions.coroutines.get()}")
     implementation(libs.serialization.json)
+    implementation(platform(libs.firebase.bom))
+    debugImplementation("com.google.firebase:firebase-appcheck-debug")
+    releaseImplementation("com.google.firebase:firebase-appcheck-playintegrity")
 
     testImplementation(kotlin("test-junit"))
     testImplementation(libs.coroutines.test)

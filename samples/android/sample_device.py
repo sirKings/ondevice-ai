@@ -257,8 +257,11 @@ def _inspect_apk(invoke, aapt, apk, package, abi, models_sha=None, catalog_sha=N
     if identities != [package]:
         raise RunnerError("Sample APK package identity differs")
     permissions = _call(invoke, [str(aapt), "dump", "permissions", str(apk)], "Could not inspect sample APK permissions")
-    if re.search(r"\bandroid\.permission\.INTERNET\b", permissions.stdout):
-        raise RunnerError("The offline example APK must not request INTERNET")
+    internet = re.search(r"\bandroid\.permission\.INTERNET\b", permissions.stdout) is not None
+    if package == DEMO and not internet:
+        raise RunnerError("The Gemini demo APK must request INTERNET")
+    if package != DEMO and internet:
+        raise RunnerError("Isolated test APKs must not request INTERNET")
     if package != TEST:
         native = re.search(r"(?m)^native-code:\s*(.+)$", badging.stdout)
         if native is None or set(re.findall(r"'([^']+)'", native.group(1))) != {abi}:
@@ -390,7 +393,8 @@ def run(action, serial, model_pack=None, with_models=False, abi="arm64-v8a", ski
     """Return a passing report, or save failure evidence and raise RunnerError.
 
     Injected subprocess/build functions allow offline tests; defaults execute
-    bounded local SDK tools. No action downloads a model or enables app network.
+    bounded local SDK tools. No action downloads model weights or invokes cloud
+    inference. The installed demo has network permission; isolated tests do not.
     """
     if (action not in {"install", "test"} or abi not in {"arm64-v8a", "x86_64"}
             or not isinstance(serial, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:\[\]-]{0,255}", serial)):

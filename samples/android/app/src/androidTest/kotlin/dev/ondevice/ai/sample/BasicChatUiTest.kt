@@ -36,6 +36,8 @@ class BasicChatUiTest {
     @Test
     fun explicitScriptedExampleStreamsThroughTheInitializedGlobalApi() {
         assertTrue(OnDeviceAi.isInitialized)
+        assertTrue(chat.isScripted, "Automation must explicitly use the scripted provider.")
+        assertTrue(chat.isConfigured)
         compose.onNodeWithText("Scripted demo · fixed responses. No model runs and no network is used.").assertIsDisplayed()
         compose.onNodeWithTag("basic_prompt").performTextInput("Show the basic streaming example.")
         compose.onNodeWithTag("basic_send").performScrollTo().performClick()
