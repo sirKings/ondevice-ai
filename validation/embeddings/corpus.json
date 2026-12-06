@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {
+      "id": "cycling",
+      "role": "document",
+      "text": "A flat bicycle tire can be repaired by patching the inner tube and inflating it with a pump."
+    },
+    {
+      "id": "bread",
+      "role": "document",
+      "text": "Sourdough bread rises when a starter ferments flour and water before the dough is baked."
+    },
+    {
+      "id": "astronomy",
+      "role": "document",
+      "text": "A telescope reveals distant galaxies, bright stars, and planets in the night sky."
+    },
+    {
+      "id": "compost",
+      "role": "document",
+      "text": "A compost pile turns kitchen scraps and dry leaves into rich soil for a vegetable garden."
+    },
+    {
+      "id": "tire-query",
+      "role": "query",
+      "text": "How do I fix a punctured bike tire?",
+      "expectedDocumentId": "cycling"
+    },
+    {
+      "id": "bread-query",
+      "role": "query",
+      "text": "What makes a bread starter rise?",
+      "expectedDocumentId": "bread"
+    },
+    {
+      "id": "stars-query",
+      "role": "query",
+      "text": "Which instrument lets me see distant stars?",
+      "expectedDocumentId": "astronomy"
+    },
+    {
+      "id": "soil-query",
+      "role": "query",
+      "text": "How can I turn food waste into soil?",
+      "expectedDocumentId": "compost"
+    },
+    {
+      "id": "casing",
+      "role": "probe",
+      "text": "KOTLIN libraries handle JSON, version 2.0, and on-device AI!"
+    },
+    {
+      "id": "punctuation",
+      "role": "probe",
+      "text": "We can't re-index 32.5% of user_notes@example.com... yet."
+    },
+    {
+      "id": "whitespace",
+      "role": "probe",
+      "text": "Tabs\tspaces  and\r\nnewlines stay within one sentence."
+    },
+    {
+      "id": "unknown-word",
+      "role": "probe",
+      "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+      "id": "ascii-symbols",
+      "role": "probe",
+      "text": " !\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~ 0123456789"
+    },
+    {
+      "id": "exact-capacity",
+      "role": "probe",
+      "text": "hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello"
+    }
+  ]
+}
