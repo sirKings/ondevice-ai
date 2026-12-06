@@ -12,3 +12,7 @@ __pycache__/
 .env.*
 !.env.example
 google-services.json
+GoogleService-Info.plist
+**/xcuserdata/
+**/DerivedData/
+*.xcuserstate

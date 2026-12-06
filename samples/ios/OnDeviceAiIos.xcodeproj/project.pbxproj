@@ -1,0 +1,550 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+		97F29DFF5729A53CE1F7BCE8 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = OnDeviceAiIos.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		D7420F2749D4AC65CFE33430 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = OnDeviceAiIosTests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		B8095651DA0C884D121B43FB = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = OnDeviceAiIosUITests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		57192A4BCE9D529AAF303909 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = OnDeviceAiIosApp.swift;
+			sourceTree = "<group>";
+		};
+		07B85A2DFECA09C733B369C4 = {
+			isa = PBXBuildFile;
+			fileRef = 57192A4BCE9D529AAF303909;
+		};
+		7145DACBEF0FE86935822AF7 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ChatModel.swift;
+			sourceTree = "<group>";
+		};
+		FDF8DDB9FEF7CF8C451114DB = {
+			isa = PBXBuildFile;
+			fileRef = 7145DACBEF0FE86935822AF7;
+		};
+		C771445084A69E9D6A8DA222 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ChatView.swift;
+			sourceTree = "<group>";
+		};
+		B4E629DE9315176A6D3974B9 = {
+			isa = PBXBuildFile;
+			fileRef = C771445084A69E9D6A8DA222;
+		};
+		5596BFBAC05DE81EA2A2B9F3 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ScriptedBackend.swift;
+			sourceTree = "<group>";
+		};
+		B7B10A411C3B33DD72B0F97E = {
+			isa = PBXBuildFile;
+			fileRef = 5596BFBAC05DE81EA2A2B9F3;
+		};
+		27E500DC0F8BAF90987E7275 = {
+			isa = PBXGroup;
+			children = (
+				57192A4BCE9D529AAF303909,
+				7145DACBEF0FE86935822AF7,
+				C771445084A69E9D6A8DA222,
+				5596BFBAC05DE81EA2A2B9F3,
+			);
+			path = OnDeviceAiIos;
+			sourceTree = "<group>";
+		};
+		643397D1BD38BC549C489C0C = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				07B85A2DFECA09C733B369C4,
+				FDF8DDB9FEF7CF8C451114DB,
+				B4E629DE9315176A6D3974B9,
+				B7B10A411C3B33DD72B0F97E,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7959D5249FA8C8C79FE68384 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ChatModelTests.swift;
+			sourceTree = "<group>";
+		};
+		37600DFE19A6FA092CAA67C9 = {
+			isa = PBXBuildFile;
+			fileRef = 7959D5249FA8C8C79FE68384;
+		};
+		F67C1F6F1622F45D55C849FE = {
+			isa = PBXGroup;
+			children = (
+				7959D5249FA8C8C79FE68384,
+			);
+			path = OnDeviceAiIosTests;
+			sourceTree = "<group>";
+		};
+		049F52CF1F4166744318C67D = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				37600DFE19A6FA092CAA67C9,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		56DBA1355BFB6CBD21E29F79 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ChatUITests.swift;
+			sourceTree = "<group>";
+		};
+		303DD9AC2518C4A94D2ABF3E = {
+			isa = PBXBuildFile;
+			fileRef = 56DBA1355BFB6CBD21E29F79;
+		};
+		CE50666F5E871EC9D0D2B9CF = {
+			isa = PBXGroup;
+			children = (
+				56DBA1355BFB6CBD21E29F79,
+			);
+			path = OnDeviceAiIosUITests;
+			sourceTree = "<group>";
+		};
+		0625ED3E6225A96250DF0366 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				303DD9AC2518C4A94D2ABF3E,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F1F3B1CD847446C0A627A33C = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../apple;
+		};
+		30BB8F77E66F9EBE3D39EFDB = {
+			isa = XCSwiftPackageProductDependency;
+			package = F1F3B1CD847446C0A627A33C;
+			productName = OnDeviceAIApple;
+		};
+		0F25A3F0E8B2B25DEB192E6C = {
+			isa = PBXBuildFile;
+			productRef = 30BB8F77E66F9EBE3D39EFDB;
+		};
+		30DF071E51A2DC3103FD9314 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0F25A3F0E8B2B25DEB192E6C,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9CC001F77409733E4FB046BA = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D74FC8944617D7CCDBFEA1A5 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D617BD187FD995809CF732B4 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		94C50114FB72D38343942930 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		11264D6D01B29841A4B9C67A = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BABDDFF1A7555E0E32E7ED29 = {
+			isa = PBXGroup;
+			children = (
+				97F29DFF5729A53CE1F7BCE8,
+				D7420F2749D4AC65CFE33430,
+				B8095651DA0C884D121B43FB,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		36A2362829A0999457A03607 = {
+			isa = PBXGroup;
+			children = (
+				27E500DC0F8BAF90987E7275,
+				F67C1F6F1622F45D55C849FE,
+				CE50666F5E871EC9D0D2B9CF,
+				BABDDFF1A7555E0E32E7ED29,
+			);
+			sourceTree = "<group>";
+		};
+		C0ACADA6D6DDC715DAC101F1 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				SWIFT_STRICT_CONCURRENCY = targeted;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+			};
+			name = Debug;
+		};
+		E48E8B7516058A1FFF33D160 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				SWIFT_STRICT_CONCURRENCY = targeted;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_TESTABILITY = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited)";
+			};
+			name = Release;
+		};
+		4502381C39D7D955664C3BE7 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C0ACADA6D6DDC715DAC101F1,
+				E48E8B7516058A1FFF33D160,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		17CAC3F4CFDE63A9EBDE2C5D = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.ondevice.ai.sample.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				INFOPLIST_KEY_CFBundleDisplayName = "OnDevice AI iOS";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 0.1.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+			};
+			name = Debug;
+		};
+		B4B0E5E06E00F0360A25374E = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.ondevice.ai.sample.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				INFOPLIST_KEY_CFBundleDisplayName = "OnDevice AI iOS";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 0.1.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+			};
+			name = Release;
+		};
+		DA41E8F0B9913510BF6FBD5A = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				17CAC3F4CFDE63A9EBDE2C5D,
+				B4B0E5E06E00F0360A25374E,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C70978038B801A7960C07852 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DA41E8F0B9913510BF6FBD5A;
+			buildPhases = (
+				643397D1BD38BC549C489C0C,
+				30DF071E51A2DC3103FD9314,
+				9CC001F77409733E4FB046BA,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OnDeviceAiIos;
+			packageProductDependencies = (
+				30BB8F77E66F9EBE3D39EFDB,
+			);
+			productName = OnDeviceAiIos;
+			productReference = 97F29DFF5729A53CE1F7BCE8;
+			productType = "com.apple.product-type.application";
+		};
+		0FA5C49D1560094B8040228E = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3709F2EA40422122E57BABEC;
+			proxyType = 1;
+			remoteGlobalIDString = C70978038B801A7960C07852;
+			remoteInfo = OnDeviceAiIos;
+		};
+		ECB2765C96B18E12AE2CC481 = {
+			isa = PBXTargetDependency;
+			target = C70978038B801A7960C07852;
+			targetProxy = 0FA5C49D1560094B8040228E;
+		};
+		D6CF1AB69BD55B165BF22F35 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.ondevice.ai.sample.ios.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OnDeviceAiIos.app/OnDeviceAiIos";
+			};
+			name = Debug;
+		};
+		24E65E16AD5ACE469F41DAE1 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.ondevice.ai.sample.ios.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OnDeviceAiIos.app/OnDeviceAiIos";
+			};
+			name = Release;
+		};
+		567103B27D94032B534B6DB0 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D6CF1AB69BD55B165BF22F35,
+				24E65E16AD5ACE469F41DAE1,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DC1A886006249D0EC2224EC0 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 567103B27D94032B534B6DB0;
+			buildPhases = (
+				049F52CF1F4166744318C67D,
+				D74FC8944617D7CCDBFEA1A5,
+				D617BD187FD995809CF732B4,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				ECB2765C96B18E12AE2CC481,
+			);
+			name = OnDeviceAiIosTests;
+			packageProductDependencies = (
+			);
+			productName = OnDeviceAiIosTests;
+			productReference = D7420F2749D4AC65CFE33430;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		B63DDA7C69E8411FDA6B9D9D = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3709F2EA40422122E57BABEC;
+			proxyType = 1;
+			remoteGlobalIDString = C70978038B801A7960C07852;
+			remoteInfo = OnDeviceAiIos;
+		};
+		B7968FF981AC654376CA6821 = {
+			isa = PBXTargetDependency;
+			target = C70978038B801A7960C07852;
+			targetProxy = B63DDA7C69E8411FDA6B9D9D;
+		};
+		E95C24E679F7DE3A9A1D500E = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.ondevice.ai.sample.ios.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TEST_TARGET_NAME = OnDeviceAiIos;
+			};
+			name = Debug;
+		};
+		690C3E4B84AB6EEB89D663A1 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.ondevice.ai.sample.ios.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TEST_TARGET_NAME = OnDeviceAiIos;
+			};
+			name = Release;
+		};
+		B40343AD8363745FC51A5AEC = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E95C24E679F7DE3A9A1D500E,
+				690C3E4B84AB6EEB89D663A1,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		964F932021DB9C14AFD877A9 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B40343AD8363745FC51A5AEC;
+			buildPhases = (
+				0625ED3E6225A96250DF0366,
+				94C50114FB72D38343942930,
+				11264D6D01B29841A4B9C67A,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B7968FF981AC654376CA6821,
+			);
+			name = OnDeviceAiIosUITests;
+			packageProductDependencies = (
+			);
+			productName = OnDeviceAiIosUITests;
+			productReference = B8095651DA0C884D121B43FB;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		3709F2EA40422122E57BABEC = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					C70978038B801A7960C07852 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					DC1A886006249D0EC2224EC0 = {
+						CreatedOnToolsVersion = 27.2;
+						TestTargetID = C70978038B801A7960C07852;
+					};
+					964F932021DB9C14AFD877A9 = {
+						CreatedOnToolsVersion = 27.2;
+						TestTargetID = C70978038B801A7960C07852;
+					};
+				};
+			};
+			buildConfigurationList = 4502381C39D7D955664C3BE7;
+			compatibilityVersion = "Xcode 16.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 36A2362829A0999457A03607;
+			packageReferences = (
+				F1F3B1CD847446C0A627A33C,
+			);
+			productRefGroup = BABDDFF1A7555E0E32E7ED29;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C70978038B801A7960C07852,
+				DC1A886006249D0EC2224EC0,
+				964F932021DB9C14AFD877A9,
+			);
+		};
+	};
+	rootObject = 3709F2EA40422122E57BABEC;
+}
