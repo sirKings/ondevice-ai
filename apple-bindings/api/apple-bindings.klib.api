@@ -1,0 +1,38 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <dev.ondevice.ai:apple-bindings>
+final enum class dev.ondevice.ai.bindings/AppleStreamOutcome : kotlin/Enum<dev.ondevice.ai.bindings/AppleStreamOutcome> { // dev.ondevice.ai.bindings/AppleStreamOutcome|null[0]
+    enum entry CANCELLED // dev.ondevice.ai.bindings/AppleStreamOutcome.CANCELLED|null[0]
+    enum entry COMPLETED // dev.ondevice.ai.bindings/AppleStreamOutcome.COMPLETED|null[0]
+    enum entry FAILED // dev.ondevice.ai.bindings/AppleStreamOutcome.FAILED|null[0]
+
+    final val entries // dev.ondevice.ai.bindings/AppleStreamOutcome.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.ondevice.ai.bindings/AppleStreamOutcome> // dev.ondevice.ai.bindings/AppleStreamOutcome.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.ondevice.ai.bindings/AppleStreamOutcome // dev.ondevice.ai.bindings/AppleStreamOutcome.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.ondevice.ai.bindings/AppleStreamOutcome> // dev.ondevice.ai.bindings/AppleStreamOutcome.values|values#static(){}[0]
+}
+
+abstract interface dev.ondevice.ai.bindings/AppleStreamObserver { // dev.ondevice.ai.bindings/AppleStreamObserver|null[0]
+    abstract fun onEvent(dev.ondevice.ai.core/InferenceEvent) // dev.ondevice.ai.bindings/AppleStreamObserver.onEvent|onEvent(dev.ondevice.ai.core.InferenceEvent){}[0]
+    abstract fun onFinished(dev.ondevice.ai.bindings/AppleStreamOutcome) // dev.ondevice.ai.bindings/AppleStreamObserver.onFinished|onFinished(dev.ondevice.ai.bindings.AppleStreamOutcome){}[0]
+}
+
+abstract interface dev.ondevice.ai.bindings/AppleStreamOperation { // dev.ondevice.ai.bindings/AppleStreamOperation|null[0]
+    abstract fun cancel() // dev.ondevice.ai.bindings/AppleStreamOperation.cancel|cancel(){}[0]
+}
+
+final class dev.ondevice.ai.bindings/AppleAiStream { // dev.ondevice.ai.bindings/AppleAiStream|null[0]
+    constructor <init>() // dev.ondevice.ai.bindings/AppleAiStream.<init>|<init>(){}[0]
+
+    final val isClosed // dev.ondevice.ai.bindings/AppleAiStream.isClosed|{}isClosed[0]
+        final fun <get-isClosed>(): kotlin/Boolean // dev.ondevice.ai.bindings/AppleAiStream.isClosed.<get-isClosed>|<get-isClosed>(){}[0]
+
+    final fun close() // dev.ondevice.ai.bindings/AppleAiStream.close|close(){}[0]
+    final fun stream(kotlin/String, dev.ondevice.ai.bindings/AppleStreamObserver): dev.ondevice.ai.bindings/AppleStreamOperation // dev.ondevice.ai.bindings/AppleAiStream.stream|stream(kotlin.String;dev.ondevice.ai.bindings.AppleStreamObserver){}[0]
+}

@@ -1,0 +1,24 @@
+public final class dev/ondevice/ai/bindings/AppleAiStream {
+	public final fun close ()V
+	public final fun isClosed ()Z
+	public final fun stream (Ljava/lang/String;Ldev/ondevice/ai/bindings/AppleStreamObserver;)Ldev/ondevice/ai/bindings/AppleStreamOperation;
+}
+
+public abstract interface class dev/ondevice/ai/bindings/AppleStreamObserver {
+	public abstract fun onEvent (Ldev/ondevice/ai/core/InferenceEvent;)V
+	public abstract fun onFinished (Ldev/ondevice/ai/bindings/AppleStreamOutcome;)V
+}
+
+public abstract interface class dev/ondevice/ai/bindings/AppleStreamOperation {
+	public abstract fun cancel ()V
+}
+
+public final class dev/ondevice/ai/bindings/AppleStreamOutcome : java/lang/Enum {
+	public static final field CANCELLED Ldev/ondevice/ai/bindings/AppleStreamOutcome;
+	public static final field COMPLETED Ldev/ondevice/ai/bindings/AppleStreamOutcome;
+	public static final field FAILED Ldev/ondevice/ai/bindings/AppleStreamOutcome;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/ondevice/ai/bindings/AppleStreamOutcome;
+	public static fun values ()[Ldev/ondevice/ai/bindings/AppleStreamOutcome;
+}
+

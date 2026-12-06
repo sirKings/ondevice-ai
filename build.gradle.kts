@@ -25,6 +25,7 @@ dependencies {
     kover(project(":core"))
     kover(project(":routing"))
     kover(project(":runtime"))
+    kover(project(":apple-bindings"))
     kover(project(":testkit"))
     kover(project(":adapter-apple"))
     kover(project(":adapter-gemini"))

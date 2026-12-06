@@ -3,11 +3,16 @@ import org.jetbrains.kotlin.gradle.plugin.mpp.apple.XCFramework
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.ktlint)
+    alias(libs.plugins.kover)
 }
 
-// A packaging-only module keeps platform adapters independent of one another.
+// The aggregate framework and Swift callback bridge keep platform adapters independent.
 kotlin {
     explicitApi()
+    jvmToolchain(17)
+    jvm()
+    @OptIn(org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation::class)
+    abiValidation()
     val framework = XCFramework("OnDeviceAI")
     listOf(iosArm64(), iosSimulatorArm64()).forEach { target ->
         target.binaries.framework {
@@ -19,6 +24,7 @@ kotlin {
                 ":local-resources",
                 ":adapter-litert",
                 ":routing",
+                ":runtime",
                 ":retrieval",
                 ":embedding-tokenizer",
                 ":adapter-onnx",
@@ -34,9 +40,15 @@ kotlin {
         api(project(":local-resources"))
         api(project(":adapter-litert"))
         api(project(":routing"))
+        api(project(":runtime"))
         api(project(":retrieval"))
         api(project(":embedding-tokenizer"))
         api(project(":adapter-onnx"))
+        implementation(libs.coroutines.core)
+    }
+    sourceSets.commonTest.dependencies {
+        implementation(kotlin("test"))
+        implementation(libs.coroutines.test)
     }
 }
 
