@@ -297,6 +297,10 @@ download are separate actions that may use the network.
 
 ## Tests
 
+The [global initialization receipt](results/pixel-8-global-init-2026-12-06.md)
+records ten passing Pixel checks for the basic launcher and advanced examples,
+plus the cross-platform initialization tests.
+
 The first [Pixel 8 acceptance receipt](results/pixel-8-android17-2026-12-06.md)
 records the earlier eight-check suite, including genuine downloaded-model
 workflows and an unavailable system-model observation. It predates the two basic
