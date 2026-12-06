@@ -1,0 +1,63 @@
+{
+  "formatVersion": 1,
+  "assets": [
+    {
+      "entry": "text/model.litertlm",
+      "sizeBytes": 142819328,
+      "sha256": "ccdc5c85735743f081b7d44ca309cab569f76c0f2f0e8e163449a63721969c37",
+      "repository": "litert-community/SmolLM2-135M-Instruct",
+      "revision": "f7e76881373410af03873a1d92e939495ba98f7b",
+      "sourcePath": "SmolLM2_135M_Instruct.litertlm"
+    },
+    {
+      "entry": "text/MODEL_CARD.md",
+      "sizeBytes": 1095,
+      "sha256": "d6ea9850215b2af2856c65050c5bb37dba69d98f21f4a64e6e66c1586345d35c",
+      "repository": "litert-community/SmolLM2-135M-Instruct",
+      "revision": "f7e76881373410af03873a1d92e939495ba98f7b",
+      "sourcePath": "README.md"
+    },
+    {
+      "entry": "search/model.onnx",
+      "sizeBytes": 90405214,
+      "sha256": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+      "repository": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "sourcePath": "onnx/model.onnx"
+    },
+    {
+      "entry": "search/vocab.txt",
+      "sizeBytes": 231508,
+      "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+      "repository": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "sourcePath": "vocab.txt"
+    },
+    {
+      "entry": "search/MODEL_CARD.md",
+      "sizeBytes": 10502,
+      "sha256": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0",
+      "repository": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "sourcePath": "README.md"
+    }
+  ],
+  "text": {
+    "asset": "text/model.litertlm",
+    "contextTokens": 1024,
+    "maxOutputTokens": 128,
+    "residentBytes": 536870912,
+    "runtimeVersion": "0.20.0",
+    "license": "Apache-2.0"
+  },
+  "search": {
+    "graph": "search/model.onnx",
+    "vocabulary": "search/vocab.txt",
+    "dimensions": 384,
+    "vocabularySize": 30522,
+    "maxTokens": 256,
+    "residentBytes": 268435456,
+    "runtimeVersion": "1.24.3",
+    "license": "Apache-2.0"
+  }
+}
