@@ -172,10 +172,11 @@ class SampleDeviceTests(unittest.TestCase):
         self.expected = runner._verify_pack(self.pack, self.catalog)
         self.expected["catalogSha256"] = runner._digest(self.catalog_path)
         self.apks = {
-            runner.DEMO: self.here / "app/build/outputs/apk/demo/debug/app-demo-debug.apk",
-            runner.HOST: self.here / "app/build/outputs/apk/automation/debug/app-automation-debug.apk",
-            runner.TEST: self.here / "app/build/outputs/apk/androidTest/automation/debug/app-automation-debug-androidTest.apk",
+            runner.DEMO: self.here / "app/build/outputs/apk/demo/debug/sample-android-demo-debug.apk",
+            runner.HOST: self.here / "app/build/outputs/apk/automation/debug/sample-android-automation-debug.apk",
+            runner.TEST: self.here / "app/build/outputs/apk/androidTest/automation/debug/sample-android-automation-debug-androidTest.apk",
         }
+        self.metadata = {}
         for package, apk in self.apks.items():
             apk.parent.mkdir(parents=True, exist_ok=True)
             with zipfile.ZipFile(apk, "w") as archive:
@@ -184,6 +185,13 @@ class SampleDeviceTests(unittest.TestCase):
                     archive.writestr("assets/demo-models-v1.zip", self.pack.read_bytes())
                 else:
                     archive.writestr("assets/model-catalog.json", self.catalog_path.read_bytes())
+            variant = {runner.DEMO: "demoDebug", runner.HOST: "automationDebug", runner.TEST: "automationDebugAndroidTest"}[package]
+            self.metadata[package] = {
+                "version": 3, "artifactType": {"type": "APK", "kind": "Directory"}, "applicationId": package,
+                "variantName": variant, "elements": [{"type": "SINGLE", "filters": [], "attributes": [], "outputFile": apk.name}],
+                "elementType": "File", "minSdkVersionForDexing": 26,
+            }
+            self.write_metadata(package)
         self.commands = FakeCommands(self)
         self.builds = []
         self.catalog_patch = mock.patch.object(runner, "load_catalog", return_value=self.catalog)
@@ -194,6 +202,10 @@ class SampleDeviceTests(unittest.TestCase):
         with zipfile.ZipFile(self.pack, "w", compression=zipfile.ZIP_STORED) as archive:
             for name, data in (self.assets if assets is None else assets).items():
                 archive.writestr(name, data)
+
+    def write_metadata(self, package):
+        path = self.apks[package].parent / "output-metadata.json"
+        path.write_text(json.dumps(self.metadata[package]), encoding="utf-8")
 
     def apk_package(self, path):
         return next(package for package, apk in self.apks.items() if str(apk) == str(path))
@@ -258,19 +270,72 @@ class SampleDeviceTests(unittest.TestCase):
         self.assert_demo_untouched()
         command, timeout = self.builds[0]
         self.assertEqual(1200, timeout)
+        self.assertEqual([str(self.root / "gradlew"), "-p", str(self.root)], command[:3])
+        self.assertEqual([":sample-android:assembleAutomationDebug", ":sample-android:assembleAutomationDebugAndroidTest"],
+                         [argument for argument in command if argument.startswith(":")])
         self.assertIn("-PsampleAbi=arm64-v8a", command)
         self.assertIn("-PsampleModelTests=false", command)
-        self.assertIn(":app:assembleAutomationDebugAndroidTest", command)
         instrumentation = next(args for args in self.adb_arguments() if "instrument" in args)
         self.assertEqual(["-w", "-r", "-e", "disableAnalytics", "true", "-e", "class", runner.UI_CLASS, runner.TEST + "/" + runner.RUNNER], instrumentation[3:])
         self.assertNotIn("USB-SELECTED", (self.output / "report.json").read_text())
         self.assertTrue(all("-r" not in item for item in self.adb_arguments() if item[0] == "install"))
+
+    def test_metadata_selects_new_module_apks_and_ignores_stale_old_prefix_files(self):
+        for package, apk in self.apks.items():
+            old = apk.with_name(apk.name.replace("sample-android-", "app-", 1))
+            old.write_bytes(b"stale APK from the old project name")
+        self.run_action()
+        installed = [item[-1] for item in self.adb_arguments() if item[0] == "install"]
+        self.assertEqual([str(self.apks[runner.HOST]), str(self.apks[runner.TEST])], installed)
+
+    def test_metadata_rejects_paths_outside_fixed_variant_directory_before_apk_inspection(self):
+        outside = self.root / "outside.apk"
+        outside.write_bytes(b"must never be inspected or installed")
+        names = ("../outside.apk", "../../outside.apk", str(outside), "nested/model.apk", "nested\\model.apk", "..apk", "model.zip")
+        for index, name in enumerate(names):
+            with self.subTest(name=name), mock.patch.object(runner, "_inspect_apk") as inspect:
+                self.metadata[runner.HOST]["elements"][0]["outputFile"] = name
+                self.write_metadata(runner.HOST)
+                with self.assertRaisesRegex(runner.RunnerError, "basename"):
+                    self.run_action(output=self.root / f"invalid-output-{index}")
+                inspect.assert_not_called()
+        self.assertFalse(any(item[0] == "install" for item in self.adb_arguments()))
+
+    def test_metadata_rejects_multiple_outputs_even_when_both_are_valid_apks(self):
+        element = self.metadata[runner.HOST]["elements"][0]
+        self.metadata[runner.HOST]["elements"] = [element, dict(element)]
+        self.write_metadata(runner.HOST)
+        with self.assertRaisesRegex(runner.RunnerError, "exactly one"):
+            self.run_action()
+        self.assertFalse(any(item[0] == "install" for item in self.adb_arguments()))
+
+    def test_metadata_requires_correct_package_variant_supported_schema_and_existing_regular_apk(self):
+        original = self.metadata[runner.HOST]
+        cases = (("applicationId", runner.DEMO), ("variantName", "demoDebug"), ("version", True),
+                 ("version", 2), ("elements", []), ("artifactType", {"type": "AAR", "kind": "Directory"}))
+        for index, (key, value) in enumerate(cases):
+            with self.subTest(key=key, value=value):
+                self.metadata[runner.HOST] = {**original, key: value}
+                self.write_metadata(runner.HOST)
+                with self.assertRaises(runner.RunnerError):
+                    self.run_action(output=self.root / f"bad-metadata-{index}")
+        self.metadata[runner.HOST] = original
+        self.write_metadata(runner.HOST)
+        self.apks[runner.HOST].unlink()
+        self.apks[runner.HOST].symlink_to(self.apks[runner.DEMO])
+        with self.assertRaises(runner.RunnerError):
+            self.run_action(output=self.root / "linked-apk")
+        self.apks[runner.HOST].unlink()
+        with self.assertRaisesRegex(runner.RunnerError, "missing"):
+            self.run_action(output=self.root / "missing-apk")
+        self.assertFalse(any(item[0] == "install" for item in self.adb_arguments()))
 
     def test_models_are_verified_staged_embedded_and_all_four_reports_collected_before_cleanup(self):
         result = self.run_action(with_models=True, model_pack=self.pack)
         self.assertEqual(8, result["passingTests"])
         self.assertEqual(set(runner.PHASES), set(result["phases"]))
         self.assertEqual(self.pack.read_bytes(), (self.here / "app/build/deviceTestAssets/demo-models-v1.zip").read_bytes())
+        self.assertEqual([str(self.root / "gradlew"), "-p", str(self.root)], self.builds[0][0][:3])
         self.assertIn("-PsampleModelTests=true", self.builds[0][0])
         args = self.adb_arguments()
         stop = args.index(["shell", "am", "force-stop", runner.HOST])
@@ -304,7 +369,9 @@ class SampleDeviceTests(unittest.TestCase):
         self.assertIn(["shell", "run-as", runner.DEMO, "mv", runner.STAGING, runner.INBOX], args)
         self.assertFalse(any("uninstall" in item or "force-stop" in item or "instrument" in item for item in args))
         self.assertIn("-r", next(item for item in args if item[0] == "install"))
-        self.assertIn(":app:assembleDemoDebug", self.builds[0][0])
+        command = self.builds[0][0]
+        self.assertEqual([str(self.root / "gradlew"), "-p", str(self.root)], command[:3])
+        self.assertEqual([":sample-android:assembleDemoDebug"], [argument for argument in command if argument.startswith(":")])
 
     def test_install_without_models_does_not_read_catalog_or_stream_files(self):
         self.run_action("install")

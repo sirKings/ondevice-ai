@@ -5,10 +5,12 @@ library and the application used by its sample UI and device acceptance tests.
 It demonstrates persistent chat, typed structured output, and offline note
 retrieval through the public SDK APIs.
 
-The sample is a separate Gradle build. Open `samples/android` in Android Studio,
-or use the repository wrapper with `-p samples/android`. It consumes the SDK
-through Gradle composite-build substitution; sample application code and its
-models are not published as SDK artifacts.
+The sample is the ordinary `:sample-android` module in the root Gradle build.
+Open the repository root in Android Studio and wait for Gradle sync; the
+**Android** view shows `sample-android` alongside the SDK modules. Select its
+`demoDebug` build variant and run configuration. The module uses direct project
+dependencies on the SDK; sample application code and its models are not
+published as SDK artifacts.
 
 Start with **Scripted demo** to explore the UI without downloading models. Real
 Android system inference and imported LiteRT/ONNX models are separate, explicit

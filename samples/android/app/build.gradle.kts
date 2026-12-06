@@ -1,8 +1,8 @@
 plugins {
-    id("com.android.application")
-    id("org.jetbrains.kotlin.plugin.compose")
-    id("org.jetbrains.kotlin.plugin.serialization")
-    id("org.jlleitschuh.gradle.ktlint")
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.ktlint)
 }
 
 val sampleModelTests = providers.gradleProperty("sampleModelTests").map { it.toBooleanStrict() }.getOrElse(false)
@@ -79,18 +79,18 @@ dependencies {
         "session-storage-sqldelight",
         "structured-output",
         "retrieval-storage-sqldelight",
-    ).forEach { implementation("dev.ondevice.ai:$it:0.1.0-SNAPSHOT") }
-    implementation("app.cash.sqldelight:android-driver:2.4.1")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
+    ).forEach { implementation(project(":$it")) }
+    implementation("app.cash.sqldelight:android-driver:${libs.versions.sqldelight.get()}")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:${libs.versions.coroutines.get()}")
+    implementation(libs.serialization.json)
 
-    testImplementation("org.jetbrains.kotlin:kotlin-test-junit:2.4.21")
-    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2")
+    testImplementation(kotlin("test-junit"))
+    testImplementation(libs.coroutines.test)
     androidTestImplementation(platform("androidx.compose:compose-bom:2026.02.01"))
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
     // Compose UI testing 1.10.4 declares Espresso 3.5.0; 3.7.0 fixes API 37 input injection.
     androidTestImplementation("androidx.test.espresso:espresso-core:3.7.0")
     androidTestImplementation("androidx.test:runner:1.7.0")
     androidTestImplementation("androidx.test.ext:junit:1.3.0")
-    androidTestImplementation("org.jetbrains.kotlin:kotlin-test-junit:2.4.21")
+    androidTestImplementation(kotlin("test-junit"))
 }

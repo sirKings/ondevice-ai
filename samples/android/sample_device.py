@@ -213,6 +213,41 @@ def _manifest_runner(output):
     return blocks
 
 
+def _apk_output(directory, package, variant):
+    """Resolve one APK from AGP metadata, ignoring stale APKs beside it."""
+    metadata_path = directory / "output-metadata.json"
+    try:
+        _no_symlinks(metadata_path)
+        with metadata_path.open("rb") as source:
+            raw = source.read(65537)
+        if len(raw) > 65536:
+            raise RunnerError("Sample APK metadata exceeds its supported size")
+        metadata = json.loads(raw, object_pairs_hook=_unique_object,
+                              parse_constant=lambda _: (_ for _ in ()).throw(ValueError()))
+        if (not isinstance(metadata, dict) or type(metadata.get("version")) is not int or metadata["version"] != 3
+                or metadata.get("applicationId") != package or metadata.get("variantName") != variant
+                or metadata.get("artifactType") != {"type": "APK", "kind": "Directory"}
+                or metadata.get("elementType") != "File"):
+            raise RunnerError("Sample APK metadata identity, variant, or format differs")
+        elements = metadata.get("elements")
+        if not isinstance(elements, list) or len(elements) != 1 or not isinstance(elements[0], dict):
+            raise RunnerError("Sample APK metadata must identify exactly one output")
+        element = elements[0]
+        name = element.get("outputFile")
+        if (element.get("type") != "SINGLE" or element.get("filters") != [] or not isinstance(name, str)
+                or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,199}\.apk", name)):
+            raise RunnerError("Sample APK metadata must identify one plain APK basename")
+        apk = directory / name
+        _no_symlinks(apk)
+        if not apk.is_file():
+            raise RunnerError("The APK identified by sample metadata is missing")
+        return apk
+    except (OSError, ValueError, UnicodeError, RecursionError) as failure:
+        if isinstance(failure, RunnerError):
+            raise
+        raise RunnerError("Could not read supported sample APK metadata") from None
+
+
 def _inspect_apk(invoke, aapt, apk, package, abi, models_sha=None, catalog_sha=None):
     if not apk.is_file():
         raise RunnerError("A sample APK is missing")
@@ -397,15 +432,18 @@ def run(action, serial, model_pack=None, with_models=False, abi="arm64-v8a", ski
         if with_models:
             _stage_pack(model_pack, here, expected)
         if not skip_build:
-            tasks = [":app:assembleDemoDebug"] if action == "install" else [":app:assembleAutomationDebug", ":app:assembleAutomationDebugAndroidTest"]
-            command = [str(root / "gradlew"), "-p", str(here), *tasks, "-PsampleAbi=" + abi,
+            tasks = ([":sample-android:assembleDemoDebug"] if action == "install" else
+                     [":sample-android:assembleAutomationDebug", ":sample-android:assembleAutomationDebugAndroidTest"])
+            command = [str(root / "gradlew"), "-p", str(root), *tasks, "-PsampleAbi=" + abi,
                        "-PsampleModelTests=" + str(with_models).lower(), "--console=plain", "--no-daemon", "--no-parallel", "--max-workers=2"]
             if (build_runner or _build)(command, timeout_seconds=1200):
                 raise RunnerError("Sample APK build failed or exceeded its deadline")
-        apks = ({DEMO: here / "app/build/outputs/apk/demo/debug/app-demo-debug.apk"} if action == "install" else {
-            HOST: here / "app/build/outputs/apk/automation/debug/app-automation-debug.apk",
-            TEST: here / "app/build/outputs/apk/androidTest/automation/debug/app-automation-debug-androidTest.apk",
+        outputs = ({DEMO: ("demo/debug", "demoDebug")} if action == "install" else {
+            HOST: ("automation/debug", "automationDebug"),
+            TEST: ("androidTest/automation/debug", "automationDebugAndroidTest"),
         })
+        apks = {package: _apk_output(here / "app/build/outputs/apk" / directory, package, variant)
+                for package, (directory, variant) in outputs.items()}
         aapt = aapt or _find_aapt(adb)
         report["apks"] = {package: _inspect_apk(invoke, aapt, apk, package, abi,
                                               expected["sha256"] if with_models and package == TEST else None,

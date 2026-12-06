@@ -47,9 +47,9 @@ jobs:
           :app:ktlintCheck --console=plain
       - name: Test and compile the Android example without model assets
         run: >-
-          ./gradlew -p samples/android -PsampleModelTests=true
-          :app:testAutomationDebugUnitTest :app:assembleDemoDebug
-          :app:compileAutomationDebugAndroidTestKotlin :app:ktlintCheck --console=plain
+          ./gradlew -PsampleModelTests=true
+          :sample-android:testAutomationDebugUnitTest :sample-android:assembleDemoDebug
+          :sample-android:compileAutomationDebugAndroidTestKotlin :sample-android:ktlintCheck --console=plain
 
   apple-tests:
     runs-on: xcode-27

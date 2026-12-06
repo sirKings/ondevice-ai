@@ -4,8 +4,9 @@ A runnable example of the library's public APIs and the application used by its
 sample UI and real-model acceptance tests. The UI, app controller, persistence,
 and provider ownership are shared with the tests.
 
-This is a separate Gradle consumer build. Its sample classes are not published
-in the library artifacts. There is no iOS sample application yet.
+This is the `:sample-android` application module in the repository's root Gradle
+build. Its sample classes are not published in the library artifacts. There is
+no iOS sample application yet.
 
 ## Build and run
 
@@ -21,24 +22,41 @@ From the repository root on macOS, adapt these paths to your installations:
 export ANDROID_HOME="$HOME/Library/Android/sdk"
 export JDK25_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 
-./gradlew -p samples/android :app:assembleDemoDebug
+./gradlew :sample-android:assembleDemoDebug
 ```
 
-Open `samples/android` in Android Studio and select the `demoDebug` variant to
-run **OnDevice AI Lab**. Alternatively, install the APK using an explicit device
+### Open in Android Studio
+
+Open the repository root to see both the SDK modules and the sample application:
+
+1. Choose **File → Open** and select the `ondevice-ai` repository directory.
+   If that project is already open, keep the current window.
+2. Let Gradle sync finish, or choose **File → Sync Project with Gradle Files**
+   after updating the checkout. Use the repository's Gradle wrapper.
+3. Select `demoDebug` for `sample-android` in **Build Variants**.
+4. In the **Android** view, expand `sample-android` and its Kotlin/Java sources to find
+   `dev.ondevice.ai.sample`, including `MainActivity` and `SampleScreen`.
+   Select the `sample-android` run configuration to launch **OnDevice AI Lab**.
+
+The sample uses direct project dependencies on the SDK modules.
+For a direct filesystem view, switch the Project pane from
+**Android** to **Project** and navigate to
+`samples/android/app/src/main/kotlin/dev/ondevice/ai/sample`.
+
+Alternatively, install the APK from the repository root using an explicit device
 selector:
 
 ```sh
 "$ANDROID_HOME/platform-tools/adb" devices -l
 "$ANDROID_HOME/platform-tools/adb" -s DEVICE_SERIAL install -r \
-  samples/android/app/build/outputs/apk/demo/debug/app-demo-debug.apk
+  samples/android/app/build/outputs/apk/demo/debug/sample-android-demo-debug.apk
 "$ANDROID_HOME/platform-tools/adb" -s DEVICE_SERIAL shell am start \
   -n dev.ondevice.ai.sample/.MainActivity
 ```
 
 `-PsampleAbi=arm64-v8a` limits a build to an ARM64 phone; `x86_64` is also
-supported. The build uses the repository SDK sources through dependency
-substitution, so no local Maven publication is required.
+supported. The build uses the repository SDK sources directly, so no local
+Maven publication is required.
 
 The host helper can build and install the same user-facing app on one selected
 device. It updates the demo package with `install -r`, preserving its data, and
@@ -257,7 +275,7 @@ an unavailable system-model observation.
 Run unit tests and Kotlin style checks from the repository root:
 
 ```sh
-./gradlew -p samples/android :app:testAutomationDebugUnitTest :app:ktlintCheck
+./gradlew :sample-android:testAutomationDebugUnitTest :sample-android:ktlintCheck
 python3 -m unittest discover -s samples/android -p 'test_*.py'
 ```
 
@@ -275,8 +293,8 @@ user application as an instrumentation target.
 Build the isolated host and its default, weight-free UI test APK:
 
 ```sh
-./gradlew -p samples/android \
-  :app:assembleAutomationDebug :app:assembleAutomationDebugAndroidTest
+./gradlew \
+  :sample-android:assembleAutomationDebug :sample-android:assembleAutomationDebugAndroidTest
 ```
 
 The default UI suite exercises scripted streaming and persisted history,

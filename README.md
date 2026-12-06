@@ -65,6 +65,10 @@ The runnable [Android example](samples/android/README.md) combines chat, typed
 study cards, and local note retrieval in one app. Its isolated automation flavor
 exercises the same user interface and SDK workflows. Scripted responses are
 explicitly labelled; real local models are optional and imported separately.
+Open the repository root in Android Studio, let Gradle sync finish, and expand
+`sample-android` in the Android view. Select its `demoDebug` variant and
+`sample-android` run configuration to launch the example. The sample is an
+ordinary root Gradle module and is excluded from SDK publication.
 
 ## API example
 
