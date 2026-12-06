@@ -41,8 +41,9 @@ registers providers; it does not download weights, load native models, or check
 availability. Configure and load a real provider explicitly before using it.
 The default policy is `localOnly()`.
 
-The [basic Android example](samples/android/README.md) shows global initialization
-and streaming in a small launcher screen. See the [runtime guide](runtime/README.md)
+The [sample applications](samples/README.md) show global initialization and
+streaming with Android Compose, native SwiftUI, and Compose Multiplatform.
+See the [runtime guide](runtime/README.md)
 for configuration and lifecycle, or use `HybridAi` directly for instance-owned
 dependency injection.
 
@@ -116,6 +117,12 @@ Open the repository root in Android Studio, let Gradle sync finish, and expand
 `sample-android` run configuration to launch the example. The sample is an
 ordinary root Gradle module and is excluded from SDK publication.
 
+The [native iOS example](samples/ios/README.md) uses SwiftUI and Apple's on-device
+provider. The [Compose Multiplatform example](samples/cmp/README.md) shares its
+chat UI and request lifecycle between Android and iOS, with explicitly labelled
+scripted output for offline learning and tests. Each application has its own
+package identity and visible initialization entry point.
+
 ## Runtime configuration
 
 Use the initialization DSL when configuring more than one option:
@@ -156,6 +163,7 @@ Requirements: an installed JDK 17, Android SDK 36, and the Gradle wrapper. Set `
 or an ignored `local.properties` containing `sdk.dir`. Apple compilation and tests
 also require macOS, compatible Xcode, and an installed ARM64 iOS simulator runtime.
 Versions are pinned in `gradle/libs.versions.toml` and the wrapper properties.
+The Compose Multiplatform sample additionally compiles against Android SDK 37.1.
 Gradle's daemon criteria and the Kotlin compiler toolchain both select JDK 17.
 The LiteRT-LM Android host tests additionally need JDK 25 because its upstream AAR
 contains Java 25 class files. Gradle discovers installed toolchains; set `JDK25_HOME`

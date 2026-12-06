@@ -6,8 +6,9 @@ streaming example, then open the advanced workflows for persistence, structured
 output, and local retrieval.
 
 This is the `:sample-android` application module in the repository's root Gradle
-build. Its sample classes are not published in the library artifacts. There is
-no iOS sample application yet.
+build. Its sample classes are not published in the library artifacts. Separate
+[native iOS](../ios/README.md) and [Compose Multiplatform](../cmp/README.md)
+samples demonstrate other UI integrations.
 
 ## Build and run
 

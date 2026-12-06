@@ -25,7 +25,7 @@ jobs:
             17
       - uses: gradle/actions/setup-gradle@4c125117fe7c5aed11272ec4213f602f012f89f2 # v5
       - name: Install Android compile SDK
-        run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
+        run: sdkmanager 'platforms;android-36' 'platforms;android-37.1' 'build-tools;36.0.0' 'build-tools;37.0.0'
       - name: Test offline model-validation tooling
         run: |
           python3 -m unittest discover -s validation/embeddings -p 'test_*.py'
@@ -50,10 +50,15 @@ jobs:
           ./gradlew -PsampleModelTests=true
           :sample-android:testAutomationDebugUnitTest :sample-android:assembleDemoDebug
           :sample-android:compileAutomationDebugAndroidTestKotlin :sample-android:ktlintCheck --console=plain
+      - name: Test and compile the Compose Multiplatform example
+        run: >-
+          ./gradlew :sample-cmp-shared:testAndroidHostTest
+          :sample-cmp-android:assembleDebug :sample-cmp-android:compileDebugAndroidTestKotlin
+          :sample-cmp-shared:ktlintCheck :sample-cmp-android:ktlintCheck --console=plain
 
   apple-tests:
     runs-on: xcode-27
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
@@ -61,6 +66,8 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@4c125117fe7c5aed11272ec4213f602f012f89f2 # v5
+      - name: Install Android SDKs used by the root project
+        run: sdkmanager 'platforms;android-36' 'platforms;android-37.1' 'build-tools;36.0.0' 'build-tools;37.0.0'
       - name: Test Apple simulator and compile device libraries
         run: ./gradlew iosSimulatorArm64Test compileKotlinIosArm64 checkKotlinAbi --console=plain
       - name: Build the Swift companions and run simulator tests
@@ -68,6 +75,10 @@ jobs:
           python3 apple/scripts/prepare-onnx.py
           ./gradlew :adapter-apple:syncAppleFramework --console=plain
           apple/scripts/test.sh
+      - name: Test native SwiftUI and shared Compose sample applications
+        run: |
+          ./gradlew :sample-cmp-shared:linkDebugFrameworkIosSimulatorArm64 --console=plain
+          samples/scripts/test-apple-samples.sh
       - name: Compile opt-in Swift acceptance without trained weights
         run: |
           validation_assets=validation/embeddings/swift/Tests/TrainedEmbeddingAcceptanceTests/build/Assets

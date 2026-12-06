@@ -1,5 +1,20 @@
 # Library examples
 
+Choose a UI integration:
+
+- [Android Compose](android/README.md): Firebase Gemini launcher and advanced
+  local inference, structured output, persistence, and retrieval workflows.
+- [Native iOS / SwiftUI](ios/README.md): Apple's on-device provider, global
+  initialization, cancellable streaming, and an explicit scripted test mode.
+- [Compose Multiplatform](cmp/README.md): shared Android/iOS chat UI and Kotlin
+  request controller with a labelled offline provider.
+
+All applications consume the public SDK. Their application classes are excluded
+from library publication. Model availability and cloud configuration are specific
+to each example; fixture tests do not establish real-model quality.
+
+## Android example
+
 [OnDevice AI Lab for Android](android/README.md) is a runnable consumer of the
 library and the application used by its sample UI and device acceptance tests.
 Its launcher shows `OnDeviceAi.initialize(...)` with Firebase Gemini followed by
@@ -22,8 +37,8 @@ it never substitutes a scripted answer for Gemini.
 In **Advanced examples**, start with **Scripted demo** to explore local workflows
 without models. Real Android system inference and imported LiteRT/ONNX models
 are separate, explicit choices. Those advanced workflows remain local-only.
-Apple Private Cloud Compute is not configured in this application, and there is
-no iOS sample application yet.
+Apple Private Cloud Compute is not configured in this Android application.
+The [iOS example](ios/README.md) demonstrates the Apple integration separately.
 
 The Android build provides two independent applications:
 
