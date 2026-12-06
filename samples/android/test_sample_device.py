@@ -58,6 +58,8 @@ class FakeCommands:
         self.phase_raw = {}
         self.reports = phase_reports(test.expected)
         self.bad_transfer_sha = False
+        self.truncate_transfer = False
+        self.transfer_exit = 0
         self.streamed_bytes = None
         self.interrupt_collect = None
         self.appear_on_recheck = None
@@ -131,10 +133,15 @@ class FakeCommands:
                 return subprocess.CompletedProcess(command, 1, "Failure\n", "")
             self.installed.discard(package)
             output = "Success\n"
-        elif arguments[:4] == ["exec-in", "run-as", runner.DEMO, "dd"]:
+        elif arguments[:5] == ["shell", "-T", "run-as", runner.DEMO, "dd"]:
             self.test.assertIn("stdin", options)
             self.streamed_bytes = options["stdin"].read()
-        elif arguments[:4] == ["exec-out", "run-as", runner.DEMO, "sha256sum"]:
+            if self.truncate_transfer:
+                self.streamed_bytes = self.streamed_bytes[:-1]
+            code = self.transfer_exit
+        elif arguments[:6] == ["shell", "-T", "run-as", runner.DEMO, "wc", "-c"]:
+            output = "  " + str(len(self.streamed_bytes)) + " " + runner.STAGING + "\n"
+        elif arguments[:5] == ["shell", "-T", "run-as", runner.DEMO, "sha256sum"]:
             digest = "0" * 64 if self.bad_transfer_sha else hashlib.sha256(self.streamed_bytes).hexdigest()
             output = digest + "  " + runner.STAGING + "\n"
         elif arguments[:3] == ["shell", "run-as", runner.DEMO] and arguments[3] in {"mkdir", "mv", "rm"}:
@@ -282,8 +289,18 @@ class SampleDeviceTests(unittest.TestCase):
         self.assertEqual({runner.DEMO}, self.commands.installed)
         self.assertEqual([], result["cleanup"]["removedPackages"])
         self.assertEqual(self.pack.read_bytes(), self.commands.streamed_bytes)
+        self.assertEqual({"sizeBytes": self.pack.stat().st_size, "sha256": runner._digest(self.pack),
+                          "transport": "adb-shell-no-pty"}, result["modelPackTransfer"])
+        self.assertEqual(self.pack.stat().st_size, result["modelPack"]["sizeBytes"])
         args = self.adb_arguments()
-        self.assertTrue(any(item[:4] == ["exec-in", "run-as", runner.DEMO, "dd"] for item in args))
+        transfer = next(index for index, item in enumerate(args) if item[:5] == ["shell", "-T", "run-as", runner.DEMO, "dd"])
+        measured = args.index(["shell", "-T", "run-as", runner.DEMO, "wc", "-c", runner.STAGING])
+        hashed = args.index(["shell", "-T", "run-as", runner.DEMO, "sha256sum", runner.STAGING])
+        published = args.index(["shell", "run-as", runner.DEMO, "mv", runner.STAGING, runner.INBOX])
+        self.assertLess(transfer, measured)
+        self.assertLess(measured, hashed)
+        self.assertLess(hashed, published)
+        self.assertFalse(any(item[0] == "exec-in" for item in args))
         self.assertIn(["shell", "run-as", runner.DEMO, "mv", runner.STAGING, runner.INBOX], args)
         self.assertFalse(any("uninstall" in item or "force-stop" in item or "instrument" in item for item in args))
         self.assertIn("-r", next(item for item in args if item[0] == "install"))
@@ -301,6 +318,26 @@ class SampleDeviceTests(unittest.TestCase):
         self.assertFalse(any("mv" in item for item in self.adb_arguments()))
         self.assertIn(["shell", "run-as", runner.DEMO, "rm", "-f", runner.STAGING], self.adb_arguments())
         self.assertEqual({runner.DEMO}, self.commands.installed)
+        self.assertNotIn("modelPackTransfer", self.report())
+
+    def test_truncated_transfer_with_zero_exit_is_rejected_by_size_before_hash_or_publish(self):
+        self.commands.truncate_transfer = True
+        with self.assertRaisesRegex(runner.RunnerError, "size differs"):
+            self.run_action("install", model_pack=self.pack)
+        args = self.adb_arguments()
+        self.assertFalse(any("sha256sum" in item or "mv" in item for item in args))
+        self.assertIn(["shell", "run-as", runner.DEMO, "rm", "-f", runner.STAGING], args)
+        self.assertNotIn("modelPackTransfer", self.report())
+        self.assertEqual({runner.DEMO}, self.commands.installed)
+
+    def test_remote_transfer_failure_is_not_mistaken_for_completed_stdin_delivery(self):
+        self.commands.transfer_exit = 1
+        with self.assertRaisesRegex(runner.RunnerError, "Could not stream"):
+            self.run_action("install", model_pack=self.pack)
+        args = self.adb_arguments()
+        self.assertFalse(any("wc" in item or "sha256sum" in item or "mv" in item for item in args))
+        self.assertIn(["shell", "run-as", runner.DEMO, "rm", "-f", runner.STAGING], args)
+        self.assertNotIn("modelPackTransfer", self.report())
 
     def test_preexisting_host_or_test_package_is_never_modified(self):
         for package in (runner.HOST, runner.TEST):

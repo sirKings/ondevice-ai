@@ -145,7 +145,7 @@ def _verify_pack(path, catalog):
                         _verified(source, asset)
             pack_source.seek(0)
             sha256 = _stream_digest(pack_source)
-        return {"sha256": sha256, "catalogSha256": None,
+        return {"sha256": sha256, "sizeBytes": size, "catalogSha256": None,
                 "modelAssetsSha256": {item["entry"]: item["sha256"] for item in catalog["assets"]}}
     except (OSError, PreparationError, zipfile.BadZipFile, RuntimeError, NotImplementedError):
         raise RunnerError("Model pack could not be verified against the application catalog") from None
@@ -327,17 +327,24 @@ def _present(invoke, adb, serial, package):
 
 def _seed_pack(invoke, adb, serial, path, expected):
     _adb(invoke, adb, serial, ["shell", "run-as", DEMO, "mkdir", "-p", "files/demo-models/inbox"], "Could not create the demo model inbox")
-    # dd reads a file descriptor directly: no model bytes in memory, command
-    # arguments, shared storage, host temporary files, or shell interpolation.
+    # Shell protocol closes stdin and awaits the remote exit status. exec-in
+    # returns after copying host input, while the remote writer can still be
+    # draining. Disable PTY allocation so binary bytes are preserved. dd reads
+    # the file descriptor directly without copying model bytes into host memory.
     try:
         with Path(path).open("rb") as source:
-            _adb(invoke, adb, serial, ["exec-in", "run-as", DEMO, "dd", "of=" + STAGING, "bs=1048576"],
+            _adb(invoke, adb, serial, ["shell", "-T", "run-as", DEMO, "dd", "of=" + STAGING, "bs=1048576"],
                  "Could not stream the verified model pack into the demo inbox", timeout=180, stdin=source)
-        result = _adb(invoke, adb, serial, ["exec-out", "run-as", DEMO, "sha256sum", STAGING], "Could not verify the transferred model pack")
+        result = _adb(invoke, adb, serial, ["shell", "-T", "run-as", DEMO, "wc", "-c", STAGING], "Could not measure the transferred model pack")
+        measured = re.fullmatch(r"\s*([0-9]+)\s+" + re.escape(STAGING) + r"\s*", result.stdout)
+        if measured is None or int(measured.group(1)) != expected["sizeBytes"]:
+            raise RunnerError("Transferred model pack size differs")
+        result = _adb(invoke, adb, serial, ["shell", "-T", "run-as", DEMO, "sha256sum", STAGING], "Could not verify the transferred model pack")
         checksum = re.fullmatch(r"([0-9a-f]{64})\s+" + re.escape(STAGING) + r"\s*", result.stdout)
         if checksum is None or checksum.group(1) != expected["sha256"]:
             raise RunnerError("Transferred model pack checksum differs")
         _adb(invoke, adb, serial, ["shell", "run-as", DEMO, "mv", STAGING, INBOX], "Could not publish the verified model pack in the inbox")
+        return {"sizeBytes": int(measured.group(1)), "sha256": checksum.group(1), "transport": "adb-shell-no-pty"}
     finally:
         _adb(invoke, adb, serial, ["shell", "run-as", DEMO, "rm", "-f", STAGING], "Could not clean the model transfer staging file")
 
@@ -425,7 +432,7 @@ def run(action, serial, model_pack=None, with_models=False, abi="arm64-v8a", ski
             installed.append(package)
         if action == "install":
             if model_pack is not None:
-                _seed_pack(invoke, adb, serial, model_pack, expected)
+                report["modelPackTransfer"] = _seed_pack(invoke, adb, serial, model_pack, expected)
             report["installedPackage"] = DEMO
         else:
             started = True
