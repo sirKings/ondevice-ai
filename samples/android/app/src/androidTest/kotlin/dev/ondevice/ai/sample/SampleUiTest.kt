@@ -30,7 +30,7 @@ import kotlin.test.assertTrue
 @RunWith(AndroidJUnit4::class)
 class SampleUiTest {
     @get:Rule
-    val compose = createAndroidComposeRule<MainActivity>()
+    val compose = createAndroidComposeRule<AdvancedExamplesActivity>()
 
     private val app: SampleApplication
         get() = compose.activity.application as SampleApplication

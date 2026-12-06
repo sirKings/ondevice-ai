@@ -232,7 +232,7 @@ class SampleModelAcceptanceTest {
             val catalog = DemoModelCatalog.fromJson(catalogBytes.decodeToString())
             report.put("catalogSha256", sha256(catalogBytes))
             report.put("modelAssetsSha256", buildJsonObject { catalog.assets.forEach { put(it.entry, it.sha256) } })
-            ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            ActivityScenario.launch(AdvancedExamplesActivity::class.java).use { scenario ->
                 val harness = Harness(scenario, app)
                 var primaryFailure: Throwable? = null
                 try {
@@ -271,7 +271,7 @@ class SampleModelAcceptanceTest {
     }
 
     private class Harness(
-        val scenario: ActivityScenario<MainActivity>,
+        val scenario: ActivityScenario<AdvancedExamplesActivity>,
         val app: SampleApplication,
     ) {
         fun awaitForeground() = await("The example activity must be the active foreground activity.", 20_000) { app.foreground.isActive }

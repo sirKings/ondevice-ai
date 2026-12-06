@@ -7,6 +7,8 @@ import app.cash.sqldelight.driver.android.AndroidSqliteDriver
 import dev.ondevice.ai.resources.LocalInferenceResources
 import dev.ondevice.ai.retrieval.RagEvent
 import dev.ondevice.ai.retrieval.sqldelight.SqlDelightVectorStore
+import dev.ondevice.ai.routing.preferLocal
+import dev.ondevice.ai.runtime.OnDeviceAi
 import dev.ondevice.ai.sessions.ChatEvent
 import dev.ondevice.ai.sessions.sqldelight.SqlDelightSessionStore
 import kotlinx.coroutines.CoroutineScope
@@ -25,8 +27,19 @@ import java.io.InputStream
 class SampleApplication : Application() {
     val foreground = ForegroundTracker(Build.VERSION.SDK_INT >= 29)
     private val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    val basicChat: BasicChatController by lazy { BasicChatController(applicationScope) }
     val runtime: SampleRuntime by lazy { LazyAndroidSampleRuntime(applicationContext, foreground) }
     val controller: SampleController by lazy { SampleController(runtime, applicationScope) }
+
+    override fun onCreate() {
+        super.onCreate()
+        // Configure once per app process. This explicit scripted provider needs no model or network.
+        OnDeviceAi.initialize(
+            provider = DemoInferenceProvider(if (BuildConfig.TEST_HOST) 150 else 70),
+            maxOutputTokens = 128,
+            policy = preferLocal(allowedCloudProviders = setOf())
+        )
+    }
 }
 
 private class LazyAndroidSampleRuntime(

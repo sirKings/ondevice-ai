@@ -16,7 +16,7 @@ import zipfile
 import sample_device as runner
 
 
-def passing_output(count=4):
+def passing_output(count=6):
     return (f"INSTRUMENTATION_STATUS: numtests={count}\nINSTRUMENTATION_STATUS_CODE: 0\n" * count
             + f"\nOK ({count} tests)\nINSTRUMENTATION_CODE: -1\n")
 
@@ -219,7 +219,7 @@ class SampleDeviceTests(unittest.TestCase):
                          adb="adb", aapt="aapt", invoke=self.commands, build_runner=self.build)
         arguments.update(overrides)
         if arguments.get("with_models"):
-            self.commands.output = passing_output(8)
+            self.commands.output = passing_output(10)
         return runner.run(**arguments)
 
     def report(self):
@@ -259,10 +259,10 @@ class SampleDeviceTests(unittest.TestCase):
                         runner._verify_pack(self.pack, self.catalog)
                     constructor.assert_not_called()
 
-    def test_default_runs_exactly_four_ui_tests_and_cleans_only_owned_packages(self):
+    def test_default_runs_exactly_six_ui_tests_and_cleans_only_owned_packages(self):
         result = self.run_action()
         self.assertEqual("passed", result["status"])
-        self.assertEqual(4, result["passingTests"])
+        self.assertEqual(6, result["passingTests"])
         self.assertEqual({}, result["phases"])
         self.assertEqual([runner.TEST, runner.HOST], result["cleanup"]["removedPackages"])
         self.assertFalse(self.commands.installed)
@@ -276,7 +276,8 @@ class SampleDeviceTests(unittest.TestCase):
         self.assertIn("-PsampleAbi=arm64-v8a", command)
         self.assertIn("-PsampleModelTests=false", command)
         instrumentation = next(args for args in self.adb_arguments() if "instrument" in args)
-        self.assertEqual(["-w", "-r", "-e", "disableAnalytics", "true", "-e", "class", runner.UI_CLASS, runner.TEST + "/" + runner.RUNNER], instrumentation[3:])
+        self.assertEqual(["-w", "-r", "-e", "disableAnalytics", "true", "-e", "class",
+                          runner.BASIC_UI_CLASS + "," + runner.UI_CLASS, runner.TEST + "/" + runner.RUNNER], instrumentation[3:])
         self.assertNotIn("USB-SELECTED", (self.output / "report.json").read_text())
         self.assertTrue(all("-r" not in item for item in self.adb_arguments() if item[0] == "install"))
 
@@ -332,12 +333,15 @@ class SampleDeviceTests(unittest.TestCase):
 
     def test_models_are_verified_staged_embedded_and_all_four_reports_collected_before_cleanup(self):
         result = self.run_action(with_models=True, model_pack=self.pack)
-        self.assertEqual(8, result["passingTests"])
+        self.assertEqual(10, result["passingTests"])
         self.assertEqual(set(runner.PHASES), set(result["phases"]))
         self.assertEqual(self.pack.read_bytes(), (self.here / "app/build/deviceTestAssets/demo-models-v1.zip").read_bytes())
         self.assertEqual([str(self.root / "gradlew"), "-p", str(self.root)], self.builds[0][0][:3])
         self.assertIn("-PsampleModelTests=true", self.builds[0][0])
         args = self.adb_arguments()
+        instrumentation = next(item for item in args if "instrument" in item)
+        classes = instrumentation[instrumentation.index("class") + 1]
+        self.assertEqual(runner.BASIC_UI_CLASS + "," + runner.UI_CLASS + "," + runner.MODEL_CLASS, classes)
         stop = args.index(["shell", "am", "force-stop", runner.HOST])
         collect = next(index for index, item in enumerate(args) if item[:2] == ["exec-out", "run-as"])
         remove = next(index for index, item in enumerate(args) if item[0] == "uninstall")
@@ -466,7 +470,7 @@ class SampleDeviceTests(unittest.TestCase):
 
     def test_instrumentation_failure_despite_zero_exit_cleans_packages(self):
         self.commands.output = passing_output() + "FAILURES!!!\n"
-        with self.assertRaisesRegex(runner.RunnerError, "exactly 4"):
+        with self.assertRaisesRegex(runner.RunnerError, "exactly 6"):
             self.run_action()
         self.assertFalse(self.commands.installed)
         self.assertEqual("failed", self.report()["status"])
@@ -608,14 +612,14 @@ class SampleDeviceTests(unittest.TestCase):
         self.assertFalse((self.here / "app/build/deviceTestAssets/demo-models-v1.zip").exists())
 
     def test_instrumentation_parser_requires_exact_completion_not_only_adb_exit(self):
-        self.assertTrue(runner._instrumentation_passed(passing_output(), 4))
-        self.assertTrue(runner._instrumentation_passed(passing_output(8), 8))
-        for output in (passing_output(3), passing_output(8), passing_output().replace("-1", "0"),
-                       passing_output().replace("numtests=4", "numtests=8"),
+        self.assertTrue(runner._instrumentation_passed(passing_output(), 6))
+        self.assertTrue(runner._instrumentation_passed(passing_output(10), 10))
+        for output in (passing_output(4), passing_output(8), passing_output(10), passing_output().replace("-1", "0"),
+                       passing_output().replace("numtests=6", "numtests=10"),
                        passing_output().replace("STATUS_CODE: 0", "STATUS_CODE: -2", 1),
                        passing_output() + "INSTRUMENTATION_CODE: -1\n", passing_output() + "shortMsg=Process crashed\n"):
             with self.subTest(output=output):
-                self.assertFalse(runner._instrumentation_passed(output, 4))
+                self.assertFalse(runner._instrumentation_passed(output, 6))
 
 
 if __name__ == "__main__":

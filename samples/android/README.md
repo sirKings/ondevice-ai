@@ -1,8 +1,9 @@
 # OnDevice AI Lab for Android
 
 A runnable example of the library's public APIs and the application used by its
-sample UI and real-model acceptance tests. The UI, app controller, persistence,
-and provider ownership are shared with the tests.
+sample UI and real-model acceptance tests. Start with a small global streaming
+example, then open the advanced workflows for persistence, structured output,
+and local retrieval.
 
 This is the `:sample-android` application module in the repository's root Gradle
 build. Its sample classes are not published in the library artifacts. There is
@@ -68,7 +69,35 @@ python3 samples/android/sample_device.py --serial DEVICE_SERIAL install
 
 The helper does not download model weights. Gradle may fetch build dependencies.
 
-## Try the three tabs
+## Start with global initialization
+
+The launcher [MainActivity](app/src/main/kotlin/dev/ondevice/ai/sample/MainActivity.kt)
+shows the shortest integration: initialize `OnDeviceAi` with the app's scripted
+demo provider, then stream a prompt from a caller-owned coroutine. Fixed responses
+are labelled and no real model or network is used. The screen has no database or
+model setup requirement.
+
+```kotlin
+OnDeviceAi.initialize(demoProvider, maxOutputTokens = 128)
+
+// Inside a caller-owned coroutine:
+OnDeviceAi.stream("Say hello").collect { event ->
+    if (event is InferenceEvent.TextUpdated) preview = event.text
+}
+```
+
+The sample owns its provider and cancels active work when the screen loses the
+foreground. Global initialization neither loads a model nor changes the selected
+privacy policy. Use the [runtime guide](../../runtime/README.md) to configure a
+real provider or an explicit cloud allowlist.
+
+## Explore the advanced examples
+
+Choose **Advanced examples** from the basic screen to open
+[AdvancedExamplesActivity](app/src/main/kotlin/dev/ondevice/ai/sample/AdvancedExamplesActivity.kt).
+This screen keeps the three-tab lab and its app controller. Its SDK workflows
+remain instance-owned and demonstrate the more configurable `HybridAi`, sessions,
+structured generation, and retrieval APIs alongside the simple global entry point.
 
 **Chat** starts in **Scripted demo**. Send a short message, stop a stream, create
 a typed study card, or compress older turns after building a conversation. Demo
@@ -269,8 +298,9 @@ download are separate actions that may use the network.
 ## Tests
 
 The first [Pixel 8 acceptance receipt](results/pixel-8-android17-2026-12-06.md)
-records eight passing checks, including genuine downloaded-model workflows and
-an unavailable system-model observation.
+records the earlier eight-check suite, including genuine downloaded-model
+workflows and an unavailable system-model observation. It predates the two basic
+global chat UI tests.
 
 Run unit tests and Kotlin style checks from the repository root:
 
@@ -297,7 +327,8 @@ Build the isolated host and its default, weight-free UI test APK:
   :sample-android:assembleAutomationDebug :sample-android:assembleAutomationDebugAndroidTest
 ```
 
-The default UI suite exercises scripted streaming and persisted history,
+The default UI suite exercises the basic global chat screen plus advanced
+scripted streaming and persisted history,
 cancellation, typed study cards, saved notes, and activity recreation. Real-model
 acceptance is opt-in: it imports the prepared pack through the app, uses actual
 local inference and retrieval, checks release behavior, and observes genuine
@@ -305,7 +336,7 @@ system-model readiness without requesting a download. System unavailability is
 reported separately from successful system generation. Device observations do
 not establish general model quality or a portable performance bound.
 
-Run the default four UI tests on one unlocked, foreground-capable device:
+Run the default six UI tests on one unlocked, foreground-capable device:
 
 ```sh
 python3 samples/android/sample_device.py --serial DEVICE_SERIAL test
@@ -314,7 +345,7 @@ python3 samples/android/sample_device.py --serial DEVICE_SERIAL test
 The isolated test window keeps the screen awake while visible. It does not
 unlock the phone or change device lock or screen-timeout settings.
 
-Run all eight tests, including four real-model acceptance phases, with a pack
+Run all ten tests, including four real-model acceptance phases, with a pack
 prepared explicitly beforehand:
 
 ```sh

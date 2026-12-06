@@ -2,8 +2,9 @@
 
 [OnDevice AI Lab for Android](android/README.md) is a runnable consumer of the
 library and the application used by its sample UI and device acceptance tests.
-It demonstrates persistent chat, typed structured output, and offline note
-retrieval through the public SDK APIs.
+Its launcher shows `OnDeviceAi.initialize(...)` followed by global streaming.
+The **Advanced examples** screen demonstrates persistent chat, typed structured
+output, and offline note retrieval through the public SDK APIs.
 
 The sample is the ordinary `:sample-android` module in the root Gradle build.
 Open the repository root in Android Studio and wait for Gradle sync; the
@@ -12,7 +13,9 @@ Open the repository root in Android Studio and wait for Gradle sync; the
 dependencies on the SDK; sample application code and its models are not
 published as SDK artifacts.
 
-Start with **Scripted demo** to explore the UI without downloading models. Real
+The basic screen uses an explicitly labelled scripted provider, so no model
+download is needed. In **Advanced examples**, start with **Scripted demo** to
+explore the full workflow. Real
 Android system inference and imported LiteRT/ONNX models are separate, explicit
 choices. The Android example registers local providers only. Cloud routing,
 Gemini, and Apple Private Cloud Compute are not configured in this application.

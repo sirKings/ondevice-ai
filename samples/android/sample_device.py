@@ -33,6 +33,7 @@ DEMO = "dev.ondevice.ai.sample"
 HOST = DEMO + ".testhost"
 TEST = HOST + ".test"
 RUNNER = DEMO + ".SampleTestRunner"
+BASIC_UI_CLASS = DEMO + ".BasicChatUiTest"
 UI_CLASS = DEMO + ".SampleUiTest"
 MODEL_CLASS = DEMO + ".SampleModelAcceptanceTest"
 PHASES = ("local-text", "structured", "knowledge", "system")
@@ -474,8 +475,8 @@ def run(action, serial, model_pack=None, with_models=False, abi="arm64-v8a", ski
             report["installedPackage"] = DEMO
         else:
             started = True
-            count = 8 if with_models else 4
-            classes = UI_CLASS + ("," + MODEL_CLASS if with_models else "")
+            count = 10 if with_models else 6
+            classes = BASIC_UI_CLASS + "," + UI_CLASS + ("," + MODEL_CLASS if with_models else "")
             result = _adb(invoke, adb, serial,
                           ["shell", "am", "instrument", "-w", "-r", "-e", "disableAnalytics", "true", "-e", "class", classes, TEST + "/" + RUNNER],
                           "Sample instrumentation failed or exceeded its deadline", timeout=1200 if with_models else 300, check=False)
@@ -551,7 +552,7 @@ def main(argv=None):
         command.add_argument("--skip-build", action="store_true", help="Explicitly reuse APKs; identities, permissions, ABI, and embedded model pack are still checked")
         command.add_argument("--output", type=Path, help="New result directory; default is ignored build/device-results")
         if action == "test":
-            command.add_argument("--with-models", action="store_true", help="Run four UI tests plus four real-model phases; requires --model-pack")
+            command.add_argument("--with-models", action="store_true", help="Run six UI tests plus four real-model phases; requires --model-pack")
     args = parser.parse_args(argv)
     previous = {}
     interrupted = False
