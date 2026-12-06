@@ -18,6 +18,7 @@ rootProject.name = "ondevice-ai"
 include(":core", ":routing", ":runtime", ":testkit")
 include(":adapter-apple")
 include(":adapter-gemini", ":adapter-mlkit")
+include(":adapter-gemini-firebase")
 include(":model-management")
 include(":local-resources", ":adapter-litert", ":apple-bindings")
 include(":structured-output")

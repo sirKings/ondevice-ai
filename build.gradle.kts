@@ -6,6 +6,7 @@ plugins {
     alias(libs.plugins.android.multiplatform) apply false
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.kotlin.compose) apply false
+    alias(libs.plugins.google.services) apply false
     alias(libs.plugins.ktlint) apply false
     alias(libs.plugins.kover)
 }
@@ -27,6 +28,7 @@ dependencies {
     kover(project(":testkit"))
     kover(project(":adapter-apple"))
     kover(project(":adapter-gemini"))
+    kover(project(":adapter-gemini-firebase"))
     kover(project(":adapter-mlkit"))
     kover(project(":model-management"))
     kover(project(":local-resources"))

@@ -77,7 +77,10 @@ keeps Google credentials off mobile devices; its protocol is tested with synthet
 responses. The [Android system adapter](adapter-mlkit/README.md) compiles against
 the real ML Kit SDK and has host tests for its protocol and lifecycle behavior.
 Actual model inference still requires supported-device validation. The
-[downloaded-model adapter](adapter-litert/README.md) provides Android and iOS native
+[optional Firebase adapter](adapter-gemini-firebase/README.md) adds managed Gemini
+access on Android without an application-owned proxy. It needs Firebase project
+configuration and App Check; live cloud validation requires that configuration.
+The [downloaded-model adapter](adapter-litert/README.md) provides Android and iOS native
 bindings with explicit lifecycle and shared resource limits; its supported
 model/device envelope remains a production-release validation requirement.
 The [model store](model-management/README.md) manages trusted manifests and model

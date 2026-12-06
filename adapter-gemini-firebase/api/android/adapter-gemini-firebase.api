@@ -1,0 +1,11 @@
+public final class dev/ondevice/ai/gemini/firebase/FirebaseGeminiProvider : dev/ondevice/ai/core/InferenceProvider, java/lang/AutoCloseable {
+	public fun <init> (Lcom/google/firebase/FirebaseApp;Ljava/lang/String;IILdev/ondevice/ai/core/ProviderId;Lkotlinx/coroutines/CoroutineDispatcher;)V
+	public synthetic fun <init> (Lcom/google/firebase/FirebaseApp;Ljava/lang/String;IILdev/ondevice/ai/core/ProviderId;Lkotlinx/coroutines/CoroutineDispatcher;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun close ()V
+	public fun countTokens (Ldev/ondevice/ai/core/GenerationRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getDescriptor ()Ldev/ondevice/ai/core/ProviderDescriptor;
+	public fun status (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun stream (Ldev/ondevice/ai/core/GenerationRequest;)Lkotlinx/coroutines/flow/Flow;
+	public fun toString ()Ljava/lang/String;
+}
+
