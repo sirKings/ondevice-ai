@@ -1,0 +1,114 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <dev.ondevice.ai:adapter-onnx>
+final enum class dev.ondevice.ai.onnx/OnnxModelState : kotlin/Enum<dev.ondevice.ai.onnx/OnnxModelState> { // dev.ondevice.ai.onnx/OnnxModelState|null[0]
+    enum entry CLEANUP_REQUIRED // dev.ondevice.ai.onnx/OnnxModelState.CLEANUP_REQUIRED|null[0]
+    enum entry LOADING // dev.ondevice.ai.onnx/OnnxModelState.LOADING|null[0]
+    enum entry READY // dev.ondevice.ai.onnx/OnnxModelState.READY|null[0]
+    enum entry UNLOADED // dev.ondevice.ai.onnx/OnnxModelState.UNLOADED|null[0]
+    enum entry UNLOADING // dev.ondevice.ai.onnx/OnnxModelState.UNLOADING|null[0]
+
+    final val entries // dev.ondevice.ai.onnx/OnnxModelState.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.ondevice.ai.onnx/OnnxModelState> // dev.ondevice.ai.onnx/OnnxModelState.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.ondevice.ai.onnx/OnnxModelState // dev.ondevice.ai.onnx/OnnxModelState.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.ondevice.ai.onnx/OnnxModelState> // dev.ondevice.ai.onnx/OnnxModelState.values|values#static(){}[0]
+}
+
+abstract interface dev.ondevice.ai.onnx/OnnxCompletionCallback { // dev.ondevice.ai.onnx/OnnxCompletionCallback|null[0]
+    abstract fun onFailure(dev.ondevice.ai.core/FailureReason) // dev.ondevice.ai.onnx/OnnxCompletionCallback.onFailure|onFailure(dev.ondevice.ai.core.FailureReason){}[0]
+    abstract fun onSuccess() // dev.ondevice.ai.onnx/OnnxCompletionCallback.onSuccess|onSuccess(){}[0]
+}
+
+abstract interface dev.ondevice.ai.onnx/OnnxEmbeddingBackend { // dev.ondevice.ai.onnx/OnnxEmbeddingBackend|null[0]
+    abstract fun embed(dev.ondevice.ai.onnx/OnnxTokenInput, dev.ondevice.ai.onnx/OnnxEmbeddingCallback): dev.ondevice.ai.onnx/OnnxOperation // dev.ondevice.ai.onnx/OnnxEmbeddingBackend.embed|embed(dev.ondevice.ai.onnx.OnnxTokenInput;dev.ondevice.ai.onnx.OnnxEmbeddingCallback){}[0]
+    abstract fun load(dev.ondevice.ai.onnx/OnnxEmbeddingModel, dev.ondevice.ai.onnx/OnnxCompletionCallback): dev.ondevice.ai.onnx/OnnxOperation // dev.ondevice.ai.onnx/OnnxEmbeddingBackend.load|load(dev.ondevice.ai.onnx.OnnxEmbeddingModel;dev.ondevice.ai.onnx.OnnxCompletionCallback){}[0]
+    abstract fun unload(dev.ondevice.ai.onnx/OnnxCompletionCallback): dev.ondevice.ai.onnx/OnnxOperation // dev.ondevice.ai.onnx/OnnxEmbeddingBackend.unload|unload(dev.ondevice.ai.onnx.OnnxCompletionCallback){}[0]
+}
+
+abstract interface dev.ondevice.ai.onnx/OnnxEmbeddingCallback { // dev.ondevice.ai.onnx/OnnxEmbeddingCallback|null[0]
+    abstract fun onFailure(dev.ondevice.ai.core/FailureReason) // dev.ondevice.ai.onnx/OnnxEmbeddingCallback.onFailure|onFailure(dev.ondevice.ai.core.FailureReason){}[0]
+    abstract fun onOutput(kotlin/FloatArray, kotlin/Int, kotlin/Int) // dev.ondevice.ai.onnx/OnnxEmbeddingCallback.onOutput|onOutput(kotlin.FloatArray;kotlin.Int;kotlin.Int){}[0]
+}
+
+abstract interface dev.ondevice.ai.onnx/OnnxOperation { // dev.ondevice.ai.onnx/OnnxOperation|null[0]
+    abstract fun cancel() // dev.ondevice.ai.onnx/OnnxOperation.cancel|cancel(){}[0]
+}
+
+final class dev.ondevice.ai.onnx/OnnxEmbeddingModel { // dev.ondevice.ai.onnx/OnnxEmbeddingModel|null[0]
+    constructor <init>(kotlin/String, kotlin/String, kotlin/String, kotlin/Int, kotlin/Int, kotlin/Long, kotlin/Int = ..., kotlin/Boolean = ..., kotlin/Int = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String? = ..., kotlin/String = ..., kotlin/Int = ...) // dev.ondevice.ai.onnx/OnnxEmbeddingModel.<init>|<init>(kotlin.String;kotlin.String;kotlin.String;kotlin.Int;kotlin.Int;kotlin.Long;kotlin.Int;kotlin.Boolean;kotlin.Int;kotlin.String;kotlin.String;kotlin.String;kotlin.String;kotlin.String?;kotlin.String;kotlin.Int){}[0]
+
+    final val attentionMaskName // dev.ondevice.ai.onnx/OnnxEmbeddingModel.attentionMaskName|{}attentionMaskName[0]
+        final fun <get-attentionMaskName>(): kotlin/String // dev.ondevice.ai.onnx/OnnxEmbeddingModel.attentionMaskName.<get-attentionMaskName>|<get-attentionMaskName>(){}[0]
+    final val dimensions // dev.ondevice.ai.onnx/OnnxEmbeddingModel.dimensions|{}dimensions[0]
+        final fun <get-dimensions>(): kotlin/Int // dev.ondevice.ai.onnx/OnnxEmbeddingModel.dimensions.<get-dimensions>|<get-dimensions>(){}[0]
+    final val documentPrefix // dev.ondevice.ai.onnx/OnnxEmbeddingModel.documentPrefix|{}documentPrefix[0]
+        final fun <get-documentPrefix>(): kotlin/String // dev.ondevice.ai.onnx/OnnxEmbeddingModel.documentPrefix.<get-documentPrefix>|<get-documentPrefix>(){}[0]
+    final val estimatedResidentBytes // dev.ondevice.ai.onnx/OnnxEmbeddingModel.estimatedResidentBytes|{}estimatedResidentBytes[0]
+        final fun <get-estimatedResidentBytes>(): kotlin/Long // dev.ondevice.ai.onnx/OnnxEmbeddingModel.estimatedResidentBytes.<get-estimatedResidentBytes>|<get-estimatedResidentBytes>(){}[0]
+    final val id // dev.ondevice.ai.onnx/OnnxEmbeddingModel.id|{}id[0]
+        final fun <get-id>(): kotlin/String // dev.ondevice.ai.onnx/OnnxEmbeddingModel.id.<get-id>|<get-id>(){}[0]
+    final val inputIdsName // dev.ondevice.ai.onnx/OnnxEmbeddingModel.inputIdsName|{}inputIdsName[0]
+        final fun <get-inputIdsName>(): kotlin/String // dev.ondevice.ai.onnx/OnnxEmbeddingModel.inputIdsName.<get-inputIdsName>|<get-inputIdsName>(){}[0]
+    final val intraOpThreads // dev.ondevice.ai.onnx/OnnxEmbeddingModel.intraOpThreads|{}intraOpThreads[0]
+        final fun <get-intraOpThreads>(): kotlin/Int // dev.ondevice.ai.onnx/OnnxEmbeddingModel.intraOpThreads.<get-intraOpThreads>|<get-intraOpThreads>(){}[0]
+    final val maxInputCodePoints // dev.ondevice.ai.onnx/OnnxEmbeddingModel.maxInputCodePoints|{}maxInputCodePoints[0]
+        final fun <get-maxInputCodePoints>(): kotlin/Int // dev.ondevice.ai.onnx/OnnxEmbeddingModel.maxInputCodePoints.<get-maxInputCodePoints>|<get-maxInputCodePoints>(){}[0]
+    final val maxSequenceTokens // dev.ondevice.ai.onnx/OnnxEmbeddingModel.maxSequenceTokens|{}maxSequenceTokens[0]
+        final fun <get-maxSequenceTokens>(): kotlin/Int // dev.ondevice.ai.onnx/OnnxEmbeddingModel.maxSequenceTokens.<get-maxSequenceTokens>|<get-maxSequenceTokens>(){}[0]
+    final val outputName // dev.ondevice.ai.onnx/OnnxEmbeddingModel.outputName|{}outputName[0]
+        final fun <get-outputName>(): kotlin/String // dev.ondevice.ai.onnx/OnnxEmbeddingModel.outputName.<get-outputName>|<get-outputName>(){}[0]
+    final val padToMaximum // dev.ondevice.ai.onnx/OnnxEmbeddingModel.padToMaximum|{}padToMaximum[0]
+        final fun <get-padToMaximum>(): kotlin/Boolean // dev.ondevice.ai.onnx/OnnxEmbeddingModel.padToMaximum.<get-padToMaximum>|<get-padToMaximum>(){}[0]
+    final val path // dev.ondevice.ai.onnx/OnnxEmbeddingModel.path|{}path[0]
+        final fun <get-path>(): kotlin/String // dev.ondevice.ai.onnx/OnnxEmbeddingModel.path.<get-path>|<get-path>(){}[0]
+    final val queryPrefix // dev.ondevice.ai.onnx/OnnxEmbeddingModel.queryPrefix|{}queryPrefix[0]
+        final fun <get-queryPrefix>(): kotlin/String // dev.ondevice.ai.onnx/OnnxEmbeddingModel.queryPrefix.<get-queryPrefix>|<get-queryPrefix>(){}[0]
+    final val revision // dev.ondevice.ai.onnx/OnnxEmbeddingModel.revision|{}revision[0]
+        final fun <get-revision>(): kotlin/String // dev.ondevice.ai.onnx/OnnxEmbeddingModel.revision.<get-revision>|<get-revision>(){}[0]
+    final val runtimeVersion // dev.ondevice.ai.onnx/OnnxEmbeddingModel.runtimeVersion|{}runtimeVersion[0]
+        final fun <get-runtimeVersion>(): kotlin/String // dev.ondevice.ai.onnx/OnnxEmbeddingModel.runtimeVersion.<get-runtimeVersion>|<get-runtimeVersion>(){}[0]
+    final val tokenTypeIdsName // dev.ondevice.ai.onnx/OnnxEmbeddingModel.tokenTypeIdsName|{}tokenTypeIdsName[0]
+        final fun <get-tokenTypeIdsName>(): kotlin/String? // dev.ondevice.ai.onnx/OnnxEmbeddingModel.tokenTypeIdsName.<get-tokenTypeIdsName>|<get-tokenTypeIdsName>(){}[0]
+    final val vocabularySize // dev.ondevice.ai.onnx/OnnxEmbeddingModel.vocabularySize|{}vocabularySize[0]
+        final fun <get-vocabularySize>(): kotlin/Int // dev.ondevice.ai.onnx/OnnxEmbeddingModel.vocabularySize.<get-vocabularySize>|<get-vocabularySize>(){}[0]
+
+    final fun toString(): kotlin/String // dev.ondevice.ai.onnx/OnnxEmbeddingModel.toString|toString(){}[0]
+}
+
+final class dev.ondevice.ai.onnx/OnnxEmbeddingProvider : dev.ondevice.ai.retrieval/EmbeddingProvider { // dev.ondevice.ai.onnx/OnnxEmbeddingProvider|null[0]
+    constructor <init>(dev.ondevice.ai.onnx/OnnxEmbeddingBackend, dev.ondevice.ai.onnx/OnnxEmbeddingModel, dev.ondevice.ai.tokenizer/BertWordPieceTokenizer, dev.ondevice.ai.resources/LocalInferenceResources, dev.ondevice.ai.core/ProviderId = ..., kotlinx.coroutines/CoroutineDispatcher = ...) // dev.ondevice.ai.onnx/OnnxEmbeddingProvider.<init>|<init>(dev.ondevice.ai.onnx.OnnxEmbeddingBackend;dev.ondevice.ai.onnx.OnnxEmbeddingModel;dev.ondevice.ai.tokenizer.BertWordPieceTokenizer;dev.ondevice.ai.resources.LocalInferenceResources;dev.ondevice.ai.core.ProviderId;kotlinx.coroutines.CoroutineDispatcher){}[0]
+
+    final val descriptor // dev.ondevice.ai.onnx/OnnxEmbeddingProvider.descriptor|{}descriptor[0]
+        final fun <get-descriptor>(): dev.ondevice.ai.core/ProviderDescriptor // dev.ondevice.ai.onnx/OnnxEmbeddingProvider.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+    final val model // dev.ondevice.ai.onnx/OnnxEmbeddingProvider.model|{}model[0]
+        final fun <get-model>(): dev.ondevice.ai.onnx/OnnxEmbeddingModel // dev.ondevice.ai.onnx/OnnxEmbeddingProvider.model.<get-model>|<get-model>(){}[0]
+    final val profile // dev.ondevice.ai.onnx/OnnxEmbeddingProvider.profile|{}profile[0]
+        final fun <get-profile>(): dev.ondevice.ai.retrieval/EmbeddingProfile // dev.ondevice.ai.onnx/OnnxEmbeddingProvider.profile.<get-profile>|<get-profile>(){}[0]
+    final val state // dev.ondevice.ai.onnx/OnnxEmbeddingProvider.state|{}state[0]
+        final fun <get-state>(): kotlinx.coroutines.flow/StateFlow<dev.ondevice.ai.onnx/OnnxModelState> // dev.ondevice.ai.onnx/OnnxEmbeddingProvider.state.<get-state>|<get-state>(){}[0]
+
+    final suspend fun embed(dev.ondevice.ai.retrieval/EmbeddingRequest): kotlin.collections/List<dev.ondevice.ai.retrieval/EmbeddingVector> // dev.ondevice.ai.onnx/OnnxEmbeddingProvider.embed|embed(dev.ondevice.ai.retrieval.EmbeddingRequest){}[0]
+    final suspend fun load(): dev.ondevice.ai.core/InferenceResult<kotlin/Unit> // dev.ondevice.ai.onnx/OnnxEmbeddingProvider.load|load(){}[0]
+    final suspend fun status(): dev.ondevice.ai.retrieval/EmbeddingStatus // dev.ondevice.ai.onnx/OnnxEmbeddingProvider.status|status(){}[0]
+    final suspend fun unload(): dev.ondevice.ai.core/InferenceResult<kotlin/Unit> // dev.ondevice.ai.onnx/OnnxEmbeddingProvider.unload|unload(){}[0]
+}
+
+final class dev.ondevice.ai.onnx/OnnxTokenInput { // dev.ondevice.ai.onnx/OnnxTokenInput|null[0]
+    constructor <init>(kotlin/LongArray, kotlin/LongArray, kotlin/LongArray) // dev.ondevice.ai.onnx/OnnxTokenInput.<init>|<init>(kotlin.LongArray;kotlin.LongArray;kotlin.LongArray){}[0]
+
+    final val activeTokenCount // dev.ondevice.ai.onnx/OnnxTokenInput.activeTokenCount|{}activeTokenCount[0]
+        final fun <get-activeTokenCount>(): kotlin/Int // dev.ondevice.ai.onnx/OnnxTokenInput.activeTokenCount.<get-activeTokenCount>|<get-activeTokenCount>(){}[0]
+    final val sequenceLength // dev.ondevice.ai.onnx/OnnxTokenInput.sequenceLength|{}sequenceLength[0]
+        final fun <get-sequenceLength>(): kotlin/Int // dev.ondevice.ai.onnx/OnnxTokenInput.sequenceLength.<get-sequenceLength>|<get-sequenceLength>(){}[0]
+
+    final fun ids(): kotlin/LongArray // dev.ondevice.ai.onnx/OnnxTokenInput.ids|ids(){}[0]
+    final fun mask(): kotlin/LongArray // dev.ondevice.ai.onnx/OnnxTokenInput.mask|mask(){}[0]
+    final fun toString(): kotlin/String // dev.ondevice.ai.onnx/OnnxTokenInput.toString|toString(){}[0]
+    final fun types(): kotlin/LongArray // dev.ondevice.ai.onnx/OnnxTokenInput.types|types(){}[0]
+}

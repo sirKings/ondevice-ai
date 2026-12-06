@@ -1,0 +1,77 @@
+public abstract interface class dev/ondevice/ai/onnx/OnnxCompletionCallback {
+	public abstract fun onFailure (Ldev/ondevice/ai/core/FailureReason;)V
+	public abstract fun onSuccess ()V
+}
+
+public abstract interface class dev/ondevice/ai/onnx/OnnxEmbeddingBackend {
+	public abstract fun embed (Ldev/ondevice/ai/onnx/OnnxTokenInput;Ldev/ondevice/ai/onnx/OnnxEmbeddingCallback;)Ldev/ondevice/ai/onnx/OnnxOperation;
+	public abstract fun load (Ldev/ondevice/ai/onnx/OnnxEmbeddingModel;Ldev/ondevice/ai/onnx/OnnxCompletionCallback;)Ldev/ondevice/ai/onnx/OnnxOperation;
+	public abstract fun unload (Ldev/ondevice/ai/onnx/OnnxCompletionCallback;)Ldev/ondevice/ai/onnx/OnnxOperation;
+}
+
+public abstract interface class dev/ondevice/ai/onnx/OnnxEmbeddingCallback {
+	public abstract fun onFailure (Ldev/ondevice/ai/core/FailureReason;)V
+	public abstract fun onOutput ([FII)V
+}
+
+public final class dev/ondevice/ai/onnx/OnnxEmbeddingModel {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIJIZILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIJIZILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getAttentionMaskName ()Ljava/lang/String;
+	public final fun getDimensions ()I
+	public final fun getDocumentPrefix ()Ljava/lang/String;
+	public final fun getEstimatedResidentBytes ()J
+	public final fun getId ()Ljava/lang/String;
+	public final fun getInputIdsName ()Ljava/lang/String;
+	public final fun getIntraOpThreads ()I
+	public final fun getMaxInputCodePoints ()I
+	public final fun getMaxSequenceTokens ()I
+	public final fun getOutputName ()Ljava/lang/String;
+	public final fun getPadToMaximum ()Z
+	public final fun getPath ()Ljava/lang/String;
+	public final fun getQueryPrefix ()Ljava/lang/String;
+	public final fun getRevision ()Ljava/lang/String;
+	public final fun getRuntimeVersion ()Ljava/lang/String;
+	public final fun getTokenTypeIdsName ()Ljava/lang/String;
+	public final fun getVocabularySize ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/ondevice/ai/onnx/OnnxEmbeddingProvider : dev/ondevice/ai/retrieval/EmbeddingProvider {
+	public fun <init> (Ldev/ondevice/ai/onnx/OnnxEmbeddingBackend;Ldev/ondevice/ai/onnx/OnnxEmbeddingModel;Ldev/ondevice/ai/tokenizer/BertWordPieceTokenizer;Ldev/ondevice/ai/resources/LocalInferenceResources;Ldev/ondevice/ai/core/ProviderId;Lkotlinx/coroutines/CoroutineDispatcher;)V
+	public synthetic fun <init> (Ldev/ondevice/ai/onnx/OnnxEmbeddingBackend;Ldev/ondevice/ai/onnx/OnnxEmbeddingModel;Ldev/ondevice/ai/tokenizer/BertWordPieceTokenizer;Ldev/ondevice/ai/resources/LocalInferenceResources;Ldev/ondevice/ai/core/ProviderId;Lkotlinx/coroutines/CoroutineDispatcher;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun embed (Ldev/ondevice/ai/retrieval/EmbeddingRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getDescriptor ()Ldev/ondevice/ai/core/ProviderDescriptor;
+	public final fun getModel ()Ldev/ondevice/ai/onnx/OnnxEmbeddingModel;
+	public fun getProfile ()Ldev/ondevice/ai/retrieval/EmbeddingProfile;
+	public final fun getState ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun load (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun status (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun unload (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class dev/ondevice/ai/onnx/OnnxModelState : java/lang/Enum {
+	public static final field CLEANUP_REQUIRED Ldev/ondevice/ai/onnx/OnnxModelState;
+	public static final field LOADING Ldev/ondevice/ai/onnx/OnnxModelState;
+	public static final field READY Ldev/ondevice/ai/onnx/OnnxModelState;
+	public static final field UNLOADED Ldev/ondevice/ai/onnx/OnnxModelState;
+	public static final field UNLOADING Ldev/ondevice/ai/onnx/OnnxModelState;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/ondevice/ai/onnx/OnnxModelState;
+	public static fun values ()[Ldev/ondevice/ai/onnx/OnnxModelState;
+}
+
+public abstract interface class dev/ondevice/ai/onnx/OnnxOperation {
+	public abstract fun cancel ()V
+}
+
+public final class dev/ondevice/ai/onnx/OnnxTokenInput {
+	public fun <init> ([J[J[J)V
+	public final fun getActiveTokenCount ()I
+	public final fun getSequenceLength ()I
+	public final fun ids ()[J
+	public final fun mask ()[J
+	public fun toString ()Ljava/lang/String;
+	public final fun types ()[J
+}
+
