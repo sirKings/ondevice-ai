@@ -14,3 +14,27 @@ final class dev.ondevice.ai.runtime/HybridAi { // dev.ondevice.ai.runtime/Hybrid
     final suspend fun generate(dev.ondevice.ai.core/GenerationRequest, dev.ondevice.ai.routing/RoutingPolicy = ...): dev.ondevice.ai.core/InferenceResult<dev.ondevice.ai.core/TextResponse> // dev.ondevice.ai.runtime/HybridAi.generate|generate(dev.ondevice.ai.core.GenerationRequest;dev.ondevice.ai.routing.RoutingPolicy){}[0]
     final suspend fun generate(kotlin/String, dev.ondevice.ai.routing/RoutingPolicy = ..., kotlin/Int = ...): dev.ondevice.ai.core/InferenceResult<dev.ondevice.ai.core/TextResponse> // dev.ondevice.ai.runtime/HybridAi.generate|generate(kotlin.String;dev.ondevice.ai.routing.RoutingPolicy;kotlin.Int){}[0]
 }
+
+final class dev.ondevice.ai.runtime/OnDeviceAiConfig { // dev.ondevice.ai.runtime/OnDeviceAiConfig|null[0]
+    final var maxOutputTokens // dev.ondevice.ai.runtime/OnDeviceAiConfig.maxOutputTokens|{}maxOutputTokens[0]
+        final fun <get-maxOutputTokens>(): kotlin/Int // dev.ondevice.ai.runtime/OnDeviceAiConfig.maxOutputTokens.<get-maxOutputTokens>|<get-maxOutputTokens>(){}[0]
+        final fun <set-maxOutputTokens>(kotlin/Int) // dev.ondevice.ai.runtime/OnDeviceAiConfig.maxOutputTokens.<set-maxOutputTokens>|<set-maxOutputTokens>(kotlin.Int){}[0]
+    final var policy // dev.ondevice.ai.runtime/OnDeviceAiConfig.policy|{}policy[0]
+        final fun <get-policy>(): dev.ondevice.ai.routing/RoutingPolicy // dev.ondevice.ai.runtime/OnDeviceAiConfig.policy.<get-policy>|<get-policy>(){}[0]
+        final fun <set-policy>(dev.ondevice.ai.routing/RoutingPolicy) // dev.ondevice.ai.runtime/OnDeviceAiConfig.policy.<set-policy>|<set-policy>(dev.ondevice.ai.routing.RoutingPolicy){}[0]
+
+    final fun provider(dev.ondevice.ai.core/InferenceProvider) // dev.ondevice.ai.runtime/OnDeviceAiConfig.provider|provider(dev.ondevice.ai.core.InferenceProvider){}[0]
+}
+
+final object dev.ondevice.ai.runtime/OnDeviceAi { // dev.ondevice.ai.runtime/OnDeviceAi|null[0]
+    final val isInitialized // dev.ondevice.ai.runtime/OnDeviceAi.isInitialized|{}isInitialized[0]
+        final fun <get-isInitialized>(): kotlin/Boolean // dev.ondevice.ai.runtime/OnDeviceAi.isInitialized.<get-isInitialized>|<get-isInitialized>(){}[0]
+
+    final fun initialize(dev.ondevice.ai.core/InferenceProvider, kotlin/Int = ..., dev.ondevice.ai.routing/RoutingPolicy = ...) // dev.ondevice.ai.runtime/OnDeviceAi.initialize|initialize(dev.ondevice.ai.core.InferenceProvider;kotlin.Int;dev.ondevice.ai.routing.RoutingPolicy){}[0]
+    final fun initialize(kotlin/Function1<dev.ondevice.ai.runtime/OnDeviceAiConfig, kotlin/Unit>) // dev.ondevice.ai.runtime/OnDeviceAi.initialize|initialize(kotlin.Function1<dev.ondevice.ai.runtime.OnDeviceAiConfig,kotlin.Unit>){}[0]
+    final fun shutdown() // dev.ondevice.ai.runtime/OnDeviceAi.shutdown|shutdown(){}[0]
+    final fun stream(dev.ondevice.ai.core/GenerationRequest, dev.ondevice.ai.routing/RoutingPolicy? = ...): kotlinx.coroutines.flow/Flow<dev.ondevice.ai.core/InferenceEvent> // dev.ondevice.ai.runtime/OnDeviceAi.stream|stream(dev.ondevice.ai.core.GenerationRequest;dev.ondevice.ai.routing.RoutingPolicy?){}[0]
+    final fun stream(kotlin/String, dev.ondevice.ai.routing/RoutingPolicy? = ..., kotlin/Int? = ...): kotlinx.coroutines.flow/Flow<dev.ondevice.ai.core/InferenceEvent> // dev.ondevice.ai.runtime/OnDeviceAi.stream|stream(kotlin.String;dev.ondevice.ai.routing.RoutingPolicy?;kotlin.Int?){}[0]
+    final suspend fun generate(dev.ondevice.ai.core/GenerationRequest, dev.ondevice.ai.routing/RoutingPolicy? = ...): dev.ondevice.ai.core/InferenceResult<dev.ondevice.ai.core/TextResponse> // dev.ondevice.ai.runtime/OnDeviceAi.generate|generate(dev.ondevice.ai.core.GenerationRequest;dev.ondevice.ai.routing.RoutingPolicy?){}[0]
+    final suspend fun generate(kotlin/String, dev.ondevice.ai.routing/RoutingPolicy? = ..., kotlin/Int? = ...): dev.ondevice.ai.core/InferenceResult<dev.ondevice.ai.core/TextResponse> // dev.ondevice.ai.runtime/OnDeviceAi.generate|generate(kotlin.String;dev.ondevice.ai.routing.RoutingPolicy?;kotlin.Int?){}[0]
+}

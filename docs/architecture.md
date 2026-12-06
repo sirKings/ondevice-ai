@@ -3,7 +3,8 @@
 ## Dependency boundaries
 
 `core` contains portable contracts and token-budget arithmetic. `routing` depends
-on core and selects an eligible backend. `runtime` composes both into `HybridAi`.
+on core and selects an eligible backend. `runtime` composes both into `HybridAi`
+and the application-wide `OnDeviceAi` entry point.
 `testkit` depends only on core and supplies scripted implementations and finite
 trace validation for adapter authors. These four modules have no platform or network
 imports. Optional provider adapters contain SDK or HTTP integration code.
@@ -23,6 +24,31 @@ output, sessions, and local resource admission are separate portable layers.
 `adapter-onnx` composes it with native CPU embeddings and shared resource admission.
 These features depend on portable contracts;
 the core must not depend on provider SDKs, HTTP clients, or database implementations.
+
+## Application initialization
+
+`OnDeviceAi.initialize(provider)` installs a global configuration with a
+256-token output reserve and `localOnly()` policy. Its optional DSL registers
+multiple existing providers and configures the policy and output reserve.
+Initialization snapshots the configuration atomically, validates the registry,
+and performs no provider probes, downloads, authentication setup, or model
+loading. Empty or invalid registries are rejected. Duplicate initialization is
+a configuration error, and failed configuration does not replace existing state.
+
+Global `generate` and `stream` delegate to the same `HybridAi` pipeline. Requests
+can override configured defaults, and explicit `GenerationRequest` overloads
+retain the caller's output reserve and native constraints. A stream captures
+its configuration when created without invoking providers until collection.
+Each collection is a fresh execution; a captured stream cannot cross shutdown
+and reinitialization into another provider registry.
+
+The facade owns no coroutine scope and borrows every registered provider.
+Applications cancel and join their requests before synchronous `shutdown()`;
+shutdown rejects active requests and never unloads or closes providers. Native
+lifecycle, foreground eligibility, and provider cleanup remain host-owned.
+Direct `HybridAi` instances and the higher-level session/structured/retrieval
+clients retain independent lifetimes for dependency injection. See the
+[runtime guide](../runtime/README.md).
 
 ## Privacy and provider trust
 

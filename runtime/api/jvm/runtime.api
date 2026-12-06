@@ -11,3 +11,28 @@ public final class dev/ondevice/ai/runtime/HybridAi {
 	public static synthetic fun stream$default (Ldev/ondevice/ai/runtime/HybridAi;Ljava/lang/String;Ldev/ondevice/ai/routing/RoutingPolicy;IILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
 }
 
+public final class dev/ondevice/ai/runtime/OnDeviceAi {
+	public static final field INSTANCE Ldev/ondevice/ai/runtime/OnDeviceAi;
+	public final fun generate (Ldev/ondevice/ai/core/GenerationRequest;Ldev/ondevice/ai/routing/RoutingPolicy;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun generate (Ljava/lang/String;Ldev/ondevice/ai/routing/RoutingPolicy;Ljava/lang/Integer;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun generate$default (Ldev/ondevice/ai/runtime/OnDeviceAi;Ldev/ondevice/ai/core/GenerationRequest;Ldev/ondevice/ai/routing/RoutingPolicy;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun generate$default (Ldev/ondevice/ai/runtime/OnDeviceAi;Ljava/lang/String;Ldev/ondevice/ai/routing/RoutingPolicy;Ljava/lang/Integer;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun initialize (Ldev/ondevice/ai/core/InferenceProvider;ILdev/ondevice/ai/routing/RoutingPolicy;)V
+	public final fun initialize (Lkotlin/jvm/functions/Function1;)V
+	public static synthetic fun initialize$default (Ldev/ondevice/ai/runtime/OnDeviceAi;Ldev/ondevice/ai/core/InferenceProvider;ILdev/ondevice/ai/routing/RoutingPolicy;ILjava/lang/Object;)V
+	public final fun isInitialized ()Z
+	public final fun shutdown ()V
+	public final fun stream (Ldev/ondevice/ai/core/GenerationRequest;Ldev/ondevice/ai/routing/RoutingPolicy;)Lkotlinx/coroutines/flow/Flow;
+	public final fun stream (Ljava/lang/String;Ldev/ondevice/ai/routing/RoutingPolicy;Ljava/lang/Integer;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun stream$default (Ldev/ondevice/ai/runtime/OnDeviceAi;Ldev/ondevice/ai/core/GenerationRequest;Ldev/ondevice/ai/routing/RoutingPolicy;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun stream$default (Ldev/ondevice/ai/runtime/OnDeviceAi;Ljava/lang/String;Ldev/ondevice/ai/routing/RoutingPolicy;Ljava/lang/Integer;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+}
+
+public final class dev/ondevice/ai/runtime/OnDeviceAiConfig {
+	public final fun getMaxOutputTokens ()I
+	public final fun getPolicy ()Ldev/ondevice/ai/routing/RoutingPolicy;
+	public final fun provider (Ldev/ondevice/ai/core/InferenceProvider;)V
+	public final fun setMaxOutputTokens (I)V
+	public final fun setPolicy (Ldev/ondevice/ai/routing/RoutingPolicy;)V
+}
+

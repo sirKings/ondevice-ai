@@ -4,6 +4,48 @@ A Kotlin-first, Kotlin Multiplatform foundation for policy-driven mobile inferen
 This is an unreleased open-source SDK under development, licensed under Apache-2.0.
 Publication coordinates (`dev.ondevice.ai`) are provisional; nothing is published.
 
+## Quick start
+
+Initialize once with your provider, then call `OnDeviceAi` from a coroutine.
+This runnable fixture uses fixed synthetic output; add `runtime` and `testkit`
+as project dependencies when trying it inside this checkout:
+
+```kotlin
+import dev.ondevice.ai.core.ExecutionLocation
+import dev.ondevice.ai.core.InferenceResult
+import dev.ondevice.ai.core.ProviderDescriptor
+import dev.ondevice.ai.core.ProviderEvent
+import dev.ondevice.ai.core.ProviderId
+import dev.ondevice.ai.runtime.OnDeviceAi
+import dev.ondevice.ai.testkit.ScriptedProvider
+import kotlinx.coroutines.flow.flowOf
+
+val local = ScriptedProvider(
+    descriptor = ProviderDescriptor(ProviderId("demo-local"), ExecutionLocation.ON_DEVICE),
+    streamBehavior = {
+        flowOf(ProviderEvent.TextDelta("Hello"), ProviderEvent.Completed())
+    },
+)
+OnDeviceAi.initialize(local)
+
+// Inside a caller-owned coroutine:
+when (val result = OnDeviceAi.generate("Say hello")) {
+    is InferenceResult.Success -> println(result.value.text)
+    is InferenceResult.Failure -> handleFailure(result.error)
+}
+```
+
+`handleFailure` is application error handling. Use `OnDeviceAi.stream(prompt)`
+for a cold `Flow<InferenceEvent>` with cumulative text updates. Initialization
+registers providers; it does not download weights, load native models, or check
+availability. Configure and load a real provider explicitly before using it.
+The default policy is `localOnly()`.
+
+The [basic Android example](samples/android/README.md) shows global initialization
+and streaming in a small launcher screen. See the [runtime guide](runtime/README.md)
+for configuration and lifecycle, or use `HybridAi` directly for instance-owned
+dependency injection.
+
 ## Implemented
 
 - Shared provider capabilities, availability, token budgets, typed results, and errors.
@@ -61,49 +103,38 @@ The first [physical Android result](validation/embeddings/results/pixel-8-androi
 records passing Pixel 8 checks and scoped timing/memory observations.
 Production telemetry remains subsequent work.
 
-The runnable [Android example](samples/android/README.md) combines chat, typed
-study cards, and local note retrieval in one app. Its isolated automation flavor
-exercises the same user interface and SDK workflows. Scripted responses are
-explicitly labelled; real local models are optional and imported separately.
+The runnable [Android example](samples/android/README.md) starts with a basic
+global chat screen and offers advanced examples for persistent chat, typed study
+cards, and local note retrieval. Its isolated automation flavor exercises the
+same user interfaces and SDK workflows. Scripted responses are explicitly
+labelled; real local models are optional and imported separately.
 Open the repository root in Android Studio, let Gradle sync finish, and expand
 `sample-android` in the Android view. Select its `demoDebug` variant and
 `sample-android` run configuration to launch the example. The sample is an
 ordinary root Gradle module and is excluded from SDK publication.
 
-## API example
+## Runtime configuration
 
-The following uses a fake provider and synthetic data. Add `runtime` and `testkit`
-as project dependencies when experimenting inside this checkout.
+Use the initialization DSL when configuring more than one option:
 
 ```kotlin
-import dev.ondevice.ai.core.ExecutionLocation
-import dev.ondevice.ai.core.InferenceResult
-import dev.ondevice.ai.core.ProviderDescriptor
-import dev.ondevice.ai.core.ProviderEvent
-import dev.ondevice.ai.core.ProviderId
-import dev.ondevice.ai.runtime.HybridAi
-import dev.ondevice.ai.testkit.ScriptedProvider
-import kotlinx.coroutines.flow.flowOf
-
-val local = ScriptedProvider(
-    descriptor = ProviderDescriptor(ProviderId("demo-local"), ExecutionLocation.ON_DEVICE),
-    streamBehavior = {
-        flowOf(ProviderEvent.TextDelta("Hello"), ProviderEvent.Completed())
-    },
-)
-val ai = HybridAi(providers = listOf(local))
-
-// Inside a caller-owned coroutine:
-when (val result = ai.generate(prompt = "Say hello")) {
-    is InferenceResult.Success -> println(result.value.text)
-    is InferenceResult.Failure -> handleFailure(result.error)
+OnDeviceAi.initialize {
+    provider(local)
+    maxOutputTokens = 128
 }
 ```
 
-`handleFailure` represents application error handling. `ai.stream(prompt)` returns
-`Flow<InferenceEvent>`; every collection performs a new execution. `TextUpdated`
-contains the complete current text, including revisions from snapshot-based backends.
-Cancellation is propagated as coroutine cancellation, not an inference failure.
+Choose one initialization form; initializing an already initialized global
+runtime throws rather than replacing its configuration. `OnDeviceAi.isInitialized`
+reports whether it is configured. Cancel and join caller-owned requests before
+calling `OnDeviceAi.shutdown()`; shutdown requires an idle runtime and leaves
+provider ownership with the application. A stream created under an earlier
+initialization cannot be collected after shutdown and reinitialization. Use
+`HybridAi(providers = listOf(local))` for independent, instance-owned clients.
+
+Every stream collection performs a new execution. `TextUpdated` contains the
+complete current text, including revisions from snapshot-based backends.
+Cancellation propagates as coroutine cancellation, not an inference failure.
 
 The default policy is `localOnly()`. Use
 `preferLocal(allowedCloudProviders = setOf(registeredRemoteProvider.descriptor.id))`
