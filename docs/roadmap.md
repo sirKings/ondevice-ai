@@ -111,6 +111,10 @@ without truncation and rejects unsupported source characters.
 
 Trusted licensed embedding assets, trained-model preprocessing parity, Unicode
 profiles, and measured model/device retrieval quality remain release requirements.
+The opt-in [MiniLM compatibility harness](../validation/embeddings/README.md)
+now pins a licensed FP32 export, independent Rust-tokenizer/Python-ORT vectors,
+and synthetic retrieval targets. Model-bearing acceptance is separate from
+normal deterministic tests and does not download weights in default CI.
 No embedding model or native runtime is bundled by the shared retrieval engine.
 Validate the declared corpus
 envelope, Android SQLite driver behavior, lifecycle/cancellation, latency, peak

@@ -5,6 +5,22 @@ plugins {
     alias(libs.plugins.kover)
 }
 
+val embeddingAcceptanceEnabled =
+    providers.gradleProperty("embeddingAcceptance").map { it.toBooleanStrict() }.getOrElse(false)
+
+tasks.withType<Test>().configureEach {
+    if (embeddingAcceptanceEnabled && name == "testAndroidHostTest") {
+        val validation = rootProject.layout.projectDirectory.dir("validation/embeddings")
+        systemProperty("ondevice.embedding.validation", validation.asFile.absolutePath)
+        inputs.files(
+            validation.file("assets.lock.json"),
+            validation.file("corpus.json"),
+            validation.file("reference.json"),
+        )
+        inputs.dir(validation.dir("build/assets"))
+    }
+}
+
 kotlin {
     explicitApi()
     jvmToolchain(17)
@@ -36,8 +52,10 @@ kotlin {
         getByName("androidHostTest") {
             dependencies {
                 implementation(libs.onnxruntime.jvm)
+                if (embeddingAcceptanceEnabled) implementation(libs.serialization.json)
             }
             resources.srcDir(rootProject.file("native-test-fixtures/onnx"))
+            if (embeddingAcceptanceEnabled) kotlin.srcDir("src/embeddingAcceptance/kotlin")
         }
     }
 }

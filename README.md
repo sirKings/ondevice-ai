@@ -54,8 +54,9 @@ exact search, and budgeted RAG generation, with optional
 [SQLite persistence](retrieval-storage-sqldelight/README.md). The
 [native embedding adapter](adapter-onnx/README.md) provides Android and iOS CPU
 bindings with an explicit [ASCII tokenizer profile](embedding-tokenizer/README.md).
-Trained-model compatibility, Unicode profiles, retrieval quality, and measured
-device acceptance remain release work.
+An opt-in [trained-model compatibility harness](validation/embeddings/README.md)
+pins MiniLM assets and an independent tokenizer/vector reference. Unicode profiles,
+broader model/corpus quality, and measured device acceptance remain release work.
 Production telemetry remains subsequent work.
 
 ## API example

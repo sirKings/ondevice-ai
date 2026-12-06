@@ -27,13 +27,19 @@ jobs:
       - name: Install Android compile SDK
         run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
       - name: Test offline model-validation tooling
-        run: python3 -m unittest discover -s validation/embeddings -p 'test_*.py'
+        run: |
+          python3 -m unittest discover -s validation/embeddings -p 'test_*.py'
+          python3 -m unittest discover -s apple/scripts -p 'test_*.py'
       - name: Test, lint, and verify migrations, public API, and JVM coverage
         run: >-
           ./gradlew jvmTest testAndroidHostTest ktlintCheck checkKotlinAbi
           koverXmlReport koverVerify
           :session-storage-sqldelight:verifySqlDelightMigration
           :retrieval-storage-sqldelight:verifySqlDelightMigration --console=plain
+      - name: Compile and lint opt-in embedding acceptance without model assets
+        run: >-
+          ./gradlew -PembeddingAcceptance=true :adapter-onnx:compileAndroidHostTest
+          :adapter-onnx:ktlintCheck --console=plain
 
   apple-tests:
     runs-on: xcode-27
@@ -52,3 +58,14 @@ jobs:
           python3 apple/scripts/prepare-onnx.py
           ./gradlew :adapter-apple:syncAppleFramework --console=plain
           apple/scripts/test.sh
+      - name: Compile opt-in Swift acceptance without trained weights
+        run: |
+          validation_assets=validation/embeddings/swift/Tests/TrainedEmbeddingAcceptanceTests/build/Assets
+          mkdir -p "$validation_assets"
+          cp validation/embeddings/assets.lock.json validation/embeddings/corpus.json validation/embeddings/reference.json "$validation_assets/"
+          cd validation/embeddings/swift
+          python3 ../../../apple/scripts/run_with_timeout.py --timeout-seconds 600 -- \
+            xcodebuild -scheme OnDeviceAIEmbeddingValidation-Package \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/embedding-acceptance-build" \
+            ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO build-for-testing

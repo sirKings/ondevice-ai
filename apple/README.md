@@ -112,3 +112,7 @@ The LiteRT and ONNX companions have separate deterministic lifecycle and C-bound
 tests. Authored weight-free ONNX graphs verify actual native tensor exchange;
 the package also tests linking both native SDKs in one client. Run all products
 with `scripts/test.sh` after preparing the SDK and building the aggregate bridge.
+The runner executes tests sequentially and bounds `xcodebuild` to ten minutes.
+Expiry or interruption fails the run and requests termination of its own build
+process group, then shuts down and removes its own simulator. It accepts an optional package-directory/scheme
+pair for the separate trained-model validation package.

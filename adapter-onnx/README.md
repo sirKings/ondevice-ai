@@ -77,8 +77,11 @@ Changing these semantics requires a new compatible index identity.
 
 This tokenizer deliberately rejects non-ASCII source text. It is not a general
 Hugging Face tokenizer configuration loader and does not claim arbitrary model
-preprocessing parity. Model compatibility, Unicode tokenizer profiles, trained
-model quality, and a measured device/corpus envelope remain release work.
+preprocessing parity. Compatibility for further models, Unicode tokenizer profiles,
+trained-model quality, and a measured device/corpus envelope remain release work.
+The opt-in [MiniLM acceptance harness](../validation/embeddings/README.md) pins one
+FP32 export and checks the exact preprocessing and numerical profile against an
+independent reference; it does not select or distribute an application model.
 
 ## Ownership and cancellation
 

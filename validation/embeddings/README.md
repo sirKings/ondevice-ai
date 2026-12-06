@@ -69,6 +69,69 @@ maximum component error `1e-4`, cosine similarity at least `0.99999`, and norm
 error at most `1e-5`. These are compatibility regression checks, not a retrieval
 quality benchmark or a measured mobile performance envelope.
 
+## Native acceptance
+
+After asset preparation, run the actual Android binding on its desktop host JVM:
+
+```sh
+./gradlew -PembeddingAcceptance=true :adapter-onnx:testAndroidHostTest \
+  --tests '*TrainedEmbeddingAcceptanceTest' :adapter-onnx:ktlintCheck
+```
+
+The flag adds a separate test source directory. Without it, the model tests are
+absent from the test task, rather than reported as skipped or successful no-ops.
+Explicit acceptance fails if assets or provenance are missing or changed. Gradle
+tracks the lock, corpus, reference, and asset directory as test inputs. The tests
+compare exact Kotlin token IDs and `OnnxEmbeddingProvider` vectors in both padding
+modes, verify bounds/cleanup, and index/retrieve the corpus with `OfflineRetriever`.
+The desktop native runtime validates the Android Java binding; it is not execution
+on Android hardware.
+
+For the iOS simulator, prepare the native SDK and aggregate Kotlin framework first:
+
+```sh
+python3 apple/scripts/prepare-onnx.py
+./gradlew :adapter-apple:syncAppleFramework
+validation/embeddings/run-apple.sh
+```
+
+The separate Swift validation package copies already verified assets into ignored
+test resources and uses a newly created simulator that the runner removes afterward.
+Native test execution is sequential and its build/test process has a ten-minute
+deadline. Expiry or interruption fails the run and requests termination of its
+own process group before simulator cleanup.
+It checks Kotlin token IDs and the actual Swift/C binding's raw native tensors,
+then independently pools them in Swift Double arithmetic before comparison and
+synthetic ranking. Shared Kotlin pooling is covered separately by the common suite
+and Android acceptance. The wrapper does not acquire model assets; initial SwiftPM
+resolution can still fetch the pinned native SDK dependencies.
+
+The tests' 256 MiB residency reservation is a declared admission estimate, not a
+physical-memory measurement or a recommended production budget. Application device
+acceptance must measure its real model/runtime peaks.
+
+Default CI runs the offline Python tests, compiles/lints the optional Kotlin tests,
+compiles the Swift acceptance package with metadata-only resources, and retains
+the synthetic native tests. It does not run trained-model inference or download
+trained weights. Run model acceptance explicitly when changing the runtime,
+tokenizer, pooling, model profile, or native binding.
+
+## Recorded compatibility run
+
+On 2026-12-06, using Darwin 25.6.0 on ARM64 and the pinned assets/toolchain:
+
+- The independent reference passed 14 cases and all four synthetic retrieval
+  checks; padding changed components by at most `9.69e-8`.
+- Both Android host acceptance tests passed, including shared Kotlin provider
+  vectors, both padding modes, bounds, cleanup, and actual retrieval indexing.
+- Both iOS simulator acceptance tests passed against the real Swift/C runtime.
+- The Swift acceptance package also compiled with metadata-only resources,
+  verifying the CI build requires no trained weights.
+
+No physical Android or Apple test device was available. These results establish
+this compatibility profile on the tested host/simulator paths; device performance
+and production model/corpus acceptance remain open.
+
 ## Scope and interpretation
 
 The library's current tokenizer rejects non-ASCII input. Its literal special-token
