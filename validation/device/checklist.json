@@ -257,6 +257,18 @@
         "Individual --suite integrity, concurrency, and recovery selections are supported. Default standard six/ten checks remain independent.",
         "No cloud, actual full-device storage exhaustion, OS memory pressure or reboot. Preserve ordinary demo app and data."
       ]
+    },
+    "android-qwen-workflows": {
+      "command": "python3 samples/android/larger_model_device.py --serial DEVICE_SERIAL --suite workflows --model-dir validation/text-models/build/assets/qwen2.5-1.5b-int8 --embedding-dir samples/android/build/assets/search --output NEW_RESULT_DIRECTORY",
+      "prerequisites": [
+        "Explicitly prepared and verified Qwen four-file profile plus pinned MiniLM graph/vocabulary.",
+        "Selected ARM64 Android device unlocked and awake; isolated HOST/TEST absent; exclusive instrumentation ownership."
+      ],
+      "notes": [
+        "Four methods; real local inference and SQLite store reopen within the same process.",
+        "Structured validator rejection is injected; natural malformed repair/refusal and multi-turn RAG remain incomplete.",
+        "No cloud, device reboot, process kill during indexing, answer-quality or sustained-performance qualification."
+      ]
     }
   },
   "items": [
@@ -1403,10 +1415,14 @@
         "Refusal, cancellation, unsupported schema and exhausted correction fail safely with no partial typed success."
       ],
       "harness": {
-        "status": "MISSING",
-        "paths": [],
-        "testIds": [],
-        "commandRef": null,
+        "status": "PARTIAL",
+        "paths": [
+          "samples/android/app/src/largerModelAcceptance/kotlin/dev/ondevice/ai/sample/SampleQwenWorkflowAcceptanceTest.kt"
+        ],
+        "testIds": [
+          "SampleQwenWorkflowAcceptanceTest.validatedPromptMeasuresRepairAndBoundedCorrection"
+        ],
+        "commandRef": "android-qwen-workflows",
         "supportingOnlyPaths": [
           "structured-output/src/commonTest"
         ]
@@ -1417,22 +1433,24 @@
         "pixel-8": {
           "status": "BLOCKED",
           "evidence": [],
-          "note": "Native constrained decoding passed where recorded; no actual malformed raw-text generation plus bounded repair/self-correction acceptance harness exists."
+          "note": "The Android Qwen workflow harness exists, but it has not run on Pixel8; the device was excluded while in use. Prior evidence does not establish this criterion."
         },
         "pixel-9": {
           "status": "BLOCKED",
-          "evidence": [],
-          "note": "Native constrained decoding passed where recorded; no actual malformed raw-text generation plus bounded repair/self-correction acceptance harness exists."
+          "evidence": [
+            "validation/device/results/2026-12-07/qwen-workflows/pixel-9.json"
+          ],
+          "note": "Actual raw Qwen output validated without natural repair/correction in this run. Bounded correction exhaustion uses an explicitly injected application validator; actual malformed-output repair and refusal remain unproved. This row stays BLOCKED."
         },
         "iphone-12": {
           "status": "BLOCKED",
           "evidence": [],
-          "note": "Native constrained decoding passed where recorded; no actual malformed raw-text generation plus bounded repair/self-correction acceptance harness exists."
+          "note": "The new Android-only Qwen workflow does not establish this Apple-platform criterion; equivalent scoped Apple acceptance remains required."
         },
         "foundation-models-simulator": {
           "status": "BLOCKED",
           "evidence": [],
-          "note": "Native constrained decoding passed where recorded; no actual malformed raw-text generation plus bounded repair/self-correction acceptance harness exists. This target supplies host-backed native Foundation Models evidence only, not a complete physical application workflow."
+          "note": "The new Android-only Qwen workflow does not establish this Apple-platform criterion; equivalent scoped Apple acceptance remains required."
         }
       }
     },
@@ -1452,10 +1470,14 @@
         "Overflow returns a bounded typed failure rather than an unhandled native/context exception or unauthorized fallback."
       ],
       "harness": {
-        "status": "MISSING",
-        "paths": [],
-        "testIds": [],
-        "commandRef": null,
+        "status": "EXISTING",
+        "paths": [
+          "samples/android/app/src/largerModelAcceptance/kotlin/dev/ondevice/ai/sample/SampleQwenWorkflowAcceptanceTest.kt"
+        ],
+        "testIds": [
+          "SampleQwenWorkflowAcceptanceTest.rollingContextCompressesAndReopensSqliteSession"
+        ],
+        "commandRef": "android-qwen-workflows",
         "supportingOnlyPaths": [
           "sessions/src/commonTest",
           "runtime/src/commonTest"
@@ -1469,21 +1491,22 @@
           "evidence": [
             "validation/device/results/2026-12-07/pixel-8-sample.json"
           ],
-          "note": "Native Foundation context-overflow rejection is partial evidence on simulator; real multi-turn rolling fit/eviction with full framing/output budget is not exercised."
+          "note": "The Android Qwen workflow harness exists, but it has not run on Pixel8; the device was excluded while in use. Prior evidence does not establish this criterion."
         },
         "pixel-9": {
-          "status": "BLOCKED",
+          "status": "PASS",
           "evidence": [
-            "validation/device/results/2026-12-07/pixel-9-sample.json"
+            "validation/device/results/2026-12-07/pixel-9-sample.json",
+            "validation/device/results/2026-12-07/qwen-workflows/pixel-9.json"
           ],
-          "note": "Native Foundation context-overflow rejection is partial evidence on simulator; real multi-turn rolling fit/eviction with full framing/output budget is not exercised."
+          "note": "PASS scoped to Qwen CPU2048/64 on Pixel9: six real turns cross the estimated framed budget; contiguous recent suffix retained, omissions explicit, full canonical history preserved, mandatory overflow typed before native generation."
         },
         "iphone-12": {
           "status": "BLOCKED",
           "evidence": [
             "validation/device/results/2026-12-07/iphone-12-native-models.json"
           ],
-          "note": "Native Foundation context-overflow rejection is partial evidence on simulator; real multi-turn rolling fit/eviction with full framing/output budget is not exercised."
+          "note": "The new Android-only Qwen workflow does not establish this Apple-platform criterion; equivalent scoped Apple acceptance remains required."
         },
         "foundation-models-simulator": {
           "status": "BLOCKED",
@@ -1491,7 +1514,7 @@
             "validation/device/results/2026-12-07/foundation-simulator-native.json",
             "validation/device/results/2026-12-07/foundation-simulator-global.json"
           ],
-          "note": "Native Foundation context-overflow rejection is partial evidence on simulator; real multi-turn rolling fit/eviction with full framing/output budget is not exercised. This target supplies host-backed native Foundation Models evidence only, not a complete physical application workflow."
+          "note": "The new Android-only Qwen workflow does not establish this Apple-platform criterion; equivalent scoped Apple acceptance remains required."
         }
       }
     },
@@ -1511,12 +1534,15 @@
         "Resume the saved summary after reopening the app/session and fit subsequent real requests without remote summary generation."
       ],
       "harness": {
-        "status": "PARTIAL_MANUAL",
+        "status": "EXISTING",
         "paths": [
-          "samples/android/app/src/main/kotlin/dev/ondevice/ai/sample/DefaultSampleRuntime.kt"
+          "samples/android/app/src/main/kotlin/dev/ondevice/ai/sample/DefaultSampleRuntime.kt",
+          "samples/android/app/src/largerModelAcceptance/kotlin/dev/ondevice/ai/sample/SampleQwenWorkflowAcceptanceTest.kt"
         ],
-        "testIds": [],
-        "commandRef": null,
+        "testIds": [
+          "SampleQwenWorkflowAcceptanceTest.rollingContextCompressesAndReopensSqliteSession"
+        ],
+        "commandRef": "android-qwen-workflows",
         "supportingOnlyPaths": [
           "sessions/src/commonTest"
         ]
@@ -1527,22 +1553,24 @@
         "pixel-8": {
           "status": "BLOCKED",
           "evidence": [],
-          "note": "Actual local summarization, stale/cancelled summary commit protection and reopened-session continuation require a real-device integration harness."
+          "note": "The Android Qwen workflow harness exists, but it has not run on Pixel8; the device was excluded while in use. Prior evidence does not establish this criterion."
         },
         "pixel-9": {
-          "status": "BLOCKED",
-          "evidence": [],
-          "note": "Actual local summarization, stale/cancelled summary commit protection and reopened-session continuation require a real-device integration harness."
+          "status": "PASS",
+          "evidence": [
+            "validation/device/results/2026-12-07/qwen-workflows/pixel-9.json"
+          ],
+          "note": "PASS scoped to explicit local compression: actual summary passes, cancellation leaves source unchanged, append-stale and fresh-current-candidate-after-clear commits conflict, source history preserved, SQLite summary reopened in same process and used by another real generation. Automatic background compression and summary factual accuracy are not assessed."
         },
         "iphone-12": {
           "status": "BLOCKED",
           "evidence": [],
-          "note": "Actual local summarization, stale/cancelled summary commit protection and reopened-session continuation require a real-device integration harness."
+          "note": "The new Android-only Qwen workflow does not establish this Apple-platform criterion; equivalent scoped Apple acceptance remains required."
         },
         "foundation-models-simulator": {
           "status": "BLOCKED",
           "evidence": [],
-          "note": "Actual local summarization, stale/cancelled summary commit protection and reopened-session continuation require a real-device integration harness. This target supplies host-backed native Foundation Models evidence only, not a complete physical application workflow."
+          "note": "The new Android-only Qwen workflow does not establish this Apple-platform criterion; equivalent scoped Apple acceptance remains required."
         }
       }
     },
@@ -1676,10 +1704,14 @@
         "Cancelled/interrupted indexing preserves a coherent previous or new version, with no mixed snapshot."
       ],
       "harness": {
-        "status": "MISSING",
-        "paths": [],
-        "testIds": [],
-        "commandRef": null,
+        "status": "EXISTING",
+        "paths": [
+          "samples/android/app/src/largerModelAcceptance/kotlin/dev/ondevice/ai/sample/SampleQwenWorkflowAcceptanceTest.kt"
+        ],
+        "testIds": [
+          "SampleQwenWorkflowAcceptanceTest.incrementalEmbeddingsReplaceDeleteAndReopenSqliteIndex"
+        ],
+        "commandRef": "android-qwen-workflows",
         "supportingOnlyPaths": [
           "retrieval/src/commonTest",
           "retrieval-storage-sqldelight/src"
@@ -1693,21 +1725,22 @@
           "evidence": [
             "validation/device/results/2026-12-07/pixel-8-sample.json"
           ],
-          "note": "Unchanged-source reuse and Android SQLite resume passed; changed/deleted source replacement and interrupted durable indexing are not exercised."
+          "note": "The Android Qwen workflow harness exists, but it has not run on Pixel8; the device was excluded while in use. Prior evidence does not establish this criterion."
         },
         "pixel-9": {
-          "status": "BLOCKED",
+          "status": "PASS",
           "evidence": [
-            "validation/device/results/2026-12-07/pixel-9-sample.json"
+            "validation/device/results/2026-12-07/pixel-9-sample.json",
+            "validation/device/results/2026-12-07/qwen-workflows/pixel-9.json"
           ],
-          "note": "Unchanged-source reuse and Android SQLite resume passed; changed/deleted source replacement and interrupted durable indexing are not exercised."
+          "note": "PASS scoped to real MiniLM/SQLite: unchanged sources avoid embedding, changed source replaces only its chunks, untouched vector digest preserved, cancellation after real embedding before commit retains prior coherent version, deletion remains absent after store reopen. No process kill or interrupted durable commit is claimed."
         },
         "iphone-12": {
           "status": "BLOCKED",
           "evidence": [
             "validation/device/results/2026-12-07/iphone-12-native-models.json"
           ],
-          "note": "Unchanged-source reuse and Android SQLite resume passed; changed/deleted source replacement and interrupted durable indexing are not exercised."
+          "note": "The new Android-only Qwen workflow does not establish this Apple-platform criterion; equivalent scoped Apple acceptance remains required."
         },
         "foundation-models-simulator": {
           "status": "BLOCKED",
@@ -1715,7 +1748,7 @@
             "validation/device/results/2026-12-07/foundation-simulator-native.json",
             "validation/device/results/2026-12-07/foundation-simulator-global.json"
           ],
-          "note": "Unchanged-source reuse and Android SQLite resume passed; changed/deleted source replacement and interrupted durable indexing are not exercised. This target supplies host-backed native Foundation Models evidence only, not a complete physical application workflow."
+          "note": "The new Android-only Qwen workflow does not establish this Apple-platform criterion; equivalent scoped Apple acceptance remains required."
         }
       }
     },
@@ -1737,12 +1770,14 @@
       "harness": {
         "status": "PARTIAL",
         "paths": [
-          "samples/android/app/src/modelAcceptance/kotlin/dev/ondevice/ai/sample/SampleModelAcceptanceTest.kt"
+          "samples/android/app/src/modelAcceptance/kotlin/dev/ondevice/ai/sample/SampleModelAcceptanceTest.kt",
+          "samples/android/app/src/largerModelAcceptance/kotlin/dev/ondevice/ai/sample/SampleQwenWorkflowAcceptanceTest.kt"
         ],
         "testIds": [
-          "SampleModelAcceptanceTest.knowledgeIndexSurvivesRecreationAndSuppliesRealLocalGeneration"
+          "SampleModelAcceptanceTest.knowledgeIndexSurvivesRecreationAndSuppliesRealLocalGeneration",
+          "SampleQwenWorkflowAcceptanceTest.ragDropsPassagesAndRejectsMandatoryOverflow"
         ],
-        "commandRef": "android-model-sample",
+        "commandRef": "android-qwen-workflows",
         "supportingOnlyPaths": [
           "retrieval/src/commonTest"
         ]
@@ -1755,21 +1790,22 @@
           "evidence": [
             "validation/device/results/2026-12-07/pixel-8-sample.json"
           ],
-          "note": "Small authored RAG passed on Android; long/multi-turn prompt assembly at the actual provider context boundary requires additional device cases."
+          "note": "The Android Qwen workflow harness exists, but it has not run on Pixel8; the device was excluded while in use. Prior evidence does not establish this criterion."
         },
         "pixel-9": {
           "status": "BLOCKED",
           "evidence": [
-            "validation/device/results/2026-12-07/pixel-9-sample.json"
+            "validation/device/results/2026-12-07/pixel-9-sample.json",
+            "validation/device/results/2026-12-07/qwen-workflows/pixel-9.json"
           ],
-          "note": "Small authored RAG passed on Android; long/multi-turn prompt assembly at the actual provider context boundary requires additional device cases."
+          "note": "Single-turn real RAG retrieved8 passages, supplied2/dropped6 within estimated framed/output budget, preserved source IDs and counted/generated prompt identity, completed Qwen and rejected mandatory overflow before generation. Multi-turn RAG remains unassessed; this row stays BLOCKED."
         },
         "iphone-12": {
           "status": "BLOCKED",
           "evidence": [
             "validation/device/results/2026-12-07/iphone-12-native-models.json"
           ],
-          "note": "Small authored RAG passed on Android; long/multi-turn prompt assembly at the actual provider context boundary requires additional device cases."
+          "note": "The new Android-only Qwen workflow does not establish this Apple-platform criterion; equivalent scoped Apple acceptance remains required."
         },
         "foundation-models-simulator": {
           "status": "BLOCKED",
@@ -1777,7 +1813,7 @@
             "validation/device/results/2026-12-07/foundation-simulator-native.json",
             "validation/device/results/2026-12-07/foundation-simulator-global.json"
           ],
-          "note": "Small authored RAG passed on Android; long/multi-turn prompt assembly at the actual provider context boundary requires additional device cases. This target supplies host-backed native Foundation Models evidence only, not a complete physical application workflow."
+          "note": "The new Android-only Qwen workflow does not establish this Apple-platform criterion; equivalent scoped Apple acceptance remains required."
         }
       }
     },

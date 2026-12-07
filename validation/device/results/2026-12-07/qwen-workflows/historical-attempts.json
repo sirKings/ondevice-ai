@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "interpretation": "Locked-device preflight; no installation or inference.",
+      "report": {
+        "schemaVersion": 1,
+        "status": "failed",
+        "suite": "workflows",
+        "abi": "arm64-v8a",
+        "recordedAt": "2026-12-07T19:28:20.483060+00:00",
+        "phases": {},
+        "embeddingCatalogSha256": "dd08b7db6b93769932411b884c6c17fa8adea1739360313918a02d7e99f64186",
+        "modelId": "qwen2.5-1.5b-int8",
+        "lockSha256": "cf599114d924655a4692272b5870fdf3706cb94a48697bcdac519bfd54f0c457",
+        "cleanup": {
+          "removedPackages": [],
+          "errors": []
+        },
+        "failure": "Unlock the selected device and keep its screen on before running sample tests"
+      }
+    },
+    {
+      "attempt": 2,
+      "interpretation": "Four methods passed, but the old memory-clear case reused an already-stale candidate and did not independently prove fresh-candidate invalidation. Superseded by the complete rerun.",
+      "report": {
+        "schemaVersion": 1,
+        "status": "passed",
+        "suite": "workflows",
+        "abi": "arm64-v8a",
+        "recordedAt": "2026-12-07T19:47:11.428401+00:00",
+        "phases": {
+          "workflow-structured": {
+            "schemaVersion": 1,
+            "status": "passed",
+            "metrics": {
+              "lockSha256": "cf599114d924655a4692272b5870fdf3706cb94a48697bcdac519bfd54f0c457",
+              "modelId": "qwen2.5-1.5b-int8",
+              "modelSha256": "c4a9b7289365ab80fe599b844b77ad253eb3c53fb0e5d963d699146a6f01255e",
+              "verifiedAssetSha256": {
+                "model": "c4a9b7289365ab80fe599b844b77ad253eb3c53fb0e5d963d699146a6f01255e",
+                "conversionCard": "4522a9f4d665fe8e4b57d49fa24d04ef4b03ff54c2c253bdee3de3e5f0f09d07",
+                "upstreamCard": "2e1bcd8bd964728a820be709fa0f7b9dd54817a94fd2254c535df70c5e67fada",
+                "license": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+              },
+              "runtimeVersion": "0.20.0",
+              "backend": "CPU",
+              "contextWindowTokens": 2048,
+              "requestedOutputTokens": 64,
+              "estimatedResidentBytes": 4294967296,
+              "resourceBudgetBytes": 4563402752,
+              "mode": "validated_prompt",
+              "typedValueValidated": true,
+              "naturalMalformedOutputCount": 0,
+              "naturalSyntaxRepairObserved": false,
+              "naturalCorrectionAttempts": 0,
+              "applicationValidationRejectionInjected": true,
+              "boundedCorrectionGenerationCalls": 2,
+              "boundedCorrectionExhaustedWithoutTypedSuccess": true,
+              "sameAuthorizedProviderOnly": true,
+              "cancelledAfterActualVisibleOutput": true,
+              "unsupportedSchemaRejectedBeforeGeneration": true,
+              "authoredMissingFieldFixtureRejected": true,
+              "missingSemanticValuesInvented": false,
+              "refusalAssessed": false,
+              "cross06Complete": false,
+              "nativeGenerationCalls": 4,
+              "nativeEmbeddingCalls": 0,
+              "tokenCountCalls": 4,
+              "cleanupReservedBytes": 0
+            }
+          },
+          "workflow-session": {
+            "schemaVersion": 1,
+            "status": "passed",
+            "metrics": {
+              "lockSha256": "cf599114d924655a4692272b5870fdf3706cb94a48697bcdac519bfd54f0c457",
+              "modelId": "qwen2.5-1.5b-int8",
+              "modelSha256": "c4a9b7289365ab80fe599b844b77ad253eb3c53fb0e5d963d699146a6f01255e",
+              "verifiedAssetSha256": {
+                "model": "c4a9b7289365ab80fe599b844b77ad253eb3c53fb0e5d963d699146a6f01255e",
+                "conversionCard": "4522a9f4d665fe8e4b57d49fa24d04ef4b03ff54c2c253bdee3de3e5f0f09d07",
+                "upstreamCard": "2e1bcd8bd964728a820be709fa0f7b9dd54817a94fd2254c535df70c5e67fada",
+                "license": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+              },
+              "runtimeVersion": "0.20.0",
+              "backend": "CPU",
+              "contextWindowTokens": 2048,
+              "requestedOutputTokens": 64,
+              "estimatedResidentBytes": 4294967296,
+              "resourceBudgetBytes": 4563402752,
+              "selections": [
+                {
+                  "retainedTurns": 0,
+                  "omittedTurns": 0,
+                  "inputTokens": 746,
+                  "countAttempts": 1
+                },
+                {
+                  "retainedTurns": 1,
+                  "omittedTurns": 0,
+                  "inputTokens": 1087,
+                  "countAttempts": 1
+                },
+                {
+                  "retainedTurns": 2,
+                  "omittedTurns": 0,
+                  "inputTokens": 1429,
+                  "countAttempts": 1
+                },
+                {
+                  "retainedTurns": 3,
+                  "omittedTurns": 0,
+                  "inputTokens": 1771,
+                  "countAttempts": 1
+                },
+                {
+                  "retainedTurns": 2,
+                  "omittedTurns": 2,
+                  "inputTokens": 1429,
+                  "countAttempts": 2
+                },
+                {
+                  "retainedTurns": 2,
+                  "omittedTurns": 3,
+                  "inputTokens": 1429,
+                  "countAttempts": 2
+                }
+              ],
+              "canonicalTurnsPreserved": 6,
+              "contextEvictionObserved": true,
+              "inputCountAccuracy": "ESTIMATED",
+              "mandatoryOverflowRejectedBeforeGeneration": true,
+              "actualSummaryPasses": 3,
+              "summaryCoveredThrough": 6,
+              "summarySha256": "e44c5d3a3dec77f2469c46f91929af8be6b479b2ebe7447b07aef44c0a8cdbdc",
+              "sourceHistorySha256": "cb3973deb225303603af9b1f8e62cf5a7e49fd9f095319eee63b1835fe1f1ad4",
+              "cancelledSummaryLeftSourceUnchanged": true,
+              "staleSummaryRejectedAfterAppendAndClear": true,
+              "summaryResumedAfterStoreReopen": true,
+              "summaryUsedBySubsequentRealGeneration": true,
+              "persistenceScope": "sqlite_store_reopen_same_process",
+              "automaticBackgroundCompressionAssessed": false,
+              "summaryFactualAccuracyAssessed": false,
+              "nativeGenerationCalls": 13,
+              "nativeEmbeddingCalls": 0,
+              "tokenCountCalls": 21,
+              "cleanupReservedBytes": 0
+            }
+          },
+          "workflow-index": {
+            "schemaVersion": 1,
+            "status": "passed",
+            "metrics": {
+              "lockSha256": "cf599114d924655a4692272b5870fdf3706cb94a48697bcdac519bfd54f0c457",
+              "modelId": "qwen2.5-1.5b-int8",
+              "modelSha256": "c4a9b7289365ab80fe599b844b77ad253eb3c53fb0e5d963d699146a6f01255e",
+              "verifiedAssetSha256": {
+                "model": "c4a9b7289365ab80fe599b844b77ad253eb3c53fb0e5d963d699146a6f01255e",
+                "conversionCard": "4522a9f4d665fe8e4b57d49fa24d04ef4b03ff54c2c253bdee3de3e5f0f09d07",
+                "upstreamCard": "2e1bcd8bd964728a820be709fa0f7b9dd54817a94fd2254c535df70c5e67fada",
+                "license": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+              },
+              "runtimeVersion": "0.20.0",
+              "backend": "CPU",
+              "contextWindowTokens": 2048,
+              "requestedOutputTokens": 64,
+              "estimatedResidentBytes": 4294967296,
+              "resourceBudgetBytes": 4563402752,
+              "embeddingCatalogSha256": "dd08b7db6b93769932411b884c6c17fa8adea1739360313918a02d7e99f64186",
+              "embeddingAssetSha256": {
+                "graph": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+                "vocabulary": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+              },
+              "embeddingRuntimeVersion": "1.24.3",
+              "embeddingDimensions": 384,
+              "unchangedSourceEmbeddedChunks": 0,
+              "changedSourceEmbeddedChunks": 2,
+              "untouchedSourceVectorsUnchanged": true,
+              "cancelledIndexPreservedPreviousVersion": true,
+              "indexCancellationBoundary": "after_real_embedding_before_commit",
+              "deletedSourceAbsentAfterStoreReopen": true,
+              "retainedDocumentCount": 2,
+              "persistenceScope": "sqlite_store_reopen_same_process",
+              "processKillDuringIndexAssessed": false,
+              "nativeGenerationCalls": 0,
+              "nativeEmbeddingCalls": 13,
+              "tokenCountCalls": 0,
+              "cleanupReservedBytes": 0
+            }
+          },
+          "workflow-rag": {
+            "schemaVersion": 1,
+            "status": "passed",
+            "metrics": {
+              "lockSha256": "cf599114d924655a4692272b5870fdf3706cb94a48697bcdac519bfd54f0c457",
+              "modelId": "qwen2.5-1.5b-int8",
+              "modelSha256": "c4a9b7289365ab80fe599b844b77ad253eb3c53fb0e5d963d699146a6f01255e",
+              "verifiedAssetSha256": {
+                "model": "c4a9b7289365ab80fe599b844b77ad253eb3c53fb0e5d963d699146a6f01255e",
+                "conversionCard": "4522a9f4d665fe8e4b57d49fa24d04ef4b03ff54c2c253bdee3de3e5f0f09d07",
+                "upstreamCard": "2e1bcd8bd964728a820be709fa0f7b9dd54817a94fd2254c535df70c5e67fada",
+                "license": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+              },
+              "runtimeVersion": "0.20.0",
+              "backend": "CPU",
+              "contextWindowTokens": 2048,
+              "requestedOutputTokens": 64,
+              "estimatedResidentBytes": 4294967296,
+              "resourceBudgetBytes": 4563402752,
+              "embeddingCatalogSha256": "dd08b7db6b93769932411b884c6c17fa8adea1739360313918a02d7e99f64186",
+              "embeddingAssetSha256": {
+                "graph": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+                "vocabulary": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+              },
+              "embeddingRuntimeVersion": "1.24.3",
+              "embeddingDimensions": 384,
+              "retrievedPassages": 8,
+              "suppliedPassages": 2,
+              "droppedPassages": 6,
+              "inputTokens": 1362,
+              "countAttempts": 3,
+              "inputCountAccuracy": "ESTIMATED",
+              "countedPromptEqualsGeneratedPrompt": true,
+              "sourceIdentitiesPreserved": true,
+              "realLocalResponseCompleted": true,
+              "mandatoryOverflowRejectedBeforeGeneration": true,
+              "multiTurnRagAssessed": false,
+              "answerFactualAccuracyAssessed": false,
+              "nativeGenerationCalls": 1,
+              "nativeEmbeddingCalls": 15,
+              "tokenCountCalls": 8,
+              "cleanupReservedBytes": 0
+            }
+          }
+        },
+        "embeddingCatalogSha256": "dd08b7db6b93769932411b884c6c17fa8adea1739360313918a02d7e99f64186",
+        "modelId": "qwen2.5-1.5b-int8",
+        "lockSha256": "cf599114d924655a4692272b5870fdf3706cb94a48697bcdac519bfd54f0c457",
+        "apks": {
+          "dev.ondevice.ai.sample.testhost": {
+            "sha256": "d9752de41847ea3a3e1a0380ee0cadb0d934a8cab8e78c85fa93108bcb2c00fc"
+          },
+          "dev.ondevice.ai.sample.testhost.test": {
+            "sha256": "c9de61255f9f9a810a1b3a43751bb065fe971fdd17cf28071dfa9502ce41a5f6"
+          }
+        },
+        "transfers": {
+          "model": {
+            "sizeBytes": 1597922856,
+            "sha256": "c4a9b7289365ab80fe599b844b77ad253eb3c53fb0e5d963d699146a6f01255e",
+            "transport": "adb-shell-no-pty"
+          },
+          "conversionCard": {
+            "sizeBytes": 8822,
+            "sha256": "4522a9f4d665fe8e4b57d49fa24d04ef4b03ff54c2c253bdee3de3e5f0f09d07",
+            "transport": "adb-shell-no-pty"
+          },
+          "upstreamCard": {
+            "sizeBytes": 4917,
+            "sha256": "2e1bcd8bd964728a820be709fa0f7b9dd54817a94fd2254c535df70c5e67fada",
+            "transport": "adb-shell-no-pty"
+          },
+          "license": {
+            "sizeBytes": 11343,
+            "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+            "transport": "adb-shell-no-pty"
+          }
+        },
+        "embeddingTransfers": {
+          "graph": {
+            "sizeBytes": 90405214,
+            "sha256": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+            "transport": "adb-shell-no-pty"
+          },
+          "vocabulary": {
+            "sizeBytes": 231508,
+            "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+            "transport": "adb-shell-no-pty"
+          }
+        },
+        "passingTests": 4,
+        "reportErrors": [],
+        "cleanup": {
+          "removedPackages": [
+            "dev.ondevice.ai.sample.testhost.test",
+            "dev.ondevice.ai.sample.testhost"
+          ],
+          "errors": []
+        }
+      }
+    }
+  ]
+}
