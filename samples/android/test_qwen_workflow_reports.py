@@ -44,6 +44,7 @@ def phase_reports(lock, embedding):
             "mandatoryOverflowRejectedBeforeGeneration": True, "actualSummaryPasses": 3, "summaryCoveredThrough": 6,
             "summarySha256": "a" * 64, "sourceHistorySha256": "b" * 64,
             "cancelledSummaryLeftSourceUnchanged": True, "staleSummaryRejectedAfterAppendAndClear": True,
+            "freshSummaryRejectedAfterClear": True,
             "summaryResumedAfterStoreReopen": True, "summaryUsedBySubsequentRealGeneration": True,
             "persistenceScope": "sqlite_store_reopen_same_process", "automaticBackgroundCompressionAssessed": False,
             "summaryFactualAccuracyAssessed": False,
@@ -302,6 +303,21 @@ class QwenWorkflowReportsTests(unittest.TestCase):
             phase["metrics"][key] = value
             with self.subTest(key=key), self.assertRaises(runner.RunnerError):
                 self.validate("workflow-index", phase)
+
+    def test_fresh_summary_clear_proof_is_required_and_cannot_be_false_or_missing(self):
+        for value in (False, "true", None):
+            phase = copy.deepcopy(self.phases["workflow-session"])
+            if value is None:
+                del phase["metrics"]["freshSummaryRejectedAfterClear"]
+            else:
+                phase["metrics"]["freshSummaryRejectedAfterClear"] = value
+            with self.subTest(value=value), self.assertRaises(runner.RunnerError):
+                self.validate("workflow-session", phase)
+        del self.fixture.commands.reports["workflow-session"]["metrics"]["freshSummaryRejectedAfterClear"]
+        with self.assertRaises(runner.RunnerError):
+            self.run_workflows()
+        self.assertEqual("failed", self.fixture.report()["status"])
+        self.assertEqual(["workflow-session"], self.fixture.report()["reportErrors"])
 
     def test_rag_must_drop_passages_count_exact_prompt_and_fit_token_reserve(self):
         for key, value in (("suppliedPassages", 8), ("droppedPassages", 0), ("countAttempts", 1),

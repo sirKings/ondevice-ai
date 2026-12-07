@@ -28,6 +28,7 @@ REQUIRED = {
     "workflow-session": {"canonicalTurnsPreserved": 6, "contextEvictionObserved": True, "inputCountAccuracy": "ESTIMATED",
                          "mandatoryOverflowRejectedBeforeGeneration": True, "summaryCoveredThrough": 6,
                          "cancelledSummaryLeftSourceUnchanged": True, "staleSummaryRejectedAfterAppendAndClear": True,
+                         "freshSummaryRejectedAfterClear": True,
                          "summaryResumedAfterStoreReopen": True, "summaryUsedBySubsequentRealGeneration": True,
                          "persistenceScope": "sqlite_store_reopen_same_process", "automaticBackgroundCompressionAssessed": False,
                          "summaryFactualAccuracyAssessed": False},

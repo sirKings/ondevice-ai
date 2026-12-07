@@ -269,9 +269,21 @@ class SampleQwenWorkflowAcceptanceTest {
             session.send("Name one planet in a short sentence.", policy = POLICY).sessionValue()
             val newer = session.snapshot().sessionValue()
             assertIs<SessionWriteResult.Conflict>(store.replaceSummary(id, source.version, stale))
-            session.clearSummary().sessionValue()
-            assertIs<SessionWriteResult.Conflict>(store.replaceSummary(id, source.version, stale))
-            assertEquals(historyDigest(newer), historyDigest(session.snapshot().sessionValue()))
+            // This candidate is current before Clear. Reusing the already-stale six-turn
+            // candidate here would not prove that clearing memory independently rejects it.
+            val freshBeforeClear = assertNotNull(compressor.summarize(newer).sessionValue())
+            assertEquals(newer.version, freshBeforeClear.sourceVersion)
+            assertEquals(newer.version, session.snapshot().sessionValue().version)
+            val cleared = session.clearSummary().sessionValue()
+            assertEquals(newer.version.generation, cleared.version.generation)
+            assertEquals(newer.version.revision + 1, cleared.version.revision)
+            assertEquals(null, cleared.summary)
+            assertEquals(historyDigest(newer), historyDigest(cleared))
+            assertIs<SessionWriteResult.Conflict>(store.replaceSummary(id, newer.version, freshBeforeClear))
+            val afterRejectedClear = session.snapshot().sessionValue()
+            assertEquals(cleared.version, afterRejectedClear.version)
+            assertEquals(null, afterRejectedClear.summary)
+            assertEquals(historyDigest(newer), historyDigest(afterRejectedClear))
             var passes = 0
             var snapshot = session.snapshot().sessionValue()
             while ((snapshot.summary?.coveredThrough ?: 0L) < snapshot.turns.size - 1L) {
@@ -311,6 +323,7 @@ class SampleQwenWorkflowAcceptanceTest {
             report.put("sourceHistorySha256", persistedHistory)
             report.put("cancelledSummaryLeftSourceUnchanged", true)
             report.put("staleSummaryRejectedAfterAppendAndClear", true)
+            report.put("freshSummaryRejectedAfterClear", true)
             report.put("summaryResumedAfterStoreReopen", true)
             report.put("summaryUsedBySubsequentRealGeneration", true)
             report.put("persistenceScope", "sqlite_store_reopen_same_process")
