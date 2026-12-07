@@ -31,6 +31,7 @@ jobs:
           python3 -m unittest discover -s validation/embeddings -p 'test_*.py'
           python3 -m unittest discover -s apple/scripts -p 'test_*.py'
           python3 -m unittest discover -s samples/android -p 'test_*.py'
+          python3 -m unittest discover -s validation/device -p 'test_*.py'
       - name: Test, lint, and verify migrations, public API, and JVM coverage
         run: >-
           ./gradlew jvmTest testAndroidHostTest ktlintCheck checkKotlinAbi
@@ -89,4 +90,15 @@ jobs:
             xcodebuild -scheme OnDeviceAIEmbeddingValidation-Package \
             -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath "$RUNNER_TEMP/embedding-acceptance-build" \
+            ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO build-for-testing
+      - name: Compile physical acceptance host without weights or device execution
+        run: |
+          device_assets=validation/device/swift/Tests/OnDeviceAIDeviceAcceptanceTests/build/Assets
+          mkdir -p "$device_assets"
+          cp samples/android/app/src/main/assets/model-catalog.json "$device_assets/"
+          cp validation/embeddings/assets.lock.json validation/embeddings/corpus.json validation/embeddings/reference.json "$device_assets/"
+          python3 apple/scripts/run_with_timeout.py --timeout-seconds 600 -- \
+            xcodebuild -project validation/device/ios/OnDeviceAIPhysicalAcceptance.xcodeproj \
+            -scheme OnDeviceAIPhysicalAcceptance -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/device-acceptance-build" \
             ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO build-for-testing
