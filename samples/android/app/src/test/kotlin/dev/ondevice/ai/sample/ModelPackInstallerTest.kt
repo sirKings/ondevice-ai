@@ -9,6 +9,8 @@ import org.junit.Test
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
+import java.io.FilterOutputStream
+import java.io.IOException
 import java.nio.file.Files
 import java.security.MessageDigest
 import java.util.zip.CRC32
@@ -75,6 +77,93 @@ class ModelPackInstallerTest {
             payloads.forEach { (entry, expected) ->
                 assertContentEquals(expected, installer.verifyInstalled(entry).readBytes())
             }
+            assertNoStaging()
+        }
+
+    @Test
+    fun malformedReplacementArchivesPreserveEveryPreviouslyVerifiedFile() =
+        runBlocking {
+            installer.importPack { archive(payloads).inputStream() }
+            val good = archive(payloads)
+            val corruptDirectory = good.copyOf().apply { this[size - 22] = 0 }
+            val tampered = payloads.toMutableMap().apply { put("search/model.onnx", "wrong".toByteArray()) }
+            val replacements =
+                listOf(
+                    corruptDirectory,
+                    good.copyOf(good.size - 2),
+                    archive(payloads + ("extra" to byteArrayOf(1))),
+                    archive(payloads.filterKeys { it != "search/vocab.txt" } + ("../escaped" to byteArrayOf(1))),
+                    archive(tampered),
+                )
+            replacements.forEach { bytes ->
+                assertFailsWith<SampleFailure> { installer.importPack { bytes.inputStream() } }
+                assertInstalledPayloads()
+                assertNoStaging()
+            }
+            assertFalse(File(directory.parentFile, "escaped").exists())
+        }
+
+    @Test
+    fun cancelledReplacementClosesInputAndPreservesPreviouslyVerifiedFiles() =
+        runBlocking {
+            installer.importPack { archive(payloads).inputStream() }
+            val operation = Job()
+            var closed = false
+            val input =
+                object : ByteArrayInputStream(archive(payloads)) {
+                    override fun read(
+                        buffer: ByteArray,
+                        offset: Int,
+                        count: Int,
+                    ): Int = super.read(buffer, offset, count).also { operation.cancel() }
+
+                    override fun close() {
+                        closed = true
+                        super.close()
+                    }
+                }
+            assertFailsWith<CancellationException> { withContext(operation) { installer.importPack { input } } }
+            assertTrue(closed)
+            assertTrue(operation.isCancelled)
+            assertInstalledPayloads()
+            assertNoStaging()
+        }
+
+    @Test
+    fun partialArchiveWriteFailurePreservesInstalledFilesAndClosesTheOutput() =
+        runBlocking { assertWriteFailurePreservesInstalled(extractedEntry = null) }
+
+    @Test
+    fun partialExtractedAssetWriteFailurePreservesInstalledFilesAndClosesTheOutput() =
+        runBlocking { assertWriteFailurePreservesInstalled(extractedEntry = "search/vocab.txt") }
+
+    @Test
+    fun interruptedSourceReadIsNotReportedAsAStorageFailureAndPreservesInstalledFiles() =
+        runBlocking {
+            installer.importPack { archive(payloads).inputStream() }
+            var closed = false
+            val input =
+                object : ByteArrayInputStream(archive(payloads)) {
+                    var reads = 0
+
+                    override fun read(
+                        buffer: ByteArray,
+                        offset: Int,
+                        count: Int,
+                    ): Int {
+                        if (reads++ > 0) throw IOException("Private input details must not escape.")
+                        return super.read(buffer, offset, minOf(count, 16))
+                    }
+
+                    override fun close() {
+                        closed = true
+                        super.close()
+                    }
+                }
+            val failure = assertFailsWith<SampleFailure> { installer.importPack { input } }
+            assertEquals("Could not import or verify the model pack.", failure.message)
+            assertTrue(closed)
+            assertInstalledPayloads()
             assertNoStaging()
         }
 
@@ -211,6 +300,57 @@ class ModelPackInstallerTest {
 
     private fun assertNoStaging() {
         assertTrue(directory.listFiles()!!.none { it.name.startsWith(".import-") })
+    }
+
+    private suspend fun assertInstalledPayloads() {
+        payloads.forEach { (entry, expected) ->
+            assertContentEquals(expected, installer.verifyInstalled(entry).readBytes())
+        }
+    }
+
+    private suspend fun assertWriteFailurePreservesInstalled(extractedEntry: String?) {
+        installer.importPack { archive(payloads).inputStream() }
+        var outputClosed = false
+        var bytesWritten = 0
+        var injected = false
+        val failing =
+            ModelPackInstaller(directory, catalog) { file ->
+                val matches =
+                    if (extractedEntry == null) {
+                        file.name == "pack.zip"
+                    } else {
+                        file.path.endsWith("verified/$extractedEntry")
+                    }
+                if (!matches) {
+                    file.outputStream()
+                } else {
+                    object : FilterOutputStream(file.outputStream()) {
+                        override fun write(
+                            buffer: ByteArray,
+                            offset: Int,
+                            count: Int,
+                        ) {
+                            val partial = minOf(2, count)
+                            out.write(buffer, offset, partial)
+                            bytesWritten += partial
+                            injected = true
+                            throw IOException("Injected ENOSPC-like output write failure.")
+                        }
+
+                        override fun close() {
+                            outputClosed = true
+                            super.close()
+                        }
+                    }
+                }
+            }
+        val failure = assertFailsWith<SampleFailure> { failing.importPack { archive(payloads).inputStream() } }
+        assertEquals("Could not import or verify the model pack.", failure.message)
+        assertTrue(injected)
+        assertTrue(bytesWritten > 0)
+        assertTrue(outputClosed)
+        assertInstalledPayloads()
+        assertNoStaging()
     }
 
     private fun archive(entries: Map<String, ByteArray>): ByteArray =

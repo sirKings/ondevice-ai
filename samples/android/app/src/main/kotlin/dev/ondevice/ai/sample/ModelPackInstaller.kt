@@ -9,6 +9,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
 import java.io.InputStream
+import java.io.OutputStream
 import java.io.RandomAccessFile
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -25,10 +26,13 @@ import java.util.zip.ZipFile
  * ZipFile validate its central directory before extraction. All files are verified in a private
  * staging directory before any installed file changes. Loaders verify the files again before use.
  */
-class ModelPackInstaller(
+class ModelPackInstaller internal constructor(
     private val root: File,
     private val catalog: DemoModelCatalog,
+    private val openOutput: (File) -> OutputStream,
 ) {
+    constructor(root: File, catalog: DemoModelCatalog) : this(root, catalog, { it.outputStream() })
+
     val inboxFile: File = File(root, "inbox/demo-models.zip")
 
     fun isInstalled(entry: String): Boolean {
@@ -67,7 +71,7 @@ class ModelPackInstaller(
                 try {
                     val archive = File(staging, "pack.zip")
                     open().use { source ->
-                        archive.outputStream().use { target ->
+                        openOutput(archive).use { target ->
                             val maximum = catalog.assets.sumOf { it.sizeBytes } + 65_536L
                             var count = 0L
                             val buffer = ByteArray(BUFFER_BYTES)
@@ -106,7 +110,7 @@ class ModelPackInstaller(
                             val file = File(staging, "verified/${asset.entry}")
                             if (!file.parentFile!!.mkdirs() && !file.parentFile!!.isDirectory) throw IOException()
                             zip.getInputStream(entry).use { source ->
-                                file.outputStream().use { target ->
+                                openOutput(file).use { target ->
                                     verify(source, asset) { buffer, count -> target.write(buffer, 0, count) }
                                 }
                             }
