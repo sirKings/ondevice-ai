@@ -91,6 +91,8 @@ class SampleModelIntegrityAcceptanceTest {
                     verifyAllInstalled(installer, catalog)
                     val completed = mutableListOf<JsonElement>()
                     var generations = 0
+                    var successfulImportRetries = 0
+                    var minimumPrivateModelFilesAfterRetry = Int.MAX_VALUE
                     CASE_IDS.forEach { caseId ->
                         writes.caseId = caseId
                         val fixture = File(working, "variant.zip")
@@ -124,6 +126,19 @@ class SampleModelIntegrityAcceptanceTest {
                             writes.caseId = null
                             verifyAllInstalled(installer, catalog)
                             assertNoStaging(modelRoot)
+                            if (caseId in WRITE_FAILURES) {
+                                // Retry the valid pack through the same runtime, installer and root.
+                                // Loading the old model alone would not establish import recovery.
+                                runtime.importModels { sourcePack.inputStream() }
+                                verifyAllInstalled(installer, catalog)
+                                assertNoStaging(modelRoot)
+                                val privateFiles = modelRoot.walkTopDown().count { it.isFile }
+                                // Native inference may leave auxiliary files beside the five pinned assets.
+                                // Measure the whole private inventory; only catalog assets are loadable.
+                                assertTrue(privateFiles >= catalog.assets.size)
+                                minimumPrivateModelFilesAfterRetry = minOf(minimumPrivateModelFilesAfterRetry, privateFiles)
+                                successfulImportRetries++
+                            }
                             assertFalse(File(modelRoot, "escaped").exists())
                             assertFalse(File(working, "escaped").exists())
                             generateRealTurn(runtime)
@@ -157,6 +172,12 @@ class SampleModelIntegrityAcceptanceTest {
                     report.put("realGenerationCount", generations)
                     report.put("injectedWriteFailureCount", WRITE_FAILURES.size)
                     report.put("actualDiskFullTested", false)
+                    assertEquals(WRITE_FAILURES.size, successfulImportRetries)
+                    val remainingStagingEntries = modelRoot.listFiles()!!.count { it.name.startsWith(".import-") }
+                    assertEquals(0, remainingStagingEntries)
+                    report.put("successfulImportRetryCount", successfulImportRetries)
+                    report.put("remainingStagingEntries", remainingStagingEntries)
+                    report.put("minimumPrivateModelFileCountAfterRetry", minimumPrivateModelFilesAfterRetry)
                 } finally {
                     try {
                         runtime.close()
@@ -171,7 +192,12 @@ class SampleModelIntegrityAcceptanceTest {
             report.fail(failure)
             throw failure
         } finally {
-            val removed = workspace?.let { !it.exists() || it.deleteRecursively() } ?: true
+            val removed =
+                workspace?.let {
+                    if (it.exists()) it.deleteRecursively()
+                    !it.exists()
+                } ?: true
+            report.put("workspaceRemoved", removed)
             if (!removed) report.fail(IOException())
             File(reports, "integrity.json").writeText(report.json().toString())
             if (primaryFailure == null) check(removed) { "The private integrity fixtures could not be removed." }

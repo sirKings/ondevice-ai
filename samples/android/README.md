@@ -424,7 +424,11 @@ python3 samples/android/sample_device.py --serial DEVICE_SERIAL test \
   write failure. Each case verifies all five installed asset hashes, removal of
   staging files, subsequent real LiteRT generation, and resource release. The
   two write failures are injected after partial writes in private test files;
-  the report records `actualDiskFullTested=false`. No device storage is filled.
+  the report records `actualDiskFullTested=false`. After each write failure clears,
+  a valid import through the same installer must succeed, with all five verified
+  assets and no staging entries, before real generation. It measures the total
+  private file inventory, including runtime auxiliary files. The private test
+  workspace must be removed. No device storage is filled.
 - `concurrency` runs [one method](app/src/modelAcceptance/kotlin/dev/ondevice/ai/sample/SampleConcurrencyAcceptanceTest.kt)
   with real LiteRT and ONNX owners sharing an
   admission budget. It checks repeated loads, rejection before an extra native

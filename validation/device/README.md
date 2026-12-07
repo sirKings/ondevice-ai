@@ -53,6 +53,10 @@ requires unchanged hashes for all five installed assets, removal of staging
 files, real generation after every rejection, and zero retained reservations.
 The write failures are injected inside private test files, with
 `actualDiskFullTested=false`; this does not exhaust actual device storage.
+After each write failure clears, a valid pack must import through the same
+installer. The test verifies all five assets and zero staging entries before
+real generation, measures the complete private inventory including runtime
+auxiliary files, and confirms removal of its private workspace.
 
 `concurrency` selects one real LiteRT/ONNX ownership method. Its resource cases
 cover idempotent loads, budget rejection before native load, queued cancellation,

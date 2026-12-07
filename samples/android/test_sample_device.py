@@ -708,6 +708,8 @@ class SampleDeviceTests(unittest.TestCase):
             "integrity": {"caseCount": 8, "preservedAssetCount": 5, "allInstalledHashesUnchanged": True,
                           "allStagingRemoved": True, "realGenerationCount": 8, "cancellationObserved": True,
                           "injectedWriteFailureCount": 2, "actualDiskFullTested": False,
+                          "successfulImportRetryCount": 2, "remainingStagingEntries": 0, "workspaceRemoved": True,
+                          "minimumPrivateModelFileCountAfterRetry": 5,
                           "cases": [{"caseId": case, "rejected": True, "installedHashesUnchanged": True,
                                      "stagingRemoved": True, "realGenerationPassed": True, "cleanupReservedBytes": 0}
                                     for case in sorted(runner.INTEGRITY_CASES)]},
@@ -851,6 +853,17 @@ class SampleDeviceTests(unittest.TestCase):
                 report["metrics"][key] = value
                 with self.assertRaises(runner.RunnerError):
                     runner._validate_phase("concurrency", report, self.expected)
+
+    def test_integrity_requires_successful_import_retry_and_measured_cleanup(self):
+        self.prepare_reliability()
+        original = self.commands.reports["integrity"]
+        for key, value in (("successfulImportRetryCount", 0), ("remainingStagingEntries", 1),
+                           ("workspaceRemoved", False), ("minimumPrivateModelFileCountAfterRetry", 4)):
+            with self.subTest(key=key):
+                report = json.loads(json.dumps(original))
+                report["metrics"][key] = value
+                with self.assertRaises(runner.RunnerError):
+                    runner._validate_phase("integrity", report, self.expected)
 
 
 if __name__ == "__main__":

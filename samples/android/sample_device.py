@@ -354,7 +354,8 @@ def _validate_phase(phase, report, expected):
                       "reindexedAfterRecreation": False, "structuralCompletion": True},
         "integrity": {"caseCount": 8, "preservedAssetCount": 5, "allInstalledHashesUnchanged": True,
                       "allStagingRemoved": True, "realGenerationCount": 8, "cancellationObserved": True,
-                      "injectedWriteFailureCount": 2, "actualDiskFullTested": False},
+                      "injectedWriteFailureCount": 2, "actualDiskFullTested": False,
+                      "successfulImportRetryCount": 2, "remainingStagingEntries": 0, "workspaceRemoved": True},
         "concurrency": {"bothModelsReady": True, "idempotentLoadReservationUnchanged": True,
                         "overloadRejectedWithoutNativeLoad": True, "rejectedProviderNativeLoadCalls": 0,
                         "reservationsUnchangedAfterRejectedLoad": True, "rejectedProviderUnloadPreservedOtherReservations": True,
@@ -379,7 +380,7 @@ def _validate_phase(phase, report, expected):
     if phase in {run[0] for run in SUITE_RUNS["reliability"]}:
         common = {"catalogSha256", "modelAssetsSha256", "cleanupReservedBytes"}
         optional = {
-            "integrity": {"cases"},
+            "integrity": {"cases", "minimumPrivateModelFileCountAfterRetry"},
             "concurrency": {"combinedReservedBytes", "residentBudgetBytes", "packImportRequired", "requestedOutputTokens",
                             "textRuntimeVersion", "embeddingRuntimeVersion", "generationNativeCalls", "embeddingNativeCalls",
                             "independentRequestOwnersAssessed", "uiLifecycleAssessed", "durationMillis", "concurrentQueuedOwnersObserved",
@@ -404,6 +405,9 @@ def _validate_phase(phase, report, expected):
         if any(key in metrics and metrics[key] != value for key, value in fixed_strings.items()):
             raise RunnerError("Reliability runtime identity or overload classification differs")
     if phase == "integrity":
+        remaining = metrics.get("minimumPrivateModelFileCountAfterRetry")
+        if type(remaining) is not int or remaining < 5:
+            raise RunnerError("Integrity retry lacks a measured verified model inventory")
         cases = metrics.get("cases")
         if (not isinstance(cases, list) or len(cases) != 8
                 or any(not isinstance(case, dict) or not isinstance(case.get("caseId"), str) for case in cases)

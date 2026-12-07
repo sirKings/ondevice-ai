@@ -313,6 +313,7 @@ class ModelPackInstallerTest {
         var outputClosed = false
         var bytesWritten = 0
         var injected = false
+        var writeFailureEnabled = true
         val failing =
             ModelPackInstaller(directory, catalog) { file ->
                 val matches =
@@ -321,7 +322,7 @@ class ModelPackInstallerTest {
                     } else {
                         file.path.endsWith("verified/$extractedEntry")
                     }
-                if (!matches) {
+                if (!matches || !writeFailureEnabled) {
                     file.outputStream()
                 } else {
                     object : FilterOutputStream(file.outputStream()) {
@@ -350,6 +351,13 @@ class ModelPackInstallerTest {
         assertTrue(bytesWritten > 0)
         assertTrue(outputClosed)
         assertInstalledPayloads()
+        assertNoStaging()
+        writeFailureEnabled = false
+        failing.importPack { archive(payloads).inputStream() }
+        payloads.forEach { (entry, expected) ->
+            assertContentEquals(expected, failing.verifyInstalled(entry).readBytes())
+        }
+        assertEquals(payloads.size, directory.walkTopDown().count { it.isFile })
         assertNoStaging()
     }
 
