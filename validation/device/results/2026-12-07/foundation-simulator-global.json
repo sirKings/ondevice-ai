@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "recordedOn": "2026-12-07",
+  "status": "passed",
+  "evidenceTier": "simulator_real_model",
+  "environment": {
+    "kind": "simulator",
+    "deviceType": "iPhone 17",
+    "runtime": "iOS 27.0",
+    "architecture": "arm64",
+    "hostOs": "macOS 26.6.2",
+    "execution": "actual native host-backed Foundation Models"
+  },
+  "buildConfiguration": "Debug; aggregate Kotlin framework Debug",
+  "passingTests": 2,
+  "cases": [
+    {
+      "caseId": "IOS-FM-GLOBAL-01",
+      "metrics": {
+        "actualLocalProviderAttempt": true,
+        "callbackQuietObservationMillis": 100,
+        "collectionFinishedCallbacks": 1,
+        "completedEvents": 1,
+        "durationMillis": 8322,
+        "globalApiInitialized": true,
+        "globalShutdownAfterDrain": true,
+        "localOnlyPolicy": true,
+        "outputCharacters": 147,
+        "visibleUpdates": 19
+      },
+      "schemaVersion": 1,
+      "status": "passed"
+    },
+    {
+      "caseId": "IOS-FM-GLOBAL-02",
+      "metrics": {
+        "callbackQuietObservationMillis": 500,
+        "cancelledAfterVisibleOutput": true,
+        "collectionDrainedBeforeReuse": true,
+        "collectionFinishedCallbacks": 1,
+        "durationMillis": 4137,
+        "globalApiInitialized": true,
+        "globalShutdownAfterDrain": true,
+        "localOnlyPolicy": true,
+        "nativeTaskExitAcknowledged": false,
+        "ownerPublicationsAfterCancellation": 0,
+        "subsequentActualGlobalRequestCompleted": true
+      },
+      "schemaVersion": 1,
+      "status": "passed"
+    }
+  ],
+  "xctestPassingMethods": [
+    "OnDeviceAIDeviceAcceptanceTests.FoundationGlobalDeviceAcceptanceTests testRealGlobalLocalOnlyStreamCompletesAndOwnerDrains",
+    "OnDeviceAIDeviceAcceptanceTests.FoundationGlobalDeviceAcceptanceTests testRealGlobalVisibleCancellationDrainsAndNextRequestCompletes"
+  ],
+  "sourceProvenance": {
+    "baseRevision": "cc945b383f33e87ff20d8e612062a648781602e7",
+    "sdkReadinessFixMatchesCommit": "a5cbc0121731139efeb027873c24f0027bfb2f21",
+    "harnessUncommittedAtExecution": true,
+    "compiledHarnessSourceSha256": {
+      "validation/device/swift/Tests/OnDeviceAIDeviceAcceptanceTests/FoundationModelsDeviceAcceptanceTests.swift": "4829998b52ddedb9aa3b8c4ae57528a0641975112b198e1302cd73bb6fa584b0",
+      "validation/device/swift/Tests/OnDeviceAIDeviceAcceptanceTests/AcceptanceSupport.swift": "3de200fe7b4c927cface549101efaab597211df1ecf09b456a06da170996a8c6"
+    }
+  },
+  "binarySha256": {
+    "CLiteRTLM.framework/CLiteRTLM": "74988c256207abd99681e570713d031869dd0f57c5af4ab58e8a189e04a746c1",
+    "OnDeviceAI.framework/OnDeviceAI": "6073973513489abd82d59b9432877f274027cecc2444d3edc7fa9e15519c0b9e",
+    "OnDeviceAIDeviceAcceptanceTests.xctest/OnDeviceAIDeviceAcceptanceTests": "dbdf0fee14f6ef0bd0cf9431bd4378a937babddddc83e2008ed033c9b7ce9812",
+    "OnDeviceAIDeviceAcceptanceTests.xctest/Frameworks/CLiteRTLM.framework/CLiteRTLM": "74988c256207abd99681e570713d031869dd0f57c5af4ab58e8a189e04a746c1",
+    "OnDeviceAIDeviceAcceptanceTests.xctest/Frameworks/OnDeviceAI.framework/OnDeviceAI": "c67a0b05d009cc0c0e26c37b501caa82fd04ce2cfe5145f4a02568dd2030c2aa"
+  },
+  "prerequisiteObservations": [
+    {
+      "availability": "NOT_READY",
+      "elapsedMillis": 2078,
+      "event": "status_transition",
+      "generationAttempts": 0,
+      "maximumWaitMillis": 30000,
+      "probeCount": 1,
+      "schemaVersion": 1,
+      "stage": "model_readiness_prerequisite",
+      "transitionCount": 1
+    },
+    {
+      "availability": "AVAILABLE",
+      "elapsedMillis": 2753,
+      "event": "status_transition",
+      "generationAttempts": 0,
+      "maximumWaitMillis": 30000,
+      "probeCount": 2,
+      "schemaVersion": 1,
+      "stage": "model_readiness_prerequisite",
+      "transitionCount": 2
+    },
+    {
+      "availability": "AVAILABLE",
+      "elapsedMillis": 2753,
+      "event": "ready",
+      "generationAttempts": 0,
+      "maximumWaitMillis": 30000,
+      "probeCount": 2,
+      "schemaVersion": 1,
+      "stage": "model_readiness_prerequisite",
+      "transitionCount": 2,
+      "validatedContextCapacity": 4096
+    },
+    {
+      "availability": "AVAILABLE",
+      "elapsedMillis": 108,
+      "event": "status_transition",
+      "generationAttempts": 0,
+      "maximumWaitMillis": 30000,
+      "probeCount": 1,
+      "schemaVersion": 1,
+      "stage": "model_readiness_prerequisite",
+      "transitionCount": 1
+    },
+    {
+      "availability": "AVAILABLE",
+      "elapsedMillis": 108,
+      "event": "ready",
+      "generationAttempts": 0,
+      "maximumWaitMillis": 30000,
+      "probeCount": 1,
+      "schemaVersion": 1,
+      "stage": "model_readiness_prerequisite",
+      "transitionCount": 1,
+      "validatedContextCapacity": 4096
+    }
+  ],
+  "localResultBundle": "validation/device/build/simulator-results/run.bjLXHc/foundation-global.xcresult",
+  "limitations": [
+    "Actual global API/local-only routing/provider attempt identity were exercised on simulator, not eligible physical Apple Intelligence hardware.",
+    "Collector drain is observable; Foundation Models native task/kernel exit is not acknowledged.",
+    "No Gemini/PCC, Kotlin structured-output pipeline, rolling context, or iOS persisted RAG is established by these cases."
+  ]
+}

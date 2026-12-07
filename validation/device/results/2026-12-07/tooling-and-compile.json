@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "recordedOn": "2026-12-07",
+  "status": "passed",
+  "evidenceTier": "offline_tooling_and_simulator_compile",
+  "pythonSuites": [
+    {
+      "directory": "validation/embeddings",
+      "passed": 43
+    },
+    {
+      "directory": "apple/scripts",
+      "passed": 14
+    },
+    {
+      "directory": "samples/android",
+      "passed": 55
+    },
+    {
+      "directory": "validation/device",
+      "passed": 8
+    }
+  ],
+  "appleCompanionRegression": {
+    "passed": 52,
+    "components": {
+      "onnx": 11,
+      "litert": 22,
+      "apple": 19
+    },
+    "execution": "owned simulator; fixture/unit/link checks distinct from trained-model acceptance",
+    "command": "apple/scripts/test.sh"
+  },
+  "weightFreeHostCompile": {
+    "status": "passed",
+    "destination": "generic/platform=iOS Simulator",
+    "codeSigningAllowed": false,
+    "testExecution": false,
+    "modelWeightsPresent": false,
+    "resourceFiles": [
+      "model-catalog.json",
+      "assets.lock.json",
+      "corpus.json",
+      "reference.json"
+    ],
+    "sourceCopies": "isolated temporary project and test sources; local Apple package dependency",
+    "localDerivedData": "validation/device/build/weight-free-ci"
+  },
+  "checks": [
+    "checklist40 unique IDs and160 independently classified item/device slots",
+    "all evidence/harness/command references resolve",
+    "receipt privacy scan excludes device IDs, credentials and local private paths",
+    "all model/build outputs remain ignored",
+    "shell syntax and git diff whitespace checks"
+  ],
+  "ciWorkflowRemoteExecution": "not performed",
+  "limitations": [
+    "Compiled acceptance sources do not establish real model execution.",
+    "No root Kotlin source or public API changed in this stage; no new full Kotlin/ABI/coverage run is claimed."
+  ]
+}

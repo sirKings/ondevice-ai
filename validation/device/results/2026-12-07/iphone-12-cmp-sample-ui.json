@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "recordedOn": "2026-12-07",
+  "status": "passed",
+  "environment": {
+    "model": "iPhone 12",
+    "os": "iOS 26.6.2",
+    "kind": "physical",
+    "architecture": "arm64",
+    "pageSizeBytes": null,
+    "pageSizeObservation": "not instrumented in this acceptance host",
+    "signingOwner": "LENCE LTD"
+  },
+  "evidenceTier": "scripted_ui",
+  "realModelInference": false,
+  "passingTests": 2,
+  "unitTests": 0,
+  "uiTests": 2,
+  "xctestPassingMethods": [
+    "OnDeviceAiCmpUITests.CmpChatUITests testSharedComposeScreenCompletesAnExplicitScriptedResponse",
+    "OnDeviceAiCmpUITests.CmpChatUITests testStopDiscardsThePreviewAndAllowsAnotherMessage"
+  ],
+  "buildConfiguration": "Debug",
+  "sourceMatchesCommit": "a5cbc0121731139efeb027873c24f0027bfb2f21",
+  "binarySha256": {
+    "OnDeviceAiCmp.app/OnDeviceAiCmp": "ab798885475577d8a16b87bdaf9734dddb6d20188d2ba973106ce9ad9593bc78",
+    "OnDeviceAiCmpUITests-Runner.app/OnDeviceAiCmpUITests-Runner": "db0bd66ba0fc4bc620a7dbbb8097e9a1134b18d4e2081931292b072069cc1f48",
+    "OnDeviceAiCmpUITests-Runner.app/PlugIns/OnDeviceAiCmpUITests.xctest/OnDeviceAiCmpUITests": "37ed3da96b73c6f7223c6b3812235cca4af1f11bab2b5c3cf42ff5b1099afeef"
+  },
+  "installationOwnership": "Exact sample and UI-test bundle IDs were absent before this run; no existing user app overwritten.",
+  "localResultBundle": "validation/device/build/2026-12-07/iphone-12/cmp-sample-ui.xcresult",
+  "limitations": [
+    "Explicit scripted/unavailable fixtures; no local or cloud model success is inferred from these checks.",
+    "Cancellation drain establishes Kotlin collector ownership, not Foundation Models native task exit."
+  ]
+}

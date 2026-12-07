@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-07T09:06:00.181472+00:00",
+  "status": "passed",
+  "evidenceTier": "scripted_ui",
+  "deviceId": "pixel-9",
+  "buildConfiguration": "Debug",
+  "noModelInference": true,
+  "sourceCommit": "a5cbc0121731139efeb027873c24f0027bfb2f21",
+  "apks": {
+    "dev.ondevice.ai.sample.cmp": {
+      "sha256": "224db96f8bfda726efebe4becc19f0825361bf30a989e2fb40dc4bbd1d75e2a4",
+      "internetPermission": false
+    },
+    "dev.ondevice.ai.sample.cmp.test": {
+      "sha256": "1f464101a65846c714e5cbb2495f2e96fecc7bd60aa3ebbe09917854c5973929",
+      "internetPermission": false
+    }
+  },
+  "cleanup": {
+    "removedPackages": [
+      "dev.ondevice.ai.sample.cmp.test",
+      "dev.ondevice.ai.sample.cmp"
+    ],
+    "errors": []
+  },
+  "existingApplicationPreserved": false,
+  "passingTests": 2,
+  "environment": {
+    "kind": "physical",
+    "model": "Pixel 9 Pro XL",
+    "os": "Android 17",
+    "apiLevel": 37,
+    "architecture": "arm64-v8a",
+    "pageSizeBytes": 4096
+  },
+  "executionMethod": "Explicit adb selector; no-INTERNET manifest check; read-only lock/power guard before install and instrumentation; existing app requires exact APK hash match; only owned packages installed/removed."
+}

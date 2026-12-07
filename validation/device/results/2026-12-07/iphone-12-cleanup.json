@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "recordedOn": "2026-12-07",
+  "status": "passed",
+  "removedOwnedBundles": [
+    "dev.ondevice.ai.validation.acceptance",
+    "dev.ondevice.ai.sample.ios.uitests.xctrunner",
+    "dev.ondevice.ai.sample.cmp.ios.uitests.xctrunner"
+  ],
+  "preservedSampleBundles": [
+    "dev.ondevice.ai.sample.ios",
+    "dev.ondevice.ai.sample.cmp.ios"
+  ],
+  "ownership": "Exact bundle queries confirmed these validation/runner bundles absent before this run installed them."
+}

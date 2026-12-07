@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "recordedOn": "2026-12-07",
+  "status": "failed",
+  "environment": {
+    "kind": "simulator",
+    "deviceType": "iPhone 17",
+    "runtime": "iOS 27.0",
+    "architecture": "arm64",
+    "hostOs": "macOS 26.6.2",
+    "execution": "actual native host-backed Foundation Models"
+  },
+  "evidenceTier": "simulator_real_model",
+  "buildConfiguration": "Debug; aggregate Kotlin framework Debug",
+  "sourceProvenance": {
+    "baseRevision": "cc945b383f33e87ff20d8e612062a648781602e7",
+    "sdkReadinessFixMatchesCommit": null,
+    "harnessUncommittedAtExecution": true
+  },
+  "cases": [
+    {
+      "caseId": "IOS-FM-05",
+      "metrics": {
+        "durationMillis": 3307
+      },
+      "reason": "statusFailure",
+      "schemaVersion": 1,
+      "status": "failed"
+    }
+  ],
+  "xctestPassingMethods": [],
+  "binarySha256": {
+    "CLiteRTLM.framework/CLiteRTLM": "74988c256207abd99681e570713d031869dd0f57c5af4ab58e8a189e04a746c1",
+    "OnDeviceAI.framework/OnDeviceAI": "6073973513489abd82d59b9432877f274027cecc2444d3edc7fa9e15519c0b9e",
+    "OnDeviceAIDeviceAcceptanceTests.xctest/OnDeviceAIDeviceAcceptanceTests": "23f41e6f5b909a9b6557b3144d9abbed577bf08cac813b94d7dbe038b6fda7cc",
+    "OnDeviceAIDeviceAcceptanceTests.xctest/Frameworks/CLiteRTLM.framework/CLiteRTLM": "74988c256207abd99681e570713d031869dd0f57c5af4ab58e8a189e04a746c1",
+    "OnDeviceAIDeviceAcceptanceTests.xctest/Frameworks/OnDeviceAI.framework/OnDeviceAI": "c67a0b05d009cc0c0e26c37b501caa82fd04ce2cfe5145f4a02568dd2030c2aa"
+  },
+  "prerequisiteObservations": [],
+  "safeDiagnostics": [
+    {
+      "backendMode": "ON_DEVICE",
+      "failureReason": "PROTOCOL_VIOLATION",
+      "nativeReadOccurredAfterFailure": true,
+      "nativeSystemModelAvailability": "model_not_ready",
+      "nativeSystemModelContextSize": 4096,
+      "osSupportsFoundationModels": true,
+      "schemaVersion": 1,
+      "stage": "preflight_status"
+    }
+  ],
+  "localResultDirectory": "validation/device/build/simulator-results/run.8wQ1S4",
+  "limitations": [
+    "Simulator model inference is not physical eligible-iPhone acceptance.",
+    "Native backend tests do not alone establish the global API or Kotlin structured validation.",
+    "Foundation Models SPI has no native task-exit acknowledgement; cancellation checks callback quiet and subsequent reuse only."
+  ],
+  "failureInterpretation": "Cold preflight status failed before generation or cancellation; later native metadata probe reported model_not_ready with capacity4096. SDK fix and successful rerun are retained separately."
+}

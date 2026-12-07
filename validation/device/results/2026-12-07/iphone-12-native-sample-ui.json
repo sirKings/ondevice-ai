@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "recordedOn": "2026-12-07",
+  "status": "passed",
+  "environment": {
+    "model": "iPhone 12",
+    "os": "iOS 26.6.2",
+    "kind": "physical",
+    "architecture": "arm64",
+    "pageSizeBytes": null,
+    "pageSizeObservation": "not instrumented in this acceptance host",
+    "signingOwner": "LENCE LTD"
+  },
+  "evidenceTier": "scripted_ui",
+  "realModelInference": false,
+  "passingTests": 12,
+  "unitTests": 8,
+  "uiTests": 4,
+  "xctestPassingMethods": [
+    "OnDeviceAiIosTests.ChatModelTests testBlankOrOversizedPromptNeverStartsARequest",
+    "OnDeviceAiIosTests.ChatModelTests testCancellationWaitsForDrainBeforeAllowingAnotherRequest",
+    "OnDeviceAiIosTests.ChatModelTests testContextRejectionOffersShorterPromptWithoutDeviceDiagnosis",
+    "OnDeviceAiIosTests.ChatModelTests testNativeProviderIsDefaultAndFixturesRequireExplicitArguments",
+    "OnDeviceAiIosTests.ChatModelTests testPartialOutputIsClearedWhenCancelledOrFailed",
+    "OnDeviceAiIosTests.ChatModelTests testProviderFailureNoticeDoesNotExposeProviderIdentifiers",
+    "OnDeviceAiIosTests.ChatModelTests testSendTrimsPromptAndPreventsOverlappingRequests",
+    "OnDeviceAiIosTests.ChatModelTests testUnexpectedFailureUsesStaticNoticeAndReleasesRequest",
+    "OnDeviceAiIosUITests.ChatUITests testLeavingForegroundCancelsGeneration",
+    "OnDeviceAiIosUITests.ChatUITests testScriptedCompletionUsesGlobalSdkStream",
+    "OnDeviceAiIosUITests.ChatUITests testStopAllowsAnotherRequestOnlyAfterCancellationDrains",
+    "OnDeviceAiIosUITests.ChatUITests testUnavailableProviderShowsFailureWithoutScriptedFallback"
+  ],
+  "buildConfiguration": "Debug",
+  "sourceMatchesCommit": "a5cbc0121731139efeb027873c24f0027bfb2f21",
+  "binarySha256": {
+    "OnDeviceAiIosUITests-Runner.app/OnDeviceAiIosUITests-Runner": "05bdc26209f97fcaaa8b77371b1b67d0c4a1e56e7d2d0fcc2a2529f88e4c4ea7",
+    "OnDeviceAI.framework/OnDeviceAI": "e8c28edd0178efe1dfd41bcb0183f0ddb192ab2dbca4089ab0a8f3224f56b96c",
+    "OnDeviceAiIos.app/OnDeviceAiIos": "6706e7a325dc8548bfe885f240215729b609fa68284b30f1ad454e03c2b7e0bf",
+    "OnDeviceAiIosUITests-Runner.app/PlugIns/OnDeviceAiIosUITests.xctest/OnDeviceAiIosUITests": "f9f4dbf635e63da85d1572670c1047b1d5033e36882f82b70ffc818d368c17a8",
+    "OnDeviceAiIos.app/PlugIns/OnDeviceAiIosTests.xctest/OnDeviceAiIosTests": "ec5845b94a582a740582629097112cfa7f219a3aa0dd66bc3cd3444395ef6dd4",
+    "OnDeviceAiIos.app/Frameworks/OnDeviceAI.framework/OnDeviceAI": "9bb51c5a1ca9274c0513d4447877eb79a16bbc8e7e3dd81f39fa62057351358f"
+  },
+  "installationOwnership": "Exact sample and UI-test bundle IDs were absent before this run; no existing user app overwritten.",
+  "localResultBundle": "validation/device/build/2026-12-07/iphone-12/native-sample-ui.xcresult",
+  "limitations": [
+    "Explicit scripted/unavailable fixtures; no local or cloud model success is inferred from these checks.",
+    "Cancellation drain establishes Kotlin collector ownership, not Foundation Models native task exit."
+  ]
+}

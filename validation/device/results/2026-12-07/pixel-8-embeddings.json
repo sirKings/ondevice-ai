@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "recordedAt": "2026-12-07T08:22:39.970073+00:00",
+  "phases": {
+    "golden": {
+      "schemaVersion": 1,
+      "phase": "golden",
+      "status": "passed",
+      "device": {
+        "manufacturer": "Google",
+        "model": "Pixel 8",
+        "sdk": 37,
+        "release": "17",
+        "securityPatch": "2026-10-05",
+        "abis": [
+          "arm64-v8a"
+        ],
+        "pageSizeBytes": 4096
+      },
+      "modelSha256": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+      "runtimeVersion": "1.24.3",
+      "corpusSha256": "87527e009c4694dd698a68a0b90dd27ea2fb1a9bf9d351cf9f27ccb71092f9ca",
+      "referenceSha256": "12e78fbbc40d32f1ec7fc9589f74ca78071bb793cedbafcd3a4ca3f7a9cce4d3",
+      "metrics": {
+        "casesPerPaddingMode": 14,
+        "paddingModes": [
+          false,
+          true
+        ],
+        "maximumAbsoluteError": 9.685754776000977e-08,
+        "maximumPaddingAbsoluteError": 9.685754776000977e-08,
+        "minimumCosine": 0.9999999999998637,
+        "exactTokenIdsVerified": true
+      }
+    },
+    "retrieval": {
+      "schemaVersion": 1,
+      "phase": "retrieval",
+      "status": "passed",
+      "device": {
+        "manufacturer": "Google",
+        "model": "Pixel 8",
+        "sdk": 37,
+        "release": "17",
+        "securityPatch": "2026-10-05",
+        "abis": [
+          "arm64-v8a"
+        ],
+        "pageSizeBytes": 4096
+      },
+      "modelSha256": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+      "runtimeVersion": "1.24.3",
+      "corpusSha256": "87527e009c4694dd698a68a0b90dd27ea2fb1a9bf9d351cf9f27ccb71092f9ca",
+      "referenceSha256": "12e78fbbc40d32f1ec7fc9589f74ca78071bb793cedbafcd3a4ca3f7a9cce4d3",
+      "metrics": {
+        "matchedQueryIds": [
+          "tire-query",
+          "bread-query",
+          "stars-query",
+          "soil-query"
+        ],
+        "documentCount": 4,
+        "queryCount": 4,
+        "unchangedDocumentsReused": true
+      }
+    },
+    "lifecycle": {
+      "schemaVersion": 1,
+      "phase": "lifecycle",
+      "status": "passed",
+      "device": {
+        "manufacturer": "Google",
+        "model": "Pixel 8",
+        "sdk": 37,
+        "release": "17",
+        "securityPatch": "2026-10-05",
+        "abis": [
+          "arm64-v8a"
+        ],
+        "pageSizeBytes": 4096
+      },
+      "modelSha256": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+      "runtimeVersion": "1.24.3",
+      "corpusSha256": "87527e009c4694dd698a68a0b90dd27ea2fb1a9bf9d351cf9f27ccb71092f9ca",
+      "referenceSha256": "12e78fbbc40d32f1ec7fc9589f74ca78071bb793cedbafcd3a4ca3f7a9cce4d3",
+      "metrics": {
+        "completedReloadCycles": 3,
+        "queuedCancellationJoinMs": 7.684815,
+        "queuedCancellationReachedBackend": false,
+        "nativeCancellationAttempts": [
+          {
+            "attempt": 1,
+            "outcome": "cancel-before-terminal-drained",
+            "cancelJoinMs": 11.310465,
+            "requestToTerminalMs": 3.025513
+          }
+        ],
+        "cancelBeforeTerminalObserved": true,
+        "kernelEntryObserved": false,
+        "reservedBytesAfterUnload": 0
+      }
+    },
+    "observations": {
+      "schemaVersion": 1,
+      "phase": "observations",
+      "status": "passed",
+      "device": {
+        "manufacturer": "Google",
+        "model": "Pixel 8",
+        "sdk": 37,
+        "release": "17",
+        "securityPatch": "2026-10-05",
+        "abis": [
+          "arm64-v8a"
+        ],
+        "pageSizeBytes": 4096
+      },
+      "modelSha256": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+      "runtimeVersion": "1.24.3",
+      "corpusSha256": "87527e009c4694dd698a68a0b90dd27ea2fb1a9bf9d351cf9f27ccb71092f9ca",
+      "referenceSha256": "12e78fbbc40d32f1ec7fc9589f74ca78071bb793cedbafcd3a4ca3f7a9cce4d3",
+      "metrics": {
+        "measurementScope": "debug instrumentation observations; process snapshots; no peak or energy attribution",
+        "residencyAdmissionEstimateBytes": 268435456,
+        "sessionLoadCacheState": "not controlled; prior phases and asset verification may warm SDK/file caches",
+        "environmentBefore": {
+          "batteryPercent": 92.0,
+          "batteryStatus": 3,
+          "pluggedCode": 0,
+          "batteryTemperatureTenthsC": 248,
+          "thermalStatus": 0
+        },
+        "beforeLoad": {
+          "totalPssKb": 98239,
+          "nativeHeapAllocatedBytes": 14825904,
+          "scope": "process snapshot, not peak or model-attributed memory"
+        },
+        "loadMs": 371.582519,
+        "afterLoad": {
+          "totalPssKb": 171110,
+          "nativeHeapAllocatedBytes": 107446720,
+          "scope": "process snapshot, not peak or model-attributed memory"
+        },
+        "shortQuery": {
+          "warmupCount": 2,
+          "sequenceTokens": 13,
+          "samplesMs": [
+            78.785482,
+            75.205688,
+            83.978393,
+            85.007528,
+            83.233805,
+            55.31425,
+            54.294271,
+            52.991618,
+            39.493042,
+            29.671916
+          ],
+          "minimumMs": 29.671916,
+          "medianMs": 65.259969,
+          "maximumMs": 85.007528
+        },
+        "capacity256": {
+          "warmupCount": 2,
+          "sequenceTokens": 256,
+          "samplesMs": [
+            416.210775,
+            412.578003,
+            413.06779,
+            410.127727,
+            403.568237,
+            405.313192,
+            347.939087,
+            404.818197,
+            403.548991,
+            399.661255
+          ],
+          "minimumMs": 347.939087,
+          "medianMs": 405.0656945,
+          "maximumMs": 416.210775
+        },
+        "afterEmbeddings": {
+          "totalPssKb": 205698,
+          "nativeHeapAllocatedBytes": 141024192,
+          "scope": "process snapshot, not peak or model-attributed memory"
+        },
+        "unloadMs": 103.708537,
+        "afterUnload": {
+          "totalPssKb": 114226,
+          "nativeHeapAllocatedBytes": 14820128,
+          "scope": "process snapshot, not peak or model-attributed memory"
+        },
+        "environmentAfter": {
+          "batteryPercent": 92.0,
+          "batteryStatus": 3,
+          "pluggedCode": 0,
+          "batteryTemperatureTenthsC": 248,
+          "thermalStatus": 0
+        }
+      }
+    }
+  },
+  "expectedProvenance": {
+    "modelSha256": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+    "runtimeVersion": "1.24.3",
+    "corpusSha256": "87527e009c4694dd698a68a0b90dd27ea2fb1a9bf9d351cf9f27ccb71092f9ca",
+    "referenceSha256": "12e78fbbc40d32f1ec7fc9589f74ca78071bb793cedbafcd3a4ca3f7a9cce4d3"
+  },
+  "apks": {
+    "dev.ondevice.ai.validation.embeddings": {
+      "sha256": "2512dadcb3c539b143c934fd497efef1bb04442680f51d6221a6652f760430a5"
+    },
+    "dev.ondevice.ai.validation.embeddings.test": {
+      "sha256": "9379136580310e720b23c1e39cadc3316fbee8440bbed9bc52ae7019d0f5ab3c"
+    }
+  },
+  "hostSourceCommit": "cc945b383f33e87ff20d8e612062a648781602e7",
+  "hostSourceDirty": true,
+  "reportErrors": [],
+  "cleanup": {
+    "removedPackages": [
+      "dev.ondevice.ai.validation.embeddings.test",
+      "dev.ondevice.ai.validation.embeddings"
+    ],
+    "errors": []
+  }
+}

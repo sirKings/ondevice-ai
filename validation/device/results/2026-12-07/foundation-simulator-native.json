@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "recordedOn": "2026-12-07",
+  "status": "passed",
+  "environment": {
+    "kind": "simulator",
+    "deviceType": "iPhone 17",
+    "runtime": "iOS 27.0",
+    "architecture": "arm64",
+    "hostOs": "macOS 26.6.2",
+    "execution": "actual native host-backed Foundation Models"
+  },
+  "evidenceTier": "simulator_real_model",
+  "buildConfiguration": "Debug; aggregate Kotlin framework Debug",
+  "sourceProvenance": {
+    "baseRevision": "cc945b383f33e87ff20d8e612062a648781602e7",
+    "sdkReadinessFixMatchesCommit": "a5cbc0121731139efeb027873c24f0027bfb2f21",
+    "harnessUncommittedAtExecution": true,
+    "compiledFoundationSourceSnapshot": {
+      "bytes": 14810,
+      "sha256": "f824b046eacbcb27f7f64d570caca8c4935ce797259241fd128dcd006f2c031e",
+      "note": "Original file prefix retained unchanged before two global tests were appended; physical and six-case native simulator binaries were compiled before that append."
+    }
+  },
+  "cases": [
+    {
+      "caseId": "IOS-FM-05",
+      "metrics": {
+        "callbackQuietObservationMillis": 500,
+        "cancelledAfterVisibleOutput": true,
+        "durationMillis": 22446,
+        "nativeTaskExitAcknowledged": false,
+        "subsequentRequestCompleted": true
+      },
+      "schemaVersion": 1,
+      "status": "passed"
+    },
+    {
+      "caseId": "IOS-FM-06",
+      "metrics": {
+        "contextExceededRejected": true,
+        "durationMillis": 3229,
+        "visibleUpdates": 0
+      },
+      "schemaVersion": 1,
+      "status": "passed"
+    },
+    {
+      "caseId": "IOS-FM-01",
+      "metrics": {
+        "contextCapacity": 4096,
+        "durationMillis": 419,
+        "modelReady": true
+      },
+      "schemaVersion": 1,
+      "status": "passed"
+    },
+    {
+      "caseId": "IOS-FM-04",
+      "metrics": {
+        "completeObjectValidated": true,
+        "durationMillis": 4230,
+        "nativeSchemaSupported": true,
+        "outputCharacters": 15
+      },
+      "schemaVersion": 1,
+      "status": "passed"
+    },
+    {
+      "caseId": "IOS-FM-03",
+      "metrics": {
+        "completed": true,
+        "durationMillis": 2558,
+        "nativeUsageKnown": true,
+        "outputCharacters": 184,
+        "outputTokenCount": 37,
+        "visibleUpdates": 30
+      },
+      "schemaVersion": 1,
+      "status": "passed"
+    },
+    {
+      "caseId": "IOS-FM-02",
+      "metrics": {
+        "durationMillis": 618,
+        "inputTokenCount": 11,
+        "nativeCountExact": true
+      },
+      "schemaVersion": 1,
+      "status": "passed"
+    }
+  ],
+  "xctestPassingMethods": [
+    "OnDeviceAIDeviceAcceptanceTests.FoundationModelsDeviceAcceptanceTests testActiveCancellationStopsCallbacksAndNextRealRequestCompletes",
+    "OnDeviceAIDeviceAcceptanceTests.FoundationModelsDeviceAcceptanceTests testRealContextOverflowReturnsSafeFailureWithoutOutput",
+    "OnDeviceAIDeviceAcceptanceTests.FoundationModelsDeviceAcceptanceTests testRealModelAvailabilityAndContextCapacity",
+    "OnDeviceAIDeviceAcceptanceTests.FoundationModelsDeviceAcceptanceTests testRealNativeGuidedObjectIsCompleteAndStrictlyValidated",
+    "OnDeviceAIDeviceAcceptanceTests.FoundationModelsDeviceAcceptanceTests testRealStreamingCompletesWithinDeclaredOutputReserve",
+    "OnDeviceAIDeviceAcceptanceTests.FoundationModelsDeviceAcceptanceTests testRealTokenCounting"
+  ],
+  "binarySha256": {
+    "CLiteRTLM.framework/CLiteRTLM": "74988c256207abd99681e570713d031869dd0f57c5af4ab58e8a189e04a746c1",
+    "OnDeviceAI.framework/OnDeviceAI": "6073973513489abd82d59b9432877f274027cecc2444d3edc7fa9e15519c0b9e",
+    "OnDeviceAIDeviceAcceptanceTests.xctest/OnDeviceAIDeviceAcceptanceTests": "d026d7fdaf8161827a7076398d9540c3eddd745c6305adca825121e0ede6d6c0",
+    "OnDeviceAIDeviceAcceptanceTests.xctest/Frameworks/CLiteRTLM.framework/CLiteRTLM": "74988c256207abd99681e570713d031869dd0f57c5af4ab58e8a189e04a746c1",
+    "OnDeviceAIDeviceAcceptanceTests.xctest/Frameworks/OnDeviceAI.framework/OnDeviceAI": "c67a0b05d009cc0c0e26c37b501caa82fd04ce2cfe5145f4a02568dd2030c2aa"
+  },
+  "prerequisiteObservations": [
+    {
+      "availability": "NOT_READY",
+      "elapsedMillis": 2158,
+      "event": "status_transition",
+      "generationAttempts": 0,
+      "maximumWaitMillis": 30000,
+      "probeCount": 1,
+      "schemaVersion": 1,
+      "stage": "model_readiness_prerequisite",
+      "transitionCount": 1
+    },
+    {
+      "availability": "AVAILABLE",
+      "elapsedMillis": 8375,
+      "event": "status_transition",
+      "generationAttempts": 0,
+      "maximumWaitMillis": 30000,
+      "probeCount": 4,
+      "schemaVersion": 1,
+      "stage": "model_readiness_prerequisite",
+      "transitionCount": 2
+    },
+    {
+      "availability": "AVAILABLE",
+      "elapsedMillis": 8376,
+      "event": "ready",
+      "generationAttempts": 0,
+      "maximumWaitMillis": 30000,
+      "probeCount": 4,
+      "schemaVersion": 1,
+      "stage": "model_readiness_prerequisite",
+      "transitionCount": 2,
+      "validatedContextCapacity": 4096
+    },
+    {
+      "availability": "AVAILABLE",
+      "elapsedMillis": 204,
+      "event": "status_transition",
+      "generationAttempts": 0,
+      "maximumWaitMillis": 30000,
+      "probeCount": 1,
+      "schemaVersion": 1,
+      "stage": "model_readiness_prerequisite",
+      "transitionCount": 1
+    },
+    {
+      "availability": "AVAILABLE",
+      "elapsedMillis": 204,
+      "event": "ready",
+      "generationAttempts": 0,
+      "maximumWaitMillis": 30000,
+      "probeCount": 1,
+      "schemaVersion": 1,
+      "stage": "model_readiness_prerequisite",
+      "transitionCount": 1,
+      "validatedContextCapacity": 4096
+    },
+    {
+      "availability": "AVAILABLE",
+      "elapsedMillis": 419,
+      "event": "status_transition",
+      "generationAttempts": 0,
+      "maximumWaitMillis": 30000,
+      "probeCount": 1,
+      "schemaVersion": 1,
+      "stage": "model_readiness_prerequisite",
+      "transitionCount": 1
+    },
+    {
+      "availability": "AVAILABLE",
+      "elapsedMillis": 419,
+      "event": "ready",
+      "generationAttempts": 0,
+      "maximumWaitMillis": 30000,
+      "probeCount": 1,
+      "schemaVersion": 1,
+      "stage": "model_readiness_prerequisite",
+      "transitionCount": 1,
+      "validatedContextCapacity": 4096
+    },
+    {
+      "availability": "AVAILABLE",
+      "elapsedMillis": 296,
+      "event": "status_transition",
+      "generationAttempts": 0,
+      "maximumWaitMillis": 30000,
+      "probeCount": 1,
+      "schemaVersion": 1,
+      "stage": "model_readiness_prerequisite",
+      "transitionCount": 1
+    },
+    {
+      "availability": "AVAILABLE",
+      "elapsedMillis": 296,
+      "event": "ready",
+      "generationAttempts": 0,
+      "maximumWaitMillis": 30000,
+      "probeCount": 1,
+      "schemaVersion": 1,
+      "stage": "model_readiness_prerequisite",
+      "transitionCount": 1,
+      "validatedContextCapacity": 4096
+    },
+    {
+      "availability": "AVAILABLE",
+      "elapsedMillis": 138,
+      "event": "status_transition",
+      "generationAttempts": 0,
+      "maximumWaitMillis": 30000,
+      "probeCount": 1,
+      "schemaVersion": 1,
+      "stage": "model_readiness_prerequisite",
+      "transitionCount": 1
+    },
+    {
+      "availability": "AVAILABLE",
+      "elapsedMillis": 138,
+      "event": "ready",
+      "generationAttempts": 0,
+      "maximumWaitMillis": 30000,
+      "probeCount": 1,
+      "schemaVersion": 1,
+      "stage": "model_readiness_prerequisite",
+      "transitionCount": 1,
+      "validatedContextCapacity": 4096
+    },
+    {
+      "availability": "AVAILABLE",
+      "elapsedMillis": 236,
+      "event": "status_transition",
+      "generationAttempts": 0,
+      "maximumWaitMillis": 30000,
+      "probeCount": 1,
+      "schemaVersion": 1,
+      "stage": "model_readiness_prerequisite",
+      "transitionCount": 1
+    },
+    {
+      "availability": "AVAILABLE",
+      "elapsedMillis": 236,
+      "event": "ready",
+      "generationAttempts": 0,
+      "maximumWaitMillis": 30000,
+      "probeCount": 1,
+      "schemaVersion": 1,
+      "stage": "model_readiness_prerequisite",
+      "transitionCount": 1,
+      "validatedContextCapacity": 4096
+    }
+  ],
+  "safeDiagnostics": [],
+  "localResultDirectory": "validation/device/build/simulator-results/run.LLMngd",
+  "limitations": [
+    "Simulator model inference is not physical eligible-iPhone acceptance.",
+    "Native backend tests do not alone establish the global API or Kotlin structured validation.",
+    "Foundation Models SPI has no native task-exit acknowledgement; cancellation checks callback quiet and subsequent reuse only."
+  ],
+  "resolution": "Unavailable capacity metadata is no longer read; NOT_READY is an explicit status-only prerequisite with a 30-second budget and no inference retry.",
+  "nativeDiagnosticObservation": "OS-owned special-token diagnostic messages appeared despite completed assertions; raw logs remain private and no release stability claim is made."
+}

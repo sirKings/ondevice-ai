@@ -1,8 +1,8 @@
 # On-device release acceptance
 
-This is the authoritative execution checklist for release review. [checklist.json](checklist.json) contains stable IDs, acceptance criteria, harness coverage and independent device results. All results start as `NOT_RUN`; the executor updates evidence after running each case.
+This is the authoritative execution checklist for release review. [checklist.json](checklist.json) contains stable IDs, acceptance criteria, harness coverage and independent device results. Each device has its own state and evidence; the executor updates it after running each case. The [7 December 2026 execution report](results/2026-12-07/README.md) records the current outcomes and open blockers.
 
-The expected targets are Pixel 8, Pixel 9, a physical iPhone 12, and a separately classified Foundation Models simulator/host-backed configuration. These are planned targets, not verified capability claims. Record actual hardware, OS, ABI/page size and native-provider eligibility before testing. An iOS version alone does not prove Apple Intelligence eligibility.
+The target set covers Pixel 8, Pixel 9 Pro XL, a physical iPhone 12, and a separately classified Foundation Models simulator/host-backed configuration. Record detected hardware, OS, ABI/page size and native-provider eligibility with each execution. An iOS version alone does not prove Apple Intelligence eligibility.
 
 ## Result states
 
@@ -41,22 +41,92 @@ Select one authorized test device explicitly and preserve an existing ordinary C
 
 ## Apple execution
 
-Existing trained MiniLM simulator acceptance:
+### Frameworks and cached model resources
+
+Prepare the pinned native SDKs and aggregate Kotlin framework, then stage the
+already cached model inputs:
 
 ```sh
 python3 apple/scripts/prepare-onnx.py
 ./gradlew :apple-bindings:syncAppleFramework
-validation/embeddings/run-apple.sh
+python3 validation/device/prepare_apple_assets.py
 ```
 
-The wrapper uses a temporary simulator. A physical iPhone run needs a signed test host and explicit physical destination; that wrapper does not provide them. Native SwiftUI and CMP UI simulator checks use:
+The final command reverifies and copies 15 cached text/embedding assets and
+metadata files into the ignored shared test resource directory. It performs no
+downloads or manual asset merge. If the model caches are absent, use the explicit
+acquisition commands in the [real Apple acceptance guide](swift/README.md#prepare-existing-verified-assets).
+
+### Real model acceptance
+
+The [real acceptance sources](swift/README.md) contain six Foundation Models
+backend cases for actual availability, token counting, streaming, guided JSON,
+cancellation/reuse and context overflow. Two additional public global-API cases
+exercise real streaming and cancellation/ownership through `OnDeviceAi`.
+Their recorded passes establish simulator evidence only. Strict Kotlin structured
+validation, unsupported-schema cases and physical eligible-iPhone acceptance
+remain separate gaps.
+
+The [signed physical iOS host](ios/README.md) runs these same sources inside a
+normal application. Its independently selectable classes include:
+
+- `LiteRTDeviceAcceptanceTests`: four actual-weight CPU cases covering model
+  load/count/generation, native grammar, cancellation/reuse and unload/reload.
+- `TrainedEmbeddingAcceptanceTests`: two existing trained MiniLM cases covering
+  real ONNX tensors, Kotlin token IDs, padding/vector parity and fixed ranking.
+- `FoundationUnavailableDeviceAcceptanceTests`: three actual unsupported-device
+  and missing-PCC-entitlement rejection cases, including hardware such as iPhone
+  12. These establish rejection behavior, not successful Apple Intelligence or
+  PCC inference.
+
+Use the hosted project's explicit physical destination and an existing signing
+team/profile as documented in its guide. The bare SwiftPM package test product
+is an unsigned, hostless runner; a `DEVELOPMENT_TEAM` override does not supply the
+signed application host needed for a physical iPhone run. Confirm native framework
+embedding/signing before counting physical execution.
+
+For a supported host-backed simulator, the real-model runner provides explicit
+class selections:
+
+```sh
+validation/device/run_simulator.sh foundation
+validation/device/run_simulator.sh foundation-global
+validation/device/run_simulator.sh foundation-cancellation
+validation/device/run_simulator.sh litert
+```
+
+`foundation` selects all six backend cases; `foundation-global` selects the two
+public API cases; `foundation-cancellation` selects the
+single cancellation/reuse case; `litert` selects the four real-weight cases.
+Positive Foundation cases use a bounded cold-`NOT_READY` status prerequisite,
+without retrying generation or changing providers. An unavailable positive model
+case fails and is recorded as a blocker. See the
+[readiness and simulator semantics](swift/README.md#simulator-execution).
+
+`validation/embeddings/run-apple.sh` remains a separate trained-ONNX simulator
+wrapper. Both simulator runners create and remove their own simulator. Real
+host-backed inference remains simulator evidence and cannot establish physical
+iPhone memory, thermal, battery or performance behavior.
+
+### Sample application UI
+
+The current iPhone 12 execution includes the native SwiftUI sample's eight unit
+tests and four UI tests, plus the CMP iOS sample's two UI tests. Their results
+belong to the UI tier: the screens deliberately select scripted/unavailable
+fixtures. They do not become real model tests because they ran on hardware.
+
+Use the [native SwiftUI project](../../samples/ios/README.md) and
+[CMP iOS project](../../samples/cmp/README.md#ios) with a signed physical
+destination to repeat those application checks. Their simulator-only wrapper is:
 
 ```sh
 ./gradlew :sample-cmp-shared:linkDebugFrameworkIosSimulatorArm64
 samples/scripts/test-apple-samples.sh
 ```
 
-These UI suites deliberately use scripted/unavailable fixtures. For real Foundation Models, select the actual native provider, verify eligibility and record actual model execution. The native app has manual real streaming, but no existing positive-generation/constraint automation harness. A supported host-backed simulator may provide real-model evidence; keep it distinct from physical iOS. The existing LiteRT Swift tests use fake-runtime seams and weight-free configuration/link checks, so they cannot satisfy real downloaded-model generation.
+The older Swift companion fixture tests remain useful supporting evidence; their
+fake runtimes and weight-free configuration/link checks cannot replace the real
+model cases above.
 
 ## Checklist
 
@@ -102,28 +172,28 @@ Boxes below are an inventory, not live pass indicators. The JSON per-device stat
 - [ ] **AND-08 — System-model readiness and successful inference** (`real_model`; EXISTING).
   Actual foreground ML Kit readiness and generation when available. No model download is implicitly authorized by this row.
 
-- [ ] **IOS-01 — Foundation Models eligibility and real local streaming** (`real_model`; PARTIAL_MANUAL).
-  Actual FoundationModelsBackend in on-device mode; verify execution host separately on simulator.
+- [ ] **IOS-01 — Foundation Models eligibility and real local streaming** (`real_model`; EXISTING).
+  Real backend cases exist; public global-API positive coverage is being added. Record eligible physical versus host-backed simulator execution separately.
 
 ### Structured output
 
-- [ ] **IOS-02 — Foundation Models native constrained generation** (`real_model`; MISSING).
-  Real guided generation for supported schema/OS combinations; schema construction tests alone do not qualify.
+- [ ] **IOS-02 — Foundation Models native constrained generation** (`real_model`; PARTIAL).
+  Real guided boolean-object generation is covered by the backend harness. Strict Kotlin validation and unsupported optional/nullable/numeric/schema coverage remain open.
 
 ### Context cancellation
 
-- [ ] **IOS-03 — Foundation Models real token/context and lifecycle bounds** (`real_model`; MISSING).
-  Actual native tokenizer where available; otherwise explicitly estimated counts. Kotlin collection cleanup is distinct from native task exit.
+- [ ] **IOS-03 — Foundation Models real token/context and lifecycle bounds** (`real_model`; EXISTING).
+  Native token/context and callback-cancellation/reuse cases exist. Additional UI/global-API ownership coverage is pending; Kotlin collection cleanup does not acknowledge native task exit.
 
 ### Downloaded text
 
-- [ ] **IOS-04 — Downloaded LiteRT real CPU inference and native grammar** (`real_model`; MISSING).
-  Real pinned model through LiteRTNativeBackend; existing fake-runtime/C-configuration tests are supporting evidence only.
+- [ ] **IOS-04 — Downloaded LiteRT real CPU inference and native grammar** (`real_model`; EXISTING).
+  Four actual-weight CPU cases run through the signed host, including real generation, native grammar, cancellation/reuse and model release.
 
 ### Embeddings
 
-- [ ] **IOS-05 — Pinned iOS ONNX token/vector compatibility** (`real_model`; EXISTING_SIMULATOR_PHYSICAL_ADAPTATION).
-  Actual Swift/C ONNX runtime with trained MiniLM assets and independent Double pooling; current wrapper targets a temporary simulator.
+- [ ] **IOS-05 — Pinned iOS ONNX token/vector compatibility** (`real_model`; EXISTING_PHYSICAL).
+  The signed host includes the trained Swift/C MiniLM tests with Kotlin token IDs, raw native tensors, independent Double pooling and padded-vector comparisons.
 
 ### Retrieval
 
@@ -133,7 +203,7 @@ Boxes below are an inventory, not live pass indicators. The JSON per-device stat
 ### Remote provider
 
 - [ ] **IOS-07 — Private Cloud Compute eligibility, authorization and actual stream** (`remote_inference`; MISSING).
-  Remote PCC is a distinct destination. Requires actual OS eligibility and the assigned managed entitlement.
+  Missing-entitlement rejection has a real negative case. Successful remote PCC streaming still requires eligible OS/hardware, an assigned managed entitlement and a positive harness.
 
 ### Model integrity
 
@@ -236,11 +306,11 @@ Boxes below are an inventory, not live pass indicators. The JSON per-device stat
 - [ ] **UI-02 — CMP Android scripted screen and recreation** (`scripted_ui`; EXISTING).
   Shared Kotlin UI/controller with explicit fixed output; ordinary CMP app identity is separate from the Android lab.
 
-- [ ] **UI-03 — Native SwiftUI scripted/unavailable screen checks** (`scripted_ui`; EXISTING_SIMULATOR_PHYSICAL_ADAPTATION).
-  Explicit debug-only scripted/unavailable fixtures; default Apple-provider wiring does not turn these into native model tests.
+- [ ] **UI-03 — Native SwiftUI scripted/unavailable screen checks** (`scripted_ui`; EXISTING_PHYSICAL).
+  Eight unit and four UI tests ran on iPhone 12 using explicit debug-only fixtures. Default Apple-provider wiring does not turn those fixtures into native model tests.
 
-- [ ] **UI-04 — CMP iOS scripted screen and Stop** (`scripted_ui`; EXISTING_SIMULATOR_PHYSICAL_ADAPTATION).
-  Actual shared Compose screen, with explicit slow fixture only for reliable Stop testing.
+- [ ] **UI-04 — CMP iOS scripted screen and Stop** (`scripted_ui`; EXISTING_PHYSICAL).
+  Both shared Compose UI cases ran on iPhone 12, using the explicit slow fixture for reliable Stop testing.
 
 ## Evidence and release decisions
 
@@ -252,4 +322,4 @@ The embedding retrieval phase uses an in-memory store. The sample knowledge phas
 
 A provider-scoped alpha must declare its experimental support envelope and pass the relevant functional/integrity/authorization/cancellation/data-loss gates on compatible physical hardware. Open production-envelope rows remain visible limitations. Ineligible hardware, missing entitlements and missing harnesses do not become successful inference by calling the release an alpha.
 
-Production requires all applicable gates and predeclared workload/quality/performance/resource thresholds on the intended release artifacts across the claimed device/OS/page-size matrix. If required evidence remains blocked, narrow the release support claims or keep the release gate open. Source publication/privacy/license/packaging readiness is a separate review.
+Production requires all applicable gates and predeclared workload/quality/performance/resource thresholds on the intended release artifacts across the claimed device/OS/page-size matrix. If required evidence remains blocked, narrow the release support claims or keep the release gate open.

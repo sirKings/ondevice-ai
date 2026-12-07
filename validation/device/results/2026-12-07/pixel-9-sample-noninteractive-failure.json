@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "action": "test",
+  "status": "failed",
+  "abi": "arm64-v8a",
+  "withModels": true,
+  "recordedAt": "2026-12-07T08:34:16.867840+00:00",
+  "phases": {
+    "local-text": {
+      "schemaVersion": 1,
+      "status": "passed",
+      "metrics": {
+        "catalogSha256": "dd08b7db6b93769932411b884c6c17fa8adea1739360313918a02d7e99f64186",
+        "modelAssetsSha256": {
+          "text/model.litertlm": "ccdc5c85735743f081b7d44ca309cab569f76c0f2f0e8e163449a63721969c37",
+          "text/MODEL_CARD.md": "d6ea9850215b2af2856c65050c5bb37dba69d98f21f4a64e6e66c1586345d35c",
+          "search/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+          "search/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "search/MODEL_CARD.md": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+        },
+        "packImportRequired": true,
+        "packImportMillis": 684,
+        "loadMillis": 584,
+        "secondLoadReservationUnchanged": true,
+        "loadedReservedBytes": 536870912,
+        "promptSha256": "928d357c8d2d730ad68121b00839e128bc7e9077ecde5092c1d6769ce73becd8",
+        "generationMillis": 1790,
+        "persistedAssistantCharacters": 79,
+        "completeTurnPersisted": true,
+        "secondStreamStarted": true,
+        "stopRequestedDuringPreview": true,
+        "previewCharactersAtStop": 5,
+        "cancellationOutcome": "no_additional_canonical_turn",
+        "nativeKernelEntryAssessed": false,
+        "reservedBytesAfterUnload": 0,
+        "cleanupReservedBytes": 0
+      }
+    },
+    "structured": {
+      "schemaVersion": 1,
+      "status": "passed",
+      "metrics": {
+        "catalogSha256": "dd08b7db6b93769932411b884c6c17fa8adea1739360313918a02d7e99f64186",
+        "modelAssetsSha256": {
+          "text/model.litertlm": "ccdc5c85735743f081b7d44ca309cab569f76c0f2f0e8e163449a63721969c37",
+          "text/MODEL_CARD.md": "d6ea9850215b2af2856c65050c5bb37dba69d98f21f4a64e6e66c1586345d35c",
+          "search/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+          "search/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "search/MODEL_CARD.md": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+        },
+        "packImportRequired": false,
+        "topicSha256": "608b07cde97a054fb37f7bb3a4c01520bada93861b7ff8b9987804a55dffcbe9",
+        "requestedMode": "native_required",
+        "generationMillis": 2277,
+        "typedObjectValidated": true,
+        "questionCharacters": 23,
+        "answerCharacters": 12,
+        "tagCount": 3,
+        "semanticAccuracyAssessed": false,
+        "cleanupReservedBytes": 0
+      }
+    },
+    "knowledge": {
+      "schemaVersion": 1,
+      "status": "passed",
+      "metrics": {
+        "catalogSha256": "dd08b7db6b93769932411b884c6c17fa8adea1739360313918a02d7e99f64186",
+        "modelAssetsSha256": {
+          "text/model.litertlm": "ccdc5c85735743f081b7d44ca309cab569f76c0f2f0e8e163449a63721969c37",
+          "text/MODEL_CARD.md": "d6ea9850215b2af2856c65050c5bb37dba69d98f21f4a64e6e66c1586345d35c",
+          "search/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+          "search/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "search/MODEL_CARD.md": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+        },
+        "packImportRequired": false,
+        "loadSearchMillis": 480,
+        "indexMillis": 177,
+        "querySha256": "c4f132440dcd6dc4d8615bdc02e2233a1e4e524f50073102e5f53302f6d32a69",
+        "searchMillis": 65,
+        "firstMatchIsBicycle": true,
+        "indexSurvivedActivityRecreation": true,
+        "reindexedAfterRecreation": false,
+        "persistenceScope": "activity_recreation_and_sqlite_index_resume",
+        "ragGenerationMillis": 5472,
+        "answerCharacters": 492,
+        "suppliedPassageCount": 2,
+        "sourceTitles": [
+          "Bicycle repair",
+          "Garden compost"
+        ],
+        "structuralCompletion": true,
+        "factualAccuracyAssessed": false,
+        "cleanupReservedBytes": 0
+      }
+    },
+    "system": {
+      "schemaVersion": 1,
+      "status": "passed",
+      "metrics": {
+        "catalogSha256": "dd08b7db6b93769932411b884c6c17fa8adea1739360313918a02d7e99f64186",
+        "modelAssetsSha256": {
+          "text/model.litertlm": "ccdc5c85735743f081b7d44ca309cab569f76c0f2f0e8e163449a63721969c37",
+          "text/MODEL_CARD.md": "d6ea9850215b2af2856c65050c5bb37dba69d98f21f4a64e6e66c1586345d35c",
+          "search/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+          "search/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "search/MODEL_CARD.md": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+        },
+        "availabilityMillis": 203,
+        "readiness": "ready",
+        "downloadRequested": false,
+        "generationAttempted": true,
+        "promptSha256": "49d27be4d22d013ee765a739b4ce42ff95182f591ec18b093a136586f47349d3",
+        "generationMillis": 1852,
+        "persistedAssistantCharacters": 53,
+        "completeTurnPersisted": true,
+        "cleanupReservedBytes": 0
+      }
+    }
+  },
+  "modelPack": {
+    "sha256": "99091a3a0a28e316a43da01e7f82e5bb2e7d6b5044d9407aed892e62add54eb8",
+    "sizeBytes": 233468229,
+    "catalogSha256": "dd08b7db6b93769932411b884c6c17fa8adea1739360313918a02d7e99f64186",
+    "modelAssetsSha256": {
+      "text/model.litertlm": "ccdc5c85735743f081b7d44ca309cab569f76c0f2f0e8e163449a63721969c37",
+      "text/MODEL_CARD.md": "d6ea9850215b2af2856c65050c5bb37dba69d98f21f4a64e6e66c1586345d35c",
+      "search/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+      "search/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+      "search/MODEL_CARD.md": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+    }
+  },
+  "apks": {
+    "dev.ondevice.ai.sample.testhost": {
+      "sha256": "36e9bc5de128ed67f09c9ee3855219f1f08ef47baa43e53af9e6b2a4740789e1"
+    },
+    "dev.ondevice.ai.sample.testhost.test": {
+      "sha256": "9df52e0cc690b94a1be94f495b28020e50c74db43c2453c655359e480b0be613"
+    }
+  },
+  "reportErrors": [],
+  "cleanup": {
+    "removedPackages": [
+      "dev.ondevice.ai.sample.testhost.test",
+      "dev.ondevice.ai.sample.testhost"
+    ],
+    "errors": []
+  },
+  "failure": "Instrumentation did not report exactly 10 passing tests",
+  "executionEnvironment": {
+    "kind": "physical",
+    "manufacturer": "Google",
+    "model": "Pixel 9 Pro XL",
+    "operatingSystem": "Android",
+    "androidRelease": "17",
+    "apiLevel": 37,
+    "abi": "arm64-v8a",
+    "pageSizeBytes": 4096,
+    "applicationBuildType": "debug",
+    "compileSdk": 36,
+    "targetSdk": 36
+  },
+  "source": {
+    "baseRevision": "cc945b383f33e87ff20d8e612062a648781602e7",
+    "testedSourceIncludes": [],
+    "sourceReportSha256": "c1b4082532066d5beb04181de3bfff5fdda0d7ff37141ac8dc255154c44d9820",
+    "binaryBinding": "The APK hashes identify the binaries actually tested. The base revision is the reviewed source baseline; these receipts do not claim that APKs were rebuilt at the listed commits. The later readiness guard changed only the host runner, not the model SDK or APKs."
+  },
+  "evidenceTier": {
+    "scriptedUi": {
+      "tier": "scripted_ui_on_physical_device",
+      "expectedTests": 6,
+      "passedTests": 0,
+      "failedTests": 6,
+      "modelInference": false
+    },
+    "modelPhases": {
+      "local-text": {
+        "tier": "real_model_on_physical_device",
+        "positiveInference": true
+      },
+      "structured": {
+        "tier": "real_model_on_physical_device",
+        "positiveInference": true
+      },
+      "knowledge": {
+        "tier": "real_model_on_physical_device",
+        "positiveInference": true
+      },
+      "system": {
+        "tier": "real_model_on_physical_device",
+        "positiveInference": true
+      }
+    },
+    "positiveInferencePhaseCount": 4
+  },
+  "failureClassification": {
+    "category": "UI_VISIBILITY_PRECONDITION",
+    "scriptedUiError": "NO_COMPOSE_HIERARCHIES",
+    "afterRunEnvironmentObservation": {
+      "wakefulness": "Dozing",
+      "keyguardShowing": true
+    },
+    "modelPhaseFailures": 0,
+    "subsequentReceipt": "pixel-9-sample.json"
+  },
+  "interpretation": [
+    "Pinned model/catalog and APK hashes are preserved from the runner report. Inputs and source titles are authored fixtures; generated model text and raw diagnostics are omitted.",
+    "Scripted UI checks execute on hardware but are not model inference. The system availability observation is counted separately from successful system generation.",
+    "Cancellation is observed at request/preview and cleanup boundaries; native kernel entry is not established. SQLite persistence scope is Activity recreation, not cold-process or reboot recovery.",
+    "This debug, 4 KiB-page device run does not establish model factual accuracy, true memory peaks, energy, sustained performance, 16 KiB-page execution or a general hardware support envelope.",
+    "The aggregate suite failed because all six scripted UI tests reported no Compose hierarchies at their first UI lookup. All four actual-model phases passed, including real system-model generation.",
+    "After this run, the device was observed with mWakefulness=Dozing and keyguard showing=true. This is an after-run observation; it does not timestamp the power/lock state of every failed test.",
+    "A subsequent explicitly awake/unlocked run, using the host runner readiness guard, passed all ten tests with the same APK hashes. See pixel-9-sample.json."
+  ]
+}

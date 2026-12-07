@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "recordedOn": "2026-12-07",
+  "status": "passed",
+  "environment": {
+    "model": "iPhone 12",
+    "os": "iOS 26.6.2",
+    "kind": "physical",
+    "architecture": "arm64",
+    "pageSizeBytes": null,
+    "pageSizeObservation": "not instrumented in this acceptance host",
+    "signingOwner": "LENCE LTD"
+  },
+  "buildConfiguration": "Debug; aggregate Kotlin framework Debug",
+  "sourceProvenance": {
+    "baseRevision": "cc945b383f33e87ff20d8e612062a648781602e7",
+    "sdkReadinessFixMatchesCommit": "a5cbc0121731139efeb027873c24f0027bfb2f21",
+    "harnessUncommittedAtExecution": true,
+    "compiledHarnessSourceSha256": {
+      "validation/device/swift/Tests/OnDeviceAIDeviceAcceptanceTests/AcceptanceSupport.swift": "3de200fe7b4c927cface549101efaab597211df1ecf09b456a06da170996a8c6",
+      "validation/device/swift/Tests/OnDeviceAIDeviceAcceptanceTests/LiteRTDeviceAcceptanceTests.swift": "c564bb042d19a278e202cd0d7cdf4147baca242ef14a1e5278b5e0f63f8018d8",
+      "validation/embeddings/swift/Tests/TrainedEmbeddingAcceptanceTests/TrainedEmbeddingAcceptanceTests.swift": "cf6cca9b31e399fe814ef2746797ae5a335df1c132aac347e6492be3f5de892e",
+      "validation/device/ios/OnDeviceAIPhysicalAcceptance.xcodeproj/project.pbxproj": "69b2358268cf299296f0e4e289220768fd67900a44d8f1482e3416186ead1dbe",
+      "validation/device/ios/Host/OnDeviceAIPhysicalAcceptanceApp.swift": "420c34d0b788e6fcee38d2fc6933ed741774ebaa628e6cc64e56171a541ae081",
+      "validation/device/ios/Support/HostedAcceptanceResources.swift": "2f63a151f2ada3029fb9ab81a2449fd2cd4a32419fd86d57f4ca336bb28188f3",
+      "validation/device/swift/Tests/OnDeviceAIDeviceAcceptanceTests/FoundationModelsDeviceAcceptanceTests.swift": "f824b046eacbcb27f7f64d570caca8c4935ce797259241fd128dcd006f2c031e"
+    },
+    "compiledFoundationSourceSnapshot": {
+      "bytes": 14810,
+      "sha256": "f824b046eacbcb27f7f64d570caca8c4935ce797259241fd128dcd006f2c031e",
+      "note": "Original file prefix retained unchanged before two global tests were appended; physical and six-case native simulator binaries were compiled before that append."
+    }
+  },
+  "binarySha256": {
+    "CLiteRTLM.framework/CLiteRTLM": "1542a03853568a15d85b52108f82870b09c8e702ab9cc58a41d8b363a3127998",
+    "OnDeviceAI.framework/OnDeviceAI": "e8c28edd0178efe1dfd41bcb0183f0ddb192ab2dbca4089ab0a8f3224f56b96c",
+    "onnxruntime.framework/onnxruntime": "6e369e48d5c12efc0f9622fa308010c7be7fb31b1b84fd8f23a72df2a380630e",
+    "OnDeviceAIPhysicalAcceptance.app/OnDeviceAIPhysicalAcceptance": "aa6b6ffe7c6a18ec76be3cb875c80ce2d23e3269dd349ede84ab854d3553df86",
+    "OnDeviceAIPhysicalAcceptance.app/PlugIns/OnDeviceAIDeviceAcceptanceTests.xctest/OnDeviceAIDeviceAcceptanceTests": "99fa2b12a66ac1b5f259ae461926c614d18fbff9b2599a8a8fb37d6fa3e8706c",
+    "OnDeviceAIPhysicalAcceptance.app/PlugIns/OnDeviceAIDeviceAcceptanceTests.xctest/Frameworks/CLiteRTLM.framework/CLiteRTLM": "e491df94b6f993d2e49c4bd7be00f65a43f85c350cb37e2d0d4f3361b20a8f07",
+    "OnDeviceAIPhysicalAcceptance.app/PlugIns/OnDeviceAIDeviceAcceptanceTests.xctest/Frameworks/OnDeviceAI.framework/OnDeviceAI": "581cebba2f67e3385a3f9da3f0f624c5bea19691f0308a12345d903ad05bc898",
+    "OnDeviceAIPhysicalAcceptance.app/PlugIns/OnDeviceAIDeviceAcceptanceTests.xctest/Frameworks/onnxruntime.framework/onnxruntime": "66054555a97c430e19fa347e5f2190c9133cf196a46321e1e8dc60cb6fa4d523"
+  },
+  "modelIdentity": {
+    "textModel": "SmolLM2-135M-Instruct",
+    "textPurpose": "small real-weight CPU smoke model; no production-sized quality claim",
+    "assets": {
+      "text/model.litertlm": {
+        "sha256": "ccdc5c85735743f081b7d44ca309cab569f76c0f2f0e8e163449a63721969c37",
+        "sizeBytes": 142819328,
+        "revision": "f7e76881373410af03873a1d92e939495ba98f7b"
+      },
+      "text/MODEL_CARD.md": {
+        "sha256": "d6ea9850215b2af2856c65050c5bb37dba69d98f21f4a64e6e66c1586345d35c",
+        "sizeBytes": 1095,
+        "revision": "f7e76881373410af03873a1d92e939495ba98f7b"
+      },
+      "search/model.onnx": {
+        "sha256": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+        "sizeBytes": 90405214,
+        "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+      },
+      "search/vocab.txt": {
+        "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+        "sizeBytes": 231508,
+        "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+      },
+      "search/MODEL_CARD.md": {
+        "sha256": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0",
+        "sizeBytes": 10502,
+        "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+      }
+    },
+    "miniLmLockSha256": "95f6c566ae7310e5f02a18d9f175c6da899c0d7e32dd5bb315d2dfba5f4209db",
+    "corpusSha256": "87527e009c4694dd698a68a0b90dd27ea2fb1a9bf9d351cf9f27ccb71092f9ca",
+    "referenceSha256": "12e78fbbc40d32f1ec7fc9589f74ca78071bb793cedbafcd3a4ca3f7a9cce4d3",
+    "onnxRuntime": "1.24.3",
+    "liteRtLm": "0.20.0",
+    "executionProvider": "CPU"
+  },
+  "passingTests": 9,
+  "cases": [
+    {
+      "caseId": "IOS-PCC-NEG-01",
+      "metrics": {
+        "durationMillis": 106,
+        "hostEntitlementConfigured": false,
+        "missingEntitlementRejected": true,
+        "visibleUpdates": 0
+      },
+      "schemaVersion": 1,
+      "status": "passed"
+    },
+    {
+      "caseId": "IOS-FM-NEG-02",
+      "metrics": {
+        "durationMillis": 119,
+        "unavailableRejected": true,
+        "visibleUpdates": 0
+      },
+      "schemaVersion": 1,
+      "status": "passed"
+    },
+    {
+      "caseId": "IOS-FM-NEG-01",
+      "metrics": {
+        "contextCapacity": 4096,
+        "durationMillis": 1,
+        "unsupportedDeviceReported": true
+      },
+      "schemaVersion": 1,
+      "status": "passed"
+    },
+    {
+      "caseId": "IOS-LITERT-04",
+      "metrics": {
+        "durationMillis": 2849,
+        "invalidReserveRejected": true,
+        "subsequentRequestCompleted": true,
+        "visibleUpdatesBeforeRejection": 0
+      },
+      "schemaVersion": 1,
+      "status": "passed"
+    },
+    {
+      "caseId": "IOS-LITERT-03",
+      "metrics": {
+        "assetHashVerified": true,
+        "cancelledAfterVisibleOutput": true,
+        "durationMillis": 3776,
+        "nativeTerminalAfterDrain": true,
+        "subsequentRequestCompleted": true,
+        "unloadCompleted": true
+      },
+      "schemaVersion": 1,
+      "status": "passed"
+    },
+    {
+      "caseId": "IOS-LITERT-01",
+      "metrics": {
+        "assetHashVerified": true,
+        "completedGenerations": 2,
+        "countIsEstimated": true,
+        "durationMillis": 5424,
+        "firstOutputCharacters": 255,
+        "idempotentUnload": true,
+        "inputTokenCount": 19,
+        "loadedAndReloaded": true,
+        "modelBytes": 142819328,
+        "secondOutputCharacters": 255
+      },
+      "schemaVersion": 1,
+      "status": "passed"
+    },
+    {
+      "caseId": "IOS-LITERT-02",
+      "metrics": {
+        "assetHashVerified": true,
+        "completeObjectValidated": true,
+        "durationMillis": 2097,
+        "nativeConstraintRequested": true,
+        "outputCharacters": 14
+      },
+      "schemaVersion": 1,
+      "status": "passed"
+    }
+  ],
+  "xctestPassingMethods": [
+    "OnDeviceAIDeviceAcceptanceTests.FoundationUnavailableDeviceAcceptanceTests testRealPccBackendRejectsMissingHostEntitlementWithoutGeneration",
+    "OnDeviceAIDeviceAcceptanceTests.FoundationUnavailableDeviceAcceptanceTests testRealUnsupportedDeviceRejectsGenerationWithoutVisibleOutput",
+    "OnDeviceAIDeviceAcceptanceTests.FoundationUnavailableDeviceAcceptanceTests testRealUnsupportedDeviceReportsUnavailableStatus",
+    "OnDeviceAIDeviceAcceptanceTests.LiteRTDeviceAcceptanceTests testRealLoadedEngineRejectsInvalidOutputLimitAndStillGenerates",
+    "OnDeviceAIDeviceAcceptanceTests.LiteRTDeviceAcceptanceTests testRealWeightActiveCancellationDrainsBeforeUnloadAndReuse",
+    "OnDeviceAIDeviceAcceptanceTests.LiteRTDeviceAcceptanceTests testRealWeightLoadCountGenerationUnloadAndReload",
+    "OnDeviceAIDeviceAcceptanceTests.LiteRTDeviceAcceptanceTests testRealWeightNativeGuidanceProducesCompleteBooleanObject",
+    "OnDeviceAIDeviceAcceptanceTests.TrainedEmbeddingAcceptanceTests testPinnedTokensAndPaddedNativeVectorsMatchIndependentReference",
+    "OnDeviceAIDeviceAcceptanceTests.TrainedEmbeddingAcceptanceTests testSyntheticRetrievalTargetsMatchNativeEmbeddings"
+  ],
+  "trainedOnnxAssertions": {
+    "corpusCases": 14,
+    "paddingModes": [
+      "unpadded",
+      "padded_to_256"
+    ],
+    "dimensions": 384,
+    "maximumAbsoluteErrorThreshold": 0.0001,
+    "minimumCosineThreshold": 0.99999,
+    "normErrorThreshold": 1e-05,
+    "independentPooling": "Swift Double masked mean and L2",
+    "retrievalQueries": 4,
+    "loadUnloadReloadPerPaddingMode": true
+  },
+  "localResultBundles": [
+    "validation/device/build/2026-12-07/iphone-12/readiness-fixed.xcresult",
+    "validation/device/build/2026-12-07/iphone-12/final-native-models.xcresult"
+  ],
+  "limitations": [
+    "iPhone 12 is unsupported for Apple Intelligence; its two negative checks are not positive model inference.",
+    "PCC check exercises the SDK missing-host-entitlement guard, not the PCC service.",
+    "Native guided object uses strict Swift lexical validation; it does not establish NATIVE_REQUIRED plus Kotlin typed validation.",
+    "ONNX ranking/lifecycle operates the native Swift backend; shared Kotlin provider cancellation/reservations and SQLite RAG remain open.",
+    "Bundled read-only LiteRT weights prevent the optional adjacent XNNPACK cache from being written; no warmed-cache performance claim.",
+    "Scalar timing observations are not release performance, true peak memory or energy measurements.",
+    "The unsupported-provider status DTO capacity4096 is a placeholder while inference is unavailable, not an observed usable iPhone12 model context."
+  ]
+}

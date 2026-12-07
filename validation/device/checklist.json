@@ -36,7 +36,12 @@
         "kind": "physical",
         "source": "adb getprop/getconf, explicit selected device"
       },
-      "note": "Hardware and OS verified for this run. No device serial is recorded."
+      "note": "Hardware and OS verified for this run. No device serial is recorded.",
+      "providerScope": [
+        "onnx-cpu",
+        "litert-cpu",
+        "mlkit-system"
+      ]
     },
     {
       "id": "pixel-9",
@@ -53,7 +58,12 @@
         "kind": "physical",
         "source": "adb getprop/getconf, explicit selected device"
       },
-      "note": "Hardware and OS verified for this run. No device serial is recorded."
+      "note": "Hardware and OS verified for this run. No device serial is recorded.",
+      "providerScope": [
+        "onnx-cpu",
+        "litert-cpu",
+        "mlkit-system"
+      ]
     },
     {
       "id": "iphone-12",
@@ -67,16 +77,26 @@
         "developerMode": "enabled",
         "kind": "physical",
         "source": "successful devicectl details query",
-        "signingOwner": "LENCE LTD"
+        "signingOwner": "LENCE LTD",
+        "architecture": "arm64",
+        "pageSizeBytes": null,
+        "pageSizeObservation": "not instrumented",
+        "foundationModelsAvailability": "unsupported_device"
       },
-      "note": "Xcode reports iOS26.6.2 on the connected phone; this supersedes the earlier planned iOS27 label. Native model eligibility still requires its actual OS API probe."
+      "note": "Actual iOS26.6.2 and unsupported-device readiness were observed. Real LiteRT and ONNX and both sample UIs passed in signed physical hosts; LENCE LTD signing was verified.",
+      "providerScope": [
+        "litert-cpu",
+        "onnx-cpu",
+        "foundation-models-unavailable-path",
+        "pcc-missing-entitlement-path"
+      ]
     },
     {
       "id": "foundation-models-simulator",
       "label": "Foundation Models simulator / host-backed execution",
       "platform": "ios",
       "kind": "simulator",
-      "verificationStatus": "NOT_RUN",
+      "verificationStatus": "PASS",
       "verifiedEnvironment": {
         "hostOs": "macOS 26.6.2",
         "hostFoundationModelsAvailability": "available",
@@ -84,9 +104,17 @@
           "27.0",
           "27.2"
         ],
-        "requestSentByReadinessProbe": false
+        "requestSentByReadinessProbe": false,
+        "deviceType": "iPhone 17",
+        "runtime": "iOS 27.0",
+        "architecture": "arm64",
+        "realNativeGenerationObserved": true,
+        "realGlobalGenerationObserved": true
       },
-      "note": "Host model availability verified; simulator positive generation is not yet established and runtime compatibility must be tested."
+      "note": "Actual host-backed native Foundation Models inference completed on iOS27.0. This is simulator evidence; positive physical eligible-iPhone inference remains open.",
+      "providerScope": [
+        "foundation-models-host-backed"
+      ]
     }
   ],
   "releaseGates": {
@@ -177,23 +205,24 @@
       ]
     },
     "ios-native-real": {
-      "command": null,
+      "command": "validation/device/run_simulator.sh foundation; validation/device/run_simulator.sh foundation-global",
       "prerequisites": [
         "Verify actual Foundation Models eligibility from the OS API.",
         "Select the real provider; never use --scripted or --unavailable; use synthetic input and an explicit destination."
       ],
       "notes": [
-        "Native sample provides manual real on-device streaming, but there is no existing automated positive Foundation Models generation/constraint harness.",
-        "A supported host-backed simulator is separate evidence and must identify the actual execution host."
+        "Six real backend cases and two public global-API cases are independently selected. Eligibility remains an actual OS status prerequisite.",
+        "Host-backed simulator inference is separate from positive eligible physical-iPhone inference. Strict Kotlin structured validation remains a separate gap."
       ]
     },
     "ios-downloaded-real": {
-      "command": null,
+      "command": "See ios-physical-real with LiteRTDeviceAcceptanceTests; optional simulator: validation/device/run_simulator.sh litert",
       "prerequisites": [
-        "Pinned licensed model, actual LiteRT runtime/framework embedding and explicit model lifecycle configuration."
+        "python3 validation/device/prepare_apple_assets.py reverifies existing cached model resources without downloading.",
+        "Pinned native SDKs and aggregate Kotlin framework; signed physical host with an explicit compatible device and existing team."
       ],
       "notes": [
-        "Existing Swift LiteRT suite uses fake runtime seams and weight-free C configuration/link checks; it is not trained-model generation."
+        "Four real-weight CPU cases exercise generation, native JSON guidance, cancellation/drain/reuse, unload/reload and invalid output limits."
       ]
     },
     "pcc-real": {
@@ -203,6 +232,18 @@
       ],
       "notes": [
         "Missing entitlement is a blocked positive-inference case, while fail-closed entitlement handling is supporting negative-path evidence."
+      ]
+    },
+    "ios-physical-real": {
+      "command": "python3 apple/scripts/run_with_timeout.py --timeout-seconds 600 -- xcodebuild -project validation/device/ios/OnDeviceAIPhysicalAcceptance.xcodeproj -scheme OnDeviceAIPhysicalAcceptance -destination 'platform=iOS,id=YOUR_DEVICE_UDID' -derivedDataPath validation/device/build/physical-ios-host -parallel-testing-enabled NO -only-testing:OnDeviceAIDeviceAcceptanceTests/SELECTED_CLASS DEVELOPMENT_TEAM=YOUR_EXISTING_TEAM CODE_SIGN_STYLE=Automatic test",
+      "prerequisites": [
+        "Reverify cached assets with python3 validation/device/prepare_apple_assets.py and prepare native/Kotlin frameworks.",
+        "Select classes explicitly; unsupported-device tests do not substitute for positive generation.",
+        "Verify selected signing owner on host/test/frameworks and preserve pre-existing sample data."
+      ],
+      "notes": [
+        "Use LiteRTDeviceAcceptanceTests, TrainedEmbeddingAcceptanceTests or FoundationUnavailableDeviceAcceptanceTests independently.",
+        "The bare SwiftPM hostless runner cannot supply a signed physical iOS app."
       ]
     }
   },
@@ -236,24 +277,28 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "PASS",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-8-embeddings.json"
+          ],
+          "note": "All criteria passed at the recorded physical real-model tier; scope and limits are retained in the receipt."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "PASS",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-9-embeddings.json"
+          ],
+          "note": "All criteria passed at the recorded physical real-model tier; scope and limits are retained in the receipt."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared android platform scope."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared android platform scope."
         }
       }
     },
@@ -286,24 +331,28 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "PASS",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-8-embeddings.json"
+          ],
+          "note": "All criteria passed at the recorded physical real-model tier; scope and limits are retained in the receipt."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "PASS",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-9-embeddings.json"
+          ],
+          "note": "All criteria passed at the recorded physical real-model tier; scope and limits are retained in the receipt."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared android platform scope."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared android platform scope."
         }
       }
     },
@@ -336,24 +385,28 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "PASS",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-8-embeddings.json"
+          ],
+          "note": "All criteria passed at the recorded physical real-model tier; scope and limits are retained in the receipt."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "PASS",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-9-embeddings.json"
+          ],
+          "note": "All criteria passed at the recorded physical real-model tier; scope and limits are retained in the receipt."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared android platform scope."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared android platform scope."
         }
       }
     },
@@ -386,24 +439,28 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "PASS",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-8-embeddings.json"
+          ],
+          "note": "All criteria passed at the recorded physical real-model tier; scope and limits are retained in the receipt."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "PASS",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-9-embeddings.json"
+          ],
+          "note": "All criteria passed at the recorded physical real-model tier; scope and limits are retained in the receipt."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared android platform scope."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared android platform scope."
         }
       }
     },
@@ -437,24 +494,28 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "PASS",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-8-sample.json"
+          ],
+          "note": "All criteria passed at the recorded physical real-model tier; scope and limits are retained in the receipt."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "PASS",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-9-sample.json"
+          ],
+          "note": "All criteria passed at the recorded physical real-model tier; scope and limits are retained in the receipt."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared android platform scope."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared android platform scope."
         }
       }
     },
@@ -487,24 +548,28 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "PASS",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-8-sample.json"
+          ],
+          "note": "All criteria passed at the recorded physical real-model tier; scope and limits are retained in the receipt."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "PASS",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-9-sample.json"
+          ],
+          "note": "All criteria passed at the recorded physical real-model tier; scope and limits are retained in the receipt."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared android platform scope."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared android platform scope."
         }
       }
     },
@@ -537,24 +602,28 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "PASS",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-8-sample.json"
+          ],
+          "note": "All criteria passed at the recorded physical real-model tier; scope and limits are retained in the receipt."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "PASS",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-9-sample.json"
+          ],
+          "note": "All criteria passed at the recorded physical real-model tier; scope and limits are retained in the receipt."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared android platform scope."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared android platform scope."
         }
       }
     },
@@ -587,24 +656,28 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "OBSERVED_UNAVAILABLE",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-8-sample.json"
+          ],
+          "note": "Actual foreground readiness was unavailable; generationAttempted=false, downloadRequested=false. No positive system-model inference is claimed."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "PASS",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-9-sample.json"
+          ],
+          "note": "Actual ML Kit system readiness was ready; real generation completed and persisted. No download was requested."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared android platform scope."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared android platform scope."
         }
       }
     },
@@ -623,12 +696,18 @@
         "Unavailable hardware/settings are recorded OBSERVED_UNAVAILABLE or BLOCKED, never successful inference; native errors remain content-free."
       ],
       "harness": {
-        "status": "PARTIAL_MANUAL",
+        "status": "EXISTING",
         "paths": [
-          "samples/ios/OnDeviceAiIos/OnDeviceAiIosApp.swift",
-          "apple/Sources/OnDeviceAIApple/FoundationModelsBackend.swift"
+          "validation/device/swift/Tests/OnDeviceAIDeviceAcceptanceTests/FoundationModelsDeviceAcceptanceTests.swift",
+          "validation/device/run_simulator.sh",
+          "validation/device/ios/OnDeviceAIPhysicalAcceptance.xcodeproj/project.pbxproj"
         ],
-        "testIds": [],
+        "testIds": [
+          "FoundationModelsDeviceAcceptanceTests.testRealModelAvailabilityAndContextCapacity",
+          "FoundationModelsDeviceAcceptanceTests.testRealStreamingCompletesWithinDeclaredOutputReserve",
+          "FoundationGlobalDeviceAcceptanceTests.testRealGlobalLocalOnlyStreamCompletesAndOwnerDrains",
+          "FoundationUnavailableDeviceAcceptanceTests"
+        ],
         "commandRef": "ios-native-real",
         "supportingOnlyPaths": []
       },
@@ -636,24 +715,29 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared ios platform scope."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared ios platform scope."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "OBSERVED_UNAVAILABLE",
+          "evidence": [
+            "validation/device/results/2026-12-07/iphone-12-native-models.json"
+          ],
+          "note": "Actual OS status reported unsupported_device, and generation rejected safely with no output. iPhone12 cannot establish positive Apple Intelligence inference."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "PASS",
+          "evidence": [
+            "validation/device/results/2026-12-07/foundation-simulator-native.json",
+            "validation/device/results/2026-12-07/foundation-simulator-global.json"
+          ],
+          "note": "Actual host-backed backend and public AppleProvider/global local-only streaming passed. This is simulator-only evidence and does not close the eligible physical-iPhone gate."
         }
       }
     },
@@ -672,11 +756,15 @@
         "Unsupported optional/nullable/numeric/schema cases fail explicitly without silently dropping constraints."
       ],
       "harness": {
-        "status": "MISSING",
+        "status": "PARTIAL",
         "paths": [
-          "apple/Sources/OnDeviceAIApple/FoundationModelConstraint.swift"
+          "validation/device/swift/Tests/OnDeviceAIDeviceAcceptanceTests/FoundationModelsDeviceAcceptanceTests.swift",
+          "validation/device/run_simulator.sh",
+          "validation/device/ios/OnDeviceAIPhysicalAcceptance.xcodeproj/project.pbxproj"
         ],
-        "testIds": [],
+        "testIds": [
+          "FoundationModelsDeviceAcceptanceTests.testRealNativeGuidedObjectIsCompleteAndStrictlyValidated"
+        ],
         "commandRef": "ios-native-real",
         "supportingOnlyPaths": [
           "apple/Tests/OnDeviceAIAppleTests/FoundationConstraintsTests.swift"
@@ -686,24 +774,28 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared ios platform scope."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared ios platform scope."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/iphone-12-native-models.json"
+          ],
+          "note": "Actual on-device Foundation Models provider is unsupported on iPhone12; positive constrained generation needs eligible physical hardware."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/foundation-simulator-native.json"
+          ],
+          "note": "Real native guided boolean object passed on simulator; strict Kotlin typed validation with NATIVE_REQUIRED and unsupported-schema cases remain missing."
         }
       }
     },
@@ -722,12 +814,18 @@
         "Record whether native task terminal acknowledgement is observable; never claim kernel/task-exit timing from Flow cleanup alone."
       ],
       "harness": {
-        "status": "MISSING",
+        "status": "EXISTING",
         "paths": [
-          "apple/Sources/OnDeviceAIApple/FoundationModelsBackend.swift",
-          "apple-bindings/src/commonMain/kotlin/dev/ondevice/ai/bindings/AppleAiStream.kt"
+          "validation/device/swift/Tests/OnDeviceAIDeviceAcceptanceTests/FoundationModelsDeviceAcceptanceTests.swift",
+          "validation/device/run_simulator.sh",
+          "validation/device/ios/OnDeviceAIPhysicalAcceptance.xcodeproj/project.pbxproj"
         ],
-        "testIds": [],
+        "testIds": [
+          "FoundationModelsDeviceAcceptanceTests.testRealTokenCounting",
+          "FoundationModelsDeviceAcceptanceTests.testRealContextOverflowReturnsSafeFailureWithoutOutput",
+          "FoundationModelsDeviceAcceptanceTests.testActiveCancellationStopsCallbacksAndNextRealRequestCompletes",
+          "FoundationGlobalDeviceAcceptanceTests.testRealGlobalVisibleCancellationDrainsAndNextRequestCompletes"
+        ],
         "commandRef": "ios-native-real",
         "supportingOnlyPaths": []
       },
@@ -735,24 +833,29 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared ios platform scope."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared ios platform scope."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/iphone-12-native-models.json"
+          ],
+          "note": "Actual on-device Foundation Models provider is unsupported on iPhone12; positive token/context/cancellation acceptance needs eligible hardware."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "PASS",
+          "evidence": [
+            "validation/device/results/2026-12-07/foundation-simulator-native.json",
+            "validation/device/results/2026-12-07/foundation-simulator-global.json"
+          ],
+          "note": "Actual exact native count, context overflow, visible global cancellation, owner publication suppression, collection drain and subsequent inference passed. Native task-exit acknowledgement is not observable. This is simulator-only evidence and does not close the eligible physical-iPhone gate."
         }
       }
     },
@@ -771,13 +874,15 @@
         "Confirm native framework embedding/signing and retain output/model/runtime identity without logging private prompt/output content."
       ],
       "harness": {
-        "status": "MISSING",
+        "status": "EXISTING",
         "paths": [
-          "apple/Sources/OnDeviceAILiteRT/LiteRTNativeBackend.swift",
-          "apple/Sources/OnDeviceAILiteRT/LiteRTCAPIRuntime.swift"
+          "validation/device/swift/Tests/OnDeviceAIDeviceAcceptanceTests/LiteRTDeviceAcceptanceTests.swift",
+          "validation/device/ios/OnDeviceAIPhysicalAcceptance.xcodeproj/project.pbxproj"
         ],
-        "testIds": [],
-        "commandRef": "ios-downloaded-real",
+        "testIds": [
+          "LiteRTDeviceAcceptanceTests"
+        ],
+        "commandRef": "ios-physical-real",
         "supportingOnlyPaths": [
           "apple/Tests/OnDeviceAILiteRTTests/LiteRTNativeBackendTests.swift"
         ]
@@ -786,24 +891,26 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared ios platform scope."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared ios platform scope."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "PASS",
+          "evidence": [
+            "validation/device/results/2026-12-07/iphone-12-native-models.json"
+          ],
+          "note": "All criteria passed using actual pinned weights in the LENCE LTD-signed physical test host. Binary/model/runtime hashes and assertion limits are retained."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "This simulator target is declared for host-backed Foundation Models only. Downloaded LiteRT and ONNX physical acceptance is recorded separately on iPhone12."
         }
       }
     },
@@ -822,38 +929,40 @@
         "A simulator run remains simulator evidence; a physical-device claim requires a device destination and signed test host."
       ],
       "harness": {
-        "status": "EXISTING_SIMULATOR_PHYSICAL_ADAPTATION",
+        "status": "EXISTING_PHYSICAL",
         "paths": [
           "validation/embeddings/swift/Tests/TrainedEmbeddingAcceptanceTests/TrainedEmbeddingAcceptanceTests.swift"
         ],
         "testIds": [
           "TrainedEmbeddingAcceptanceTests.testPinnedTokensAndPaddedNativeVectorsMatchIndependentReference"
         ],
-        "commandRef": "ios-embeddings",
+        "commandRef": "ios-physical-real",
         "supportingOnlyPaths": []
       },
       "providerGate": "onnx-ios",
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared ios platform scope."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared ios platform scope."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "PASS",
+          "evidence": [
+            "validation/device/results/2026-12-07/iphone-12-native-models.json"
+          ],
+          "note": "All criteria passed using actual pinned weights in the LENCE LTD-signed physical test host. Binary/model/runtime hashes and assertion limits are retained."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "This simulator target is declared for host-backed Foundation Models only. Downloaded LiteRT and ONNX physical acceptance is recorded separately on iPhone12."
         }
       }
     },
@@ -879,7 +988,7 @@
         "testIds": [
           "TrainedEmbeddingAcceptanceTests.testSyntheticRetrievalTargetsMatchNativeEmbeddings"
         ],
-        "commandRef": "ios-embeddings",
+        "commandRef": "ios-physical-real",
         "supportingOnlyPaths": [
           "apple/Tests/OnDeviceAIOnnxTests/OnnxNativeBackendTests.swift"
         ]
@@ -888,24 +997,26 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared ios platform scope."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared ios platform scope."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/iphone-12-native-models.json"
+          ],
+          "note": "Actual native MiniLM ranking and load/reload/unload passed. Shared Kotlin provider cancellation/reuse/reservation cleanup is not covered by these native-backend cases."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "This simulator target is declared for host-backed Foundation Models only. Downloaded LiteRT and ONNX physical acceptance is recorded separately on iPhone12."
         }
       }
     },
@@ -931,31 +1042,36 @@
         "testIds": [],
         "commandRef": "pcc-real",
         "supportingOnlyPaths": [
-          "apple/Tests/OnDeviceAIAppleTests/FoundationModelsBackendTests.swift"
+          "apple/Tests/OnDeviceAIAppleTests/FoundationModelsBackendTests.swift",
+          "validation/device/swift/Tests/OnDeviceAIDeviceAcceptanceTests/FoundationModelsDeviceAcceptanceTests.swift"
         ]
       },
       "providerGate": "pcc-ios",
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared ios platform scope."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared ios platform scope."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/iphone-12-native-models.json"
+          ],
+          "note": "Missing-host-entitlement guard rejected without output. No managed entitlement or actual authorized PCC stream exists; physical iPhone is also below this adapter\u2019s iOS27 PCC requirement."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/foundation-simulator-native.json"
+          ],
+          "note": "Missing-host-entitlement guard rejected without output. No managed entitlement or actual authorized PCC stream exists; physical iPhone is also below this adapter\u2019s iOS27 PCC requirement."
         }
       }
     },
@@ -989,24 +1105,33 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-8-sample.json"
+          ],
+          "note": "Valid model import/reverification/inference passed; tampered, truncated, extra-entry and traversal replacement faults have not been exercised in a physical isolated app."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-9-sample.json"
+          ],
+          "note": "Valid model import/reverification/inference passed; tampered, truncated, extra-entry and traversal replacement faults have not been exercised in a physical isolated app."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/iphone-12-native-models.json"
+          ],
+          "note": "Valid model import/reverification/inference passed; tampered, truncated, extra-entry and traversal replacement faults have not been exercised in a physical isolated app."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/foundation-simulator-native.json",
+            "validation/device/results/2026-12-07/foundation-simulator-global.json"
+          ],
+          "note": "Valid model import/reverification/inference passed; tampered, truncated, extra-entry and traversal replacement faults have not been exercised in a physical isolated app. This target supplies host-backed native Foundation Models evidence only, not a complete physical application workflow."
         }
       }
     },
@@ -1038,24 +1163,24 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
+          "status": "BLOCKED",
           "evidence": [],
-          "note": ""
+          "note": "No actual HTTPS interruption/resume harness exists for this run. ZIP import does not test range, ETag, redirects or restart staging."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
+          "status": "BLOCKED",
           "evidence": [],
-          "note": ""
+          "note": "No actual HTTPS interruption/resume harness exists for this run. ZIP import does not test range, ETag, redirects or restart staging."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
+          "status": "BLOCKED",
           "evidence": [],
-          "note": ""
+          "note": "No actual HTTPS interruption/resume harness exists for this run. ZIP import does not test range, ETag, redirects or restart staging."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
+          "status": "BLOCKED",
           "evidence": [],
-          "note": ""
+          "note": "No actual HTTPS interruption/resume harness exists for this run. ZIP import does not test range, ETag, redirects or restart staging. This target supplies host-backed native Foundation Models evidence only, not a complete physical application workflow."
         }
       }
     },
@@ -1088,24 +1213,24 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
+          "status": "BLOCKED",
           "evidence": [],
-          "note": ""
+          "note": "No bounded app-private storage-failure/replacement device harness exists. No device storage was filled or corrupted."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
+          "status": "BLOCKED",
           "evidence": [],
-          "note": ""
+          "note": "No bounded app-private storage-failure/replacement device harness exists. No device storage was filled or corrupted."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
+          "status": "BLOCKED",
           "evidence": [],
-          "note": ""
+          "note": "No bounded app-private storage-failure/replacement device harness exists. No device storage was filled or corrupted."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
+          "status": "BLOCKED",
           "evidence": [],
-          "note": ""
+          "note": "No bounded app-private storage-failure/replacement device harness exists. No device storage was filled or corrupted. This target supplies host-backed native Foundation Models evidence only, not a complete physical application workflow."
         }
       }
     },
@@ -1139,24 +1264,33 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-8-sample.json"
+          ],
+          "note": "Real provider load/unload and zero-reservation observations are partial support; shared-budget overload with simultaneous text and embedding admission was not exercised."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-9-sample.json"
+          ],
+          "note": "Real provider load/unload and zero-reservation observations are partial support; shared-budget overload with simultaneous text and embedding admission was not exercised."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/iphone-12-native-models.json"
+          ],
+          "note": "Real provider load/unload and zero-reservation observations are partial support; shared-budget overload with simultaneous text and embedding admission was not exercised."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/foundation-simulator-native.json",
+            "validation/device/results/2026-12-07/foundation-simulator-global.json"
+          ],
+          "note": "Real provider load/unload and zero-reservation observations are partial support; shared-budget overload with simultaneous text and embedding admission was not exercised. This target supplies host-backed native Foundation Models evidence only, not a complete physical application workflow."
         }
       }
     },
@@ -1194,24 +1328,33 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-8-sample.json"
+          ],
+          "note": "Single active cancellation/reuse passed where recorded; independent concurrent real requests and unrelated-owner cancellation need a device harness."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-9-sample.json"
+          ],
+          "note": "Single active cancellation/reuse passed where recorded; independent concurrent real requests and unrelated-owner cancellation need a device harness."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/iphone-12-native-models.json"
+          ],
+          "note": "Single active cancellation/reuse passed where recorded; independent concurrent real requests and unrelated-owner cancellation need a device harness."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/foundation-simulator-native.json",
+            "validation/device/results/2026-12-07/foundation-simulator-global.json"
+          ],
+          "note": "Single active cancellation/reuse passed where recorded; independent concurrent real requests and unrelated-owner cancellation need a device harness. This target supplies host-backed native Foundation Models evidence only, not a complete physical application workflow."
         }
       }
     },
@@ -1243,24 +1386,24 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
+          "status": "BLOCKED",
           "evidence": [],
-          "note": ""
+          "note": "Native constrained decoding passed where recorded; no actual malformed raw-text generation plus bounded repair/self-correction acceptance harness exists."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
+          "status": "BLOCKED",
           "evidence": [],
-          "note": ""
+          "note": "Native constrained decoding passed where recorded; no actual malformed raw-text generation plus bounded repair/self-correction acceptance harness exists."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
+          "status": "BLOCKED",
           "evidence": [],
-          "note": ""
+          "note": "Native constrained decoding passed where recorded; no actual malformed raw-text generation plus bounded repair/self-correction acceptance harness exists."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
+          "status": "BLOCKED",
           "evidence": [],
-          "note": ""
+          "note": "Native constrained decoding passed where recorded; no actual malformed raw-text generation plus bounded repair/self-correction acceptance harness exists. This target supplies host-backed native Foundation Models evidence only, not a complete physical application workflow."
         }
       }
     },
@@ -1293,24 +1436,33 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-8-sample.json"
+          ],
+          "note": "Native Foundation context-overflow rejection is partial evidence on simulator; real multi-turn rolling fit/eviction with full framing/output budget is not exercised."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-9-sample.json"
+          ],
+          "note": "Native Foundation context-overflow rejection is partial evidence on simulator; real multi-turn rolling fit/eviction with full framing/output budget is not exercised."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/iphone-12-native-models.json"
+          ],
+          "note": "Native Foundation context-overflow rejection is partial evidence on simulator; real multi-turn rolling fit/eviction with full framing/output budget is not exercised."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/foundation-simulator-native.json",
+            "validation/device/results/2026-12-07/foundation-simulator-global.json"
+          ],
+          "note": "Native Foundation context-overflow rejection is partial evidence on simulator; real multi-turn rolling fit/eviction with full framing/output budget is not exercised. This target supplies host-backed native Foundation Models evidence only, not a complete physical application workflow."
         }
       }
     },
@@ -1344,24 +1496,24 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
+          "status": "BLOCKED",
           "evidence": [],
-          "note": ""
+          "note": "Actual local summarization, stale/cancelled summary commit protection and reopened-session continuation require a real-device integration harness."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
+          "status": "BLOCKED",
           "evidence": [],
-          "note": ""
+          "note": "Actual local summarization, stale/cancelled summary commit protection and reopened-session continuation require a real-device integration harness."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
+          "status": "BLOCKED",
           "evidence": [],
-          "note": ""
+          "note": "Actual local summarization, stale/cancelled summary commit protection and reopened-session continuation require a real-device integration harness."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
+          "status": "BLOCKED",
           "evidence": [],
-          "note": ""
+          "note": "Actual local summarization, stale/cancelled summary commit protection and reopened-session continuation require a real-device integration harness. This target supplies host-backed native Foundation Models evidence only, not a complete physical application workflow."
         }
       }
     },
@@ -1393,24 +1545,33 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-8-sample.json"
+          ],
+          "note": "Activity recreation is partial support only. Cold process/session/index/summary recovery is not exercised; no personal-device reboot was performed."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-9-sample.json"
+          ],
+          "note": "Activity recreation is partial support only. Cold process/session/index/summary recovery is not exercised; no personal-device reboot was performed."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/iphone-12-native-models.json"
+          ],
+          "note": "Activity recreation is partial support only. Cold process/session/index/summary recovery is not exercised; no personal-device reboot was performed."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/foundation-simulator-native.json",
+            "validation/device/results/2026-12-07/foundation-simulator-global.json"
+          ],
+          "note": "Activity recreation is partial support only. Cold process/session/index/summary recovery is not exercised; no personal-device reboot was performed. This target supplies host-backed native Foundation Models evidence only, not a complete physical application workflow."
         }
       }
     },
@@ -1443,24 +1604,24 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
+          "status": "BLOCKED",
           "evidence": [],
-          "note": ""
+          "note": "No isolated platform-SQLite fault-injection/migration acceptance harness exists for interrupted turn, summary and index transactions."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
+          "status": "BLOCKED",
           "evidence": [],
-          "note": ""
+          "note": "No isolated platform-SQLite fault-injection/migration acceptance harness exists for interrupted turn, summary and index transactions."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
+          "status": "BLOCKED",
           "evidence": [],
-          "note": ""
+          "note": "No isolated platform-SQLite fault-injection/migration acceptance harness exists for interrupted turn, summary and index transactions."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
+          "status": "BLOCKED",
           "evidence": [],
-          "note": ""
+          "note": "No isolated platform-SQLite fault-injection/migration acceptance harness exists for interrupted turn, summary and index transactions. This target supplies host-backed native Foundation Models evidence only, not a complete physical application workflow."
         }
       }
     },
@@ -1493,24 +1654,33 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-8-sample.json"
+          ],
+          "note": "Unchanged-source reuse and Android SQLite resume passed; changed/deleted source replacement and interrupted durable indexing are not exercised."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-9-sample.json"
+          ],
+          "note": "Unchanged-source reuse and Android SQLite resume passed; changed/deleted source replacement and interrupted durable indexing are not exercised."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/iphone-12-native-models.json"
+          ],
+          "note": "Unchanged-source reuse and Android SQLite resume passed; changed/deleted source replacement and interrupted durable indexing are not exercised."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/foundation-simulator-native.json",
+            "validation/device/results/2026-12-07/foundation-simulator-global.json"
+          ],
+          "note": "Unchanged-source reuse and Android SQLite resume passed; changed/deleted source replacement and interrupted durable indexing are not exercised. This target supplies host-backed native Foundation Models evidence only, not a complete physical application workflow."
         }
       }
     },
@@ -1546,24 +1716,33 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-8-sample.json"
+          ],
+          "note": "Small authored RAG passed on Android; long/multi-turn prompt assembly at the actual provider context boundary requires additional device cases."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-9-sample.json"
+          ],
+          "note": "Small authored RAG passed on Android; long/multi-turn prompt assembly at the actual provider context boundary requires additional device cases."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/iphone-12-native-models.json"
+          ],
+          "note": "Small authored RAG passed on Android; long/multi-turn prompt assembly at the actual provider context boundary requires additional device cases."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/foundation-simulator-native.json",
+            "validation/device/results/2026-12-07/foundation-simulator-global.json"
+          ],
+          "note": "Small authored RAG passed on Android; long/multi-turn prompt assembly at the actual provider context boundary requires additional device cases. This target supplies host-backed native Foundation Models evidence only, not a complete physical application workflow."
         }
       }
     },
@@ -1596,24 +1775,33 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-8-sample.json"
+          ],
+          "note": "Local-only configuration and Android no-INTERNET APKs provide partial support; prompt-aware remote status/schema/count/generate boundary instrumentation is missing."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-9-sample.json"
+          ],
+          "note": "Local-only configuration and Android no-INTERNET APKs provide partial support; prompt-aware remote status/schema/count/generate boundary instrumentation is missing."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/iphone-12-native-models.json"
+          ],
+          "note": "Local-only configuration and Android no-INTERNET APKs provide partial support; prompt-aware remote status/schema/count/generate boundary instrumentation is missing."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/foundation-simulator-native.json",
+            "validation/device/results/2026-12-07/foundation-simulator-global.json"
+          ],
+          "note": "Local-only configuration and Android no-INTERNET APKs provide partial support; prompt-aware remote status/schema/count/generate boundary instrumentation is missing. This target supplies host-backed native Foundation Models evidence only, not a complete physical application workflow."
         }
       }
     },
@@ -1646,24 +1834,24 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
+          "status": "BLOCKED",
           "evidence": [],
-          "note": ""
+          "note": "No actual eligible local-to-cloud fallback was executed. Live-service environment eligibility and provider-specific authorization remain prerequisites; no cloud request is inferred from local passes."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
+          "status": "BLOCKED",
           "evidence": [],
-          "note": ""
+          "note": "No actual eligible local-to-cloud fallback was executed. Live-service environment eligibility and provider-specific authorization remain prerequisites; no cloud request is inferred from local passes."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
+          "status": "BLOCKED",
           "evidence": [],
-          "note": ""
+          "note": "No actual eligible local-to-cloud fallback was executed. Live-service environment eligibility and provider-specific authorization remain prerequisites; no cloud request is inferred from local passes."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
+          "status": "BLOCKED",
           "evidence": [],
-          "note": ""
+          "note": "No actual eligible local-to-cloud fallback was executed. Live-service environment eligibility and provider-specific authorization remain prerequisites; no cloud request is inferred from local passes. This target supplies host-backed native Foundation Models evidence only, not a complete physical application workflow."
         }
       }
     },
@@ -1696,24 +1884,24 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
+          "status": "BLOCKED",
           "evidence": [],
-          "note": ""
+          "note": "No live Gemini request was executed in this run. Existing Firebase configuration/App Check registration is not model streaming, service eligibility, auth/quota or cancellation evidence."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
+          "status": "BLOCKED",
           "evidence": [],
-          "note": ""
+          "note": "No live Gemini request was executed in this run. Existing Firebase configuration/App Check registration is not model streaming, service eligibility, auth/quota or cancellation evidence."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
+          "status": "BLOCKED",
           "evidence": [],
-          "note": ""
+          "note": "No live Gemini request was executed in this run. Existing Firebase configuration/App Check registration is not model streaming, service eligibility, auth/quota or cancellation evidence."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
+          "status": "BLOCKED",
           "evidence": [],
-          "note": ""
+          "note": "No live Gemini request was executed in this run. Existing Firebase configuration/App Check registration is not model streaming, service eligibility, auth/quota or cancellation evidence. This target supplies host-backed native Foundation Models evidence only, not a complete physical application workflow."
         }
       }
     },
@@ -1745,24 +1933,35 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-8-sample.json"
+          ],
+          "note": "Scripted sample lifecycle and between-request Activity recreation passed; foreground loss/recreation during real load/count/generation/indexing and subsequent resource recovery need dedicated cases."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-9-sample.json"
+          ],
+          "note": "Scripted sample lifecycle and between-request Activity recreation passed; foreground loss/recreation during real load/count/generation/indexing and subsequent resource recovery need dedicated cases."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/iphone-12-native-models.json",
+            "validation/device/results/2026-12-07/iphone-12-native-sample-ui.json",
+            "validation/device/results/2026-12-07/iphone-12-cmp-sample-ui.json"
+          ],
+          "note": "Scripted sample lifecycle and between-request Activity recreation passed; foreground loss/recreation during real load/count/generation/indexing and subsequent resource recovery need dedicated cases."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/foundation-simulator-native.json",
+            "validation/device/results/2026-12-07/foundation-simulator-global.json"
+          ],
+          "note": "Scripted sample lifecycle and between-request Activity recreation passed; foreground loss/recreation during real load/count/generation/indexing and subsequent resource recovery need dedicated cases. This target supplies host-backed native Foundation Models evidence only, not a complete physical application workflow."
         }
       }
     },
@@ -1794,24 +1993,33 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-8-embeddings.json"
+          ],
+          "note": "No predeclared sustained duration, production-sized model/workload, release artifacts or latency/memory/energy thresholds exist. Debug timing/PSS snapshots cannot close this gate."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-9-embeddings.json"
+          ],
+          "note": "No predeclared sustained duration, production-sized model/workload, release artifacts or latency/memory/energy thresholds exist. Debug timing/PSS snapshots cannot close this gate."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/iphone-12-native-models.json"
+          ],
+          "note": "No predeclared sustained duration, production-sized model/workload, release artifacts or latency/memory/energy thresholds exist. Debug timing/PSS snapshots cannot close this gate."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/foundation-simulator-native.json",
+            "validation/device/results/2026-12-07/foundation-simulator-global.json"
+          ],
+          "note": "No predeclared sustained duration, production-sized model/workload, release artifacts or latency/memory/energy thresholds exist. Debug timing/PSS snapshots cannot close this gate. This target supplies host-backed native Foundation Models evidence only, not a complete physical application workflow."
         }
       }
     },
@@ -1843,24 +2051,24 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
+          "status": "BLOCKED",
           "evidence": [],
-          "note": ""
+          "note": "No scoped actual OS memory-pressure acceptance workload exists. Declared reservation accounting does not establish low-memory/OOM recovery."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
+          "status": "BLOCKED",
           "evidence": [],
-          "note": ""
+          "note": "No scoped actual OS memory-pressure acceptance workload exists. Declared reservation accounting does not establish low-memory/OOM recovery."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
+          "status": "BLOCKED",
           "evidence": [],
-          "note": ""
+          "note": "No scoped actual OS memory-pressure acceptance workload exists. Declared reservation accounting does not establish low-memory/OOM recovery."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
+          "status": "BLOCKED",
           "evidence": [],
-          "note": ""
+          "note": "No scoped actual OS memory-pressure acceptance workload exists. Declared reservation accounting does not establish low-memory/OOM recovery. This target supplies host-backed native Foundation Models evidence only, not a complete physical application workflow."
         }
       }
     },
@@ -1890,24 +2098,24 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
+          "status": "BLOCKED",
           "evidence": [],
-          "note": ""
+          "note": "Battery/thermal snapshots were nominal observations. Implemented routing thresholds and actual qualifying degraded conditions have not been established."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
+          "status": "BLOCKED",
           "evidence": [],
-          "note": ""
+          "note": "Battery/thermal snapshots were nominal observations. Implemented routing thresholds and actual qualifying degraded conditions have not been established."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
+          "status": "BLOCKED",
           "evidence": [],
-          "note": ""
+          "note": "Battery/thermal snapshots were nominal observations. Implemented routing thresholds and actual qualifying degraded conditions have not been established."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
+          "status": "BLOCKED",
           "evidence": [],
-          "note": ""
+          "note": "Battery/thermal snapshots were nominal observations. Implemented routing thresholds and actual qualifying degraded conditions have not been established. This target supplies host-backed native Foundation Models evidence only, not a complete physical application workflow."
         }
       }
     },
@@ -1940,24 +2148,33 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-8-sample.json"
+          ],
+          "note": "Real Android LiteRT/MiniLM/RAG ran in APKs without INTERNET permission. This proves that local application scope only; controlled cloud/download transport-loss and broader iOS transport evidence remain open."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-9-sample.json"
+          ],
+          "note": "Real Android LiteRT/MiniLM/RAG ran in APKs without INTERNET permission. This proves that local application scope only; controlled cloud/download transport-loss and broader iOS transport evidence remain open."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/iphone-12-native-models.json"
+          ],
+          "note": "Real Android LiteRT/MiniLM/RAG ran in APKs without INTERNET permission. This proves that local application scope only; controlled cloud/download transport-loss and broader iOS transport evidence remain open."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/foundation-simulator-native.json",
+            "validation/device/results/2026-12-07/foundation-simulator-global.json"
+          ],
+          "note": "Real Android LiteRT/MiniLM/RAG ran in APKs without INTERNET permission. This proves that local application scope only; controlled cloud/download transport-loss and broader iOS transport evidence remain open. This target supplies host-backed native Foundation Models evidence only, not a complete physical application workflow."
         }
       }
     },
@@ -1987,24 +2204,33 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-8-sample.json"
+          ],
+          "note": "Current physical debug matrix covers Android17 ARM64/4KiB and iOS26.6.2. Minimum OS, intended release artifacts, Android16KiB and broader constrained-device/model coverage are missing."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-9-sample.json"
+          ],
+          "note": "Current physical debug matrix covers Android17 ARM64/4KiB and iOS26.6.2. Minimum OS, intended release artifacts, Android16KiB and broader constrained-device/model coverage are missing."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/iphone-12-native-models.json"
+          ],
+          "note": "Current physical debug matrix covers Android17 ARM64/4KiB and iOS26.6.2. Minimum OS, intended release artifacts, Android16KiB and broader constrained-device/model coverage are missing."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "BLOCKED",
+          "evidence": [
+            "validation/device/results/2026-12-07/foundation-simulator-native.json",
+            "validation/device/results/2026-12-07/foundation-simulator-global.json"
+          ],
+          "note": "Current physical debug matrix covers Android17 ARM64/4KiB and iOS26.6.2. Minimum OS, intended release artifacts, Android16KiB and broader constrained-device/model coverage are missing. This target supplies host-backed native Foundation Models evidence only, not a complete physical application workflow."
         }
       }
     },
@@ -2043,24 +2269,28 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "PASS",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-8-sample.json"
+          ],
+          "note": "All declared scripted UI criteria passed on physical hardware. Explicit fixtures establish UI/global API integration only, not model inference."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "PASS",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-9-sample.json"
+          ],
+          "note": "All declared scripted UI criteria passed on physical hardware. Explicit fixtures establish UI/global API integration only, not model inference."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared android platform scope."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared android platform scope."
         }
       }
     },
@@ -2094,24 +2324,28 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "PASS",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-8-cmp-ui.json"
+          ],
+          "note": "All declared scripted UI criteria passed on physical hardware. Explicit fixtures establish UI/global API integration only, not model inference."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "PASS",
+          "evidence": [
+            "validation/device/results/2026-12-07/pixel-9-cmp-ui.json"
+          ],
+          "note": "All declared scripted UI criteria passed on physical hardware. Explicit fixtures establish UI/global API integration only, not model inference."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared android platform scope."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared android platform scope."
         }
       }
     },
@@ -2130,7 +2364,7 @@
         "Record physical versus simulator destination and do not equate collection cleanup with native model task-exit acknowledgement."
       ],
       "harness": {
-        "status": "EXISTING_SIMULATOR_PHYSICAL_ADAPTATION",
+        "status": "EXISTING_PHYSICAL",
         "paths": [
           "samples/ios/OnDeviceAiIosUITests/ChatUITests.swift"
         ],
@@ -2147,24 +2381,26 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared ios platform scope."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared ios platform scope."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "PASS",
+          "evidence": [
+            "validation/device/results/2026-12-07/iphone-12-native-sample-ui.json"
+          ],
+          "note": "All declared scripted UI criteria passed on physical hardware. Explicit fixtures establish UI/global API integration only, not model inference."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "This matrix target records real host-backed Foundation Models only; current sample UI execution is separately recorded on physical iPhone12."
         }
       }
     },
@@ -2183,7 +2419,7 @@
         "Retain screenshot/xcresult evidence and distinguish simulator from physical execution."
       ],
       "harness": {
-        "status": "EXISTING_SIMULATOR_PHYSICAL_ADAPTATION",
+        "status": "EXISTING_PHYSICAL",
         "paths": [
           "samples/cmp/iosApp/OnDeviceAiCmpUITests/CmpChatUITests.swift"
         ],
@@ -2198,24 +2434,26 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared ios platform scope."
         },
         "pixel-9": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "Outside this item\u2019s declared ios platform scope."
         },
         "iphone-12": {
-          "status": "NOT_RUN",
-          "evidence": [],
-          "note": ""
+          "status": "PASS",
+          "evidence": [
+            "validation/device/results/2026-12-07/iphone-12-cmp-sample-ui.json"
+          ],
+          "note": "All declared scripted UI criteria passed on physical hardware. Explicit fixtures establish UI/global API integration only, not model inference."
         },
         "foundation-models-simulator": {
-          "status": "NOT_RUN",
+          "status": "NOT_APPLICABLE",
           "evidence": [],
-          "note": ""
+          "note": "This matrix target records real host-backed Foundation Models only; current sample UI execution is separately recorded on physical iPhone12."
         }
       }
     }
