@@ -130,7 +130,7 @@ class FakeCommands:
                 raise subprocess.TimeoutExpired(command, 180, output="private installation diagnostic")
             output = "Success\n"
         elif args[:4] == ["shell", "am", "start", "-W"]:
-            case.assertEqual(["-n", runner.HOST + "/dev.ondevice.ai.sample.AdvancedExamplesActivity"], args[4:])
+            case.assertEqual(["-n", runner.HOST + "/dev.ondevice.ai.sample.MainActivity"], args[4:])
             self.prelaunched = self.prelaunch_ok
             output = "Status: ok\n" if self.prelaunch_ok else "Status: timeout\n"
         elif args == ["shell", "run-as", runner.HOST, "mkdir", "-p", runner.DEVICE_ROOT]:
@@ -276,6 +276,7 @@ class LargerModelDeviceTests(unittest.TestCase):
         self.assertFalse(self.commands.staged)
         self.assertFalse(self.commands.installed)
         self.assertEqual([runner.TEST, runner.HOST], report["cleanup"]["removedPackages"])
+        self.assertIn(["shell", "am", "start", "-W", "-n", runner.HOST + "/dev.ondevice.ai.sample.MainActivity"], self.adb_calls())
         self.assert_no_personal_app_calls()
         self.assertEqual(["larger-model.lock.json"], [p.name for p in (self.here / "app/build/largerModelTestAssets").iterdir()])
         self.assertEqual(self.raw_lock, (self.here / "app/build/largerModelTestAssets/larger-model.lock.json").read_bytes())

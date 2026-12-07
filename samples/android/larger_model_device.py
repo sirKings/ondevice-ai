@@ -373,7 +373,7 @@ def run(serial, model_dir, skip_build=False, output=None, here=HERE, adb=None, a
             installed.append(package)
         # A long build can outlive the unlocked interval. Check before prelaunch or file transfer.
         base._require_test_device_ready(invoke, adb, serial)
-        launched = base._adb(invoke, adb, serial, ["shell", "am", "start", "-W", "-n", HOST + "/dev.ondevice.ai.sample.AdvancedExamplesActivity"],
+        launched = base._adb(invoke, adb, serial, ["shell", "am", "start", "-W", "-n", HOST + "/dev.ondevice.ai.sample.MainActivity"],
                              "Could not launch the owned larger-model transfer window", timeout=60)
         if re.search(r"(?m)^Status:\s*ok\s*$", launched.stdout) is None:
             raise RunnerError("Could not confirm the owned larger-model transfer window")
