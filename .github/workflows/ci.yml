@@ -32,6 +32,7 @@ jobs:
           python3 -m unittest discover -s apple/scripts -p 'test_*.py'
           python3 -m unittest discover -s samples/android -p 'test_*.py'
           python3 -m unittest discover -s validation/device -p 'test_*.py'
+          python3 -m unittest discover -s validation/text-models -p 'test_*.py'
       - name: Test, lint, and verify migrations, public API, and JVM coverage
         run: >-
           ./gradlew jvmTest testAndroidHostTest ktlintCheck checkKotlinAbi
@@ -56,6 +57,13 @@ jobs:
           ./gradlew :sample-cmp-shared:testAndroidHostTest
           :sample-cmp-android:assembleDebug :sample-cmp-android:compileDebugAndroidTestKotlin
           :sample-cmp-shared:ktlintCheck :sample-cmp-android:ktlintCheck --console=plain
+      - name: Compile larger-model acceptance without weights or device execution
+        run: |
+          larger_model_assets=samples/android/app/build/largerModelTestAssets
+          mkdir -p "$larger_model_assets"
+          cp validation/text-models/qwen2.5-1.5b-int8.lock.json "$larger_model_assets/larger-model.lock.json"
+          ./gradlew -PsampleLargerModelTests=true -PsampleModelTests=false \
+            :sample-android:compileAutomationDebugAndroidTestKotlin :sample-android:ktlintCheck --console=plain
 
   apple-tests:
     runs-on: xcode-27

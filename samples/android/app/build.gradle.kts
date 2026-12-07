@@ -6,6 +6,8 @@ plugins {
 }
 
 val sampleModelTests = providers.gradleProperty("sampleModelTests").map { it.toBooleanStrict() }.getOrElse(false)
+val sampleLargerModelTests = providers.gradleProperty("sampleLargerModelTests").map { it.toBooleanStrict() }.getOrElse(false)
+require(!sampleModelTests || !sampleLargerModelTests) { "Select one model acceptance profile per test APK" }
 val sampleAbi = providers.gradleProperty("sampleAbi").orNull
 require(sampleAbi == null || sampleAbi in setOf("arm64-v8a", "x86_64")) { "Unsupported sample ABI" }
 val geminiModel = providers.gradleProperty("sampleGeminiModel").getOrElse("gemini-3.5-flash-lite")
@@ -60,6 +62,10 @@ android {
     if (sampleModelTests) {
         sourceSets.getByName("androidTest").assets.directories += "build/deviceTestAssets"
         sourceSets.getByName("androidTest").kotlin.directories += "src/modelAcceptance/kotlin"
+    }
+    if (sampleLargerModelTests) {
+        sourceSets.getByName("androidTest").assets.directories += "build/largerModelTestAssets"
+        sourceSets.getByName("androidTest").kotlin.directories += "src/largerModelAcceptance/kotlin"
     }
 }
 

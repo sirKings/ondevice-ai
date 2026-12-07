@@ -402,6 +402,16 @@ python3 samples/android/sample_device.py --serial DEVICE_SERIAL test \
   --with-models --model-pack samples/android/build/demo-models-v1.zip
 ```
 
+### Optional larger-model experiment
+
+The separate [Qwen2.5-1.5B-Instruct guide](../../validation/text-models/README.md)
+downloads and verifies a pinned 1.60 GB INT8 LiteRT model. Its runner transfers
+the weights into the isolated test host and selects one real inference method
+covering streaming, native typed JSON, cancellation, reload and release. It uses
+`-PsampleLargerModelTests=true -PsampleModelTests=false`; the two model test
+profiles cannot be enabled together. Weights stay outside Git and the APK.
+This experiment preserves the ordinary SmolLM2 catalog and import limits.
+
 ### Optional reliability suites
 
 Select `--suite integrity`, `--suite concurrency`, `--suite recovery`, or
