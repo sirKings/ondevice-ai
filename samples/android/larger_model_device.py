@@ -21,6 +21,7 @@ import tempfile
 import zipfile
 
 import sample_device as base
+import qwen_workflow_reports as workflows
 from prepare_demo_pack import PreparationError, _no_symlinks, _unique_object
 
 
@@ -148,8 +149,8 @@ def _stage_lock(here, raw):
             temporary.unlink(missing_ok=True)
 
 
-def _inspect_apk(invoke, aapt, apk, package):
-    proof = base._inspect_apk(invoke, aapt, apk, package, "arm64-v8a")
+def _inspect_apk(invoke, aapt, apk, package, catalog_sha=None):
+    proof = base._inspect_apk(invoke, aapt, apk, package, "arm64-v8a", catalog_sha=catalog_sha)
     try:
         with zipfile.ZipFile(apk) as archive:
             entries = archive.infolist()
@@ -195,10 +196,13 @@ def _transfer_source(path, size):
             os.close(descriptor)
 
 
-def _transfer(invoke, adb, serial, directory, asset):
+def _transfer(invoke, adb, serial, directory, asset, device_root=DEVICE_ROOT):
     name = asset["path"]
-    staging = DEVICE_ROOT + "/." + name + ".staging"
-    final = DEVICE_ROOT + "/" + name
+    allowed = {DEVICE_ROOT: ASSET_ROLES, workflows.EMBEDDING_ROOT: workflows.EMBEDDING_NAMES}
+    if device_root not in allowed or name not in allowed[device_root]:
+        raise RunnerError("Unsupported larger-model transfer destination or asset")
+    staging = device_root + "/." + name + ".staging"
+    final = device_root + "/" + name
     try:
         # shell -T closes its binary stdin and waits for dd's remote exit status.
         # subprocess receives an actual file descriptor, never a Python bytes copy.
@@ -314,9 +318,12 @@ def _collect(invoke, adb, serial, lock, destination):
 
 
 def run(serial, model_dir, skip_build=False, output=None, here=HERE, adb=None, aapt=None,
-        invoke=subprocess.run, build_runner=None):
+        invoke=subprocess.run, build_runner=None, suite="larger-model", embedding_dir=None):
     if not isinstance(serial, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:\[\]-]{0,255}", serial):
         raise RunnerError("An explicit valid device selector is required")
+    if (not isinstance(suite, str) or suite not in {"larger-model", "workflows"}
+            or (suite == "workflows") != (embedding_dir is not None)):
+        raise RunnerError("The workflows suite requires --embedding-dir; the larger-model suite does not accept it")
     here = Path(here).resolve()
     root = here.parents[1]
     destination = Path(output or here / "build/larger-model-results" / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")).resolve()
@@ -324,13 +331,18 @@ def run(serial, model_dir, skip_build=False, output=None, here=HERE, adb=None, a
         destination.mkdir(parents=True, exist_ok=False)
     except OSError:
         raise RunnerError("A new writable result directory is required") from None
-    report = {"schemaVersion": 1, "status": "failed", "suite": "larger-model", "abi": "arm64-v8a",
+    report = {"schemaVersion": 1, "status": "failed", "suite": suite, "abi": "arm64-v8a",
               "recordedAt": datetime.now(timezone.utc).isoformat(), "phases": {}}
     attempted, installed, removed, cleanup_errors = [], [], [], []
     failure, lock, started = None, None, False
     try:
         lock, raw_lock = _load_lock(here)
         directory = _verify_models(model_dir, lock)
+        embedding_profile = None
+        if suite == "workflows":
+            embedding_profile = workflows.load_embedding_profile(here)
+            embedding_dir = workflows.verify_embedding_directory(embedding_dir, embedding_profile, _transfer_source)
+            report["embeddingCatalogSha256"] = embedding_profile["catalogSha256"]
         report["modelId"], report["lockSha256"] = MODEL_ID, LOCK_SHA256
         adb = adb or base._find_adb()
         state = base._adb(invoke, adb, serial, ["get-state"], "The selected device is unavailable or unauthorized")
@@ -356,7 +368,11 @@ def run(serial, model_dir, skip_build=False, output=None, here=HERE, adb=None, a
             TEST: base._apk_output(here / "app/build/outputs/apk/androidTest/automation/debug", TEST, "automationDebugAndroidTest"),
         }
         aapt = aapt or base._find_aapt(adb)
-        report["apks"] = {package: _inspect_apk(invoke, aapt, apk, package) for package, apk in apks.items()}
+        report["apks"] = {
+            package: _inspect_apk(invoke, aapt, apk, package,
+                                  embedding_profile["catalogSha256"] if embedding_profile is not None and package == HOST else None)
+            for package, apk in apks.items()
+        }
         for package in (HOST, TEST):
             if base._present(invoke, adb, serial, package):
                 raise RunnerError("An isolated test package appeared before installation; it was left untouched")
@@ -381,15 +397,24 @@ def run(serial, model_dir, skip_build=False, output=None, here=HERE, adb=None, a
         report["transfers"] = {}
         for asset in lock["assets"]:
             report["transfers"][ASSET_ROLES[asset["path"]]] = _transfer(invoke, adb, serial, directory, asset)
+        if suite == "workflows":
+            base._adb(invoke, adb, serial, ["shell", "run-as", HOST, "mkdir", "-p", workflows.EMBEDDING_ROOT],
+                      "Could not prepare private workflow embedding storage")
+            report["embeddingTransfers"] = {}
+            for asset in embedding_profile["assets"]:
+                report["embeddingTransfers"][workflows.EMBEDDING_NAMES[asset["path"]]] = _transfer(
+                    invoke, adb, serial, embedding_dir, asset, workflows.EMBEDDING_ROOT)
         base._require_test_device_ready(invoke, adb, serial)
         started = True
+        selector, count = (workflows.TEST_CLASS, 4) if suite == "workflows" else (TEST_CLASS, 1)
         result = base._adb(invoke, adb, serial,
-                           ["shell", "am", "instrument", "-w", "-r", "-e", "disableAnalytics", "true", "-e", "class", TEST_CLASS, TEST + "/" + RUNNER],
+                           ["shell", "am", "instrument", "-w", "-r", "-e", "disableAnalytics", "true", "-e", "class", selector, TEST + "/" + RUNNER],
                            "Larger-model instrumentation failed or exceeded its deadline", timeout=1200, check=False)
         raw = result.stdout + result.stderr
-        if len(raw.encode("utf-8")) > 1048576 or result.returncode or not base._instrumentation_passed(raw, 1):
-            raise RunnerError("Larger-model instrumentation did not report exactly one passing test")
-        report["passingTests"] = 1
+        if len(raw.encode("utf-8")) > 1048576 or result.returncode or not base._instrumentation_passed(raw, count):
+            raise RunnerError("Qwen workflow instrumentation did not report exactly four passing tests" if suite == "workflows"
+                              else "Larger-model instrumentation did not report exactly one passing test")
+        report["passingTests"] = count
     except BaseException as caught:
         failure = caught
     finally:
@@ -403,10 +428,16 @@ def run(serial, model_dir, skip_build=False, output=None, here=HERE, adb=None, a
                     failure = failure or caught
         if started:
             try:
-                phase = _collect(invoke, adb, serial, lock, destination)
-                report["phases"]["larger-model"] = phase
-                if phase["status"] != "passed":
-                    failure = failure or RunnerError("Larger-model phase did not pass")
+                if suite == "workflows":
+                    report["phases"], report["reportErrors"] = workflows.collect(
+                        invoke, adb, serial, lock, LOCK_SHA256, embedding_profile, destination)
+                    if report["reportErrors"]:
+                        failure = failure or RunnerError("Qwen workflow reports are missing, invalid or failed")
+                else:
+                    phase = _collect(invoke, adb, serial, lock, destination)
+                    report["phases"]["larger-model"] = phase
+                    if phase["status"] != "passed":
+                        failure = failure or RunnerError("Larger-model phase did not pass")
             except BaseException as caught:
                 failure = failure or caught
         if HOST in installed:
@@ -445,6 +476,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--serial", required=True, help="Explicit authorized adb selector; never saved in reports")
     parser.add_argument("--model-dir", required=True, type=Path, help="Previously downloaded, pinned model directory")
+    parser.add_argument("--suite", choices=("larger-model", "workflows"), default="larger-model")
+    parser.add_argument("--embedding-dir", type=Path, help="Pinned model.onnx/vocab.txt directory; required only for workflows")
     parser.add_argument("--skip-build", action="store_true", help="Verify and reuse existing larger-model APKs")
     parser.add_argument("--output", type=Path, help="A new result directory")
     parser.add_argument("--adb", type=Path)
@@ -461,7 +494,8 @@ def main(argv=None):
     try:
         for number in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
             previous[number] = signal.signal(number, stop)
-        result = run(args.serial, args.model_dir, args.skip_build, args.output, adb=args.adb, aapt=args.aapt)
+        result = run(args.serial, args.model_dir, args.skip_build, args.output, adb=args.adb, aapt=args.aapt,
+                     suite=args.suite, embedding_dir=args.embedding_dir)
         print("Isolated larger-model acceptance passed")
         return 0 if result["status"] == "passed" else 1
     except RunnerError as failure:
