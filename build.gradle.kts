@@ -1,3 +1,7 @@
+import com.android.build.api.variant.KotlinMultiplatformAndroidComponentsExtension
+import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
+import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
+
 plugins {
     base
     alias(libs.plugins.kotlin.multiplatform) apply false
@@ -8,13 +12,58 @@ plugins {
     alias(libs.plugins.kotlin.compose) apply false
     alias(libs.plugins.compose.multiplatform) apply false
     alias(libs.plugins.google.services) apply false
-    alias(libs.plugins.ktlint) apply false
+    alias(libs.plugins.ktlint)
     alias(libs.plugins.kover)
 }
 
 allprojects {
     group = "dev.ondevice.ai"
     version = "0.1.0-SNAPSHOT"
+}
+
+apply(from = "gradle/publishing.gradle.kts")
+
+val libraryPublicationPaths: List<String> by extra
+val nativeSourcePathBase = rootProject.projectDir.canonicalPath
+libraryPublicationPaths.forEach { path ->
+    val library = project(path)
+    library.pluginManager.withPlugin("com.android.kotlin.multiplatform.library") {
+        library.extensions.configure<KotlinMultiplatformAndroidComponentsExtension> {
+            finalizeDsl { android ->
+                // AGP otherwise drops the generated license while merging Java resources.
+                android.packaging.resources.excludes
+                    .remove("/META-INF/LICENSE")
+            }
+        }
+    }
+    library.pluginManager.withPlugin("org.jetbrains.kotlin.multiplatform") {
+        val publicationLicenseResources =
+            library.tasks.register<Sync>("preparePublicationLicenseResources") {
+                from(rootProject.layout.projectDirectory.file("LICENSE")) { into("META-INF") }
+                into(library.layout.buildDirectory.dir("generated/publication-license-resources"))
+            }
+        library.extensions.configure<KotlinMultiplatformExtension> {
+            withSourcesJar()
+            sourceSets.named("commonMain") {
+                resources.srcDir(publicationLicenseResources)
+            }
+            targets.withType<KotlinNativeTarget>().configureEach {
+                compilations.configureEach {
+                    compileTaskProvider.configure {
+                        // Native 2.4.21 applies this to serialized and inlinable IR paths.
+                        // Keep publisher home/workspace paths out of the staged KLIBs.
+                        compilerOptions.freeCompilerArgs.add("-Xklib-relative-path-base=$nativeSourcePathBase")
+                    }
+                }
+            }
+        }
+    }
+}
+
+ktlint {
+    kotlinScriptAdditionalPaths {
+        include(fileTree("gradle") { include("**/*.gradle.kts") })
+    }
 }
 
 tasks.named("check") {

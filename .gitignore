@@ -16,3 +16,18 @@ GoogleService-Info.plist
 **/xcuserdata/
 **/DerivedData/
 *.xcuserstate
+# Local signing keys, certificate bundles and provisioning material.
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.mobileprovision
+*.provisionprofile
+*.key
+*.p8
+*-private.pem
+*.private.pem
+*-private.asc
+secring.gpg
+*.keychain
+*.keychain-db

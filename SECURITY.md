@@ -48,7 +48,20 @@ requests implicitly. Native output is still untrusted and validated before typed
 success; incomplete Apple previews and unsafe numerical ranges are not accepted
 as proof of a valid completed result.
 
-No persistent conversation storage, analytics exporter, or model weights are
-bundled. Applicable OWASP MASVS/MASTG controls must be reviewed when those
-components are added. Shared unit-test coverage does not establish a mobile
-application's security or regulatory compliance.
+Optional SQLDelight modules provide persistent conversation and vector stores.
+Applications own their database files, driver lifecycle, access controls,
+encryption, backup exclusions, retention and deletion. Loading a storage module
+does not establish a privacy policy or encrypt stored data. No analytics exporter
+or trained model weights are bundled with the library; explicit model-validation
+preparation is separate from ordinary builds.
+
+Review applicable OWASP MASVS/MASTG controls for the actual application and its
+chosen providers, local storage and remote services. Shared unit-test coverage
+and scoped debug device receipts do not establish security or regulatory
+compliance. The project remains experimental; only the current development
+branch is supported, and no published-version support window is promised yet.
+
+Private reporting is **not verified or enabled by this policy file**. Until a
+maintainer-approved private reporting route is configured and tested, first
+public release remains blocked. Do not post exploit details or personal data
+to public issues to work around the missing route.
