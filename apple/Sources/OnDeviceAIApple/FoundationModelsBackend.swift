@@ -169,7 +169,7 @@ public final class FoundationModelsBackend: NSObject, AppleStructuredBackend {
             case .unavailable(.modelNotReady): availability = .notReady
             case .unavailable: availability = .notReady
             }
-            return NativeStatus(availability: availability, capacity: try boundedCapacity(model.contextSize))
+            return try onDeviceModelStatus(availability: availability, contextSize: { model.contextSize })
         }
 
         guard entitlementGranted else {
@@ -267,13 +267,30 @@ public enum AppleProviders {
     }
 }
 
-private struct NativeStatus {
+internal struct NativeStatus {
     let availability: AppleAvailability
     let capacity: Int32
 }
 
 internal struct NativeFailure: Error {
     let reason: FailureReason
+}
+
+/// Unavailable models must not read capacity metadata, which may be uninitialized at cold start.
+/// The positive fallback satisfies the bridge DTO contract only while generation is unavailable.
+/// No available model is advertised with an invented context budget.
+internal func onDeviceModelStatus(
+    availability: AppleAvailability,
+    contextSize: () -> Int
+) throws -> NativeStatus {
+    guard availability == .available else {
+        return NativeStatus(availability: availability, capacity: 4_096)
+    }
+    let actualCapacity = contextSize()
+    guard actualCapacity > 0 else {
+        return NativeStatus(availability: .notReady, capacity: 4_096)
+    }
+    return NativeStatus(availability: .available, capacity: try boundedCapacity(actualCapacity))
 }
 
 private final class TaskOperation: NSObject, AppleOperation {

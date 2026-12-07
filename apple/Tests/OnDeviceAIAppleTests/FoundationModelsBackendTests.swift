@@ -46,6 +46,55 @@ final class FoundationModelsBackendTests: XCTestCase {
         XCTAssertEqual(safeFailureReason(failure), .protocolViolation)
         XCTAssertEqual(safeFailureReason(URLError(.notConnectedToInternet)), .network)
     }
+
+    func testUnavailableOnDeviceStatesPreserveReasonWithoutReadingCapacity() throws {
+        let states: [AppleAvailability] = [.notReady, .notEnabled, .unsupportedDevice]
+        for availability in states {
+            var reads = 0
+            let result = try onDeviceModelStatus(availability: availability, contextSize: {
+                reads += 1
+                return Int.max
+            })
+            XCTAssertEqual(result.availability, availability)
+            XCTAssertGreaterThan(result.capacity, 0)
+            XCTAssertEqual(reads, 0)
+        }
+    }
+
+    func testAvailableModelWithUninitializedCapacityRemainsNotReady() throws {
+        for capacity in [0, -1] {
+            var reads = 0
+            let result = try onDeviceModelStatus(availability: .available, contextSize: {
+                reads += 1
+                return capacity
+            })
+            XCTAssertEqual(result.availability, .notReady)
+            XCTAssertGreaterThan(result.capacity, 0)
+            XCTAssertNotEqual(result.availability, .available)
+            XCTAssertEqual(reads, 1)
+        }
+    }
+
+    func testAvailableModelPreservesItsActualCapacity() throws {
+        for capacity in [1, 4_096, 8_192, Int(Int32.max)] {
+            var reads = 0
+            let result = try onDeviceModelStatus(availability: .available, contextSize: {
+                reads += 1
+                return capacity
+            })
+            XCTAssertEqual(result.availability, .available)
+            XCTAssertEqual(result.capacity, Int32(capacity))
+            XCTAssertEqual(reads, 1)
+        }
+    }
+
+    func testAvailableCapacityAboveBridgeRangeStillFailsClosed() {
+        XCTAssertThrowsError(try onDeviceModelStatus(availability: .available, contextSize: {
+            Int(Int32.max) + 1
+        })) { error in
+            XCTAssertEqual((error as? NativeFailure)?.reason, .protocolViolation)
+        }
+    }
 }
 
 private final class StatusSpy: NSObject, AppleStatusCallback {
