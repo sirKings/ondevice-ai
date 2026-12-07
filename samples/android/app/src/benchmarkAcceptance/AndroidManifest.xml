@@ -1,0 +1,22 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <permission
+        android:name="dev.ondevice.ai.sample.testhost.test.permission.READ_BENCHMARK_ASSETS"
+        android:protectionLevel="signature" />
+    <queries>
+        <package android:name="dev.ondevice.ai.sample.testhost" />
+    </queries>
+    <!-- This manifest belongs exclusively to the opt-in instrumentation APK. -->
+    <application android:debuggable="true" android:allowBackup="false">
+        <provider android:name="com.google.firebase.provider.FirebaseInitProvider" tools:node="remove" />
+        <provider
+            android:name="dev.ondevice.ai.sample.BenchmarkAssetProvider"
+            android:authorities="dev.ondevice.ai.sample.testhost.test.benchmark-files"
+            android:process=":benchmark_assets"
+            android:exported="true"
+            android:grantUriPermissions="false"
+            android:readPermission="dev.ondevice.ai.sample.testhost.test.permission.READ_BENCHMARK_ASSETS"
+            android:writePermission="dev.ondevice.ai.sample.testhost.test.permission.READ_BENCHMARK_ASSETS" />
+    </application>
+</manifest>

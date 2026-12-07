@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "qwen-cpu-5min-v1",
+  "status": "provisional_experimental_regression_profile",
+  "modelLock": "validation/text-models/qwen2.5-1.5b-int8.lock.json",
+  "modelLockSha256": "cf599114d924655a4692272b5870fdf3706cb94a48697bcdac519bfd54f0c457",
+  "runtimeVersion": "0.20.0",
+  "backend": "CPU",
+  "contextWindowTokens": 2048,
+  "requestedOutputTokens": 64,
+  "build": {
+    "type": "benchmark",
+    "derivedFrom": "release",
+    "targetDebuggable": false,
+    "testTransportDebuggable": true,
+    "signing": "local_debug_key_for_isolated_testing_only"
+  },
+  "warmupRequests": 1,
+  "thresholds": {
+    "steadyDurationMillis": 300000,
+    "minimumRequests": 20,
+    "perRequestTimeoutMillis": 30000,
+    "firstVisibleP95Millis": 5000,
+    "completionP95Millis": 10000,
+    "rssHighWaterBytes": 3221225472,
+    "thermalAbortStatus": 3,
+    "overallDeadlineMillis": 420000
+  },
+  "prerequisites": {
+    "minimumAvailableBytes": 3221225472,
+    "lowMemory": false,
+    "unlockedForegroundDevice": true,
+    "explicitAuthorizedSelector": true,
+    "preexistingTestPackages": false
+  },
+  "samplingIntervalMillis": 1000,
+  "percentileMethod": "nearest_rank",
+  "measurementScope": {
+    "latency": "monotonic_callback_timings_instrumented_process",
+    "inputTokens": "estimated",
+    "outputTokenUsage": "unknown_no_tokens_per_second_claim",
+    "pss": "sampled_whole_process_not_true_peak",
+    "rssHighWater": "process_lifetime_VmHWM_not_model_attributed",
+    "energy": "optional_device_observations_not_model_attributed",
+    "fileCache": "warmed_by_asset_verification"
+  },
+  "excludedQualification": [
+    "production_SLA",
+    "battery_energy_acceptance",
+    "RAG_workload_acceptance",
+    "UI_frame_timing_acceptance",
+    "device_matrix_acceptance",
+    "model_answer_accuracy"
+  ],
+  "productionPerformanceQualified": false
+}

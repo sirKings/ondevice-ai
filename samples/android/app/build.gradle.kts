@@ -7,7 +7,10 @@ plugins {
 
 val sampleModelTests = providers.gradleProperty("sampleModelTests").map { it.toBooleanStrict() }.getOrElse(false)
 val sampleLargerModelTests = providers.gradleProperty("sampleLargerModelTests").map { it.toBooleanStrict() }.getOrElse(false)
-require(!sampleModelTests || !sampleLargerModelTests) { "Select one model acceptance profile per test APK" }
+val sampleBenchmarkTests = providers.gradleProperty("sampleBenchmarkTests").map { it.toBooleanStrict() }.getOrElse(false)
+require(listOf(sampleModelTests, sampleLargerModelTests, sampleBenchmarkTests).count { it } <= 1) {
+    "Select one model acceptance profile per test APK"
+}
 val sampleAbi = providers.gradleProperty("sampleAbi").orNull
 require(sampleAbi == null || sampleAbi in setOf("arm64-v8a", "x86_64")) { "Unsupported sample ABI" }
 val geminiModel = providers.gradleProperty("sampleGeminiModel").getOrElse("gemini-3.5-flash-lite")
@@ -39,6 +42,15 @@ android {
         ndk.abiFilters += if (sampleAbi == null) listOf("arm64-v8a", "x86_64") else listOf(sampleAbi)
     }
     flavorDimensions += "audience"
+    testBuildType = if (sampleBenchmarkTests) "benchmark" else "debug"
+    buildTypes {
+        create("benchmark") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+            isDebuggable = false
+            matchingFallbacks += "release"
+        }
+    }
     productFlavors {
         create("demo") {
             dimension = "audience"
@@ -69,6 +81,7 @@ android {
     }
     androidResources.noCompress += listOf("zip", "litertlm", "onnx")
     sourceSets.getByName("qwen").assets.directories += "build/qwenAssets"
+    sourceSets.getByName("benchmark").kotlin.directories += "src/release/kotlin"
     if (sampleModelTests) {
         sourceSets.getByName("androidTest").assets.directories += "build/deviceTestAssets"
         sourceSets.getByName("androidTest").kotlin.directories += "src/modelAcceptance/kotlin"
@@ -77,6 +90,17 @@ android {
         sourceSets.getByName("androidTest").assets.directories += "build/largerModelTestAssets"
         sourceSets.getByName("androidTest").kotlin.directories += "src/largerModelAcceptance/kotlin"
     }
+    if (sampleBenchmarkTests) {
+        sourceSets.getByName("androidTest").assets.directories += "build/benchmarkTestAssets"
+        sourceSets.getByName("androidTest").kotlin.directories += "src/benchmarkAcceptance/kotlin"
+        sourceSets.getByName("androidTest").java.srcDir("src/benchmarkAcceptance/java")
+        sourceSets.getByName("androidTest").res.directories += "src/benchmarkAcceptance/res"
+        sourceSets.getByName("androidTest").manifest.srcFile("src/benchmarkAcceptance/AndroidManifest.xml")
+    }
+}
+
+configurations.named("benchmarkImplementation") {
+    extendsFrom(configurations.getByName("releaseImplementation"))
 }
 
 kotlin {
