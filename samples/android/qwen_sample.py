@@ -183,9 +183,10 @@ def run(serial, model_dir, skip_build=False, output=None, here=HERE, adb=None, a
     finally:
         if failure is not None and attempted and not installed:
             try:
-                installed = base._present(invoke, adb, serial, PACKAGE)
+                if base._present(invoke, adb, serial, PACKAGE):
+                    cleanup["errors"].append("unconfirmed-ownership:" + PACKAGE)
             except BaseException as caught:
-                cleanup["errors"].append("install-state")
+                cleanup["errors"].append("install-state:" + PACKAGE)
                 failure = failure or caught
         if failure is not None and installed:
             installed = _remove_owned(invoke, adb, serial, cleanup)
@@ -193,7 +194,7 @@ def run(serial, model_dir, skip_build=False, output=None, here=HERE, adb=None, a
         report["status"] = "passed" if failure is None else "failed"
         report["leaveInstalled"] = failure is None and installed
         if failure is not None:
-            report["failure"] = str(failure) if isinstance(failure, RunnerError) else "Qwen sample installation was interrupted or could not complete"
+            report["failure"] = base._install_failure_message(failure, "Qwen sample installation was interrupted or could not complete", cleanup["errors"])
         try:
             (destination / "report.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
         except OSError:
@@ -204,6 +205,8 @@ def run(serial, model_dir, skip_build=False, output=None, here=HERE, adb=None, a
         if isinstance(failure, (KeyboardInterrupt, base._Interrupted)):
             raise failure
         error = failure if isinstance(failure, RunnerError) else RunnerError("Could not install the manual Qwen sample")
+        if any(item.startswith(("unconfirmed-ownership:", "install-state:")) for item in cleanup["errors"]):
+            error = RunnerError(report["failure"])
         error.report_path = destination / "report.json"
         raise error from None
     return report

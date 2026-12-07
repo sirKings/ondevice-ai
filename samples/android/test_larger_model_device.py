@@ -46,6 +46,11 @@ class FakeCommands:
         self.appear_on_check = None
         self.race_on_install = None
         self.lost_install_reply = None
+        self.lost_reply_mode = "matching"
+        self.lost_reply_exception = None
+        self.lost_reply_happened = False
+        self.uncertain_probe_error = False
+        self.uncertain_apk_bytes = None
         self.install_error = None
         self.locked = False
         self.awake = True
@@ -110,6 +115,8 @@ class FakeCommands:
             output = "  mWakefulness=" + ("Awake" if self.awake else "Asleep") + "\n  mInteractive=" + str(self.awake).lower() + "\n"
         elif args[:3] == ["shell", "pm", "path"]:
             package = args[-1]
+            if self.uncertain_probe_error and self.lost_reply_happened and package == self.lost_install_reply:
+                return subprocess.CompletedProcess(command, 1, "", "private package diagnostics")
             self.checks[package] = self.checks.get(package, 0) + 1
             if self.appear_on_check == (package, self.checks[package]):
                 self.preexisting.add(package)
@@ -127,7 +134,16 @@ class FakeCommands:
             if package == runner.TEST and self.lock_after_install:
                 self.locked = True
             if self.lost_install_reply == package:
-                raise subprocess.TimeoutExpired(command, 180, output="private installation diagnostic")
+                self.lost_reply_happened = True
+                self.uncertain_apk_bytes = Path(args[-1]).read_bytes()
+                if self.lost_reply_mode == "competing":
+                    self.installed.discard(package)
+                    self.preexisting.add(package)
+                    self.uncertain_apk_bytes = b"different competing installation"
+                elif self.lost_reply_mode == "absent":
+                    self.installed.discard(package)
+                    self.uncertain_apk_bytes = None
+                raise self.lost_reply_exception or subprocess.TimeoutExpired(command, 180, output="private installation diagnostic")
             output = "Success\n"
         elif args[:4] == ["shell", "am", "start", "-W"]:
             case.assertEqual(["-n", runner.HOST + "/dev.ondevice.ai.sample.MainActivity"], args[4:])
@@ -326,12 +342,62 @@ class LargerModelDeviceTests(unittest.TestCase):
         self.assertEqual([runner.HOST], self.report()["cleanup"]["removedPackages"])
         self.assertNotIn(["uninstall", runner.TEST], self.adb_calls())
 
-    def test_lost_install_reply_probes_and_removes_only_its_attempted_packages(self):
+    def test_lost_install_reply_preserves_matching_apk_and_cleans_only_confirmed_packages(self):
+        for package in (runner.HOST, runner.TEST):
+            with self.subTest(package=package):
+                self.commands = FakeCommands(self)
+                self.commands.lost_install_reply = package
+                with self.assertRaisesRegex(runner.RunnerError, "left untouched"):
+                    self.run_device()
+                self.assertEqual(self.report()["apks"][package]["sha256"], hashlib.sha256(self.commands.uncertain_apk_bytes).hexdigest())
+                self.assertIn(package, self.commands.installed)
+                self.assertNotIn(["uninstall", package], self.adb_calls())
+                self.assertNotIn(["shell", "am", "force-stop", package], self.adb_calls())
+                self.assertEqual([runner.HOST] if package == runner.TEST else [], self.report()["cleanup"]["removedPackages"])
+                self.assertIn("unconfirmed-ownership:" + package, self.report()["cleanup"]["errors"])
+                self.assert_no_personal_app_calls()
+
+    def test_lost_reply_preserves_competing_artifact_and_only_removes_confirmed_host(self):
         self.commands.lost_install_reply = runner.TEST
+        self.commands.lost_reply_mode = "competing"
+        with self.assertRaisesRegex(runner.RunnerError, "left untouched"):
+            self.run_device()
+        self.assertNotEqual(self.report()["apks"][runner.TEST]["sha256"], hashlib.sha256(self.commands.uncertain_apk_bytes).hexdigest())
+        self.assertNotIn(["uninstall", runner.TEST], self.adb_calls())
+        self.assertNotIn(["shell", "am", "force-stop", runner.TEST], self.adb_calls())
+        self.assertEqual([runner.HOST], self.report()["cleanup"]["removedPackages"])
+        self.assert_no_personal_app_calls()
+
+    def test_absent_package_after_lost_reply_is_not_owned_or_removed(self):
+        self.commands.lost_install_reply = runner.TEST
+        self.commands.lost_reply_mode = "absent"
         with self.assertRaises(runner.RunnerError):
             self.run_device()
-        self.assertEqual([runner.TEST, runner.HOST], self.report()["cleanup"]["removedPackages"])
+        self.assertEqual([], self.report()["cleanup"]["errors"])
+        self.assertEqual([runner.HOST], self.report()["cleanup"]["removedPackages"])
+        self.assertNotIn(["uninstall", runner.TEST], self.adb_calls())
         self.assertFalse(self.commands.installed)
+        self.assert_no_personal_app_calls()
+
+    def test_uncertain_installation_probe_failure_preserves_package_without_private_diagnostics(self):
+        self.commands.lost_install_reply = runner.TEST
+        self.commands.uncertain_probe_error = True
+        with self.assertRaisesRegex(runner.RunnerError, "left untouched"):
+            self.run_device()
+        self.assertIn(runner.TEST, self.commands.installed)
+        self.assertEqual(["install-state:" + runner.TEST], self.report()["cleanup"]["errors"])
+        self.assertNotIn(["uninstall", runner.TEST], self.adb_calls())
+        self.assertNotIn("private package diagnostics", json.dumps(self.report()))
+        self.assert_no_personal_app_calls()
+
+    def test_interrupted_install_preserves_unknown_package_and_propagates_signal(self):
+        self.commands.lost_install_reply = runner.TEST
+        self.commands.lost_reply_exception = runner.base._Interrupted(signal.SIGTERM)
+        with self.assertRaises(runner.base._Interrupted):
+            self.run_device()
+        self.assertIn(runner.TEST, self.commands.installed)
+        self.assertEqual([runner.HOST], self.report()["cleanup"]["removedPackages"])
+        self.assertIn("unconfirmed-ownership:" + runner.TEST, self.report()["cleanup"]["errors"])
         self.assert_no_personal_app_calls()
 
     def test_install_failure_cleans_already_owned_host(self):

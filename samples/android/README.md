@@ -484,5 +484,10 @@ and use `--skip-build` for a deliberate rerun of existing APKs. Both commands
 accept `--abi arm64-v8a` or `--abi x86_64`; global `--adb` and `--aapt` options
 override Android tool locations. Check `--help` for the full CLI.
 
+If an install reply is lost or ambiguous, the runner preserves any resulting
+installation and reports the affected package. Matching APK bytes do not prove
+that this invocation owns its data. Automatic cleanup requires a confirmed
+successful installation; uncertain packages are left untouched.
+
 Give one runner exclusive use of the two isolated package IDs for the duration
 of a run; do not concurrently install or instrument those packages from another tool.

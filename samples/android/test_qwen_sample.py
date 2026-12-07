@@ -24,6 +24,11 @@ class Commands:
         self.appear_before_install = False
         self.install_race = False
         self.lost_reply = False
+        self.lost_reply_mode = "matching"
+        self.lost_reply_exception = None
+        self.lost_reply_happened = False
+        self.uncertain_probe_error = False
+        self.uncertain_apk_bytes = None
         self.locked = False
         self.lock_after_install = False
         self.lock_after_transfer = False
@@ -68,6 +73,8 @@ class Commands:
             text = "mWakefulness=Awake\nmInteractive=true\n"
         elif args[:3] == ["shell", "pm", "path"]:
             case.assertEqual(runner.PACKAGE, args[-1])
+            if self.uncertain_probe_error and self.lost_reply_happened:
+                return subprocess.CompletedProcess(command, 1, "", "private package diagnostics")
             self.checks += 1
             if self.appear_before_install and self.checks == 2:
                 self.preexisting.add(runner.PACKAGE)
@@ -82,7 +89,16 @@ class Commands:
                 self.installed = True
                 self.locked = self.lock_after_install
                 if self.lost_reply:
-                    raise subprocess.TimeoutExpired(command, 180)
+                    self.lost_reply_happened = True
+                    self.uncertain_apk_bytes = case.apk.read_bytes()
+                    if self.lost_reply_mode == "competing":
+                        self.installed = False
+                        self.preexisting.add(runner.PACKAGE)
+                        self.uncertain_apk_bytes = b"different competing installation"
+                    elif self.lost_reply_mode == "absent":
+                        self.installed = False
+                        self.uncertain_apk_bytes = None
+                    raise self.lost_reply_exception or subprocess.TimeoutExpired(command, 180)
                 text = "Success\n"
         elif args == ["shell", "am", "start", "-W", "-n", runner.ACTIVITY]:
             self.launches += 1
@@ -238,12 +254,58 @@ class QwenSampleTests(unittest.TestCase):
         self.assertIn(runner.PACKAGE, self.commands.preexisting)
         self.assert_other_packages_untouched()
 
-    def test_lost_install_reply_cleans_only_new_manual_package(self):
+    def test_lost_install_reply_preserves_even_matching_manual_package(self):
         self.commands.lost_reply = True
+        with self.assertRaisesRegex(runner.RunnerError, "left untouched"):
+            self.run_install()
+        self.assertEqual(self.report()["apk"]["sha256"], hashlib.sha256(self.commands.uncertain_apk_bytes).hexdigest())
+        self.assertEqual([], self.report()["cleanup"]["removedPackages"])
+        self.assertEqual(["unconfirmed-ownership:" + runner.PACKAGE], self.report()["cleanup"]["errors"])
+        self.assertTrue(self.commands.installed)
+        self.assertFalse(self.report()["leaveInstalled"])
+        self.assertNotIn(["uninstall", runner.PACKAGE], self.adb_calls())
+        self.assertNotIn(["shell", "am", "force-stop", runner.PACKAGE], self.adb_calls())
+        self.assert_other_packages_untouched()
+
+    def test_lost_reply_preserves_competing_manual_installation(self):
+        self.commands.lost_reply = True
+        self.commands.lost_reply_mode = "competing"
+        with self.assertRaisesRegex(runner.RunnerError, "left untouched"):
+            self.run_install()
+        self.assertNotEqual(self.report()["apk"]["sha256"], hashlib.sha256(self.commands.uncertain_apk_bytes).hexdigest())
+        self.assertEqual([], self.report()["cleanup"]["removedPackages"])
+        self.assertNotIn(["uninstall", runner.PACKAGE], self.adb_calls())
+        self.assertNotIn(["shell", "am", "force-stop", runner.PACKAGE], self.adb_calls())
+        self.assert_other_packages_untouched()
+
+    def test_manual_package_absent_after_lost_reply_is_not_claimed(self):
+        self.commands.lost_reply = True
+        self.commands.lost_reply_mode = "absent"
         with self.assertRaises(runner.RunnerError):
             self.run_install()
-        self.assertEqual([runner.PACKAGE], self.report()["cleanup"]["removedPackages"])
-        self.assertFalse(self.commands.installed)
+        self.assertEqual({"removedPackages": [], "errors": []}, self.report()["cleanup"])
+        self.assertNotIn(["uninstall", runner.PACKAGE], self.adb_calls())
+        self.assert_other_packages_untouched()
+
+    def test_uncertain_manual_install_probe_failure_never_removes_package(self):
+        self.commands.lost_reply = True
+        self.commands.uncertain_probe_error = True
+        with self.assertRaisesRegex(runner.RunnerError, "left untouched"):
+            self.run_install()
+        self.assertTrue(self.commands.installed)
+        self.assertEqual(["install-state:" + runner.PACKAGE], self.report()["cleanup"]["errors"])
+        self.assertNotIn(["uninstall", runner.PACKAGE], self.adb_calls())
+        self.assertNotIn("private package diagnostics", json.dumps(self.report()))
+        self.assert_other_packages_untouched()
+
+    def test_interrupted_manual_install_preserves_unknown_package_and_signal(self):
+        self.commands.lost_reply = True
+        self.commands.lost_reply_exception = runner.base._Interrupted(signal.SIGTERM)
+        with self.assertRaises(runner.base._Interrupted):
+            self.run_install()
+        self.assertTrue(self.commands.installed)
+        self.assertEqual([], self.report()["cleanup"]["removedPackages"])
+        self.assertNotIn(["uninstall", runner.PACKAGE], self.adb_calls())
         self.assert_other_packages_untouched()
 
     def test_lock_after_install_prevents_launch_and_transfer_and_removes_own_app(self):

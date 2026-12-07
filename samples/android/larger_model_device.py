@@ -422,7 +422,7 @@ def run(serial, model_dir, skip_build=False, output=None, here=HERE, adb=None, a
             if package not in installed:
                 try:
                     if base._present(invoke, adb, serial, package):
-                        installed.append(package)
+                        cleanup_errors.append("unconfirmed-ownership:" + package)
                 except BaseException as caught:
                     cleanup_errors.append("install-state:" + package)
                     failure = failure or caught
@@ -458,7 +458,7 @@ def run(serial, model_dir, skip_build=False, output=None, here=HERE, adb=None, a
         report["cleanup"] = {"removedPackages": removed, "errors": cleanup_errors}
         report["status"] = "passed" if failure is None else "failed"
         if failure is not None:
-            report["failure"] = str(failure) if isinstance(failure, RunnerError) else "Larger-model acceptance was interrupted or could not complete"
+            report["failure"] = base._install_failure_message(failure, "Larger-model acceptance was interrupted or could not complete", cleanup_errors)
         try:
             (destination / "report.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
         except OSError:
@@ -467,6 +467,8 @@ def run(serial, model_dir, skip_build=False, output=None, here=HERE, adb=None, a
         if isinstance(failure, (KeyboardInterrupt, base._Interrupted)):
             raise failure
         error = failure if isinstance(failure, RunnerError) else RunnerError("Could not complete larger-model acceptance")
+        if any(item.startswith(("unconfirmed-ownership:", "install-state:")) for item in cleanup_errors):
+            error = RunnerError(report["failure"])
         error.report_path = destination / "report.json"
         raise error from None
     return report

@@ -65,6 +65,15 @@ class _Interrupted(BaseException):
         self.number = number
 
 
+def _install_failure_message(failure, fallback, cleanup_errors):
+    message = str(failure) if isinstance(failure, RunnerError) else fallback
+    uncertain = sorted({error.split(":", 1)[1] for error in cleanup_errors
+                        if error.startswith(("unconfirmed-ownership:", "install-state:"))})
+    if uncertain:
+        message += ". Installation ownership was not confirmed; any installation for " + ", ".join(uncertain) + " was left untouched"
+    return message
+
+
 def _call(invoke, command, operation, timeout=30, check=True, stdin=None):
     options = dict(capture_output=True, text=True, timeout=timeout, check=False)
     if stdin is not None:
@@ -658,13 +667,13 @@ def run(action, serial, model_pack=None, with_models=False, abi="arm64-v8a", ski
     finally:
         errors, removed = [], []
         if action == "test":
-            # Installation replies may be lost after commit. Both fixed packages
-            # were absent initially and every attempted APK was verified first.
+            # Absence before install and matching APK bytes do not prove ownership
+            # if the reply was lost. Preserve any uncertain installation and its data.
             for package in attempted:
                 if package not in installed:
                     try:
                         if _present(invoke, adb, serial, package):
-                            installed.append(package)
+                            errors.append("unconfirmed-ownership:" + package)
                     except BaseException as caught:
                         errors.append("install-state:" + package)
                         failure = failure or caught
@@ -695,7 +704,7 @@ def run(action, serial, model_pack=None, with_models=False, abi="arm64-v8a", ski
         report["cleanup"] = {"removedPackages": removed, "errors": errors}
         report["status"] = "passed" if failure is None else "failed"
         if failure is not None:
-            report["failure"] = str(failure) if isinstance(failure, RunnerError) else "The sample action was interrupted or could not complete"
+            report["failure"] = _install_failure_message(failure, "The sample action was interrupted or could not complete", errors)
         try:
             (destination / "report.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
         except OSError:
@@ -704,6 +713,8 @@ def run(action, serial, model_pack=None, with_models=False, abi="arm64-v8a", ski
         if isinstance(failure, (KeyboardInterrupt, _Interrupted)):
             raise failure
         error = failure if isinstance(failure, RunnerError) else RunnerError("Could not complete the sample action")
+        if any(item.startswith(("unconfirmed-ownership:", "install-state:")) for item in errors):
+            error = RunnerError(report["failure"])
         error.report_path = destination / "report.json"
         raise error from None
     return report
