@@ -98,3 +98,15 @@ tests, the ARM64 build and Kotlin style. An initial owned manual installation
 was interrupted and removed cleanly to fix a review-discovered background
 cleanup/Stop-state race before handoff. The final installer preserves the
 ordinary sample and uses only `dev.ondevice.ai.sample.qwen`.
+
+The [subsequent usability stage](qwen-sample-polish-pixel-9.json) updated that
+verified app in place, retaining its model files. Pixel 9 completed real replies
+at 128 and 512 requested output tokens. All four reply controls worked; they
+were disabled during generation, and Stop cleared the preview and restored the
+controls. The selected limit was restored to 256, while the last completed
+reply correctly retained its original request limit. System-bar spacing and
+dark status icons were visually checked; screenshots and generated text were
+not retained. All 55 Qwen-flavor host tests, ARM64 build and style checks passed.
+This manual 2,048/512 maximum profile is separate from the frozen 2,048/64
+provider acceptance above. Completion notices explain the possible limit;
+unknown native finish reasons are not reported as confirmed truncation.

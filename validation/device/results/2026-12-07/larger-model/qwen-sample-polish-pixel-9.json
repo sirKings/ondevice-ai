@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "scope": "manual_qwen_sample_usability",
+  "checkedAt": "2026-12-07T19:24:25.558595+00:00",
+  "deviceAlias": "pixel-9",
+  "evidenceTier": "physical_device_manual_ui_automation",
+  "update": {
+    "schemaVersion": 1,
+    "action": "update-owned-qwen-sample",
+    "status": "passed",
+    "previousApkSha256": "29f58931d8d4439c11fbbce19b3c366e7a8a25dca88fb0252ca55a1f1d7d8ac2",
+    "apkSha256": "298197757bc6dbb3ec2aab37d9a7495330f46f5ccd15660fff33d073b676bd55",
+    "modelFilesPreserved": true,
+    "package": "dev.ondevice.ai.sample.qwen",
+    "manualProfile": {
+      "contextWindowTokens": 2048,
+      "defaultOutputTokens": 256,
+      "maximumOutputTokens": 512
+    }
+  },
+  "uiChecks": {
+    "defaultOutputTokens": 256,
+    "visibleChoices": [
+      64,
+      128,
+      256,
+      512
+    ],
+    "requests": [
+      {
+        "selectedOutputTokens": 128,
+        "status": "Complete",
+        "responseCharacters": 669,
+        "limitLabel": "Reply length: up to 128 tokens",
+        "notice": "Reply limit: 128 tokens. The reply may end at this limit."
+      },
+      {
+        "selectedOutputTokens": 512,
+        "status": "Complete",
+        "responseCharacters": 1751,
+        "limitLabel": "Reply length: up to 512 tokens",
+        "notice": "Reply limit: 512 tokens. The reply may end at this limit."
+      }
+    ],
+    "allChoicesSelectedSuccessfully": true,
+    "selectionRestoredTo256": true,
+    "completedNoticeRetainedRequestLimit": true,
+    "limitControlsDisabledDuringGeneration": true,
+    "stopDiscardedPreviewAndRestoredControls": true
+  },
+  "visualCheck": {
+    "safeSystemBarInsets": true,
+    "darkSystemBarIcons": true,
+    "screenshotRetained": false
+  },
+  "hostVerification": {
+    "qwenDebugUnitTests": 55,
+    "newLimitTestsIncluded": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "arm64Build": "passed",
+    "kotlinStyle": "passed"
+  },
+  "source": {
+    "apkBuildBaseRevision": "644be8cd11e9e3ba90817a642ad6b9636351cf2c",
+    "apkBuildState": "uncommitted_qwen_sample_usability_changes",
+    "sourceMatchesPublishedCommit": "ec4817b521a0a243dd114c9b213f9f349147ad1d",
+    "publishedCommitMatchOnly": true,
+    "relevantFileSha256": {
+      "samples/android/app/src/qwen/kotlin/dev/ondevice/ai/sample/QwenChatController.kt": "af4d4ac52c46cc7ab6d344272084a68fe50d8d021828864016f015346db509df",
+      "samples/android/app/src/qwen/kotlin/dev/ondevice/ai/sample/QwenSampleActivity.kt": "700782b4d3291d0e3fea2a5e7b49d8094815fe71800d8932efe930cd79b34877",
+      "samples/android/app/src/qwen/kotlin/dev/ondevice/ai/sample/QwenSampleApplication.kt": "c830a6e143b121ccd4a25fc3969dcca072097ef5e127b540cd082b31cf546aa8",
+      "samples/android/app/src/testQwen/kotlin/dev/ondevice/ai/sample/QwenChatControllerTest.kt": "65e617d7c4a2594a323e05004f2abed19b25ae3c9662e57f7dac9869ec9e6904"
+    }
+  },
+  "interpretation": {
+    "inputCounting": "estimated",
+    "nativeOutputUsageKnown": false,
+    "finishReasonKnown": false,
+    "truncationDetected": false,
+    "completionNotice": "reports_captured_request_limit_and_possible_cutoff_without_claiming_actual_truncation",
+    "frozenAutomationProfileUnchanged": true,
+    "manualModelMaximumOutputTokens": 512,
+    "ordinarySampleAppPreserved": true,
+    "downloadedModelsPreserved": true,
+    "productionPerformanceAssessed": false,
+    "checklistGateCountsChanged": false
+  }
+}
