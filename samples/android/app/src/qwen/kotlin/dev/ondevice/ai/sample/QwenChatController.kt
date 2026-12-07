@@ -23,6 +23,7 @@ data class QwenChatState(
     val notice: String? = null,
     val busy: Boolean = false,
     val modelReady: Boolean = false,
+    val maxOutputTokens: Int = 256,
 )
 
 /** All entry points and state publication use the application scope's Main dispatcher. */
@@ -30,7 +31,7 @@ class QwenChatController(
     private val scope: CoroutineScope,
     private val loadModel: suspend () -> Unit,
     private val unloadModel: suspend () -> Unit,
-    private val stream: (String) -> Flow<InferenceEvent>,
+    private val stream: (String, Int) -> Flow<InferenceEvent>,
 ) {
     private val mutableState = MutableStateFlow(QwenChatState())
     val state: StateFlow<QwenChatState> = mutableState.asStateFlow()
@@ -44,6 +45,11 @@ class QwenChatController(
 
     fun updatePrompt(prompt: String) {
         if (!state.value.busy && prompt.length <= 2_000) mutableState.value = state.value.copy(prompt = prompt)
+    }
+
+    fun selectOutputLimit(maxOutputTokens: Int) {
+        if (!foreground || state.value.busy || release?.isActive == true || maxOutputTokens !in OUTPUT_LIMITS) return
+        mutableState.value = state.value.copy(maxOutputTokens = maxOutputTokens)
     }
 
     fun onForeground() {
@@ -111,19 +117,27 @@ class QwenChatController(
     fun send() {
         val prompt = state.value.prompt.trim()
         if (!foreground || state.value.busy || release?.isActive == true || prompt.isEmpty() || prompt.length > 2_000) return
+        val maxOutputTokens = state.value.maxOutputTokens
         start {
             ensureLoaded()
             mutableState.value = state.value.copy(response = "", status = "Generating…", notice = null)
             generating = true
             var completed = false
-            stream(prompt).collect { event ->
+            stream(prompt, maxOutputTokens).collect { event ->
                 currentCoroutineContext().ensureActive()
                 if (!foreground) throw CancellationException()
                 when (event) {
                     is InferenceEvent.TextUpdated -> mutableState.value = state.value.copy(response = event.text)
                     is InferenceEvent.Completed -> {
                         completed = true
-                        mutableState.value = state.value.copy(response = event.response.text, status = "Complete")
+                        mutableState.value =
+                            state.value.copy(
+                                response = event.response.text,
+                                status = "Complete",
+                                // Native usage/finish reason cannot establish whether the cap stopped
+                                // generation. Keep this notice uncertain for every completed response.
+                                notice = "Reply limit: $maxOutputTokens tokens. The reply may end at this limit.",
+                            )
                     }
                     is InferenceEvent.Failed -> throw QwenUiFailure("Could not finish the response. Try a shorter message.")
                     is InferenceEvent.AttemptStarted, is InferenceEvent.AttemptFailed -> Unit
@@ -193,6 +207,10 @@ class QwenChatController(
         loadModel()
         loaded = true
         mutableState.value = state.value.copy(status = "Ready", modelReady = true)
+    }
+
+    companion object {
+        val OUTPUT_LIMITS: List<Int> = listOf(64, 128, 256, 512)
     }
 }
 

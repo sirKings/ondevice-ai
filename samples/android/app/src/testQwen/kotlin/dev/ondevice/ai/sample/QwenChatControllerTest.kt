@@ -6,6 +6,7 @@ import dev.ondevice.ai.core.InferenceEvent
 import dev.ondevice.ai.core.ProviderDescriptor
 import dev.ondevice.ai.core.ProviderId
 import dev.ondevice.ai.core.TextResponse
+import dev.ondevice.ai.core.TokenUsage
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.NonCancellable
@@ -44,7 +45,7 @@ class QwenChatControllerTest {
                         unloads++
                         if (unloads == 1) unload.await()
                     },
-                    stream = {
+                    stream = { _, _ ->
                         flow {
                             val call = ++streams
                             try {
@@ -63,6 +64,7 @@ class QwenChatControllerTest {
                 runCurrent()
                 assertEquals(1, loads)
                 assertTrue(controller.state.value.modelReady)
+                controller.selectOutputLimit(128)
                 controller.updatePrompt("First request")
                 controller.send()
                 runCurrent()
@@ -82,8 +84,10 @@ class QwenChatControllerTest {
                 runCurrent()
                 controller.send()
                 controller.load()
+                controller.selectOutputLimit(512)
                 runCurrent()
                 assertTrue(controller.state.value.busy)
+                assertEquals(128, controller.state.value.maxOutputTokens)
                 assertEquals(1, loads)
                 assertEquals(1, streams)
 
@@ -140,7 +144,7 @@ class QwenChatControllerTest {
                     scope = this,
                     loadModel = { loads++ },
                     unloadModel = { unloads++ },
-                    stream = {
+                    stream = { _, _ ->
                         flow {
                             if (++streams == 1) {
                                 try {
@@ -216,7 +220,7 @@ class QwenChatControllerTest {
                         if (unloads == 1) throw QwenUiFailure("Injected cleanup failure")
                         if (unloads == 2) retryCleanup.await()
                     },
-                    stream = {
+                    stream = { _, _ ->
                         flow {
                             streams++
                             events += "stream"
@@ -257,6 +261,94 @@ class QwenChatControllerTest {
                 retryCleanup.complete(Unit)
                 controller.onBackground()
                 advanceUntilIdle()
+            }
+        }
+
+    @Test
+    fun requestCapturesChosenLimitAndRejectsChangesWhileBusyOrInBackground() =
+        runTest {
+            val requested = mutableListOf<Pair<String, Int>>()
+            val controller =
+                QwenChatController(
+                    scope = this,
+                    loadModel = {},
+                    unloadModel = {},
+                    stream = { prompt, limit ->
+                        requested += prompt to limit
+                        flow {
+                            emit(InferenceEvent.TextUpdated(ATTEMPT, "Provisional fixture"))
+                            awaitCancellation()
+                        }
+                    },
+                )
+            try {
+                controller.selectOutputLimit(64)
+                assertEquals(256, controller.state.value.maxOutputTokens)
+                controller.onForeground()
+                advanceUntilIdle()
+                controller.selectOutputLimit(1024)
+                assertEquals(256, controller.state.value.maxOutputTokens)
+                controller.selectOutputLimit(512)
+                controller.updatePrompt("A chosen-budget request")
+                controller.send()
+                controller.selectOutputLimit(64)
+                runCurrent()
+                assertEquals(listOf("A chosen-budget request" to 512), requested)
+                assertEquals(512, controller.state.value.maxOutputTokens)
+                assertTrue(controller.state.value.busy)
+                controller.stop()
+                advanceUntilIdle()
+                controller.selectOutputLimit(64)
+                assertEquals(64, controller.state.value.maxOutputTokens)
+                controller.onBackground()
+                advanceUntilIdle()
+                controller.selectOutputLimit(128)
+                assertEquals(64, controller.state.value.maxOutputTokens)
+            } finally {
+                controller.onBackground()
+                advanceUntilIdle()
+            }
+        }
+
+    @Test
+    fun completionNoticeKeepsTheRequestsLimitWithoutInferringTruncation() =
+        runTest {
+            val responses =
+                listOf(
+                    TextResponse("A.", ATTEMPT, TokenUsage(outputTokens = 1)) to 128,
+                    TextResponse("A fixture without final punctuation", ATTEMPT) to 512,
+                )
+            for ((response, limit) in responses) {
+                val controller =
+                    QwenChatController(
+                        scope = this,
+                        loadModel = {},
+                        unloadModel = {},
+                        stream = { _, requestedLimit ->
+                            assertEquals(limit, requestedLimit)
+                            flow { emit(InferenceEvent.Completed(response)) }
+                        },
+                    )
+                try {
+                    controller.onForeground()
+                    advanceUntilIdle()
+                    controller.selectOutputLimit(limit)
+                    controller.updatePrompt("Complete a fixture response")
+                    controller.send()
+                    advanceUntilIdle()
+                    val expectedNotice = "Reply limit: $limit tokens. The reply may end at this limit."
+                    assertEquals("Complete", controller.state.value.status)
+                    assertEquals(response.text, controller.state.value.response)
+                    assertEquals(expectedNotice, controller.state.value.notice)
+                    assertFalse(controller.state.value.busy)
+                    controller.selectOutputLimit(64)
+                    assertEquals(64, controller.state.value.maxOutputTokens)
+                    assertEquals(expectedNotice, controller.state.value.notice)
+                    assertEquals(response.text, controller.state.value.response)
+                } finally {
+                    controller.onBackground()
+                    advanceUntilIdle()
+                }
             }
         }
 

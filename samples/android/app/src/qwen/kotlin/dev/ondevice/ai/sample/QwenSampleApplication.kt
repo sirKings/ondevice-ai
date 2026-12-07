@@ -38,14 +38,16 @@ class QwenSampleApplication : Application() {
         val provider =
             LiteRtProvider(
                 backend = AndroidLiteRtBackend(),
-                model = LiteRtModel(File(directory, "model.litertlm").path, 2048, 64, 4_294_967_296L),
+                // Manual reply controls use a separate 2048/512 profile. The verified asset
+                // lock and the original 2048/64 acceptance profile remain unchanged.
+                model = LiteRtModel(File(directory, "model.litertlm").path, 2048, 512, 4_294_967_296L),
                 resources = resources,
                 maximumResponseCharacters = 16_384,
             )
 
         OnDeviceAi.initialize(
             provider = provider,
-            maxOutputTokens = 64,
+            maxOutputTokens = 256,
             policy = localOnly(maxAttempts = 1),
         )
 
@@ -72,7 +74,7 @@ class QwenSampleApplication : Application() {
                         }
                     }
                 },
-                stream = { prompt -> OnDeviceAi.stream(prompt) },
+                stream = { prompt, maxOutputTokens -> OnDeviceAi.stream(prompt, maxOutputTokens = maxOutputTokens) },
             )
     }
 

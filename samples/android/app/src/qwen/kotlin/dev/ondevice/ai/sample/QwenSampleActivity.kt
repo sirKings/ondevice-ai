@@ -1,20 +1,26 @@
 package dev.ondevice.ai.sample
 
+import android.graphics.Color
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -38,6 +44,10 @@ class QwenSampleActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
+        )
         setContent {
             val state by chat.state.collectAsStateWithLifecycle()
             SampleTheme {
@@ -46,6 +56,8 @@ class QwenSampleActivity : ComponentActivity() {
                         modifier =
                             Modifier
                                 .fillMaxSize()
+                                .safeDrawingPadding()
+                                .imePadding()
                                 .semantics { testTagsAsResourceId = true }
                                 .verticalScroll(rememberScrollState())
                                 .padding(24.dp),
@@ -62,6 +74,22 @@ class QwenSampleActivity : ComponentActivity() {
                             enabled = !state.busy,
                             modifier = Modifier.testTag("qwen_load"),
                         ) { Text(if (state.modelReady) "Model ready" else "Load model") }
+                        Text(
+                            "Reply length: up to ${state.maxOutputTokens} tokens",
+                            Modifier.testTag("qwen_reply_limit"),
+                            style = MaterialTheme.typography.titleSmall,
+                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            QwenChatController.OUTPUT_LIMITS.forEach { limit ->
+                                FilterChip(
+                                    selected = state.maxOutputTokens == limit,
+                                    onClick = { chat.selectOutputLimit(limit) },
+                                    enabled = !state.busy,
+                                    label = { Text(limit.toString()) },
+                                    modifier = Modifier.testTag("qwen_limit_$limit"),
+                                )
+                            }
+                        }
                         OutlinedTextField(
                             value = state.prompt,
                             onValueChange = chat::updatePrompt,

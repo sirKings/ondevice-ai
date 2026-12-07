@@ -88,6 +88,11 @@ The installer refuses an existing Qwen app, verifies the APK and all transferred
 files, then leaves this manual app and its private model files installed. It
 does not install instrumentation or change either existing sample package.
 Open **OnDevice AI Qwen**, wait for loading, enter a short prompt and tap Send.
-Stop cancels an active response. The sample uses the same 2,048/64 context/output
-profile; its short replies are for manual functional exploration. Model answer
-quality and sustained performance require separate evaluation.
+Stop cancels an active response. The manual sample uses a 2,048-token context,
+a default reply allowance of 256 tokens and selectable limits of 64, 128, 256
+or 512. This manual configuration is separate from the frozen 2,048/64 automated
+acceptance profile above. Each request keeps the limit chosen when Send was
+tapped. The completion notice explains that replies may end at that limit;
+the current backend does not report a finish reason, so the sample does not
+claim it can identify a truncated reply. Model answer quality and sustained
+performance require separate evaluation.
