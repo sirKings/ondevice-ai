@@ -98,6 +98,54 @@ native typed JSON, active cancellation acknowledgement, reuse, reload and
 reservation cleanup. This is a short debug functional experiment; it cannot
 close the sustained release performance, memory or energy gate `CROSS-17`.
 
+### Optional Android Qwen workflows
+
+Prepare the Qwen files as above and the baseline sample pack explicitly, then
+run the four workflow methods with the pinned MiniLM graph and vocabulary:
+
+```sh
+python3 samples/android/prepare_demo_pack.py
+python3 samples/android/larger_model_device.py \
+  --serial DEVICE_SERIAL --suite workflows \
+  --model-dir validation/text-models/build/assets/qwen2.5-1.5b-int8 \
+  --embedding-dir samples/android/build/assets/search \
+  --output NEW_QWEN_WORKFLOW_RESULT_DIRECTORY
+```
+
+This collects structured-output, session, incremental-index and RAG phase
+receipts and requires exactly four passing methods. The
+[final physical workflow run](results/2026-12-07/qwen-workflows/README.md)
+passed all four on Pixel 9 Pro XL in `run03`. It establishes scoped rolling-context,
+explicit local compression and incremental SQLite index results for `CROSS-07`,
+`CROSS-08` and `CROSS-11`. Summary/index reopening occurs in the same process.
+The structured case observed no natural malformed output; bounded correction
+uses a labelled injected validator. Actual malformed-output repair/refusal and
+multi-turn RAG remain gaps, leaving `CROSS-06` and `CROSS-12` blocked.
+
+### Optional Android sustained CPU benchmark
+
+The [benchmark guide](../performance/README.md) and
+[fixed provisional profile](../performance/qwen-cpu-5min.json) define a separate
+nondebuggable target, a five-minute measured workload, one excluded warmup,
+predeclared thresholds and content-free evidence:
+
+```sh
+python3 samples/android/qwen_benchmark.py \
+  --serial DEVICE_SERIAL \
+  --model-dir validation/text-models/build/assets/qwen2.5-1.5b-int8 \
+  --output NEW_QWEN_BENCHMARK_RESULT_DIRECTORY
+```
+
+The [physical Pixel 9 Pro XL result](results/2026-12-07/qwen-benchmark/README.md)
+records 81 requests across 303,243 ms. First-visible p95 was 1,066 ms, completion
+p95 5,588 ms, process-lifetime `VmHWM` 2,190,016,512 bytes and maximum observed
+thermal status 1. This target is derived from `release` and uses a local debug
+signing key; the debuggable test transport is separate. PSS observations are
+sampled process snapshots; `VmHWM` is a whole-process lifetime high-water value,
+not model-attributed memory. Output-token usage is unknown. Battery/energy,
+embedding/RAG workloads, UI timing and the intended device matrix remain
+unqualified, so the broader production gate `CROSS-17` remains blocked.
+
 The ordinary CMP Android UI tests are separate:
 
 ```sh
@@ -297,16 +345,16 @@ Boxes below are an inventory, not live pass indicators. The JSON per-device stat
 
 ### Structured output
 
-- [ ] **CROSS-06 — Structured raw-text repair and bounded self-correction** (`real_model`; MISSING).
-  Validated-prompt backends only; native grammar success is a separate case.
+- [ ] **CROSS-06 — Structured raw-text repair and bounded self-correction** (`real_model`; PARTIAL).
+  Real validated-prompt output and injected bounded-correction exhaustion exist on Android; naturally malformed-output repair and refusal remain unproved.
 
 ### Context memory
 
-- [ ] **CROSS-07 — Real rolling context fit, eviction and overflow** (`real_model`; MISSING).
-  Per-provider budgets must include framing, output reserve, constraints and retrieved passages.
+- [ ] **CROSS-07 — Real rolling context fit, eviction and overflow** (`real_model`; EXISTING).
+  The Android Qwen workflow crosses its estimated framed budget, retains a recent suffix and rejects mandatory overflow before native generation; other providers/platforms remain separate.
 
-- [ ] **CROSS-08 — Actual local summarization/compression and restart** (`real_model`; PARTIAL_MANUAL).
-  Current SDK exposes explicit local compression; automatic background summarization is not implied.
+- [ ] **CROSS-08 — Actual local summarization/compression and restart** (`real_model`; EXISTING).
+  Actual Android local compression, cancellation/stale-commit rejection and same-process SQLite reopening are covered. Automatic background summarization and factual summary quality are unassessed.
 
 ### Persistence recovery
 
@@ -318,13 +366,13 @@ Boxes below are an inventory, not live pass indicators. The JSON per-device stat
 
 ### Retrieval persistence
 
-- [ ] **CROSS-11 — Persistent incremental index updates and source deletion** (`real_model`; MISSING).
-  Actual embeddings and SQLite, including changed/deleted sources rather than unchanged-only reuse.
+- [ ] **CROSS-11 — Persistent incremental index updates and source deletion** (`real_model`; EXISTING).
+  Android uses actual MiniLM embeddings and SQLite to check replacement, untouched vectors, cancellation before commit and deletion after reopening. Interrupted durable commits and Apple coverage remain separate.
 
 ### Retrieval context
 
 - [ ] **CROSS-12 — Actual RAG prompt assembly at the context limit** (`real_model`; PARTIAL).
-  Small local context windows; supplied source citations are not factual certification.
+  The Android Qwen workflow drops ranked passages to fit a counted single-turn prompt and rejects mandatory overflow. Multi-turn RAG and answer accuracy remain unassessed.
 
 ### Routing privacy
 
@@ -346,8 +394,8 @@ Boxes below are an inventory, not live pass indicators. The JSON per-device stat
 
 ### Performance environment
 
-- [ ] **CROSS-17 — Sustained inference, release latency, memory and energy** (`real_model`; MISSING).
-  Declare workload, release-build flags, acceptable thresholds, sampling interval and duration before execution.
+- [ ] **CROSS-17 — Sustained inference, release latency, memory and energy** (`real_model`; PARTIAL).
+  A fixed five-minute nondebuggable Qwen CPU profile passed on Pixel 9. Representative embedding/RAG, battery/energy, memory attribution and device-matrix qualification remain open.
 
 - [ ] **CROSS-18 — Actual memory pressure and graceful workload recovery** (`real_model`; MISSING).
   Use supported scoped test mechanisms; do not destabilize unrelated user applications.

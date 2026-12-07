@@ -269,6 +269,18 @@
         "Structured validator rejection is injected; natural malformed repair/refusal and multi-turn RAG remain incomplete.",
         "No cloud, device reboot, process kill during indexing, answer-quality or sustained-performance qualification."
       ]
+    },
+    "android-qwen-benchmark": {
+      "command": "python3 samples/android/qwen_benchmark.py --serial DEVICE_SERIAL --model-dir validation/text-models/build/assets/qwen2.5-1.5b-int8 --output NEW_RESULT_DIRECTORY",
+      "prerequisites": [
+        "Explicitly prepared and verified Qwen four-file profile; ARM64 Android device unlocked and awake.",
+        "Isolated HOST/TEST absent; exclusive instrumentation ownership. Nondebuggable target and debuggable, signature-matched transport APK are verified."
+      ],
+      "notes": [
+        "One excluded warmup, then at least five minutes and twenty real CPU requests with predeclared latency, RSS and thermal limits.",
+        "Read the complete performance receipt: device battery observations do not measure model energy; UI frame timing, sustained embeddings/RAG and other device classes remain unassessed.",
+        "No cloud, normal-app overwrite, Pixel 8 use or production performance qualification."
+      ]
     }
   },
   "items": [
@@ -2053,10 +2065,16 @@
         "Meet predeclared product thresholds and complete cleanup; debug snapshots or a few warm samples cannot satisfy this gate."
       ],
       "harness": {
-        "status": "MISSING",
-        "paths": [],
-        "testIds": [],
-        "commandRef": null,
+        "status": "PARTIAL",
+        "paths": [
+          "samples/android/app/src/benchmarkAcceptance/kotlin/dev/ondevice/ai/sample/SampleQwenBenchmarkTest.kt",
+          "samples/android/qwen_benchmark.py",
+          "validation/performance/qwen-cpu-5min.json"
+        ],
+        "testIds": [
+          "SampleQwenBenchmarkTest.sustainedRealQwenCpuMeetsProvisionalBudget"
+        ],
+        "commandRef": "android-qwen-benchmark",
         "supportingOnlyPaths": [
           "validation/embeddings/android/app/src/androidTest/kotlin/dev/ondevice/ai/validation/embeddings/DeviceEmbeddingAcceptanceTest.kt",
           "samples/android/app/src/largerModelAcceptance/kotlin/dev/ondevice/ai/sample/SampleLargerModelAcceptanceTest.kt"
@@ -2076,9 +2094,10 @@
           "status": "BLOCKED",
           "evidence": [
             "validation/device/results/2026-12-07/pixel-9-embeddings.json",
-            "validation/device/results/2026-12-07/larger-model/pixel-9.json"
+            "validation/device/results/2026-12-07/larger-model/pixel-9.json",
+            "validation/device/results/2026-12-07/qwen-benchmark/pixel-9.json"
           ],
-          "note": "A short Qwen2.5-1.5B INT8 debug functional run passed on Pixel 9. No predeclared sustained duration, release artifacts or latency/memory/energy thresholds exist. Process PSS snapshots are not peaks; this larger-model evidence does not close the production gate."
+          "note": "A nondebuggable release-derived target passed the predeclared experimental Qwen CPU profile: one excluded warmup, 81 measured requests over 303243 ms, first-visible p95 1066 ms, completion p95 5588 ms, process-lifetime VmHWM 2190016512 bytes, maximum sampled thermal status LIGHT (1), zero remaining reservations and clean removal of both owned test packages. First-to-last 20-request mean latency increased about 96%; no cause is established. Sustained embeddings/RAG, qualified battery/energy, UI frames, model-attributed memory and other device classes remain incomplete; this broad production gate stays BLOCKED."
         },
         "iphone-12": {
           "status": "BLOCKED",

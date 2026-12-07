@@ -1,0 +1,396 @@
+{
+  "schemaVersion": 1,
+  "scope": "setup_failures_preserved_without_performance_reclassification",
+  "attempts": [
+    {
+      "attempt": 1,
+      "classification": "host_signature_output_parser",
+      "nativeBenchmarkExecuted": false,
+      "originalRunnerReportSha256": "bd1d0910b5fe63ab07ee404d3753a90074c49feb381c4024ccd231f86c37f021",
+      "runnerReport": {
+        "schemaVersion": 1,
+        "status": "failed",
+        "suite": "qwen-benchmark",
+        "abi": "arm64-v8a",
+        "recordedAt": "2026-12-07T20:03:25.374724+00:00",
+        "phases": {},
+        "modelId": "qwen2.5-1.5b-int8",
+        "lockSha256": "cf599114d924655a4692272b5870fdf3706cb94a48697bcdac519bfd54f0c457",
+        "cleanup": {
+          "removedPackages": [],
+          "errors": []
+        },
+        "failure": "Benchmark APKs require one verified debug signing certificate"
+      },
+      "interpretation": "Official apksigner 37 used scheme-prefixed certificate records that the old host parser did not recognize. Rejected before installation; no native work."
+    },
+    {
+      "attempt": 2,
+      "classification": "early_harness_failure_unclassified",
+      "nativeBenchmarkExecuted": false,
+      "originalRunnerReportSha256": "74c3d708e289395d151092de6fda2a2ff496dda74e7b2021e7f5450d59f56459",
+      "runnerReport": {
+        "schemaVersion": 1,
+        "status": "failed",
+        "suite": "qwen-benchmark",
+        "abi": "arm64-v8a",
+        "recordedAt": "2026-12-07T20:15:01.888762+00:00",
+        "phases": {
+          "qwen-benchmark": {
+            "schemaVersion": 1,
+            "status": "failed",
+            "failureReason": "HARNESS_FAILURE",
+            "metrics": {
+              "targetDebuggable": false,
+              "transportDebuggable": true,
+              "modelId": "qwen2.5-1.5b-int8",
+              "lockSha256": "cf599114d924655a4692272b5870fdf3706cb94a48697bcdac519bfd54f0c457",
+              "runtimeVersion": "0.20.0",
+              "backend": "CPU",
+              "contextWindowTokens": 2048,
+              "requestedOutputTokens": 64,
+              "resourceBudgetBytes": 4294967296,
+              "thresholds": {
+                "steadyDurationMillis": 300000,
+                "minimumRequests": 20,
+                "perRequestTimeoutMillis": 30000,
+                "firstVisibleP95Millis": 5000,
+                "completionP95Millis": 10000,
+                "rssHighWaterBytes": 3221225472,
+                "thermalAbortStatus": 3,
+                "overallDeadlineMillis": 420000
+              },
+              "warmupExcluded": true,
+              "nativeUsageKnown": false,
+              "pssScope": "sampled_process_snapshots_not_true_peak",
+              "rssScope": "process_lifetime_VmHWM_not_model_attributed",
+              "energyScope": "device_observations_not_model_attributed",
+              "batteryEnergyQualified": false,
+              "uiFrameTimingAssessed": false,
+              "ragAssessed": false,
+              "deviceMatrixAssessed": false,
+              "productionPerformanceQualified": false,
+              "nativeStreamCalls": 0,
+              "lateNativeCallbacks": 0,
+              "nativeFailureCallbacks": 0,
+              "requestColumns": [
+                "firstVisibleMillis",
+                "completionMillis",
+                "outputCharacters"
+              ],
+              "requests": [],
+              "measuredRequestCount": 0,
+              "sampleColumns": [
+                "elapsedMillis",
+                "thermalStatus",
+                "processPssKb",
+                "nativeHeapAllocatedBytes",
+                "batteryTemperatureTenthsC",
+                "batteryStatus",
+                "currentMicroamps",
+                "energyNanowattHours"
+              ],
+              "samples": [],
+              "maximumThermalStatus": -1,
+              "durationMillis": 13
+            }
+          }
+        },
+        "modelId": "qwen2.5-1.5b-int8",
+        "lockSha256": "cf599114d924655a4692272b5870fdf3706cb94a48697bcdac519bfd54f0c457",
+        "apks": {
+          "dev.ondevice.ai.sample.testhost": {
+            "sha256": "ba1d72d84142ac56b7760cb88d2ec4a5624ac61b8d1254a668af7be313108506",
+            "debuggable": false,
+            "signatureVerified": true
+          },
+          "dev.ondevice.ai.sample.testhost.test": {
+            "sha256": "5ce31002051b45cc77ec89762d9030429132c0d793a5bc8bfb69a02fab1163f5",
+            "debuggable": true,
+            "signatureVerified": true
+          }
+        },
+        "transfers": {
+          "model": {
+            "sha256": "c4a9b7289365ab80fe599b844b77ad253eb3c53fb0e5d963d699146a6f01255e",
+            "sizeBytes": 1597922856,
+            "transport": "test-apk-adb-shell-no-pty"
+          },
+          "conversionCard": {
+            "sha256": "4522a9f4d665fe8e4b57d49fa24d04ef4b03ff54c2c253bdee3de3e5f0f09d07",
+            "sizeBytes": 8822,
+            "transport": "test-apk-adb-shell-no-pty"
+          },
+          "upstreamCard": {
+            "sha256": "2e1bcd8bd964728a820be709fa0f7b9dd54817a94fd2254c535df70c5e67fada",
+            "sizeBytes": 4917,
+            "transport": "test-apk-adb-shell-no-pty"
+          },
+          "license": {
+            "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+            "sizeBytes": 11343,
+            "transport": "test-apk-adb-shell-no-pty"
+          }
+        },
+        "cleanup": {
+          "removedPackages": [
+            "dev.ondevice.ai.sample.testhost.test",
+            "dev.ondevice.ai.sample.testhost"
+          ],
+          "errors": []
+        },
+        "failure": "Benchmark requires one passing test and a passing validated receipt"
+      },
+      "interpretation": "The receipt recorded HARNESS_FAILURE in 13 ms with zero native streams, before asset/memory proof. Per-stage diagnostics were absent; this receipt alone does not establish the precise cause."
+    },
+    {
+      "attempt": 3,
+      "classification": "transient_uri_access_not_observed",
+      "nativeBenchmarkExecuted": false,
+      "originalRunnerReportSha256": "971641f65697a15c3aea01258ad7fcb772b3183c1b53607dc17f38c84e24f16c",
+      "runnerReport": {
+        "schemaVersion": 1,
+        "status": "failed",
+        "suite": "qwen-benchmark",
+        "abi": "arm64-v8a",
+        "recordedAt": "2026-12-07T20:35:20.930161+00:00",
+        "phases": {
+          "qwen-benchmark": {
+            "schemaVersion": 1,
+            "status": "failed",
+            "failureReason": "ASSET_TRANSFER",
+            "metrics": {
+              "setupStage": "uri_grant",
+              "uriGrantsReady": false,
+              "uriGrantProbeCount": 97,
+              "targetDebuggable": false,
+              "transportDebuggable": true,
+              "modelId": "qwen2.5-1.5b-int8",
+              "lockSha256": "cf599114d924655a4692272b5870fdf3706cb94a48697bcdac519bfd54f0c457",
+              "runtimeVersion": "0.20.0",
+              "backend": "CPU",
+              "contextWindowTokens": 2048,
+              "requestedOutputTokens": 64,
+              "resourceBudgetBytes": 4294967296,
+              "thresholds": {
+                "steadyDurationMillis": 300000,
+                "minimumRequests": 20,
+                "perRequestTimeoutMillis": 30000,
+                "firstVisibleP95Millis": 5000,
+                "completionP95Millis": 10000,
+                "rssHighWaterBytes": 3221225472,
+                "thermalAbortStatus": 3,
+                "overallDeadlineMillis": 420000
+              },
+              "warmupExcluded": true,
+              "nativeUsageKnown": false,
+              "pssScope": "sampled_process_snapshots_not_true_peak",
+              "rssScope": "process_lifetime_VmHWM_not_model_attributed",
+              "energyScope": "device_observations_not_model_attributed",
+              "batteryEnergyQualified": false,
+              "uiFrameTimingAssessed": false,
+              "ragAssessed": false,
+              "deviceMatrixAssessed": false,
+              "productionPerformanceQualified": false,
+              "failureClass": "BENCHMARK_FAILURE",
+              "nativeStreamCalls": 0,
+              "lateNativeCallbacks": 0,
+              "nativeFailureCallbacks": 0,
+              "requestColumns": [
+                "firstVisibleMillis",
+                "completionMillis",
+                "outputCharacters"
+              ],
+              "requests": [],
+              "measuredRequestCount": 0,
+              "sampleColumns": [
+                "elapsedMillis",
+                "thermalStatus",
+                "processPssKb",
+                "nativeHeapAllocatedBytes",
+                "batteryTemperatureTenthsC",
+                "batteryStatus",
+                "currentMicroamps",
+                "energyNanowattHours"
+              ],
+              "samples": [],
+              "maximumThermalStatus": -1,
+              "durationMillis": 5017
+            }
+          }
+        },
+        "modelId": "qwen2.5-1.5b-int8",
+        "lockSha256": "cf599114d924655a4692272b5870fdf3706cb94a48697bcdac519bfd54f0c457",
+        "apks": {
+          "dev.ondevice.ai.sample.testhost": {
+            "sha256": "aca638d2c05a6aa2329b7f60b2f1520b3021cebbb70b03eab203b36fdda373dc",
+            "debuggable": false,
+            "signatureVerified": true
+          },
+          "dev.ondevice.ai.sample.testhost.test": {
+            "sha256": "180d13fb533ac110f78a1f41023cbfb6caca36e39fa162c583642450e8f09178",
+            "debuggable": true,
+            "signatureVerified": true
+          }
+        },
+        "transfers": {
+          "model": {
+            "sha256": "c4a9b7289365ab80fe599b844b77ad253eb3c53fb0e5d963d699146a6f01255e",
+            "sizeBytes": 1597922856,
+            "transport": "test-apk-adb-shell-no-pty"
+          },
+          "conversionCard": {
+            "sha256": "4522a9f4d665fe8e4b57d49fa24d04ef4b03ff54c2c253bdee3de3e5f0f09d07",
+            "sizeBytes": 8822,
+            "transport": "test-apk-adb-shell-no-pty"
+          },
+          "upstreamCard": {
+            "sha256": "2e1bcd8bd964728a820be709fa0f7b9dd54817a94fd2254c535df70c5e67fada",
+            "sizeBytes": 4917,
+            "transport": "test-apk-adb-shell-no-pty"
+          },
+          "license": {
+            "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+            "sizeBytes": 11343,
+            "transport": "test-apk-adb-shell-no-pty"
+          }
+        },
+        "cleanup": {
+          "removedPackages": [
+            "dev.ondevice.ai.sample.testhost.test",
+            "dev.ondevice.ai.sample.testhost"
+          ],
+          "errors": []
+        },
+        "failure": "Benchmark requires one passing test and a passing validated receipt"
+      },
+      "interpretation": "ASSET_TRANSFER at uri_grant: 97 permission probes over 5017 ms never observed read access. No native work. The transient-grant transport was replaced."
+    },
+    {
+      "attempt": 4,
+      "classification": "standalone_test_provider_missing_kotlin_runtime",
+      "nativeBenchmarkExecuted": false,
+      "originalRunnerReportSha256": "5642d9d8e0bd6c9f20452c503d719025d610551740a96c18f96f463fd7a70612",
+      "runnerReport": {
+        "schemaVersion": 1,
+        "status": "failed",
+        "suite": "qwen-benchmark",
+        "abi": "arm64-v8a",
+        "recordedAt": "2026-12-07T21:08:56.033724+00:00",
+        "phases": {
+          "qwen-benchmark": {
+            "schemaVersion": 1,
+            "status": "failed",
+            "failureReason": "ASSET_TRANSFER",
+            "metrics": {
+              "setupStage": "asset_copy",
+              "assetPermissionReady": true,
+              "assetPermissionProbeCount": 1,
+              "targetDebuggable": false,
+              "transportDebuggable": true,
+              "modelId": "qwen2.5-1.5b-int8",
+              "lockSha256": "cf599114d924655a4692272b5870fdf3706cb94a48697bcdac519bfd54f0c457",
+              "runtimeVersion": "0.20.0",
+              "backend": "CPU",
+              "contextWindowTokens": 2048,
+              "requestedOutputTokens": 64,
+              "resourceBudgetBytes": 4294967296,
+              "thresholds": {
+                "steadyDurationMillis": 300000,
+                "minimumRequests": 20,
+                "perRequestTimeoutMillis": 30000,
+                "firstVisibleP95Millis": 5000,
+                "completionP95Millis": 10000,
+                "rssHighWaterBytes": 3221225472,
+                "thermalAbortStatus": 3,
+                "overallDeadlineMillis": 420000
+              },
+              "warmupExcluded": true,
+              "nativeUsageKnown": false,
+              "pssScope": "sampled_process_snapshots_not_true_peak",
+              "rssScope": "process_lifetime_VmHWM_not_model_attributed",
+              "energyScope": "device_observations_not_model_attributed",
+              "batteryEnergyQualified": false,
+              "uiFrameTimingAssessed": false,
+              "ragAssessed": false,
+              "deviceMatrixAssessed": false,
+              "productionPerformanceQualified": false,
+              "failureClass": "IO",
+              "nativeStreamCalls": 0,
+              "lateNativeCallbacks": 0,
+              "nativeFailureCallbacks": 0,
+              "requestColumns": [
+                "firstVisibleMillis",
+                "completionMillis",
+                "outputCharacters"
+              ],
+              "requests": [],
+              "measuredRequestCount": 0,
+              "sampleColumns": [
+                "elapsedMillis",
+                "thermalStatus",
+                "processPssKb",
+                "nativeHeapAllocatedBytes",
+                "batteryTemperatureTenthsC",
+                "batteryStatus",
+                "currentMicroamps",
+                "energyNanowattHours"
+              ],
+              "samples": [],
+              "maximumThermalStatus": -1,
+              "durationMillis": 525
+            }
+          }
+        },
+        "modelId": "qwen2.5-1.5b-int8",
+        "lockSha256": "cf599114d924655a4692272b5870fdf3706cb94a48697bcdac519bfd54f0c457",
+        "apks": {
+          "dev.ondevice.ai.sample.testhost": {
+            "sha256": "bd381569c87ce4b33b24f674f39413c2ca53883e2dca9ebc4cd61608ebf8d05a",
+            "debuggable": false,
+            "signatureVerified": true
+          },
+          "dev.ondevice.ai.sample.testhost.test": {
+            "sha256": "92c01ed5f0af791ef8b383ded6f5ed084f453444d03148253de83052de9d9283",
+            "debuggable": true,
+            "signatureVerified": true
+          }
+        },
+        "transfers": {
+          "model": {
+            "sha256": "c4a9b7289365ab80fe599b844b77ad253eb3c53fb0e5d963d699146a6f01255e",
+            "sizeBytes": 1597922856,
+            "transport": "test-apk-adb-shell-no-pty"
+          },
+          "conversionCard": {
+            "sha256": "4522a9f4d665fe8e4b57d49fa24d04ef4b03ff54c2c253bdee3de3e5f0f09d07",
+            "sizeBytes": 8822,
+            "transport": "test-apk-adb-shell-no-pty"
+          },
+          "upstreamCard": {
+            "sha256": "2e1bcd8bd964728a820be709fa0f7b9dd54817a94fd2254c535df70c5e67fada",
+            "sizeBytes": 4917,
+            "transport": "test-apk-adb-shell-no-pty"
+          },
+          "license": {
+            "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+            "sizeBytes": 11343,
+            "transport": "test-apk-adb-shell-no-pty"
+          }
+        },
+        "cleanup": {
+          "removedPackages": [
+            "dev.ondevice.ai.sample.testhost.test",
+            "dev.ondevice.ai.sample.testhost"
+          ],
+          "errors": []
+        },
+        "failure": "Benchmark requires one passing test and a passing validated receipt"
+      },
+      "interpretation": "ASSET_TRANSFER at asset_copy despite signature permission readiness after 1 probe. Scoped sanitized crash-buffer inspection identified missing Kotlin runtime in the standalone TEST provider process. A framework-only Java provider fixed this dependency; no performance threshold was changed."
+    }
+  ],
+  "rawLogsIncluded": false,
+  "certificateFingerprintsIncluded": false,
+  "sourceBinding": "Historical APK hashes bind each attempted artifact pair where available. Current workspace source hashes are not asserted to describe earlier failed binaries."
+}

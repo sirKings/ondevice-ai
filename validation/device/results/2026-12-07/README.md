@@ -47,6 +47,20 @@ active cancellation, reuse and reload. It adds a larger downloaded-model
 functional result; sustained release performance, memory and energy gates
 remain open.
 
+The later [real-Qwen workflow stage](qwen-workflows/README.md) passed all four
+methods on Pixel 9, adding scoped rolling-context, local-summary and incremental
+SQLite indexing acceptance. The live totals are now **37 PASS,
+2 OBSERVED_UNAVAILABLE, 78 BLOCKED and 43 NOT_APPLICABLE**. Natural malformed
+output/refusal and multi-turn RAG remain incomplete.
+
+The [five-minute CPU benchmark](qwen-benchmark/README.md) also passed its
+predeclared experimental limits using a nondebuggable release-derived target:
+81 measured requests over 303.243 seconds, first-visible p95 1.066 seconds and
+completion p95 5.588 seconds. Mean latency increased about 96% from the first
+twenty to the last twenty requests. These results leave **CROSS-17 BLOCKED**:
+qualified energy, UI frames, sustained embeddings/RAG and other device classes
+remain unassessed. Pixel 8 was untouched during both later stages.
+
 Additional regression verification passed: **52 Apple companion tests** and
 **120 offline Python tooling tests**, including eight new cached-asset tests.
 CI now runs the asset-tool tests and compiles the hosted Apple acceptance sources
@@ -83,6 +97,9 @@ successful requests do not establish a sustained stability envelope.
 
 ## Remaining release gates
 
+The live checklist is authoritative; later scoped passes above supersede the
+initial batch's missing Android context, summary and incremental-index coverage.
+
 1. **Complete Apple integration acceptance:** real `NATIVE_REQUIRED` through
    Kotlin typed validation and unsupported-schema cases; shared iOS ONNX provider
    cancellation/reservations and persistent retrieval. Test positive Foundation
@@ -91,10 +108,12 @@ successful requests do not establish a sustained stability envelope.
 2. **Prove integrity and recovery on hardware:** invalid/truncated/traversal
    model replacement, storage failure, actual HTTPS interruption/resume, shared
    memory overload, independent concurrent requests, cold process recovery,
-   durable transaction/migration faults and incremental index updates/deletion.
+   and durable transaction/migration faults. Later Android incremental-index
+   update/deletion and cancellation-before-commit checks pass within their scope.
 3. **Exercise the remaining AI workflows:** raw-text repair/self-correction,
-   rolling context eviction, actual local summarization and stale-summary
-   protection, context-boundary RAG, and real-model foreground loss/recovery.
+   refusal, multi-turn RAG, summary accuracy and real-model foreground
+   loss/recovery. Android context eviction, explicit local summarization with
+   fresh/stale commit guards and single-turn budgeted RAG now have scoped evidence.
 4. **Validate authorized remote behavior:** prompt-aware privacy boundaries,
    eligible configured Gemini streaming/auth/App Check/cancellation and actual
    authorized fallback. PCC additionally requires its managed entitlement and

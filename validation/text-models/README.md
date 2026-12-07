@@ -64,6 +64,74 @@ content-free timings and process PSS/native-heap snapshots. These snapshots
 are not peak model memory, quality evaluation or release performance claims.
 Use the recorded results to assess the run; this guide does not assert a pass.
 
+## Exercise structured output, sessions and retrieval
+
+The opt-in workflow suite uses the same Qwen files and the baseline sample's
+pinned MiniLM graph and vocabulary. If that sample pack has not been prepared,
+the first command explicitly acquires and verifies its separate five-asset pack:
+
+```sh
+python3 samples/android/prepare_demo_pack.py
+python3 samples/android/larger_model_device.py \
+  --serial SERIAL --suite workflows \
+  --model-dir validation/text-models/build/assets/qwen2.5-1.5b-int8 \
+  --embedding-dir samples/android/build/assets/search \
+  --output validation/text-models/build/device-results/qwen-workflows-first-run
+```
+
+The runner requires exactly four passing methods and four validated reports:
+`workflow-structured.json`, `workflow-session.json`, `workflow-index.json` and
+`workflow-rag.json`. Real Qwen generation exercises typed raw output, rolling
+context eviction, explicit local compression and SQLite summary reopening.
+Real MiniLM embeddings exercise incremental replacement, cancellation before
+commit, deletion, SQLite index reopening and budgeted RAG. Its combined 4.25 GiB
+reservation is admission accounting, not measured peak memory.
+
+The [final physical workflow receipt](../device/results/2026-12-07/qwen-workflows/README.md)
+records all four methods passing on Pixel 9 Pro XL in the final `run03`. It supports
+the scoped `CROSS-07`, `CROSS-08` and `CROSS-11` results. The model produced no
+naturally malformed output; correction exhaustion used an explicitly injected
+application validator. `CROSS-06` remains blocked for actual malformed-output
+repair and refusal. The RAG case supplied two of eight retrieved passages, but
+did not assess multi-turn RAG, so `CROSS-12` also remains blocked. Store reopening
+here occurs in the same process; it does not establish a process restart or
+automatic background compression.
+
+## Run the provisional sustained CPU benchmark
+
+The separate [five-minute profile](../performance/qwen-cpu-5min.json) declares
+the workload, thresholds and measurement limits before execution. Read the
+[benchmark guide](../performance/README.md), then use a new result directory:
+
+```sh
+python3 samples/android/qwen_benchmark.py \
+  --serial SERIAL \
+  --model-dir validation/text-models/build/assets/qwen2.5-1.5b-int8 \
+  --output validation/text-models/build/device-results/qwen-benchmark-first-run
+```
+
+This builds a nondebuggable `benchmark` target derived from `release`, signed
+with the local debug key for isolated testing. The separately debuggable test
+package holds the transferred weights and exposes signature-protected read
+access. The runner verifies package identities, signatures and debuggability,
+requires the fixed prerequisites, and removes only confirmed owned test
+installations. It preserves the ordinary and manual Qwen applications.
+
+The [7 December physical benchmark receipt](../device/results/2026-12-07/qwen-benchmark/README.md)
+records 81 measured requests over 303,243 ms, excluding one warmup. Nearest-rank
+p95 first-visible and completion latency were 1,066 ms and 5,588 ms; process
+lifetime `VmHWM` was 2,190,016,512 bytes and maximum observed thermal status was
+1. These are observations for this fixed Pixel 9 Pro XL CPU profile. Sampled
+PSS is not a true peak; `VmHWM` covers the whole process and is not model-only.
+Native output-token usage remains unknown. Battery/energy qualification, RAG,
+UI frame timing, a release signing/distribution candidate and the broader device
+matrix remain unassessed. The production gate `CROSS-17` stays blocked.
+
+CI only compiles the workflow sources and builds benchmark APKs with lock
+metadata, without weights, installation or inference. Its offline Python tests
+exercise runner/report fixtures. Hosted execution of these new steps is
+`NOT_RUN`; local results do not establish a hosted pass.
+
 ## Try the model yourself
 
 The Android module also has a `qwenDebug` build variant named **OnDevice AI Qwen**
