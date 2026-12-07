@@ -33,10 +33,13 @@ harnesses and conditions have explicit blockers; they are not counted as passes.
   [global API](foundation-simulator-global.json). This does not establish
   positive Apple Intelligence acceptance on an eligible physical iPhone.
 
-The checklist currently has **25 PASS, 2 OBSERVED_UNAVAILABLE, 90 BLOCKED and
+At the end of this initial batch, the checklist had **25 PASS, 2 OBSERVED_UNAVAILABLE, 90 BLOCKED and
 43 NOT_APPLICABLE** item/device slots. There are no unclassified slots. These
 160 slots are scenario/device combinations, not an aggregate test-method count.
 The two simulator-only passes remain explicitly separated from physical results.
+The [later reliability stage](reliability/README.md) records additional Android
+integrity, import-retry, resource-ownership and process-recovery evidence; use
+the live checklist for its updated counts.
 
 Additional regression verification passed: **52 Apple companion tests** and
 **120 offline Python tooling tests**, including eight new cached-asset tests.

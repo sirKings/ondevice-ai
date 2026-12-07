@@ -245,6 +245,18 @@
         "Use LiteRTDeviceAcceptanceTests, TrainedEmbeddingAcceptanceTests or FoundationUnavailableDeviceAcceptanceTests independently.",
         "The bare SwiftPM hostless runner cannot supply a signed physical iOS app."
       ]
+    },
+    "android-reliability": {
+      "command": "python3 samples/android/sample_device.py --serial DEVICE_SERIAL test --suite reliability --with-models --model-pack samples/android/build/demo-models-v1.zip --output NEW_RESULT_DIRECTORY",
+      "prerequisites": [
+        "Explicitly prepared and reverified pinned model pack; selected ARM64 Android test device unlocked and kept awake until its test window appears.",
+        "Isolated automation/test packages absent; no competing instrumentation owner."
+      ],
+      "notes": [
+        "Four methods: eight integrity faults plus import retries, shared-budget/native ownership, and two independently invoked seed/resume process methods.",
+        "Individual --suite integrity, concurrency, and recovery selections are supported. Default standard six/ten checks remain independent.",
+        "No cloud, actual full-device storage exhaustion, OS memory pressure or reboot. Preserve ordinary demo app and data."
+      ]
     }
   },
   "items": [
@@ -1093,10 +1105,13 @@
       "harness": {
         "status": "PARTIAL",
         "paths": [
-          "samples/android/app/src/main/kotlin/dev/ondevice/ai/sample/ModelPackInstaller.kt"
+          "samples/android/app/src/modelAcceptance/kotlin/dev/ondevice/ai/sample/SampleModelIntegrityAcceptanceTest.kt",
+          "samples/android/sample_device.py"
         ],
-        "testIds": [],
-        "commandRef": "android-model-sample",
+        "testIds": [
+          "SampleModelIntegrityAcceptanceTest.failedImportsPreservePinnedAssetsAndRealGeneration"
+        ],
+        "commandRef": "android-reliability",
         "supportingOnlyPaths": [
           "samples/android/app/src/test/kotlin/dev/ondevice/ai/sample/ModelPackInstallerTest.kt"
         ]
@@ -1105,25 +1120,25 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "BLOCKED",
+          "status": "PASS",
           "evidence": [
-            "validation/device/results/2026-12-07/pixel-8-sample.json"
+            "validation/device/results/2026-12-07/reliability/pixel-8.json"
           ],
-          "note": "Valid model import/reverification/inference passed; tampered, truncated, extra-entry and traversal replacement faults have not been exercised in a physical isolated app."
+          "note": "All eight rejected-import cases preserved the five pinned assets; each was followed by actual LiteRT generation, verified cleanup and private-workspace removal. Immutable pinned-pack scope only."
         },
         "pixel-9": {
-          "status": "BLOCKED",
+          "status": "PASS",
           "evidence": [
-            "validation/device/results/2026-12-07/pixel-9-sample.json"
+            "validation/device/results/2026-12-07/reliability/pixel-9.json"
           ],
-          "note": "Valid model import/reverification/inference passed; tampered, truncated, extra-entry and traversal replacement faults have not been exercised in a physical isolated app."
+          "note": "All eight actual rejected-import cases preserved the five pinned assets and were followed by real LiteRT generation. Hashes, staging, reservations and complete private-workspace deletion passed. Immutable pinned-pack scope only."
         },
         "iphone-12": {
           "status": "BLOCKED",
           "evidence": [
             "validation/device/results/2026-12-07/iphone-12-native-models.json"
           ],
-          "note": "Valid model import/reverification/inference passed; tampered, truncated, extra-entry and traversal replacement faults have not been exercised in a physical isolated app."
+          "note": "An executable Android sample reliability harness now covers this scenario; equivalent physical iOS acceptance is still missing. Valid model import/reverification/inference passed; tampered, truncated, extra-entry and traversal replacement faults have not been exercised in a physical isolated app."
         },
         "foundation-models-simulator": {
           "status": "BLOCKED",
@@ -1131,7 +1146,7 @@
             "validation/device/results/2026-12-07/foundation-simulator-native.json",
             "validation/device/results/2026-12-07/foundation-simulator-global.json"
           ],
-          "note": "Valid model import/reverification/inference passed; tampered, truncated, extra-entry and traversal replacement faults have not been exercised in a physical isolated app. This target supplies host-backed native Foundation Models evidence only, not a complete physical application workflow."
+          "note": "An executable Android sample reliability harness now covers this scenario; equivalent physical iOS acceptance is still missing. Valid model import/reverification/inference passed; tampered, truncated, extra-entry and traversal replacement faults have not been exercised in a physical isolated app. This target supplies host-backed native Foundation Models evidence only, not a complete physical application workflow."
         }
       }
     },
@@ -1200,10 +1215,15 @@
         "Recovery and cleanup succeed on retry, with measured remaining app-private files."
       ],
       "harness": {
-        "status": "MISSING",
-        "paths": [],
-        "testIds": [],
-        "commandRef": null,
+        "status": "PARTIAL",
+        "paths": [
+          "samples/android/app/src/modelAcceptance/kotlin/dev/ondevice/ai/sample/SampleModelIntegrityAcceptanceTest.kt",
+          "samples/android/sample_device.py"
+        ],
+        "testIds": [
+          "SampleModelIntegrityAcceptanceTest.failedImportsPreservePinnedAssetsAndRealGeneration"
+        ],
+        "commandRef": "android-reliability",
         "supportingOnlyPaths": [
           "model-management/src/commonTest",
           "samples/android/app/src/test/kotlin/dev/ondevice/ai/sample/ModelPackInstallerTest.kt"
@@ -1214,23 +1234,28 @@
       "results": {
         "pixel-8": {
           "status": "BLOCKED",
-          "evidence": [],
-          "note": "No bounded app-private storage-failure/replacement device harness exists. No device storage was filled or corrupted."
+          "evidence": [
+            "validation/device/results/2026-12-07/reliability/pixel-8.json",
+            "validation/device/results/2026-12-07/reliability/historical-attempts.json"
+          ],
+          "note": "Injected archive/extracted-file write failures preserved the valid model and subsequent inference in the original passing batch. The additional valid-import retry/inventory check was stopped when the user said Pixel8 was in use. No further Pixel8 device work will run while it is in use; this expanded storage gate remains open on that device."
         },
         "pixel-9": {
-          "status": "BLOCKED",
-          "evidence": [],
-          "note": "No bounded app-private storage-failure/replacement device harness exists. No device storage was filled or corrupted."
+          "status": "PASS",
+          "evidence": [
+            "validation/device/results/2026-12-07/reliability/pixel-9.json"
+          ],
+          "note": "Two injected partial-output write failures preserved the installed pinned assets. After clearing each fault, valid import through the SAME runtime/installer/root succeeded, all five hashes reverified, native inference succeeded, staging count was zero and the complete workspace was removed. Minimum private model-directory inventory was six files, with one extra file whose type was not characterized; only five catalog assets are trusted/loadable. This is scoped injected I/O failure, not actual device disk exhaustion or cache-eviction acceptance."
         },
         "iphone-12": {
           "status": "BLOCKED",
           "evidence": [],
-          "note": "No bounded app-private storage-failure/replacement device harness exists. No device storage was filled or corrupted."
+          "note": "An executable Android sample reliability harness now covers this scenario; equivalent physical iOS acceptance is still missing. No bounded app-private storage-failure/replacement device harness exists. No device storage was filled or corrupted."
         },
         "foundation-models-simulator": {
           "status": "BLOCKED",
           "evidence": [],
-          "note": "No bounded app-private storage-failure/replacement device harness exists. No device storage was filled or corrupted. This target supplies host-backed native Foundation Models evidence only, not a complete physical application workflow."
+          "note": "An executable Android sample reliability harness now covers this scenario; equivalent physical iOS acceptance is still missing. No bounded app-private storage-failure/replacement device harness exists. No device storage was filled or corrupted. This target supplies host-backed native Foundation Models evidence only, not a complete physical application workflow."
         }
       }
     },
@@ -1252,10 +1277,13 @@
       "harness": {
         "status": "PARTIAL",
         "paths": [
-          "samples/android/app/src/modelAcceptance/kotlin/dev/ondevice/ai/sample/SampleModelAcceptanceTest.kt"
+          "samples/android/app/src/modelAcceptance/kotlin/dev/ondevice/ai/sample/SampleConcurrencyAcceptanceTest.kt",
+          "samples/android/sample_device.py"
         ],
-        "testIds": [],
-        "commandRef": "android-model-sample",
+        "testIds": [
+          "SampleConcurrencyAcceptanceTest.independentOwnersCancelQueueAndActiveTextWithoutLeakingResources"
+        ],
+        "commandRef": "android-reliability",
         "supportingOnlyPaths": [
           "local-resources/src/commonTest"
         ]
@@ -1264,25 +1292,25 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "BLOCKED",
+          "status": "PASS",
           "evidence": [
-            "validation/device/results/2026-12-07/pixel-8-sample.json"
+            "validation/device/results/2026-12-07/reliability/pixel-8.json"
           ],
-          "note": "Real provider load/unload and zero-reservation observations are partial support; shared-budget overload with simultaneous text and embedding admission was not exercised."
+          "note": "Both real models shared an exact declared budget. A third real provider was rejected before native load; unloading it preserved the original leases and models, which subsequently completed real work. Final reservations zero; not an OS memory-pressure test."
         },
         "pixel-9": {
-          "status": "BLOCKED",
+          "status": "PASS",
           "evidence": [
-            "validation/device/results/2026-12-07/pixel-9-sample.json"
+            "validation/device/results/2026-12-07/reliability/pixel-9.json"
           ],
-          "note": "Real provider load/unload and zero-reservation observations are partial support; shared-budget overload with simultaneous text and embedding admission was not exercised."
+          "note": "Both real providers loaded within an exact declared shared budget. A third provider load rejected before native load; unloading it preserved other READY providers and leases. Their later real work and repeated unload completed with reservations zero. No measured OS memory cap or pressure/OOM claim."
         },
         "iphone-12": {
           "status": "BLOCKED",
           "evidence": [
             "validation/device/results/2026-12-07/iphone-12-native-models.json"
           ],
-          "note": "Real provider load/unload and zero-reservation observations are partial support; shared-budget overload with simultaneous text and embedding admission was not exercised."
+          "note": "An executable Android sample reliability harness now covers this scenario; equivalent physical iOS acceptance is still missing. Real provider load/unload and zero-reservation observations are partial support; shared-budget overload with simultaneous text and embedding admission was not exercised."
         },
         "foundation-models-simulator": {
           "status": "BLOCKED",
@@ -1290,7 +1318,7 @@
             "validation/device/results/2026-12-07/foundation-simulator-native.json",
             "validation/device/results/2026-12-07/foundation-simulator-global.json"
           ],
-          "note": "Real provider load/unload and zero-reservation observations are partial support; shared-budget overload with simultaneous text and embedding admission was not exercised. This target supplies host-backed native Foundation Models evidence only, not a complete physical application workflow."
+          "note": "An executable Android sample reliability harness now covers this scenario; equivalent physical iOS acceptance is still missing. Real provider load/unload and zero-reservation observations are partial support; shared-budget overload with simultaneous text and embedding admission was not exercised. This target supplies host-backed native Foundation Models evidence only, not a complete physical application workflow."
         }
       }
     },
@@ -1312,12 +1340,13 @@
       "harness": {
         "status": "PARTIAL",
         "paths": [
-          "validation/embeddings/android/app/src/androidTest/kotlin/dev/ondevice/ai/validation/embeddings/DeviceEmbeddingAcceptanceTest.kt"
+          "samples/android/app/src/modelAcceptance/kotlin/dev/ondevice/ai/sample/SampleConcurrencyAcceptanceTest.kt",
+          "samples/android/sample_device.py"
         ],
         "testIds": [
-          "DeviceEmbeddingAcceptanceTest.lifecycleRepeatabilityAndCancellationDrain"
+          "SampleConcurrencyAcceptanceTest.independentOwnersCancelQueueAndActiveTextWithoutLeakingResources"
         ],
-        "commandRef": "android-embeddings",
+        "commandRef": "android-reliability",
         "supportingOnlyPaths": [
           "runtime/src/commonTest",
           "adapter-apple/src/commonTest",
@@ -1328,25 +1357,25 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "BLOCKED",
+          "status": "PASS",
           "evidence": [
-            "validation/device/results/2026-12-07/pixel-8-sample.json"
+            "validation/device/results/2026-12-07/reliability/pixel-8.json"
           ],
-          "note": "Single active cancellation/reuse passed where recorded; independent concurrent real requests and unrelated-owner cancellation need a device harness."
+          "note": "Three queued owners were observed under explicit serialization. Queued cancellation made no native call; active visible text cancellation acknowledged before join, unrelated embedding and later text completed, and teardown/late-callback checks passed. No parallel-native execution or UI lifecycle claim."
         },
         "pixel-9": {
-          "status": "BLOCKED",
+          "status": "PASS",
           "evidence": [
-            "validation/device/results/2026-12-07/pixel-9-sample.json"
+            "validation/device/results/2026-12-07/reliability/pixel-9.json"
           ],
-          "note": "Single active cancellation/reuse passed where recorded; independent concurrent real requests and unrelated-owner cancellation need a device harness."
+          "note": "Three queued owners under explicit serialization were observed. Queued cancellation invoked no native inference; active visible cancellation acknowledged before join. Independent real embedding and subsequent text completed with no duplicate/late callbacks and zero final reservations. No parallel-native or UI lifecycle claim."
         },
         "iphone-12": {
           "status": "BLOCKED",
           "evidence": [
             "validation/device/results/2026-12-07/iphone-12-native-models.json"
           ],
-          "note": "Single active cancellation/reuse passed where recorded; independent concurrent real requests and unrelated-owner cancellation need a device harness."
+          "note": "An executable Android sample reliability harness now covers this scenario; equivalent physical iOS acceptance is still missing. Single active cancellation/reuse passed where recorded; independent concurrent real requests and unrelated-owner cancellation need a device harness."
         },
         "foundation-models-simulator": {
           "status": "BLOCKED",
@@ -1354,7 +1383,7 @@
             "validation/device/results/2026-12-07/foundation-simulator-native.json",
             "validation/device/results/2026-12-07/foundation-simulator-global.json"
           ],
-          "note": "Single active cancellation/reuse passed where recorded; independent concurrent real requests and unrelated-owner cancellation need a device harness. This target supplies host-backed native Foundation Models evidence only, not a complete physical application workflow."
+          "note": "An executable Android sample reliability harness now covers this scenario; equivalent physical iOS acceptance is still missing. Single active cancellation/reuse passed where recorded; independent concurrent real requests and unrelated-owner cancellation need a device harness. This target supplies host-backed native Foundation Models evidence only, not a complete physical application workflow."
         }
       }
     },
@@ -1533,10 +1562,16 @@
         "If reboot recovery is claimed, test an explicitly authorized device restart and identify that evidence separately."
       ],
       "harness": {
-        "status": "MISSING",
-        "paths": [],
-        "testIds": [],
-        "commandRef": null,
+        "status": "PARTIAL",
+        "paths": [
+          "samples/android/app/src/modelAcceptance/kotlin/dev/ondevice/ai/sample/SampleProcessRecoveryAcceptanceTest.kt",
+          "samples/android/sample_device.py"
+        ],
+        "testIds": [
+          "SampleProcessRecoveryAcceptanceTest.seedRealConversationAndIndexBeforeProcessStop",
+          "SampleProcessRecoveryAcceptanceTest.resumeRealConversationAndIndexInNewProcess"
+        ],
+        "commandRef": "android-reliability",
         "supportingOnlyPaths": [
           "samples/android/app/src/modelAcceptance/kotlin/dev/ondevice/ai/sample/SampleModelAcceptanceTest.kt"
         ]
@@ -1545,25 +1580,25 @@
       "productionGate": true,
       "results": {
         "pixel-8": {
-          "status": "BLOCKED",
+          "status": "PASS",
           "evidence": [
-            "validation/device/results/2026-12-07/pixel-8-sample.json"
+            "validation/device/results/2026-12-07/reliability/pixel-8.json"
           ],
-          "note": "Activity recreation is partial support only. Cold process/session/index/summary recovery is not exercised; no personal-device reboot was performed."
+          "note": "A fresh PID and process nonce resumed complete chat, atomic notes and exact SQLite session/index/vector digests. Search ran without reindexing and another actual turn completed. Partial preview cancellation left canonical history unchanged. No summary existed in this fixture; no device reboot or interrupted commit is claimed."
         },
         "pixel-9": {
-          "status": "BLOCKED",
+          "status": "PASS",
           "evidence": [
-            "validation/device/results/2026-12-07/pixel-9-sample.json"
+            "validation/device/results/2026-12-07/reliability/pixel-9.json"
           ],
-          "note": "Activity recreation is partial support only. Cold process/session/index/summary recovery is not exercised; no personal-device reboot was performed."
+          "note": "Different observed PID and process nonce resumed the same fresh attempt and unchanged complete history, atomic notes, SQLite versions and canonical session/index/vector digests. Search completed without reindex and another real turn appended; partial cancellation left no canonical turn. Fixture has no summary; no reboot or interrupted commit is claimed."
         },
         "iphone-12": {
           "status": "BLOCKED",
           "evidence": [
             "validation/device/results/2026-12-07/iphone-12-native-models.json"
           ],
-          "note": "Activity recreation is partial support only. Cold process/session/index/summary recovery is not exercised; no personal-device reboot was performed."
+          "note": "An executable Android sample reliability harness now covers this scenario; equivalent physical iOS acceptance is still missing. Activity recreation is partial support only. Cold process/session/index/summary recovery is not exercised; no personal-device reboot was performed."
         },
         "foundation-models-simulator": {
           "status": "BLOCKED",
@@ -1571,7 +1606,7 @@
             "validation/device/results/2026-12-07/foundation-simulator-native.json",
             "validation/device/results/2026-12-07/foundation-simulator-global.json"
           ],
-          "note": "Activity recreation is partial support only. Cold process/session/index/summary recovery is not exercised; no personal-device reboot was performed. This target supplies host-backed native Foundation Models evidence only, not a complete physical application workflow."
+          "note": "An executable Android sample reliability harness now covers this scenario; equivalent physical iOS acceptance is still missing. Activity recreation is partial support only. Cold process/session/index/summary recovery is not exercised; no personal-device reboot was performed. This target supplies host-backed native Foundation Models evidence only, not a complete physical application workflow."
         }
       }
     },
@@ -1935,9 +1970,10 @@
         "pixel-8": {
           "status": "BLOCKED",
           "evidence": [
-            "validation/device/results/2026-12-07/pixel-8-sample.json"
+            "validation/device/results/2026-12-07/pixel-8-sample.json",
+            "validation/device/results/2026-12-07/reliability/historical-attempts.json"
           ],
-          "note": "Scripted sample lifecycle and between-request Activity recreation passed; foreground loss/recreation during real load/count/generation/indexing and subsequent resource recovery need dedicated cases."
+          "note": "Scripted sample lifecycle and between-request Activity recreation passed; foreground loss/recreation during real load/count/generation/indexing and subsequent resource recovery need dedicated cases. A controller-based recovery prototype encountered ActivityScenario destruction during setup. Direct-runtime recovery success does not resolve or certify that UI lifecycle path; the failed attempts remain recorded."
         },
         "pixel-9": {
           "status": "BLOCKED",

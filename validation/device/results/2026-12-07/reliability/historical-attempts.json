@@ -1,0 +1,411 @@
+{
+  "schemaVersion": 1,
+  "status": "historical_failures",
+  "attempts": [
+    {
+      "recordedAt": "2026-12-07T17:23:58.263779+00:00",
+      "suite": "reliability",
+      "status": "failed",
+      "apks": {
+        "dev.ondevice.ai.sample.testhost": {
+          "sha256": "d9752de41847ea3a3e1a0380ee0cadb0d934a8cab8e78c85fa93108bcb2c00fc"
+        },
+        "dev.ondevice.ai.sample.testhost.test": {
+          "sha256": "e589a772df4142fa8cfbf9720cd18f8ef4f888868e86875bfd2df30b46733174"
+        }
+      },
+      "instrumentationRuns": [],
+      "reportErrors": [
+        "concurrency",
+        "recovery-seed",
+        "recovery-resume"
+      ],
+      "cleanup": {
+        "removedPackages": [
+          "dev.ondevice.ai.sample.testhost.test",
+          "dev.ondevice.ai.sample.testhost"
+        ],
+        "errors": []
+      },
+      "attemptId": "reliability",
+      "phaseSummaries": {
+        "integrity": {
+          "status": "passed",
+          "caseCount": 8,
+          "realGenerationCount": 8,
+          "cleanupReservedBytes": 0
+        }
+      },
+      "modelPack": {
+        "sha256": "99091a3a0a28e316a43da01e7f82e5bb2e7d6b5044d9407aed892e62add54eb8",
+        "sizeBytes": 233468229,
+        "catalogSha256": "dd08b7db6b93769932411b884c6c17fa8adea1739360313918a02d7e99f64186",
+        "modelAssetsSha256": {
+          "text/model.litertlm": "ccdc5c85735743f081b7d44ca309cab569f76c0f2f0e8e163449a63721969c37",
+          "text/MODEL_CARD.md": "d6ea9850215b2af2856c65050c5bb37dba69d98f21f4a64e6e66c1586345d35c",
+          "search/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+          "search/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "search/MODEL_CARD.md": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+        }
+      },
+      "sourceReportSha256": "13389b9441db8943269cb054f3be7623dca58e66d01c1271c895aa7ed2624653",
+      "reasonCode": "RUNNER_SINGULAR_JUNIT_SUCCESS_NOT_RECOGNIZED",
+      "reasonCodeSource": "reviewed_harness_diagnosis",
+      "releaseGatePass": false,
+      "device": "pixel-8"
+    },
+    {
+      "recordedAt": "2026-12-07T17:26:56.085282+00:00",
+      "suite": "reliability",
+      "status": "failed",
+      "apks": {
+        "dev.ondevice.ai.sample.testhost": {
+          "sha256": "d9752de41847ea3a3e1a0380ee0cadb0d934a8cab8e78c85fa93108bcb2c00fc"
+        },
+        "dev.ondevice.ai.sample.testhost.test": {
+          "sha256": "e589a772df4142fa8cfbf9720cd18f8ef4f888868e86875bfd2df30b46733174"
+        }
+      },
+      "instrumentationRuns": [
+        {
+          "phase": "integrity",
+          "selector": "dev.ondevice.ai.sample.SampleModelIntegrityAcceptanceTest",
+          "passingTests": 1
+        },
+        {
+          "phase": "concurrency",
+          "selector": "dev.ondevice.ai.sample.SampleConcurrencyAcceptanceTest",
+          "passingTests": 1
+        }
+      ],
+      "reportErrors": [
+        "recovery-seed",
+        "recovery-resume"
+      ],
+      "cleanup": {
+        "removedPackages": [
+          "dev.ondevice.ai.sample.testhost.test",
+          "dev.ondevice.ai.sample.testhost"
+        ],
+        "errors": []
+      },
+      "attemptId": "reliability-foreground",
+      "phaseSummaries": {
+        "integrity": {
+          "status": "passed",
+          "caseCount": 8,
+          "realGenerationCount": 8,
+          "cleanupReservedBytes": 0
+        },
+        "concurrency": {
+          "status": "passed",
+          "cleanupReservedBytes": 0
+        },
+        "recovery-seed": {
+          "status": "failed",
+          "failureClass": "IllegalStateException",
+          "cleanupFailureClass": "IllegalStateException"
+        }
+      },
+      "modelPack": {
+        "sha256": "99091a3a0a28e316a43da01e7f82e5bb2e7d6b5044d9407aed892e62add54eb8",
+        "sizeBytes": 233468229,
+        "catalogSha256": "dd08b7db6b93769932411b884c6c17fa8adea1739360313918a02d7e99f64186",
+        "modelAssetsSha256": {
+          "text/model.litertlm": "ccdc5c85735743f081b7d44ca309cab569f76c0f2f0e8e163449a63721969c37",
+          "text/MODEL_CARD.md": "d6ea9850215b2af2856c65050c5bb37dba69d98f21f4a64e6e66c1586345d35c",
+          "search/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+          "search/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "search/MODEL_CARD.md": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+        }
+      },
+      "sourceReportSha256": "cca890e60b2e11263474311855aa441c11d4d872907726bd5fd0748dd6f05315",
+      "reasonCode": "RECOVERY_UI_FOREGROUND_GUARD",
+      "reasonCodeSource": "reviewed_harness_diagnosis",
+      "releaseGatePass": false,
+      "device": "pixel-8"
+    },
+    {
+      "recordedAt": "2026-12-07T17:29:48.739389+00:00",
+      "suite": "reliability",
+      "status": "failed",
+      "apks": {
+        "dev.ondevice.ai.sample.testhost": {
+          "sha256": "d9752de41847ea3a3e1a0380ee0cadb0d934a8cab8e78c85fa93108bcb2c00fc"
+        },
+        "dev.ondevice.ai.sample.testhost.test": {
+          "sha256": "0c41e92a7f9462d2159576ab1af64cbeb9c5de2f157a1b9baa8c1b2b966e6242"
+        }
+      },
+      "instrumentationRuns": [
+        {
+          "phase": "integrity",
+          "selector": "dev.ondevice.ai.sample.SampleModelIntegrityAcceptanceTest",
+          "passingTests": 1
+        },
+        {
+          "phase": "concurrency",
+          "selector": "dev.ondevice.ai.sample.SampleConcurrencyAcceptanceTest",
+          "passingTests": 1
+        }
+      ],
+      "reportErrors": [
+        "recovery-seed",
+        "recovery-resume"
+      ],
+      "cleanup": {
+        "removedPackages": [
+          "dev.ondevice.ai.sample.testhost.test",
+          "dev.ondevice.ai.sample.testhost"
+        ],
+        "errors": []
+      },
+      "attemptId": "reliability-current",
+      "phaseSummaries": {
+        "integrity": {
+          "status": "passed",
+          "caseCount": 8,
+          "realGenerationCount": 8,
+          "cleanupReservedBytes": 0
+        },
+        "concurrency": {
+          "status": "passed",
+          "cleanupReservedBytes": 0
+        },
+        "recovery-seed": {
+          "status": "failed",
+          "failureClass": "AssertionError",
+          "cleanupFailureClass": "NullPointerException"
+        }
+      },
+      "modelPack": {
+        "sha256": "99091a3a0a28e316a43da01e7f82e5bb2e7d6b5044d9407aed892e62add54eb8",
+        "sizeBytes": 233468229,
+        "catalogSha256": "dd08b7db6b93769932411b884c6c17fa8adea1739360313918a02d7e99f64186",
+        "modelAssetsSha256": {
+          "text/model.litertlm": "ccdc5c85735743f081b7d44ca309cab569f76c0f2f0e8e163449a63721969c37",
+          "text/MODEL_CARD.md": "d6ea9850215b2af2856c65050c5bb37dba69d98f21f4a64e6e66c1586345d35c",
+          "search/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+          "search/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "search/MODEL_CARD.md": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+        }
+      },
+      "sourceReportSha256": "81bab46a83b1c2ff5a20798c7c9ccd977cdbd4080b21ef0bbf8e883f00162b34",
+      "reasonCode": "RECOVERY_UI_SETUP_FAILURE",
+      "reasonCodeSource": "reviewed_harness_diagnosis",
+      "releaseGatePass": false,
+      "device": "pixel-8"
+    },
+    {
+      "recordedAt": "2026-12-07T17:35:05.796927+00:00",
+      "suite": "recovery",
+      "status": "failed",
+      "apks": {
+        "dev.ondevice.ai.sample.testhost": {
+          "sha256": "d9752de41847ea3a3e1a0380ee0cadb0d934a8cab8e78c85fa93108bcb2c00fc"
+        },
+        "dev.ondevice.ai.sample.testhost.test": {
+          "sha256": "fa58b0e031b40d7c13581b9081282779b4cc3e50acd2ea70750b64e6e5708f8f"
+        }
+      },
+      "instrumentationRuns": [],
+      "reportErrors": [
+        "recovery-seed",
+        "recovery-resume"
+      ],
+      "cleanup": {
+        "removedPackages": [
+          "dev.ondevice.ai.sample.testhost.test",
+          "dev.ondevice.ai.sample.testhost"
+        ],
+        "errors": []
+      },
+      "attemptId": "recovery-diagnostic",
+      "phaseSummaries": {
+        "recovery-seed": {
+          "status": "failed",
+          "failureClass": "NullPointerException",
+          "cleanupFailureClass": "NullPointerException"
+        }
+      },
+      "modelPack": {
+        "sha256": "99091a3a0a28e316a43da01e7f82e5bb2e7d6b5044d9407aed892e62add54eb8",
+        "sizeBytes": 233468229,
+        "catalogSha256": "dd08b7db6b93769932411b884c6c17fa8adea1739360313918a02d7e99f64186",
+        "modelAssetsSha256": {
+          "text/model.litertlm": "ccdc5c85735743f081b7d44ca309cab569f76c0f2f0e8e163449a63721969c37",
+          "text/MODEL_CARD.md": "d6ea9850215b2af2856c65050c5bb37dba69d98f21f4a64e6e66c1586345d35c",
+          "search/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+          "search/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "search/MODEL_CARD.md": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+        }
+      },
+      "sourceReportSha256": "9a059feb650620ce91e59c71f80157867de2bfe71ced82509cb3ef8269fafe88",
+      "reasonCode": "RECOVERY_ACTIVITY_SCENARIO_DESTROYED",
+      "reasonCodeSource": "reviewed_harness_diagnosis",
+      "releaseGatePass": false,
+      "device": "pixel-8"
+    },
+    {
+      "recordedAt": "2026-12-07T17:58:40.301714+00:00",
+      "suite": "integrity",
+      "status": "failed",
+      "modelPack": {
+        "sha256": "99091a3a0a28e316a43da01e7f82e5bb2e7d6b5044d9407aed892e62add54eb8",
+        "sizeBytes": 233468229,
+        "catalogSha256": "dd08b7db6b93769932411b884c6c17fa8adea1739360313918a02d7e99f64186",
+        "modelAssetsSha256": {
+          "text/model.litertlm": "ccdc5c85735743f081b7d44ca309cab569f76c0f2f0e8e163449a63721969c37",
+          "text/MODEL_CARD.md": "d6ea9850215b2af2856c65050c5bb37dba69d98f21f4a64e6e66c1586345d35c",
+          "search/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+          "search/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "search/MODEL_CARD.md": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+        }
+      },
+      "cleanup": {
+        "removedPackages": [
+          "dev.ondevice.ai.sample.testhost.test",
+          "dev.ondevice.ai.sample.testhost"
+        ],
+        "errors": []
+      },
+      "apks": {
+        "dev.ondevice.ai.sample.testhost": {
+          "sha256": "d9752de41847ea3a3e1a0380ee0cadb0d934a8cab8e78c85fa93108bcb2c00fc"
+        },
+        "dev.ondevice.ai.sample.testhost.test": {
+          "sha256": "0df4d2f3b3da2be8fa70c651453a1a51dd896e230ef0664516d0fb21cfe6ba05"
+        }
+      },
+      "instrumentationRuns": [],
+      "reportErrors": [
+        "integrity"
+      ],
+      "device": "pixel-8",
+      "attemptId": "storage-retry",
+      "outcome": "FAIL",
+      "phaseSummaries": {
+        "integrity": {
+          "status": "failed",
+          "failureClass": "AssertionError",
+          "cleanupReservedBytes": 0,
+          "workspaceRemoved": true,
+          "completedCaseIds": [
+            "corrupt_directory",
+            "truncated_archive",
+            "extra_entry",
+            "traversal_entry",
+            "asset_digest_mismatch",
+            "cancelled_archive_copy"
+          ],
+          "completedCaseCount": 6
+        }
+      },
+      "sourceReportSha256": "fe2c220363e5a4106e78dbb2b3bca6feca6606afb1c05e88f4319e4a47e78010",
+      "reasonCode": "PRIVATE_MODEL_FILE_COUNT_TOO_STRICT",
+      "reasonCodeSource": "reviewed_harness_diagnosis",
+      "releaseGatePass": false,
+      "reviewedDiagnosis": {
+        "expectedPrivateFileCount": 5,
+        "observedPrivateFileCount": 6,
+        "auxiliaryFileTypeAssessed": false,
+        "interpretation": "An exact-five-file assertion rejected the private model directory after prior native model use. The faithful check verifies all five pinned hashes, measures the entire private model directory and requires at least five files, zero staging and removal of the complete workspace."
+      }
+    },
+    {
+      "recordedAt": "2026-12-07T18:02:36.764988+00:00",
+      "suite": "integrity",
+      "status": "failed",
+      "modelPack": {
+        "sha256": "99091a3a0a28e316a43da01e7f82e5bb2e7d6b5044d9407aed892e62add54eb8",
+        "sizeBytes": 233468229,
+        "catalogSha256": "dd08b7db6b93769932411b884c6c17fa8adea1739360313918a02d7e99f64186",
+        "modelAssetsSha256": {
+          "text/model.litertlm": "ccdc5c85735743f081b7d44ca309cab569f76c0f2f0e8e163449a63721969c37",
+          "text/MODEL_CARD.md": "d6ea9850215b2af2856c65050c5bb37dba69d98f21f4a64e6e66c1586345d35c",
+          "search/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+          "search/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "search/MODEL_CARD.md": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+        }
+      },
+      "cleanup": {
+        "removedPackages": [
+          "dev.ondevice.ai.sample.testhost.test",
+          "dev.ondevice.ai.sample.testhost"
+        ],
+        "errors": []
+      },
+      "apks": {
+        "dev.ondevice.ai.sample.testhost": {
+          "sha256": "d9752de41847ea3a3e1a0380ee0cadb0d934a8cab8e78c85fa93108bcb2c00fc"
+        },
+        "dev.ondevice.ai.sample.testhost.test": {
+          "sha256": "ccddac790ed01f26890957333e8d12815d6cdf45de4ee87fa73c64474b623e05"
+        }
+      },
+      "instrumentationRuns": [],
+      "reportErrors": [
+        "integrity"
+      ],
+      "device": "pixel-8",
+      "attemptId": "storage-retry-final",
+      "outcome": "INTERRUPTED",
+      "phaseSummaries": {},
+      "sourceReportSha256": "08f98812780b458bf2a23abcdca4409c4b9bf78a781662a7f009569b26684c11",
+      "reasonCode": "USER_DEVICE_IN_USE_RUN_INTERRUPTED",
+      "reasonCodeSource": "reviewed_harness_diagnosis",
+      "releaseGatePass": false,
+      "inferenceFailure": false,
+      "modelInferenceResult": "not_recorded",
+      "interpretation": "The user needed the Pixel 8. The owned runner was terminated and both owned test packages were removed without cleanup errors. No new inference verdict is assigned."
+    },
+    {
+      "recordedAt": "2026-12-07T18:04:12.028069+00:00",
+      "suite": "reliability",
+      "status": "failed",
+      "modelPack": {
+        "sha256": "99091a3a0a28e316a43da01e7f82e5bb2e7d6b5044d9407aed892e62add54eb8",
+        "sizeBytes": 233468229,
+        "catalogSha256": "dd08b7db6b93769932411b884c6c17fa8adea1739360313918a02d7e99f64186",
+        "modelAssetsSha256": {
+          "text/model.litertlm": "ccdc5c85735743f081b7d44ca309cab569f76c0f2f0e8e163449a63721969c37",
+          "text/MODEL_CARD.md": "d6ea9850215b2af2856c65050c5bb37dba69d98f21f4a64e6e66c1586345d35c",
+          "search/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+          "search/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "search/MODEL_CARD.md": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+        }
+      },
+      "cleanup": {
+        "removedPackages": [],
+        "errors": []
+      },
+      "device": "pixel-9",
+      "attemptId": "reliability-final",
+      "outcome": "BLOCKED",
+      "phaseSummaries": {},
+      "sourceReportSha256": "ac6150dbc6281ad52667c82770aa99dd0652c0a87fe5bd05e2c34a10daac252a",
+      "reasonCode": "DEVICE_LOCKED_BEFORE_INSTALL",
+      "reasonCodeSource": "reviewed_harness_diagnosis",
+      "releaseGatePass": false,
+      "instrumentationStarted": false,
+      "modelInferenceAttempted": false,
+      "testPackagesInstalled": false,
+      "inferenceFailure": false
+    }
+  ],
+  "supersededBy": {
+    "pixel-8": "pixel-8.json",
+    "pixel-9": "pixel-9.json"
+  },
+  "interpretation": [
+    "Original failed runner status is retained for each attempt; reviewed outcomes distinguish harness failures, a user-requested interruption and blocked prerequisites.",
+    "The earliest run contains a passed eight-case integrity phase even though the host parser did not recognize the singular JUnit success form.",
+    "Static reason codes record reviewed harness diagnoses. Raw logs, stack traces, device identifiers, prompts and private filesystem paths are omitted.",
+    "Earlier test APK hashes differ from later passing receipts. Current source file hashes are not retroactively assigned to those earlier artifacts.",
+    "The Pixel 8 full four-method pass predates the successful-import-retry extension. Subsequent incomplete retry attempts do not extend that original proof."
+  ],
+  "devices": [
+    "pixel-8",
+    "pixel-9"
+  ]
+}

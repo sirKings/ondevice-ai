@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "action": "test",
+  "abi": "arm64-v8a",
+  "withModels": true,
+  "suite": "reliability",
+  "recordedAt": "2026-12-07T17:23:57.359307+00:00",
+  "phases": {},
+  "modelPack": {
+    "sha256": "99091a3a0a28e316a43da01e7f82e5bb2e7d6b5044d9407aed892e62add54eb8",
+    "sizeBytes": 233468229,
+    "catalogSha256": "dd08b7db6b93769932411b884c6c17fa8adea1739360313918a02d7e99f64186",
+    "modelAssetsSha256": {
+      "text/model.litertlm": "ccdc5c85735743f081b7d44ca309cab569f76c0f2f0e8e163449a63721969c37",
+      "text/MODEL_CARD.md": "d6ea9850215b2af2856c65050c5bb37dba69d98f21f4a64e6e66c1586345d35c",
+      "search/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+      "search/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+      "search/MODEL_CARD.md": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+    }
+  },
+  "cleanup": {
+    "removedPackages": [],
+    "errors": []
+  },
+  "status": "blocked",
+  "sourceReportStatus": "failed",
+  "executionEnvironment": {
+    "kind": "physical",
+    "manufacturer": "Google",
+    "model": "Pixel 9 Pro XL",
+    "operatingSystem": "Android",
+    "androidRelease": "17",
+    "apiLevel": 37,
+    "abi": "arm64-v8a",
+    "pageSizeBytes": 4096,
+    "applicationBuildType": "debug",
+    "compileSdk": 36,
+    "targetSdk": 36
+  },
+  "evidenceTier": {
+    "tier": "preflight_observation_on_physical_device",
+    "positiveInference": false,
+    "instrumentedMethods": 0
+  },
+  "blocker": {
+    "reasonCode": "DEVICE_LOCKED_BEFORE_INSTALL",
+    "stage": "device_readiness_preflight",
+    "instrumentationStarted": false,
+    "modelInferenceAttempted": false,
+    "testPackagesInstalled": false
+  },
+  "source": {
+    "baseRevision": "3258603d91408b70d10adaa6cf588d2d7ea049a2",
+    "sourceReportSha256": "3a9f178ec992ce17f4d8b68985e314108bb7bc77b489d5fcd081ef5e8c695065"
+  },
+  "interpretation": [
+    "The readiness prerequisite prevented installation and instrumentation. This is a blocked test attempt, not an inference or SDK failure.",
+    "No reliability inference result from Pixel 8 is promoted to this device."
+  ]
+}

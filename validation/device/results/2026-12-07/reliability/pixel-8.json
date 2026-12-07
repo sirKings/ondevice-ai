@@ -1,0 +1,398 @@
+{
+  "schemaVersion": 1,
+  "action": "test",
+  "status": "passed",
+  "abi": "arm64-v8a",
+  "withModels": true,
+  "suite": "reliability",
+  "recordedAt": "2026-12-07T17:49:52.772039+00:00",
+  "phases": {
+    "integrity": {
+      "schemaVersion": 1,
+      "status": "passed",
+      "metrics": {
+        "catalogSha256": "dd08b7db6b93769932411b884c6c17fa8adea1739360313918a02d7e99f64186",
+        "modelAssetsSha256": {
+          "text/model.litertlm": "ccdc5c85735743f081b7d44ca309cab569f76c0f2f0e8e163449a63721969c37",
+          "text/MODEL_CARD.md": "d6ea9850215b2af2856c65050c5bb37dba69d98f21f4a64e6e66c1586345d35c",
+          "search/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+          "search/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "search/MODEL_CARD.md": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+        },
+        "cases": [
+          {
+            "caseId": "corrupt_directory",
+            "rejected": true,
+            "installedHashesUnchanged": true,
+            "stagingRemoved": true,
+            "realGenerationPassed": true,
+            "cleanupReservedBytes": 0
+          },
+          {
+            "caseId": "truncated_archive",
+            "rejected": true,
+            "installedHashesUnchanged": true,
+            "stagingRemoved": true,
+            "realGenerationPassed": true,
+            "cleanupReservedBytes": 0
+          },
+          {
+            "caseId": "extra_entry",
+            "rejected": true,
+            "installedHashesUnchanged": true,
+            "stagingRemoved": true,
+            "realGenerationPassed": true,
+            "cleanupReservedBytes": 0
+          },
+          {
+            "caseId": "traversal_entry",
+            "rejected": true,
+            "installedHashesUnchanged": true,
+            "stagingRemoved": true,
+            "realGenerationPassed": true,
+            "cleanupReservedBytes": 0
+          },
+          {
+            "caseId": "asset_digest_mismatch",
+            "rejected": true,
+            "installedHashesUnchanged": true,
+            "stagingRemoved": true,
+            "realGenerationPassed": true,
+            "cleanupReservedBytes": 0
+          },
+          {
+            "caseId": "cancelled_archive_copy",
+            "rejected": true,
+            "installedHashesUnchanged": true,
+            "stagingRemoved": true,
+            "realGenerationPassed": true,
+            "cleanupReservedBytes": 0
+          },
+          {
+            "caseId": "archive_write_failure",
+            "rejected": true,
+            "installedHashesUnchanged": true,
+            "stagingRemoved": true,
+            "realGenerationPassed": true,
+            "cleanupReservedBytes": 0
+          },
+          {
+            "caseId": "asset_write_failure",
+            "rejected": true,
+            "installedHashesUnchanged": true,
+            "stagingRemoved": true,
+            "realGenerationPassed": true,
+            "cleanupReservedBytes": 0
+          }
+        ],
+        "cancellationObserved": true,
+        "caseCount": 8,
+        "preservedAssetCount": 5,
+        "allInstalledHashesUnchanged": true,
+        "allStagingRemoved": true,
+        "realGenerationCount": 8,
+        "injectedWriteFailureCount": 2,
+        "actualDiskFullTested": false,
+        "cleanupReservedBytes": 0
+      }
+    },
+    "concurrency": {
+      "schemaVersion": 1,
+      "status": "passed",
+      "metrics": {
+        "catalogSha256": "dd08b7db6b93769932411b884c6c17fa8adea1739360313918a02d7e99f64186",
+        "modelAssetsSha256": {
+          "text/model.litertlm": "ccdc5c85735743f081b7d44ca309cab569f76c0f2f0e8e163449a63721969c37",
+          "text/MODEL_CARD.md": "d6ea9850215b2af2856c65050c5bb37dba69d98f21f4a64e6e66c1586345d35c",
+          "search/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+          "search/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "search/MODEL_CARD.md": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+        },
+        "packImportRequired": true,
+        "bothModelsReady": true,
+        "combinedReservedBytes": 805306368,
+        "residentBudgetBytes": 805306368,
+        "idempotentLoadReservationUnchanged": true,
+        "requestedOutputTokens": 64,
+        "textRuntimeVersion": "0.20.0",
+        "embeddingRuntimeVersion": "1.24.3",
+        "overloadRejectedWithoutNativeLoad": true,
+        "rejectedProviderNativeLoadCalls": 0,
+        "reservationsUnchangedAfterRejectedLoad": true,
+        "overloadFailureReason": "UNAVAILABLE",
+        "rejectedProviderUnloadPreservedOtherReservations": true,
+        "concurrentQueuedOwnersObserved": 3,
+        "queuedOwnerCancelledBeforeNativeEntry": true,
+        "queuedCancelledNativeCalls": 0,
+        "unrelatedQueuedEmbeddingCompleted": true,
+        "unrelatedQueuedTextCompleted": true,
+        "queuedSurvivingTextCharacters": 255,
+        "activeTextCancelledAfterVisibleOutput": true,
+        "nativeCancellationAcknowledged": true,
+        "activeTextTerminalCallbacks": 1,
+        "nativeCancelToAcknowledgementMillis": 40.586629,
+        "unrelatedEmbeddingCompletedAfterActiveTextCancellation": true,
+        "subsequentTextRequestCompleted": true,
+        "subsequentTextCharacters": 255,
+        "cleanupReservedBytes": 0,
+        "nativeMaximumConcurrentOperations": 1,
+        "safeSerializationObserved": true,
+        "actualParallelNativeExecutionObserved": false,
+        "generationNativeCalls": 3,
+        "embeddingNativeCalls": 2,
+        "lateNativeCallbacks": 0,
+        "independentRequestOwnersAssessed": true,
+        "uiLifecycleAssessed": false,
+        "durationMillis": 12704
+      }
+    },
+    "recovery-seed": {
+      "schemaVersion": 1,
+      "status": "passed",
+      "metrics": {
+        "catalogSha256": "dd08b7db6b93769932411b884c6c17fa8adea1739360313918a02d7e99f64186",
+        "modelAssetsSha256": {
+          "text/model.litertlm": "ccdc5c85735743f081b7d44ca309cab569f76c0f2f0e8e163449a63721969c37",
+          "text/MODEL_CARD.md": "d6ea9850215b2af2856c65050c5bb37dba69d98f21f4a64e6e66c1586345d35c",
+          "search/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+          "search/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "search/MODEL_CARD.md": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+        },
+        "persistenceScope": "host_process_restart",
+        "deviceRebootAssessed": false,
+        "recoveryAttemptSha256": "e4bffbb9e6a8f4e0f32fdeafebf3473ddaed1fe7ab37f25f3e48e80086925d24",
+        "seedProcessId": 31598,
+        "seedProcessNonceSha256": "0b9c4db3b243b3339cfd159b1ac00338f334863bfb72b9f6980d5fe641151949",
+        "currentProcessId": 31598,
+        "currentProcessNonceSha256": "0b9c4db3b243b3339cfd159b1ac00338f334863bfb72b9f6980d5fe641151949",
+        "loadTextMillis": 639,
+        "loadSearchMillis": 564,
+        "generationMillis": 1967,
+        "partialPreviewCharacters": 5,
+        "partialTurnDiscarded": true,
+        "indexMillis": 545,
+        "completeHistoryPersisted": true,
+        "notesPersisted": true,
+        "indexPersisted": true,
+        "historySha256": "897f0dda7b3acc93f280ad2240fefd06206f98c6154159a70251002c601beb68",
+        "notesSha256": "49302d674b3b22746d9fb6857440070526e94a49293ef0e091f7bef7cf64cb3c",
+        "notesFileSha256": "48d36df95335446f6dd9554c8f3e9227483ee43d57f7fe6fd432bf7b3d422488",
+        "persistedMessageCount": 2,
+        "persistedNoteCount": 5,
+        "sessionGenerationSha256": "2913dfbbfd124c8f87fb1bb185808df996ce75cc915859ee6d7f1830996881f1",
+        "sessionRevision": 1,
+        "sessionTurnCount": 1,
+        "sessionCanonicalSha256": "72b51de67df0daf991dfb2eb21b6460706d97e82af183a42d1a1a978981cc9f7",
+        "indexGenerationSha256": "6ff7c2a7c06ec8e3eda818f46c8c9fcb4581c29dbb6656367f90ec902390a981",
+        "indexRevision": 5,
+        "indexDocumentCount": 5,
+        "indexChunkCount": 5,
+        "indexCanonicalSha256": "e1fb630cb4bfa520ed417f00d4b8c2e18d12148cf5568cdc5e6a9414123cfd4e",
+        "cleanupReservedBytes": 0
+      }
+    },
+    "recovery-resume": {
+      "schemaVersion": 1,
+      "status": "passed",
+      "metrics": {
+        "catalogSha256": "dd08b7db6b93769932411b884c6c17fa8adea1739360313918a02d7e99f64186",
+        "modelAssetsSha256": {
+          "text/model.litertlm": "ccdc5c85735743f081b7d44ca309cab569f76c0f2f0e8e163449a63721969c37",
+          "text/MODEL_CARD.md": "d6ea9850215b2af2856c65050c5bb37dba69d98f21f4a64e6e66c1586345d35c",
+          "search/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+          "search/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "search/MODEL_CARD.md": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+        },
+        "persistenceScope": "host_process_restart",
+        "deviceRebootAssessed": false,
+        "recoveryAttemptSha256": "e4bffbb9e6a8f4e0f32fdeafebf3473ddaed1fe7ab37f25f3e48e80086925d24",
+        "seedProcessId": 31598,
+        "seedProcessNonceSha256": "0b9c4db3b243b3339cfd159b1ac00338f334863bfb72b9f6980d5fe641151949",
+        "currentProcessId": 31836,
+        "currentProcessNonceSha256": "753ff9c3b4bdd484822bc572948920f104542b1c62b02f54d22655b6cba622b7",
+        "newProcessObserved": true,
+        "modelsInitiallyUnloaded": true,
+        "historyUnchanged": true,
+        "notesUnchanged": true,
+        "indexUnchangedBeforeSearch": true,
+        "loadSearchMillis": 1366,
+        "searchMillis": 92,
+        "noReindexPerformed": true,
+        "searchCompleted": true,
+        "loadTextMillis": 773,
+        "generationMillis": 2021,
+        "subsequentRealGenerationCompleted": true,
+        "resumedMessageCount": 4,
+        "historySha256": "897f0dda7b3acc93f280ad2240fefd06206f98c6154159a70251002c601beb68",
+        "notesSha256": "49302d674b3b22746d9fb6857440070526e94a49293ef0e091f7bef7cf64cb3c",
+        "notesFileSha256": "48d36df95335446f6dd9554c8f3e9227483ee43d57f7fe6fd432bf7b3d422488",
+        "persistedMessageCount": 2,
+        "persistedNoteCount": 5,
+        "sessionGenerationSha256": "2913dfbbfd124c8f87fb1bb185808df996ce75cc915859ee6d7f1830996881f1",
+        "sessionRevision": 1,
+        "sessionTurnCount": 1,
+        "sessionCanonicalSha256": "72b51de67df0daf991dfb2eb21b6460706d97e82af183a42d1a1a978981cc9f7",
+        "indexGenerationSha256": "6ff7c2a7c06ec8e3eda818f46c8c9fcb4581c29dbb6656367f90ec902390a981",
+        "indexRevision": 5,
+        "indexDocumentCount": 5,
+        "indexChunkCount": 5,
+        "indexCanonicalSha256": "e1fb630cb4bfa520ed417f00d4b8c2e18d12148cf5568cdc5e6a9414123cfd4e",
+        "cleanupReservedBytes": 0
+      }
+    }
+  },
+  "modelPack": {
+    "sha256": "99091a3a0a28e316a43da01e7f82e5bb2e7d6b5044d9407aed892e62add54eb8",
+    "sizeBytes": 233468229,
+    "catalogSha256": "dd08b7db6b93769932411b884c6c17fa8adea1739360313918a02d7e99f64186",
+    "modelAssetsSha256": {
+      "text/model.litertlm": "ccdc5c85735743f081b7d44ca309cab569f76c0f2f0e8e163449a63721969c37",
+      "text/MODEL_CARD.md": "d6ea9850215b2af2856c65050c5bb37dba69d98f21f4a64e6e66c1586345d35c",
+      "search/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+      "search/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+      "search/MODEL_CARD.md": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+    }
+  },
+  "apks": {
+    "dev.ondevice.ai.sample.testhost": {
+      "sha256": "d9752de41847ea3a3e1a0380ee0cadb0d934a8cab8e78c85fa93108bcb2c00fc"
+    },
+    "dev.ondevice.ai.sample.testhost.test": {
+      "sha256": "f50fae8383f8bf8093e39649f7f6270c77782d8550fcc526042937cc20dd3943"
+    }
+  },
+  "instrumentationRuns": [
+    {
+      "phase": "integrity",
+      "selector": "dev.ondevice.ai.sample.SampleModelIntegrityAcceptanceTest",
+      "passingTests": 1
+    },
+    {
+      "phase": "concurrency",
+      "selector": "dev.ondevice.ai.sample.SampleConcurrencyAcceptanceTest",
+      "passingTests": 1
+    },
+    {
+      "phase": "recovery-seed",
+      "selector": "dev.ondevice.ai.sample.SampleProcessRecoveryAcceptanceTest#seedRealConversationAndIndexBeforeProcessStop",
+      "passingTests": 1
+    },
+    {
+      "phase": "recovery-resume",
+      "selector": "dev.ondevice.ai.sample.SampleProcessRecoveryAcceptanceTest#resumeRealConversationAndIndexInNewProcess",
+      "passingTests": 1
+    }
+  ],
+  "recoveryProcessStopRequested": true,
+  "passingTests": 4,
+  "reportErrors": [],
+  "cleanup": {
+    "removedPackages": [
+      "dev.ondevice.ai.sample.testhost.test",
+      "dev.ondevice.ai.sample.testhost"
+    ],
+    "errors": []
+  },
+  "executionEnvironment": {
+    "kind": "physical",
+    "manufacturer": "Google",
+    "model": "Pixel 8",
+    "operatingSystem": "Android",
+    "androidRelease": "17",
+    "apiLevel": 37,
+    "abi": "arm64-v8a",
+    "pageSizeBytes": 4096,
+    "applicationBuildType": "debug",
+    "compileSdk": 36,
+    "targetSdk": 36
+  },
+  "evidenceTier": {
+    "tier": "real_model_on_physical_device",
+    "scriptedUiAssessed": false,
+    "nativeRuntimes": [
+      "LiteRT-LM 0.20.0 CPU",
+      "ONNX Runtime 1.24.3 CPU"
+    ],
+    "instrumentedMethods": 4,
+    "integritySubcases": 8,
+    "compositeAcrossApks": false
+  },
+  "source": {
+    "baseRevision": "3258603d91408b70d10adaa6cf588d2d7ea049a2",
+    "committedSourceVersion": null,
+    "workingTreeSourceSha256": {
+      "samples/android/app/src/modelAcceptance/kotlin/dev/ondevice/ai/sample/SampleModelIntegrityAcceptanceTest.kt": "f667c54934c552aa065475ff010f48e91dbc38ad60d6919dbd61381ade4c542d",
+      "samples/android/app/src/modelAcceptance/kotlin/dev/ondevice/ai/sample/SampleConcurrencyAcceptanceTest.kt": "ee3079ca55d0f1b158fd37937b6cdac4426ec0e07427472e0b5dbf75c6f4d9a1",
+      "samples/android/app/src/modelAcceptance/kotlin/dev/ondevice/ai/sample/SampleProcessRecoveryAcceptanceTest.kt": "6866214e06d953027d9f9f2b5da0a64a098b41dab6d4c7d0859f8086081e64c6",
+      "samples/android/app/src/main/kotlin/dev/ondevice/ai/sample/ModelPackInstaller.kt": "e9f55574ad0a3f9eb75c1f7edaebf1d5addc9e65ff386b05acbce808079aac51",
+      "samples/android/app/src/main/kotlin/dev/ondevice/ai/sample/DefaultSampleRuntime.kt": "5c67236f01f1095ddb00b3234f8998e6906ff531b52d4776c2c39c6029263fb8",
+      "samples/android/app/src/main/kotlin/dev/ondevice/ai/sample/AndroidSamplePlatform.kt": "291dd8d7fbb0bfe2283175b81b34ff75228ce54da0217223db6b8faa62c25d2a",
+      "samples/android/app/src/main/kotlin/dev/ondevice/ai/sample/SampleApplication.kt": "22ec326e446a64202f15677654598fc2134470c3804d35030323749c7487c4b8",
+      "session-storage-sqldelight/src/commonMain/sqldelight/dev/ondevice/ai/sessions/sqldelight/internal/Session.sq": "67dd5cba2932201d2fc5c5d8baa0b0c2e70c3ae076252fdebfd85be4d5f84fc1",
+      "retrieval-storage-sqldelight/src/commonMain/sqldelight/dev/ondevice/ai/retrieval/sqldelight/internal/Retrieval.sq": "3110dbc0990474c997b81552657d5c350b88d38d7abab9be65718e588eae0834",
+      "samples/android/app/src/main/assets/model-catalog.json": "dd08b7db6b93769932411b884c6c17fa8adea1739360313918a02d7e99f64186",
+      "samples/android/app/build.gradle.kts": "c9185b9017dbdbfdb438fb163d501fd72774c9604c147197ad7f16950b34d83d"
+    },
+    "sourceReportSha256": "e4418a9b440ad21a0868d480eb43b3dbb37502ae7431edbfdb5c1589262ee96c",
+    "binaryBinding": "Both APK hashes identify the single artifact pair used for all four final methods. File hashes bind the reviewed working-tree sources reported compiled for this run. The base revision alone does not identify the uncommitted acceptance harness.",
+    "sourceMatchesPublishedHarnessCommit": "7322a1444d5f43961e86f9e502c0a727af138f27",
+    "publishedCommitMatchOnly": true,
+    "executionHarnessState": "uncommitted_working_tree_changes"
+  },
+  "scope": {
+    "iosAssessed": false,
+    "cloudCalls": 0,
+    "actualDiskFullTested": false,
+    "osOutOfMemoryAssessed": false,
+    "deviceRebootAssessed": false,
+    "parallelNativeExecutionAssessed": false,
+    "uiLifecycleAssessed": false,
+    "batteryThermalSoakAssessed": false,
+    "lowMemoryHardwareAssessed": false,
+    "resourcePressureKind": "declared_resident_memory_budget_admission",
+    "persistenceScope": "host_process_restart",
+    "injectedWriteFailureScope": "private_test_host_staging_outputs",
+    "ordinaryApplicationDataModified": false
+  },
+  "interpretation": [
+    "Eight invalid or interrupted pack imports preserved all five pinned installed asset digests and removed staging; each was followed by a completed real LiteRT turn.",
+    "Two partial output-write failures were injected; no actual device storage exhaustion was attempted.",
+    "Text and embedding models reserved 805306368 declared bytes. A third model was rejected before its native load entry; this is admission accounting rather than an operating-system OOM experiment.",
+    "Three request owners queued while the shared execution permit was held. One cancelled without native entry and both other requests completed after the permit was released.",
+    "After visible real text output, cancellation received one native terminal acknowledgement before its owner joined. An unrelated embedding and a subsequent text request completed; traced native inference serialized with maximum concurrency one and no late callbacks.",
+    "The host was force-stopped between separate seed and resume instrumentation invocations. New PID and process nonce, unchanged canonical session/note/vector digests, search without reindexing and a new completed real turn were verified.",
+    "Zero declared reservations and removal of both owned automation packages were reported. Evidence covers debug ARM64 Android builds on this Pixel 8 only."
+  ],
+  "hostVerification": {
+    "evidenceTier": "host_tests_and_build_checks",
+    "reportedBy": "root_execution",
+    "androidUnitTests": {
+      "status": "passed",
+      "task": ":sample-android:testAutomationDebugUnitTest",
+      "passingTests": 50,
+      "modelPackInstallerMethods": 14
+    },
+    "pythonTests": {
+      "status": "passed",
+      "command": "python3 -m unittest discover -s samples/android -p 'test_*.py'",
+      "passingTests": 65,
+      "runnerTests": 51,
+      "packPreparationTests": 14
+    },
+    "kotlinStyle": {
+      "status": "passed",
+      "task": ":sample-android:ktlintCheck"
+    },
+    "instrumentationApkBuild": {
+      "status": "passed",
+      "task": ":sample-android:assembleAutomationDebugAndroidTest",
+      "properties": {
+        "sampleModelTests": true,
+        "sampleAbi": "arm64-v8a"
+      }
+    },
+    "fullKmpSuiteRerun": false,
+    "abiValidationRerun": false,
+    "coverageRerun": false
+  }
+}
