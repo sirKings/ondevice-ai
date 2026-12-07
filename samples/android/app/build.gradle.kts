@@ -16,9 +16,12 @@ require(geminiModel.matches(Regex("gemini-[A-Za-z0-9][A-Za-z0-9._-]{0,119}"))) {
 // An unconfigured checkout still builds. Only the demo flavor consumes project configuration.
 if (file("src/demo/google-services.json").isFile) {
     apply(plugin = "com.google.gms.google-services")
-    tasks.matching { it.name.startsWith("processAutomation") && it.name.endsWith("GoogleServices") }.configureEach {
-        enabled = false
-    }
+    tasks
+        .matching {
+            (it.name.startsWith("processAutomation") || it.name.startsWith("processQwen")) && it.name.endsWith("GoogleServices")
+        }.configureEach {
+            enabled = false
+        }
 }
 
 android {
@@ -48,6 +51,12 @@ android {
             resValue("string", "app_name", "OnDevice AI Lab Tests")
             buildConfigField("boolean", "TEST_HOST", "true")
         }
+        create("qwen") {
+            dimension = "audience"
+            applicationIdSuffix = ".qwen"
+            resValue("string", "app_name", "OnDevice AI Qwen")
+            buildConfigField("boolean", "TEST_HOST", "false")
+        }
     }
     buildFeatures {
         compose = true
@@ -59,6 +68,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     androidResources.noCompress += listOf("zip", "litertlm", "onnx")
+    sourceSets.getByName("qwen").assets.directories += "build/qwenAssets"
     if (sampleModelTests) {
         sourceSets.getByName("androidTest").assets.directories += "build/deviceTestAssets"
         sourceSets.getByName("androidTest").kotlin.directories += "src/modelAcceptance/kotlin"
@@ -71,6 +81,16 @@ android {
 
 kotlin {
     jvmToolchain(17)
+}
+
+val prepareQwenModelMetadata by tasks.registering(Sync::class) {
+    from(rootProject.file("validation/text-models/qwen2.5-1.5b-int8.lock.json")) {
+        rename { "larger-model.lock.json" }
+    }
+    into(layout.buildDirectory.dir("qwenAssets"))
+}
+tasks.matching { it.name.startsWith("mergeQwen") && it.name.endsWith("Assets") }.configureEach {
+    dependsOn(prepareQwenModelMetadata)
 }
 
 tasks.withType<Test>().configureEach {

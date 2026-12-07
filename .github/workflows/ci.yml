@@ -50,7 +50,8 @@ jobs:
       - name: Test and compile the Android example without model assets
         run: >-
           ./gradlew -PsampleModelTests=true
-          :sample-android:testAutomationDebugUnitTest :sample-android:assembleDemoDebug
+          :sample-android:testAutomationDebugUnitTest :sample-android:testQwenDebugUnitTest
+          :sample-android:assembleDemoDebug :sample-android:assembleQwenDebug
           :sample-android:compileAutomationDebugAndroidTestKotlin :sample-android:ktlintCheck --console=plain
       - name: Test and compile the Compose Multiplatform example
         run: >-

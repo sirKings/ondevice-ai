@@ -63,3 +63,31 @@ release. `report.json` and `larger-model.json` record execution evidence,
 content-free timings and process PSS/native-heap snapshots. These snapshots
 are not peak model memory, quality evaluation or release performance claims.
 Use the recorded results to assess the run; this guide does not assert a pass.
+
+## Try the model yourself
+
+The Android module also has a `qwenDebug` build variant named **OnDevice AI Qwen**
+(`dev.ondevice.ai.sample.qwen`). It opens a simple local prompt screen with Send
+and Stop. Its separate application uses the SDK's global initialization and
+has no network permission. The ordinary example and automation test packages
+remain separate.
+See [QwenSampleApplication](../../samples/android/app/src/qwen/kotlin/dev/ondevice/ai/sample/QwenSampleApplication.kt)
+for the `OnDeviceAi.initialize(...)` call.
+
+After preparing the files above, install the manual app on an explicitly chosen
+unlocked ARM64 device:
+
+```sh
+python3 samples/android/qwen_sample.py \
+  --serial SERIAL \
+  --model-dir validation/text-models/build/assets/qwen2.5-1.5b-int8 \
+  --output validation/text-models/build/manual-results/qwen-first-install
+```
+
+The installer refuses an existing Qwen app, verifies the APK and all transferred
+files, then leaves this manual app and its private model files installed. It
+does not install instrumentation or change either existing sample package.
+Open **OnDevice AI Qwen**, wait for loading, enter a short prompt and tap Send.
+Stop cancels an active response. The sample uses the same 2,048/64 context/output
+profile; its short replies are for manual functional exploration. Model answer
+quality and sustained performance require separate evaluation.

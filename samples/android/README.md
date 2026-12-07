@@ -411,6 +411,11 @@ covering streaming, native typed JSON, cancellation, reload and release. It uses
 `-PsampleLargerModelTests=true -PsampleModelTests=false`; the two model test
 profiles cannot be enabled together. Weights stay outside Git and the APK.
 This experiment preserves the ordinary SmolLM2 catalog and import limits.
+For hands-on prompts, the separate **OnDevice AI Qwen** (`qwenDebug`) variant
+stays installed with its verified model. Follow the
+[manual install guide](../../validation/text-models/README.md#try-the-model-yourself).
+Its global SDK initialization is in
+[QwenSampleApplication](app/src/qwen/kotlin/dev/ondevice/ai/sample/QwenSampleApplication.kt).
 
 ### Optional reliability suites
 
