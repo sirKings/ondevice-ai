@@ -37,6 +37,18 @@ BASIC_UI_CLASS = DEMO + ".BasicChatUiTest"
 UI_CLASS = DEMO + ".SampleUiTest"
 MODEL_CLASS = DEMO + ".SampleModelAcceptanceTest"
 PHASES = ("local-text", "structured", "knowledge", "system")
+INTEGRITY_CLASS = DEMO + ".SampleModelIntegrityAcceptanceTest"
+CONCURRENCY_CLASS = DEMO + ".SampleConcurrencyAcceptanceTest"
+RECOVERY_CLASS = DEMO + ".SampleProcessRecoveryAcceptanceTest"
+SUITE_RUNS = {
+    "integrity": (("integrity", INTEGRITY_CLASS, 1),),
+    "concurrency": (("concurrency", CONCURRENCY_CLASS, 1),),
+    "recovery": (("recovery-seed", RECOVERY_CLASS + "#seedRealConversationAndIndexBeforeProcessStop", 1),
+                 ("recovery-resume", RECOVERY_CLASS + "#resumeRealConversationAndIndexInNewProcess", 1)),
+}
+SUITE_RUNS["reliability"] = SUITE_RUNS["integrity"] + SUITE_RUNS["concurrency"] + SUITE_RUNS["recovery"]
+INTEGRITY_CASES = {"corrupt_directory", "truncated_archive", "extra_entry", "traversal_entry",
+                   "asset_digest_mismatch", "cancelled_archive_copy", "archive_write_failure", "asset_write_failure"}
 INBOX = "files/demo-models/inbox/demo-models.zip"
 STAGING = "files/demo-models/inbox/.sample-device-staging.zip"
 FORBIDDEN_FIELDS = {"serial", "serialnumber", "androidid", "devicename", "installedapps", "advertisingid"}
@@ -203,9 +215,10 @@ def _instrumentation_passed(output, count):
         return False
     statuses = [int(item) for item in re.findall(r"(?m)^INSTRUMENTATION_STATUS_CODE:\s*(-?\d+)\s*$", output)]
     totals = re.findall(r"(?m)^INSTRUMENTATION_STATUS: numtests=(\d+)\s*$", output)
+    noun = "test" if count == 1 else "tests"
     return (statuses.count(0) == count and all(item >= 0 for item in statuses)
             and all(int(item) == count for item in totals)
-            and re.search(rf"(?m)^OK \({count} tests\)\s*$", output) is not None
+            and re.search(rf"(?m)^OK \({count} {noun}\)\s*$", output) is not None
             and re.findall(r"(?m)^INSTRUMENTATION_CODE:\s*(-?\d+)\s*$", output) == ["-1"])
 
 
@@ -315,6 +328,8 @@ def _private_identifiers(value):
 
 
 def _validate_phase(phase, report, expected):
+    if phase not in {*PHASES, *(run[0] for run in SUITE_RUNS["reliability"])}:
+        raise RunnerError("Unsupported sample phase")
     if (not isinstance(report, dict) or not {"schemaVersion", "status", "metrics"} <= set(report)
             or set(report) - {"schemaVersion", "status", "metrics", "failureClass"}
             or type(report["schemaVersion"]) is not int or report["schemaVersion"] != 1
@@ -337,10 +352,100 @@ def _validate_phase(phase, report, expected):
         "structured": {"typedObjectValidated": True, "requestedMode": "native_required"},
         "knowledge": {"firstMatchIsBicycle": True, "indexSurvivedActivityRecreation": True,
                       "reindexedAfterRecreation": False, "structuralCompletion": True},
+        "integrity": {"caseCount": 8, "preservedAssetCount": 5, "allInstalledHashesUnchanged": True,
+                      "allStagingRemoved": True, "realGenerationCount": 8, "cancellationObserved": True,
+                      "injectedWriteFailureCount": 2, "actualDiskFullTested": False},
+        "concurrency": {"bothModelsReady": True, "idempotentLoadReservationUnchanged": True,
+                        "overloadRejectedWithoutNativeLoad": True, "rejectedProviderNativeLoadCalls": 0,
+                        "reservationsUnchangedAfterRejectedLoad": True, "rejectedProviderUnloadPreservedOtherReservations": True,
+                        "queuedOwnerCancelledBeforeNativeEntry": True, "queuedCancelledNativeCalls": 0,
+                        "unrelatedQueuedEmbeddingCompleted": True, "unrelatedQueuedTextCompleted": True,
+                        "activeTextCancelledAfterVisibleOutput": True, "nativeCancellationAcknowledged": True,
+                        "activeTextTerminalCallbacks": 1, "unrelatedEmbeddingCompletedAfterActiveTextCancellation": True,
+                        "subsequentTextRequestCompleted": True, "nativeMaximumConcurrentOperations": 1,
+                        "safeSerializationObserved": True, "actualParallelNativeExecutionObserved": False,
+                        "lateNativeCallbacks": 0},
+        "recovery-seed": {"completeHistoryPersisted": True, "notesPersisted": True,
+                          "indexPersisted": True, "partialTurnDiscarded": True,
+                          "persistenceScope": "host_process_restart", "deviceRebootAssessed": False},
+        "recovery-resume": {"newProcessObserved": True, "historyUnchanged": True, "notesUnchanged": True,
+                            "indexUnchangedBeforeSearch": True, "noReindexPerformed": True,
+                            "searchCompleted": True, "subsequentRealGenerationCompleted": True,
+                            "modelsInitiallyUnloaded": True, "persistenceScope": "host_process_restart", "deviceRebootAssessed": False},
     }
     for key, value in required.get(phase, {}).items():
         if type(metrics.get(key)) is not type(value) or metrics[key] != value:
             raise RunnerError("Sample phase lacks required completion evidence")
+    if phase in {run[0] for run in SUITE_RUNS["reliability"]}:
+        common = {"catalogSha256", "modelAssetsSha256", "cleanupReservedBytes"}
+        optional = {
+            "integrity": {"cases"},
+            "concurrency": {"combinedReservedBytes", "residentBudgetBytes", "packImportRequired", "requestedOutputTokens",
+                            "textRuntimeVersion", "embeddingRuntimeVersion", "generationNativeCalls", "embeddingNativeCalls",
+                            "independentRequestOwnersAssessed", "uiLifecycleAssessed", "durationMillis", "concurrentQueuedOwnersObserved",
+                            "queuedSurvivingTextCharacters", "nativeCancelToAcknowledgementMillis", "subsequentTextCharacters", "overloadFailureReason"},
+        }
+        proof = {"historySha256", "notesSha256", "notesFileSha256", "persistedMessageCount", "persistedNoteCount",
+                 "sessionGenerationSha256", "sessionRevision", "sessionTurnCount", "sessionCanonicalSha256",
+                 "indexGenerationSha256", "indexRevision", "indexDocumentCount", "indexChunkCount", "indexCanonicalSha256"}
+        process = {"recoveryAttemptSha256", "seedProcessId", "seedProcessNonceSha256", "currentProcessId", "currentProcessNonceSha256"}
+        allowed_metrics = common | set(required[phase]) | optional.get(phase, set())
+        if phase.startswith("recovery-"):
+            allowed_metrics |= proof | process | {"loadTextMillis", "loadSearchMillis", "generationMillis", "indexMillis",
+                                                 "searchMillis", "partialPreviewCharacters", "resumedMessageCount"}
+        if set(metrics) - allowed_metrics:
+            raise RunnerError("Reliability report contains unsupported metric fields")
+        for key, value in metrics.items():
+            if key != "modelAssetsSha256" and key.endswith("Sha256") and (not isinstance(value, str) or not re.fullmatch(r"[0-9a-f]{64}", value)):
+                raise RunnerError("Reliability report contains an invalid digest")
+            if key not in {"cases", "modelAssetsSha256"} and not isinstance(value, (str, bool, int, float)):
+                raise RunnerError("Reliability metrics must be bounded scalar observations")
+        fixed_strings = {"textRuntimeVersion": "0.20.0", "embeddingRuntimeVersion": "1.24.3", "overloadFailureReason": "UNAVAILABLE"}
+        if any(key in metrics and metrics[key] != value for key, value in fixed_strings.items()):
+            raise RunnerError("Reliability runtime identity or overload classification differs")
+    if phase == "integrity":
+        cases = metrics.get("cases")
+        if (not isinstance(cases, list) or len(cases) != 8
+                or any(not isinstance(case, dict) or not isinstance(case.get("caseId"), str) for case in cases)
+                or {case.get("caseId") for case in cases} != INTEGRITY_CASES):
+            raise RunnerError("Integrity cases are incomplete or duplicated")
+        for case in cases:
+            if (set(case) != {"caseId", "rejected", "installedHashesUnchanged", "stagingRemoved",
+                              "realGenerationPassed", "cleanupReservedBytes"}
+                    or any(case[key] is not True for key in ("rejected", "installedHashesUnchanged", "stagingRemoved", "realGenerationPassed"))
+                    or type(case["cleanupReservedBytes"]) is not int or case["cleanupReservedBytes"] != 0):
+                raise RunnerError("Integrity case lacks preservation, generation, or cleanup evidence")
+    if phase == "concurrency":
+        reserved, budget = metrics.get("combinedReservedBytes"), metrics.get("residentBudgetBytes")
+        if type(reserved) is not int or type(budget) is not int or not 0 < reserved <= budget:
+            raise RunnerError("Concurrent model reservations exceed the declared budget")
+    if phase.startswith("recovery-"):
+        for key in ("recoveryAttemptSha256", "seedProcessNonceSha256", "currentProcessNonceSha256"):
+            if not isinstance(metrics.get(key), str) or not re.fullmatch(r"[0-9a-f]{64}", metrics[key]):
+                raise RunnerError("Recovery report lacks a bounded process identity")
+        for key in ("seedProcessId", "currentProcessId"):
+            if type(metrics.get(key)) is not int or metrics[key] <= 0:
+                raise RunnerError("Recovery report lacks an observed process identity")
+        same_pid = metrics["seedProcessId"] == metrics["currentProcessId"]
+        same_nonce = metrics["seedProcessNonceSha256"] == metrics["currentProcessNonceSha256"]
+        if (phase == "recovery-seed" and not (same_pid and same_nonce)
+                or phase == "recovery-resume" and (same_pid or same_nonce)):
+            raise RunnerError("Recovery did not observe the required independent process")
+        for key in proof:
+            if key not in metrics:
+                raise RunnerError("Recovery report lacks persisted-state proof")
+        for key in ("persistedMessageCount", "persistedNoteCount", "sessionRevision", "sessionTurnCount",
+                    "indexRevision", "indexDocumentCount", "indexChunkCount"):
+            if type(metrics[key]) is not int or metrics[key] <= 0:
+                raise RunnerError("Recovery persisted-state counts are invalid")
+        if (metrics["persistedMessageCount"] != 2 or metrics["sessionTurnCount"] != 1
+                or not 5 <= metrics["persistedNoteCount"] <= 32
+                or metrics["indexDocumentCount"] != metrics["persistedNoteCount"]
+                or not metrics["indexDocumentCount"] <= metrics["indexChunkCount"] <= 256):
+            raise RunnerError("Recovery report has inconsistent persisted-state counts")
+        visible = metrics.get("partialPreviewCharacters") if phase == "recovery-seed" else metrics.get("resumedMessageCount")
+        if type(visible) is not int or visible <= 0 or phase == "recovery-resume" and visible != 4:
+            raise RunnerError("Recovery lacks actual preview cancellation or completed continuation")
     if phase == "system":
         attempted = metrics.get("generationAttempted")
         if type(attempted) is not bool or metrics.get("downloadRequested") is not False:
@@ -352,9 +457,20 @@ def _validate_phase(phase, report, expected):
             raise RunnerError("A ready system model must complete actual generation")
 
 
-def _collect(invoke, adb, serial, expected, destination):
+def _validate_recovery_pair(reports):
+    seed = reports["recovery-seed"]["metrics"]
+    resumed = reports["recovery-resume"]["metrics"]
+    matched = ("recoveryAttemptSha256", "seedProcessId", "seedProcessNonceSha256", "historySha256", "notesSha256",
+               "notesFileSha256", "persistedMessageCount", "persistedNoteCount", "sessionGenerationSha256",
+               "sessionRevision", "sessionTurnCount", "sessionCanonicalSha256", "indexGenerationSha256",
+               "indexRevision", "indexDocumentCount", "indexChunkCount", "indexCanonicalSha256")
+    if any(seed[key] != resumed[key] for key in matched):
+        raise RunnerError("Recovery reports do not belong to the same seeded execution")
+
+
+def _collect(invoke, adb, serial, expected, destination, phases=PHASES):
     reports, errors = {}, []
-    for phase in PHASES:
+    for phase in phases:
         try:
             result = _adb(invoke, adb, serial, ["exec-out", "run-as", HOST, "cat", f"files/sample-validation/{phase}.json"],
                           "Could not collect a sample phase report")
@@ -406,7 +522,7 @@ def _seed_pack(invoke, adb, serial, path, expected):
 
 
 def run(action, serial, model_pack=None, with_models=False, abi="arm64-v8a", skip_build=False,
-        output=None, here=HERE, adb=None, aapt=None, invoke=subprocess.run, build_runner=None):
+        output=None, here=HERE, adb=None, aapt=None, invoke=subprocess.run, build_runner=None, suite="standard"):
     """Return a passing report, or save failure evidence and raise RunnerError.
 
     Injected subprocess/build functions allow offline tests; defaults execute
@@ -418,6 +534,10 @@ def run(action, serial, model_pack=None, with_models=False, abi="arm64-v8a", ski
         raise RunnerError("A supported action, ABI, and explicit valid device selector are required")
     if (with_models and (action != "test" or model_pack is None)) or (action == "test" and model_pack is not None and not with_models):
         raise RunnerError("Model tests require both --with-models and --model-pack")
+    if (not isinstance(suite, str) or suite not in {"standard", *SUITE_RUNS}
+            or suite != "standard" and (action != "test" or not with_models)):
+        raise RunnerError("Reliability suites require test, --with-models, and --model-pack")
+    phases = PHASES if suite == "standard" else tuple(run[0] for run in SUITE_RUNS[suite])
     here = Path(here).resolve()
     root = here.parents[1]
     destination = Path(output or here / "build/device-results" / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")).resolve()
@@ -426,7 +546,7 @@ def run(action, serial, model_pack=None, with_models=False, abi="arm64-v8a", ski
     except OSError:
         raise RunnerError("A new writable result directory is required") from None
     report = {"schemaVersion": 1, "action": action, "status": "failed", "abi": abi,
-              "withModels": with_models, "recordedAt": datetime.now(timezone.utc).isoformat(), "phases": {}}
+              "withModels": with_models, "suite": suite, "recordedAt": datetime.now(timezone.utc).isoformat(), "phases": {}}
     installed, attempted = [], []
     started = False
     expected = None
@@ -497,16 +617,38 @@ def run(action, serial, model_pack=None, with_models=False, abi="arm64-v8a", ski
             # phone may lock or doze meanwhile; cleanup still owns these APKs.
             _require_test_device_ready(invoke, adb, serial)
             started = True
-            count = 10 if with_models else 6
-            classes = BASIC_UI_CLASS + "," + UI_CLASS + ("," + MODEL_CLASS if with_models else "")
-            result = _adb(invoke, adb, serial,
-                          ["shell", "am", "instrument", "-w", "-r", "-e", "disableAnalytics", "true", "-e", "class", classes, TEST + "/" + RUNNER],
-                          "Sample instrumentation failed or exceeded its deadline", timeout=1200 if with_models else 300, check=False)
-            text = result.stdout + result.stderr
-            (destination / "instrumentation.txt").write_text(text.replace(serial, "[selected-device]"), encoding="utf-8")
-            if result.returncode or not _instrumentation_passed(text, count):
-                raise RunnerError(f"Instrumentation did not report exactly {count} passing tests")
-            report["passingTests"] = count
+            if suite == "standard":
+                count = 10 if with_models else 6
+                classes = BASIC_UI_CLASS + "," + UI_CLASS + ("," + MODEL_CLASS if with_models else "")
+                runs = (("standard", classes, count),)
+            else:
+                runs = SUITE_RUNS[suite]
+                report["instrumentationRuns"] = []
+            passing = 0
+            for phase, classes, count in runs:
+                if phase == "recovery-resume":
+                    _adb(invoke, adb, serial, ["shell", "am", "force-stop", HOST], "Could not stop the owned host between recovery processes")
+                    report["recoveryProcessStopRequested"] = True
+                if suite != "standard":
+                    _require_test_device_ready(invoke, adb, serial)
+                result = _adb(invoke, adb, serial,
+                              ["shell", "am", "instrument", "-w", "-r", "-e", "disableAnalytics", "true", "-e", "class", classes, TEST + "/" + RUNNER],
+                              "Sample instrumentation failed or exceeded its deadline", timeout=1200 if with_models else 300, check=False)
+                text = result.stdout + result.stderr
+                filename = "instrumentation.txt" if suite == "standard" else f"instrumentation-{phase}.txt"
+                (destination / filename).write_text(text.replace(serial, "[selected-device]"), encoding="utf-8")
+                if result.returncode or not _instrumentation_passed(text, count):
+                    raise RunnerError(f"Instrumentation did not report exactly {count} passing tests")
+                passing += count
+                if suite != "standard":
+                    report["instrumentationRuns"].append({"phase": phase, "selector": classes, "passingTests": count})
+                    observed, errors = _collect(invoke, adb, serial, expected, destination, phases=(phase,))
+                    report["phases"].update(observed)
+                    if errors:
+                        raise RunnerError("Reliability phase evidence was missing, invalid, or failed")
+                    if phase == "recovery-resume":
+                        _validate_recovery_pair(report["phases"])
+            report["passingTests"] = passing
     except BaseException as caught:
         failure = caught
     finally:
@@ -530,9 +672,11 @@ def run(action, serial, model_pack=None, with_models=False, abi="arm64-v8a", ski
                     failure = failure or caught
             if started and with_models:
                 try:
-                    report["phases"], report["reportErrors"] = _collect(invoke, adb, serial, expected, destination)
+                    report["phases"], report["reportErrors"] = _collect(invoke, adb, serial, expected, destination, phases=phases)
                     if report["reportErrors"]:
                         failure = failure or RunnerError("Sample model phase reports are missing, invalid, or failed")
+                    elif "recovery-resume" in phases:
+                        _validate_recovery_pair(report["phases"])
                 except BaseException as caught:
                     failure = failure or caught
             for package in reversed(installed):
@@ -575,6 +719,8 @@ def main(argv=None):
         command.add_argument("--output", type=Path, help="New result directory; default is ignored build/device-results")
         if action == "test":
             command.add_argument("--with-models", action="store_true", help="Run six UI tests plus four real-model phases; requires --model-pack")
+            command.add_argument("--suite", choices=("standard", *SUITE_RUNS), default="standard",
+                                 help="Select real-model reliability cases; all nonstandard suites require --with-models")
     args = parser.parse_args(argv)
     previous = {}
     interrupted = False
@@ -590,7 +736,7 @@ def main(argv=None):
             previous[number] = signal.signal(number, stop)
         output = args.output or HERE / "build/device-results" / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
         run(args.action, args.serial, args.model_pack, getattr(args, "with_models", False), args.abi,
-            args.skip_build, output=output, adb=args.adb, aapt=args.aapt)
+            args.skip_build, output=output, adb=args.adb, aapt=args.aapt, suite=getattr(args, "suite", "standard"))
         print("Sample installed and left available" if args.action == "install" else "Isolated sample acceptance passed")
         print("Results: " + str(output.resolve() / "report.json"))
         return 0

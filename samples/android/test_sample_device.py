@@ -17,8 +17,9 @@ import sample_device as runner
 
 
 def passing_output(count=6):
+    noun = "test" if count == 1 else "tests"
     return (f"INSTRUMENTATION_STATUS: numtests={count}\nINSTRUMENTATION_STATUS_CODE: 0\n" * count
-            + f"\nOK ({count} tests)\nINSTRUMENTATION_CODE: -1\n")
+            + f"\nOK ({count} {noun})\nINSTRUMENTATION_CODE: -1\n")
 
 
 def phase_reports(expected):
@@ -50,6 +51,7 @@ class FakeCommands:
         self.wakefulness_after_test_install = None
         self.abi = "arm64-v8a"
         self.output = passing_output()
+        self.outputs_by_selector = {}
         self.instrument_code = 0
         self.package_override = None
         self.internet_packages = {runner.DEMO}
@@ -127,7 +129,8 @@ class FakeCommands:
                 raise subprocess.TimeoutExpired(command, 180, output="private diagnostics")
             output = "Performing Streamed Install\nSuccess\n"
         elif arguments[:3] == ["shell", "am", "instrument"]:
-            output, code = self.output, self.instrument_code
+            selector = arguments[arguments.index("class") + 1]
+            output, code = self.outputs_by_selector.get(selector, self.output), self.instrument_code
         elif arguments[:4] == ["exec-out", "run-as", runner.HOST, "cat"]:
             phase = Path(arguments[-1]).stem
             if self.interrupt_collect == phase:
@@ -687,6 +690,8 @@ class SampleDeviceTests(unittest.TestCase):
         self.assertFalse((self.here / "app/build/deviceTestAssets/demo-models-v1.zip").exists())
 
     def test_instrumentation_parser_requires_exact_completion_not_only_adb_exit(self):
+        self.assertTrue(runner._instrumentation_passed(passing_output(1), 1))
+        self.assertFalse(runner._instrumentation_passed(passing_output(1).replace("1 test", "1 tests"), 1))
         self.assertTrue(runner._instrumentation_passed(passing_output(), 6))
         self.assertTrue(runner._instrumentation_passed(passing_output(10), 10))
         for output in (passing_output(4), passing_output(8), passing_output(10), passing_output().replace("-1", "0"),
@@ -695,6 +700,157 @@ class SampleDeviceTests(unittest.TestCase):
                        passing_output() + "INSTRUMENTATION_CODE: -1\n", passing_output() + "shortMsg=Process crashed\n"):
             with self.subTest(output=output):
                 self.assertFalse(runner._instrumentation_passed(output, 6))
+
+    def prepare_reliability(self):
+        common = {"catalogSha256": self.expected["catalogSha256"],
+                  "modelAssetsSha256": self.expected["modelAssetsSha256"], "cleanupReservedBytes": 0}
+        evidence = {
+            "integrity": {"caseCount": 8, "preservedAssetCount": 5, "allInstalledHashesUnchanged": True,
+                          "allStagingRemoved": True, "realGenerationCount": 8, "cancellationObserved": True,
+                          "injectedWriteFailureCount": 2, "actualDiskFullTested": False,
+                          "cases": [{"caseId": case, "rejected": True, "installedHashesUnchanged": True,
+                                     "stagingRemoved": True, "realGenerationPassed": True, "cleanupReservedBytes": 0}
+                                    for case in sorted(runner.INTEGRITY_CASES)]},
+            "concurrency": {"bothModelsReady": True, "idempotentLoadReservationUnchanged": True,
+                            "overloadRejectedWithoutNativeLoad": True, "rejectedProviderNativeLoadCalls": 0,
+                            "reservationsUnchangedAfterRejectedLoad": True, "rejectedProviderUnloadPreservedOtherReservations": True,
+                            "combinedReservedBytes": 768, "residentBudgetBytes": 768,
+                            "queuedOwnerCancelledBeforeNativeEntry": True, "queuedCancelledNativeCalls": 0,
+                            "unrelatedQueuedEmbeddingCompleted": True, "unrelatedQueuedTextCompleted": True,
+                            "activeTextCancelledAfterVisibleOutput": True, "nativeCancellationAcknowledged": True,
+                            "activeTextTerminalCallbacks": 1, "unrelatedEmbeddingCompletedAfterActiveTextCancellation": True,
+                            "subsequentTextRequestCompleted": True, "nativeMaximumConcurrentOperations": 1,
+                            "safeSerializationObserved": True, "actualParallelNativeExecutionObserved": False,
+                            "lateNativeCallbacks": 0},
+            "recovery-seed": {"completeHistoryPersisted": True, "notesPersisted": True,
+                              "indexPersisted": True, "partialTurnDiscarded": True, "partialPreviewCharacters": 5,
+                              "persistenceScope": "host_process_restart", "deviceRebootAssessed": False},
+            "recovery-resume": {"newProcessObserved": True, "historyUnchanged": True, "notesUnchanged": True,
+                                "indexUnchangedBeforeSearch": True, "noReindexPerformed": True,
+                                "searchCompleted": True, "subsequentRealGenerationCompleted": True,
+                                "modelsInitiallyUnloaded": True, "persistenceScope": "host_process_restart",
+                                "deviceRebootAssessed": False, "resumedMessageCount": 4},
+        }
+        for phase in ("recovery-seed", "recovery-resume"):
+            evidence[phase].update({"recoveryAttemptSha256": "a" * 64, "seedProcessId": 1001,
+                                    "seedProcessNonceSha256": "b" * 64,
+                                    "currentProcessId": 1001 if phase == "recovery-seed" else 1002,
+                                    "currentProcessNonceSha256": ("b" if phase == "recovery-seed" else "c") * 64})
+            evidence[phase].update({key: "d" * 64 for key in ("historySha256", "notesSha256", "notesFileSha256",
+                                                            "sessionGenerationSha256", "sessionCanonicalSha256",
+                                                            "indexGenerationSha256", "indexCanonicalSha256")})
+            evidence[phase].update({"persistedMessageCount": 2, "persistedNoteCount": 5, "sessionRevision": 1,
+                                    "sessionTurnCount": 1, "indexRevision": 5, "indexDocumentCount": 5, "indexChunkCount": 8})
+        self.commands.reports.update({phase: {"schemaVersion": 1, "status": "passed", "metrics": {**common, **metrics}}
+                                     for phase, metrics in evidence.items()})
+        self.commands.outputs_by_selector = {selector: passing_output(count)
+                                             for _, selector, count in runner.SUITE_RUNS["reliability"]}
+
+    def test_reliability_runs_validate_seed_stop_owned_process_then_resume(self):
+        self.prepare_reliability()
+        result = self.run_action(with_models=True, model_pack=self.pack, suite="reliability")
+        self.assertEqual("passed", result["status"])
+        self.assertEqual(4, result["passingTests"])
+        self.assertEqual({"integrity", "concurrency", "recovery-seed", "recovery-resume"}, set(result["phases"]))
+        self.assertTrue(result["recoveryProcessStopRequested"])
+        arguments = self.adb_arguments()
+        seed = next(i for i, args in enumerate(arguments) if any("#seedRealConversation" in v for v in args))
+        resumed = next(i for i, args in enumerate(arguments) if any("#resumeRealConversation" in v for v in args))
+        seed_read = next(i for i, args in enumerate(arguments) if args[-1].endswith("recovery-seed.json"))
+        stopped = [i for i, args in enumerate(arguments) if args == ["shell", "am", "force-stop", runner.HOST]]
+        self.assertTrue(any(seed < seed_read < stop < resumed for stop in stopped))
+        self.assertEqual([runner.TEST, runner.HOST], result["cleanup"]["removedPackages"])
+        self.assert_demo_untouched()
+
+    def test_each_reliability_suite_selects_only_its_declared_cases(self):
+        for index, suite in enumerate(("integrity", "concurrency", "recovery")):
+            with self.subTest(suite=suite):
+                self.prepare_reliability()
+                self.commands.calls.clear()
+                result = self.run_action(with_models=True, model_pack=self.pack, suite=suite,
+                                         output=self.root / f"suite-{index}")
+                selected = [args[args.index("class") + 1] for args in self.adb_arguments() if args[:3] == ["shell", "am", "instrument"]]
+                self.assertEqual([selector for _, selector, _ in runner.SUITE_RUNS[suite]], selected)
+                self.assertEqual({phase for phase, _, _ in runner.SUITE_RUNS[suite]}, set(result["phases"]))
+                self.assert_demo_untouched()
+
+    def test_reliability_requires_explicit_models_and_test_action_before_changes(self):
+        for index, overrides in enumerate(({"suite": "integrity"}, {"suite": "recovery", "action": "install"},
+                                          {"suite": "unknown"}, {"suite": []})):
+            with self.subTest(overrides=overrides):
+                with self.assertRaises(runner.RunnerError):
+                    self.run_action(output=self.root / f"invalid-suite-{index}", **overrides)
+                self.assertFalse(self.commands.calls)
+                self.assertFalse(self.builds)
+
+    def test_invalid_seed_evidence_stops_before_resume_and_cleans_only_owned_packages(self):
+        self.prepare_reliability()
+        self.commands.reports["recovery-seed"]["metrics"]["partialTurnDiscarded"] = False
+        with self.assertRaisesRegex(runner.RunnerError, "Reliability phase evidence"):
+            self.run_action(with_models=True, model_pack=self.pack, suite="recovery")
+        self.assertFalse(any(any("#resumeRealConversation" in value for value in args) for args in self.adb_arguments()))
+        self.assertEqual([runner.TEST, runner.HOST], self.report()["cleanup"]["removedPackages"])
+        self.assert_demo_untouched()
+
+    def test_resume_report_from_another_seed_is_rejected(self):
+        self.prepare_reliability()
+        self.commands.reports["recovery-resume"]["metrics"]["recoveryAttemptSha256"] = "d" * 64
+        with self.assertRaisesRegex(runner.RunnerError, "same seeded execution"):
+            self.run_action(with_models=True, model_pack=self.pack, suite="recovery")
+        self.assertEqual("failed", self.report()["status"])
+        self.assertFalse(self.report()["cleanup"]["errors"])
+        self.assert_demo_untouched()
+
+    def test_recovery_pair_rejects_different_persisted_state_proof(self):
+        self.prepare_reliability()
+        reports = self.commands.reports
+        reports["recovery-resume"]["metrics"]["indexCanonicalSha256"] = "e" * 64
+        with self.assertRaisesRegex(runner.RunnerError, "same seeded execution"):
+            runner._validate_recovery_pair(reports)
+
+    def test_reliability_rejects_arbitrary_content_fields(self):
+        self.prepare_reliability()
+        for phase in ("integrity", "concurrency", "recovery-seed", "recovery-resume"):
+            with self.subTest(phase=phase):
+                report = self.commands.reports[phase]
+                report["metrics"]["rawPrompt"] = "private data must not enter receipts"
+                with self.assertRaisesRegex(runner.RunnerError, "unsupported metric"):
+                    runner._validate_phase(phase, report, self.expected)
+
+    def test_resume_requires_changed_pid_and_process_nonce(self):
+        for key, value in (("currentProcessId", 1001), ("currentProcessNonceSha256", "b" * 64)):
+            with self.subTest(key=key):
+                self.prepare_reliability()
+                report = self.commands.reports["recovery-resume"]
+                report["metrics"][key] = value
+                with self.assertRaisesRegex(runner.RunnerError, "independent process"):
+                    runner._validate_phase("recovery-resume", report, self.expected)
+
+    def test_integrity_requires_all_unique_cases_and_real_generation_after_every_failure(self):
+        self.prepare_reliability()
+        original = self.commands.reports["integrity"]
+        for case in ("missing", "duplicate", "not-rejected", "no-generation", "leaked-reservation"):
+            with self.subTest(case=case):
+                report = json.loads(json.dumps(original))
+                cases = report["metrics"]["cases"]
+                if case == "missing": cases.pop()
+                elif case == "duplicate": cases[-1] = cases[0]
+                elif case == "not-rejected": cases[0]["rejected"] = False
+                elif case == "no-generation": cases[0]["realGenerationPassed"] = False
+                else: cases[0]["cleanupReservedBytes"] = 1
+                with self.assertRaises(runner.RunnerError):
+                    runner._validate_phase("integrity", report, self.expected)
+
+    def test_concurrency_rejects_completion_races_missing_acknowledgement_and_budget_overload(self):
+        self.prepare_reliability()
+        original = self.commands.reports["concurrency"]
+        for key, value in (("activeTextCancelledAfterVisibleOutput", False), ("nativeCancellationAcknowledged", False),
+                           ("combinedReservedBytes", 769), ("lateNativeCallbacks", 1), ("queuedCancelledNativeCalls", 1)):
+            with self.subTest(key=key):
+                report = json.loads(json.dumps(original))
+                report["metrics"][key] = value
+                with self.assertRaises(runner.RunnerError):
+                    runner._validate_phase("concurrency", report, self.expected)
 
 
 if __name__ == "__main__":

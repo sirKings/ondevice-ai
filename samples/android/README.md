@@ -402,6 +402,59 @@ python3 samples/android/sample_device.py --serial DEVICE_SERIAL test \
   --with-models --model-pack samples/android/build/demo-models-v1.zip
 ```
 
+### Optional reliability suites
+
+Select `--suite integrity`, `--suite concurrency`, `--suite recovery`, or
+`--suite reliability` to run the additional Android acceptance methods. Every
+nonstandard suite requires both `--with-models` and a previously prepared
+`--model-pack`. These selections run their own methods instead of the standard
+six UI checks and four model phases. For example:
+
+```sh
+python3 samples/android/sample_device.py --serial DEVICE_SERIAL test \
+  --suite reliability --with-models \
+  --model-pack samples/android/build/demo-models-v1.zip \
+  --output NEW_RELIABILITY_RESULT_DIRECTORY
+```
+
+- `integrity` runs [one method](app/src/modelAcceptance/kotlin/dev/ondevice/ai/sample/SampleModelIntegrityAcceptanceTest.kt)
+  with eight rejected-import cases: corrupt ZIP
+  directory, truncated archive, extra entry, traversal entry, asset digest
+  mismatch, cancelled archive copy, archive write failure, and extracted-asset
+  write failure. Each case verifies all five installed asset hashes, removal of
+  staging files, subsequent real LiteRT generation, and resource release. The
+  two write failures are injected after partial writes in private test files;
+  the report records `actualDiskFullTested=false`. No device storage is filled.
+- `concurrency` runs [one method](app/src/modelAcceptance/kotlin/dev/ondevice/ai/sample/SampleConcurrencyAcceptanceTest.kt)
+  with real LiteRT and ONNX owners sharing an
+  admission budget. It checks repeated loads, rejection before an extra native
+  load, cancellation while queued, cancellation after actual visible output,
+  native terminal acknowledgement, surviving independent requests, reuse, and
+  unloading. Native operations are serialized. Reservation values are estimates;
+  this does not simulate an OS out-of-memory event or establish peak memory.
+- `recovery` runs [two separately selected methods](app/src/modelAcceptance/kotlin/dev/ondevice/ai/sample/SampleProcessRecoveryAcceptanceTest.kt).
+  The seed persists a complete
+  real conversation, notes and SQLite vectors, cancels a real partial preview,
+  and saves an atomic oracle. After validating the seed receipt, the runner
+  force-stops only its owned `dev.ondevice.ai.sample.testhost` process, preserving
+  its APKs and data between invocations. Resume requires different observed
+  process IDs and process nonce hashes, with the same fresh attempt hash in both
+  receipts. It checks unchanged complete history, note-file and SQLite/index
+  hashes and versions, searches without reindexing, and completes another real
+  generation. This is process restart, not device reboot or interrupted SQLite
+  commit recovery. The test calls the same sample runtime with dedicated model,
+  Android SQLite and atomic note stores. Its activity only owns a visible test
+  window; these assertions do not establish UI lifecycle behavior.
+- `reliability` runs all four methods above: one integrity method, one concurrency
+  method, and the two recovery methods. Their reports are `integrity.json`,
+  `concurrency.json`, `recovery-seed.json`, and `recovery-resume.json`.
+
+These suites use synthetic data in the isolated automation app. They do not
+modify the personal demo app or establish equivalent iOS coverage. A suite's
+presence is a harness inventory; consult the
+[device execution report](../../validation/device/results/2026-12-07/README.md)
+for recorded physical outcomes and unresolved release criteria.
+
 The helper builds the appropriate APKs, requires exactly the expected test count,
 and records reports under ignored `samples/android/build/device-results`. It
 rejects pre-existing automation/test packages, so it never takes ownership of

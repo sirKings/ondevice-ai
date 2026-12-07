@@ -31,13 +31,66 @@ python3 samples/android/sample_device.py --serial DEVICE_SERIAL test \
 
 The embedding runner executes four actual MiniLM phases. The sample runner executes six scripted UI checks plus four model phases; its system phase can legitimately be unavailable. Both verify pinned assets/APKs, collect per-phase JSON and remove only the test packages they installed. The sample window needs an unlocked foreground-capable device and does not unlock it or change device settings.
 
+### Optional Android integrity, ownership and process recovery
+
+The sample runner also accepts `--suite integrity`, `--suite concurrency`,
+`--suite recovery`, and `--suite reliability`. Each requires `--with-models` and
+the prepared pinned pack. Nonstandard suites select their own methods; the
+default six UI checks or ten UI/model checks remain unchanged. Run all four
+additional methods with:
+
+```sh
+python3 samples/android/sample_device.py --serial DEVICE_SERIAL test \
+  --suite reliability --with-models \
+  --model-pack samples/android/build/demo-models-v1.zip \
+  --output NEW_RELIABILITY_RESULT_DIRECTORY
+```
+
+`integrity` selects one method with eight faults: corrupt directory, truncated
+archive, extra entry, traversal entry, asset digest mismatch, cancelled copy,
+archive partial-write failure and extracted-asset partial-write failure. It
+requires unchanged hashes for all five installed assets, removal of staging
+files, real generation after every rejection, and zero retained reservations.
+The write failures are injected inside private test files, with
+`actualDiskFullTested=false`; this does not exhaust actual device storage.
+
+`concurrency` selects one real LiteRT/ONNX ownership method. Its resource cases
+cover idempotent loads, budget rejection before native load, queued cancellation,
+active cancellation after real output and native terminal acknowledgement,
+independent surviving requests, reuse, serialized native execution and release.
+Resident reservations are admission estimates, not measured OS memory limits or
+an actual out-of-memory event.
+
+`recovery` selects the seed and resume methods independently. Seed persists a
+complete real chat, authored notes and an actual SQLite vector index, then
+proves that cancellation of a real preview leaves canonical history unchanged.
+The runner validates its receipt before force-stopping only the isolated host
+it owns, retaining APKs and data for the second invocation. Resume requires a
+different PID and process nonce hash, and the same fresh attempt hash and seed
+identity in both receipts. It checks complete history, atomic note-file content,
+session/index versions and canonical SQL/vector digests, searches without
+reindexing, and completes another real generation. SQLite content is hashed
+through read-only queries so WAL placement cannot masquerade as a data change.
+This covers process restart; it does not reboot the device or interrupt an
+in-progress durable commit. The test configures the real sample runtime with
+dedicated model, Android SQLite and atomic note stores. Its activity fixture
+only owns the visible window. UI/controller lifecycle remains a separate gate.
+
+`reliability` runs all four additional methods and collects `integrity.json`,
+`concurrency.json`, `recovery-seed.json` and `recovery-resume.json`. These are
+Android harnesses with synthetic automation data; they do not touch the personal
+demo app or establish iOS coverage. Commands and implementation links are in the
+[Android sample test guide](../../samples/android/README.md#optional-reliability-suites).
+Harness availability alone is not a passing physical result; the JSON checklist
+and dated execution report remain authoritative.
+
 The ordinary CMP Android UI tests are separate:
 
 ```sh
 ./gradlew :sample-cmp-android:connectedDebugAndroidTest
 ```
 
-Select one authorized test device explicitly and preserve an existing ordinary CMP app installation. Root may instead perform an explicit, ownership-checked adb install/instrument/cleanup. These two checks use fixed scripted output.
+Select one authorized test device explicitly and preserve an existing ordinary CMP app installation. Use ownership-checked adb installation, instrumentation and cleanup when preserving that installation. These two checks use fixed scripted output.
 
 ## Apple execution
 
@@ -208,7 +261,7 @@ Boxes below are an inventory, not live pass indicators. The JSON per-device stat
 ### Model integrity
 
 - [ ] **CROSS-01 — Installed model integrity and atomic import** (`real_model`; PARTIAL).
-  Bounded, app-private model import/verification; Android happy path is already included in model acceptance.
+  Android integrity harness includes eight rejected imports with unchanged pinned hashes, staging cleanup and subsequent real generation. Other platform coverage remains separate.
 
 ### Model download
 
@@ -217,16 +270,16 @@ Boxes below are an inventory, not live pass indicators. The JSON per-device stat
 
 ### Model integrity
 
-- [ ] **CROSS-03 — Insufficient app-private storage and failed replacement** (`operational`; MISSING).
-  Controlled fixture failure in an isolated test app, never filling or corrupting the user device globally.
+- [ ] **CROSS-03 — Insufficient app-private storage and failed replacement** (`operational`; PARTIAL).
+  Android injects two private partial-write failures and checks preservation. Actual disk exhaustion is not tested; no global device storage is filled.
 
 ### Resources cancellation
 
 - [ ] **CROSS-04 — Shared resident-memory admission and overload** (`real_model`; PARTIAL).
-  Declared reservations are admission estimates, not measured OS memory caps.
+  Android real-provider ownership harness checks idempotent reservations and overload rejection before native loading. Reservations are estimates, not OS memory caps or actual OOM testing.
 
 - [ ] **CROSS-05 — Independent concurrent requests and cancellation reuse** (`real_model`; PARTIAL).
-  Per-backend real execution and ownership; simulated protocol tests are supporting evidence.
+  Android real LiteRT/ONNX harness checks queued and active cancellation, native acknowledgement, surviving owners and reuse with serialized native execution. iOS remains separate.
 
 ### Structured output
 
@@ -243,8 +296,8 @@ Boxes below are an inventory, not live pass indicators. The JSON per-device stat
 
 ### Persistence recovery
 
-- [ ] **CROSS-09 — Cold process restart and device-restart persistence** (`real_model`; MISSING).
-  Isolated synthetic test data only; Activity recreation does not satisfy this case.
+- [ ] **CROSS-09 — Cold process restart and device-restart persistence** (`real_model`; PARTIAL).
+  Android has paired real-model process seed/resume methods with fresh receipt binding and unchanged history, notes and SQLite vectors. Device reboot and iOS recovery remain open.
 
 - [ ] **CROSS-10 — Interrupted durable commits, database migration and recovery** (`operational`; MISSING).
   Only the isolated test app/database may be fault-injected.
@@ -318,7 +371,7 @@ For each device/result retain the current command, tested binary hashes, source 
 
 Check cancellation subcases explicitly. Embedding `cancelBeforeTerminalObserved=false` is inconclusive for active cancellation even if the method passes; neither SPI proves kernel entry. LiteRT `completed_before_stop` and `complete_turn_won_race` are valid races but do not prove preview cancellation/discard. Kotlin Flow cleanup does not alone acknowledge native Foundation Models task exit.
 
-The embedding retrieval phase uses an in-memory store. The sample knowledge phase tests SQLite resume after Activity recreation; neither establishes cold-process/reboot recovery. Short debug timing/PSS samples do not establish peak memory, energy or sustained release performance.
+The embedding retrieval phase uses an in-memory store. The standard sample knowledge phase tests SQLite resume after Activity recreation. The separate Android recovery suite requires a new process and matching persisted-state evidence; no current harness establishes device-reboot recovery. Short debug timing/PSS samples do not establish peak memory, energy or sustained release performance.
 
 A provider-scoped alpha must declare its experimental support envelope and pass the relevant functional/integrity/authorization/cancellation/data-loss gates on compatible physical hardware. Open production-envelope rows remain visible limitations. Ineligible hardware, missing entitlements and missing harnesses do not become successful inference by calling the release an alpha.
 
