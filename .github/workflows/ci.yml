@@ -14,7 +14,7 @@ concurrency:
 jobs:
   shared-tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
@@ -26,13 +26,15 @@ jobs:
       - uses: gradle/actions/setup-gradle@4c125117fe7c5aed11272ec4213f602f012f89f2 # v5
       - name: Install Android compile SDK
         run: sdkmanager 'platforms;android-36' 'platforms;android-37.1' 'build-tools;36.0.0' 'build-tools;37.0.0'
-      - name: Test offline model-validation tooling
+      - name: Test offline validation and report tooling
         run: |
           python3 -m unittest discover -s validation/embeddings -p 'test_*.py'
           python3 -m unittest discover -s apple/scripts -p 'test_*.py'
           python3 -m unittest discover -s samples/android -p 'test_*.py'
           python3 -m unittest discover -s validation/device -p 'test_*.py'
           python3 -m unittest discover -s validation/text-models -p 'test_*.py'
+          python3 -m unittest discover -s validation/consumers -p 'test_*.py'
+          python3 -m unittest discover -s validation/security -p 'test_*.py'
       - name: Test, lint, and verify migrations, public API, and JVM coverage
         run: >-
           ./gradlew jvmTest testAndroidHostTest ktlintCheck checkKotlinAbi
@@ -58,17 +60,25 @@ jobs:
           ./gradlew :sample-cmp-shared:testAndroidHostTest
           :sample-cmp-android:assembleDebug :sample-cmp-android:compileDebugAndroidTestKotlin
           :sample-cmp-shared:ktlintCheck :sample-cmp-android:ktlintCheck --console=plain
-      - name: Compile larger-model acceptance without weights or device execution
+      - name: Compile larger-model and workflow acceptance without weights or device execution
         run: |
           larger_model_assets=samples/android/app/build/largerModelTestAssets
           mkdir -p "$larger_model_assets"
           cp validation/text-models/qwen2.5-1.5b-int8.lock.json "$larger_model_assets/larger-model.lock.json"
           ./gradlew -PsampleLargerModelTests=true -PsampleModelTests=false \
             :sample-android:compileAutomationDebugAndroidTestKotlin :sample-android:ktlintCheck --console=plain
+      - name: Build nondebuggable benchmark acceptance with lock metadata only
+        run: |
+          benchmark_assets=samples/android/app/build/benchmarkTestAssets
+          mkdir -p "$benchmark_assets"
+          cp validation/text-models/qwen2.5-1.5b-int8.lock.json "$benchmark_assets/larger-model.lock.json"
+          ./gradlew -PsampleBenchmarkTests=true -PsampleModelTests=false -PsampleLargerModelTests=false \
+            -PsampleAbi=arm64-v8a :sample-android:assembleAutomationBenchmark \
+            :sample-android:assembleAutomationBenchmarkAndroidTest :sample-android:ktlintCheck --console=plain
 
   apple-tests:
     runs-on: xcode-27
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
@@ -111,3 +121,17 @@ jobs:
             -scheme OnDeviceAIPhysicalAcceptance -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath "$RUNNER_TEMP/device-acceptance-build" \
             ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO build-for-testing
+      # Native publications require this macOS toolchain. This stages to a file
+      # repository only; ordinary toolchain/transitive dependencies may download.
+      - name: Stage library publications locally and audit selected artifacts
+        run: |
+          ./gradlew stageLibraries --console=plain
+          python3 validation/consumers/audit_staging.py --repository build/maven-staging
+      - name: Run the isolated JVM artifact smoke fixture
+        run: ./gradlew -p validation/consumers/jvm run --console=plain
+      - name: Compile the isolated Android artifact consumer
+        run: ./gradlew -p validation/consumers/android assembleDebug --console=plain
+      - name: Compile the isolated common, JVM, and iOS artifact consumer
+        run: >-
+          ./gradlew -p validation/consumers/kmp compileCommonMainKotlinMetadata
+          compileKotlinJvm compileKotlinIosArm64 compileKotlinIosSimulatorArm64 --console=plain

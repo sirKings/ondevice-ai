@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "tool": "gitleaks",
+  "version": "8.30.1",
+  "sourceCommit": "83d9cd684c87d95d656c1458ef04895a7f1cbd8e",
+  "license": "MIT",
+  "licenseUrl": "https://raw.githubusercontent.com/gitleaks/gitleaks/83d9cd684c87d95d656c1458ef04895a7f1cbd8e/LICENSE",
+  "releaseUrl": "https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1",
+  "platform": "darwin_arm64",
+  "asset": "gitleaks_8.30.1_darwin_arm64.tar.gz",
+  "assetUrl": "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_darwin_arm64.tar.gz",
+  "assetSha256": "b40ab0ae55c505963e365f271a8d3846efbc170aa17f2607f13df610a9aeb6a5",
+  "checksumsUrl": "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_checksums.txt",
+  "checksumsSha256": "061476c21adaf5441516f96f185c1a4706a83cd6329b9b38762271b3d4a52fae",
+  "provenanceUrl": "https://github.com/gitleaks/gitleaks/releases/expanded_assets/v8.30.1",
+  "verifiedOn": "2026-12-07"
+}
