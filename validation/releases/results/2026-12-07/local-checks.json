@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "status": "passed_scoped_local_checks",
+  "recordedOn": "2026-12-07",
+  "testExecutions": {
+    "jvmTest": {
+      "suites": 45,
+      "tests": 720,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "testAndroidHostTest": {
+      "suites": 46,
+      "tests": 783,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "iosSimulatorArm64Test": {
+      "suites": 45,
+      "tests": 698,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "testQwenDebugUnitTest": {
+      "suites": 8,
+      "tests": 55,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "testAutomationDebugUnitTest": {
+      "suites": 7,
+      "tests": 50,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "platformTestExecutionTotal": 2306,
+  "uniqueTestCountClaimed": false,
+  "xmlManifestSha256": "b32a1743bb38bc472cd5d49dda54ed20be6a2f3ab371d9db58b71028ef9def67",
+  "offlinePython": {
+    "samples/android": 188,
+    "validation/consumers": 24,
+    "validation/security": 8,
+    "validation/text-models": 16,
+    "validation/device": 8,
+    "apple/scripts": 14,
+    "validation/embeddings": 43
+  },
+  "offlinePythonTotal": 301,
+  "sharedChecks": {
+    "status": "passed",
+    "durationSeconds": 39,
+    "reportedTasks": 808,
+    "tasks": [
+      "jvmTest",
+      "testAndroidHostTest",
+      "checkKotlinAbi",
+      "ktlintCheck",
+      "koverVerify",
+      ":session-storage-sqldelight:verifySqlDelightMigration",
+      ":retrieval-storage-sqldelight:verifySqlDelightMigration",
+      ":sample-android:testQwenDebugUnitTest",
+      ":sample-android:testAutomationDebugUnitTest"
+    ],
+    "jvmCoverageGate": "passed_existing_90_percent_threshold"
+  },
+  "nativeChecks": {
+    "status": "passed",
+    "durationSeconds": 49,
+    "reportedTasks": 426,
+    "tasks": [
+      "iosSimulatorArm64Test",
+      "compileKotlinIosArm64",
+      "checkKotlinAbi"
+    ]
+  },
+  "stagedConsumers": {
+    "jvm": {
+      "status": "passed",
+      "tasks": [
+        "run"
+      ],
+      "durationSeconds": 8,
+      "refreshDependencies": true,
+      "runtime": "synthetic_scripted_provider_no_cloud_or_native_model"
+    },
+    "android": {
+      "status": "passed",
+      "tasks": [
+        "assembleDebug"
+      ],
+      "durationSeconds": 35,
+      "refreshDependencies": true,
+      "deviceInstalled": false
+    },
+    "kmp": {
+      "status": "passed",
+      "tasks": [
+        "compileCommonMainKotlinMetadata",
+        "compileKotlinJvm",
+        "compileKotlinIosArm64",
+        "compileKotlinIosSimulatorArm64"
+      ],
+      "durationSeconds": 15,
+      "refreshDependencies": true,
+      "runtimeInferenceAssessed": false
+    }
+  },
+  "stagingReceipt": "validation/releases/results/2026-12-07/staging.json",
+  "stagingReceiptSha256": "2159f803016ff64eab85f79a49866dc74f8752fc9e4ce33f0e9df81e39aa9887",
+  "source": {
+    "relevantFileSha256": {
+      "build.gradle.kts": "ba0c9f9f6ee2070d065d6d63a312b848c626e6a5cc59ac9ad7715664c9c66d6d",
+      "gradle/publishing.gradle.kts": "626092262f0a5c086c60e64c3283ff2309f15fad0d2807b3a2cf58cc01971f29",
+      "model-management/src/commonMain/kotlin/dev/ondevice/ai/models/ModelStore.kt": "d178ab1576531423738728a086a97997fdab8b79b6e467284a51628fcd5ca4b1",
+      "samples/android/app/build.gradle.kts": "af84c37d9ce8299407734cbb68bbfb7b18bd16176b57de4183967c1fb7d80c9b"
+    },
+    "scope": "Source/configuration hashes identify the checked local state; publishing configuration was uncommitted at execution. This is not a reproducible-build attestation."
+  },
+  "limits": {
+    "hostedCiRun": false,
+    "publicRepositoryCreated": false,
+    "publicPackagePublished": false,
+    "positivePhysicalAppleIntelligenceAssessed": false,
+    "privateCloudComputePositiveAssessed": false,
+    "liveCloudAssessed": false,
+    "transitiveLicenseReviewComplete": false,
+    "dependencyVulnerabilityScanComplete": false,
+    "sbomGenerated": false,
+    "sourceCandidateScan": "recorded_separately_after_source_freeze",
+    "productionQualified": false
+  }
+}
