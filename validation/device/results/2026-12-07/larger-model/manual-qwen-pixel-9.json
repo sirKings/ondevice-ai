@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "scope": "manual_qwen_sample_handoff",
+  "evidenceTier": "physical_device_manual_ui_automation",
+  "checkedAt": "2026-12-07T19:05:49.033558+00:00",
+  "deviceAlias": "pixel-9",
+  "executionEnvironment": {
+    "model": "Pixel 9 Pro XL",
+    "androidVersion": "17",
+    "apiLevel": 37,
+    "abi": "arm64-v8a",
+    "pageSizeBytes": 4096,
+    "buildType": "debug",
+    "internetPermissionPresent": false
+  },
+  "installation": {
+    "schemaVersion": 1,
+    "action": "install-manual-sample",
+    "status": "passed",
+    "package": "dev.ondevice.ai.sample.qwen",
+    "recordedAt": "2026-12-07T18:59:05.501940+00:00",
+    "abi": "arm64-v8a",
+    "leaveInstalled": true,
+    "inferenceAssessed": false,
+    "transfers": {
+      "model": {
+        "sizeBytes": 1597922856,
+        "sha256": "c4a9b7289365ab80fe599b844b77ad253eb3c53fb0e5d963d699146a6f01255e",
+        "transport": "adb-shell-no-pty"
+      },
+      "conversionCard": {
+        "sizeBytes": 8822,
+        "sha256": "4522a9f4d665fe8e4b57d49fa24d04ef4b03ff54c2c253bdee3de3e5f0f09d07",
+        "transport": "adb-shell-no-pty"
+      },
+      "upstreamCard": {
+        "sizeBytes": 4917,
+        "sha256": "2e1bcd8bd964728a820be709fa0f7b9dd54817a94fd2254c535df70c5e67fada",
+        "transport": "adb-shell-no-pty"
+      },
+      "license": {
+        "sizeBytes": 11343,
+        "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+        "transport": "adb-shell-no-pty"
+      }
+    },
+    "modelId": "qwen2.5-1.5b-int8",
+    "lockSha256": "cf599114d924655a4692272b5870fdf3706cb94a48697bcdac519bfd54f0c457",
+    "apk": {
+      "sha256": "29f58931d8d4439c11fbbce19b3c366e7a8a25dca88fb0252ca55a1f1d7d8ac2"
+    },
+    "cleanup": {
+      "removedPackages": [],
+      "errors": []
+    }
+  },
+  "uiChecks": {
+    "firstManualCompletion": {
+      "status": "Complete",
+      "responseCharacters": 299,
+      "buttons": {
+        "qwen_send": true,
+        "qwen_stop": false,
+        "qwen_load": true
+      }
+    },
+    "manualStop": {
+      "status": "Stopped",
+      "responseCharacters": 0,
+      "buttons": {
+        "qwen_send": true,
+        "qwen_stop": false,
+        "qwen_load": true
+      }
+    },
+    "homeReturnReadyObserved": true,
+    "postStopAndForegroundReuse": {
+      "status": "Complete",
+      "responseCharacters": 374,
+      "buttons": {
+        "qwen_send": true,
+        "qwen_stop": false,
+        "qwen_load": true
+      }
+    }
+  },
+  "source": {
+    "apkBuildBaseRevision": "b6ab009f3a8b403e7b224a33626331992d749243",
+    "apkBuildState": "uncommitted_manual_qwen_flavor_and_cleanup_race_fix",
+    "sourceMatchesPublishedCommit": "5caa06b883d1933b127051ca2a9f13341e187f3b",
+    "publishedCommitMatchOnly": true,
+    "relevantFileSha256": {
+      "samples/android/app/build.gradle.kts": "bb928fff25aeebcd690005e7f6dacfba1c2e2edd126c5c4c10c404d2982a3cc3",
+      "samples/android/app/src/qwen/AndroidManifest.xml": "fc5ed74617588394f711236f2f90654844d6b0d5eca81913d9129b4a139af320",
+      "samples/android/app/src/qwen/kotlin/dev/ondevice/ai/sample/QwenSampleApplication.kt": "086897a5d9ee6339b5ad6bfe697fd8a9a0bf851073649aec9d77145c3e6c400f",
+      "samples/android/app/src/qwen/kotlin/dev/ondevice/ai/sample/QwenChatController.kt": "85453fc72b820f3c418cfa6ce51b349688569061146ff5453f4eb167a5043d98",
+      "samples/android/app/src/qwen/kotlin/dev/ondevice/ai/sample/QwenSampleActivity.kt": "68b7df7f839596f0751c7111d255e90c193d33e42218db104f50618e2d5cc52c",
+      "samples/android/app/src/testQwen/kotlin/dev/ondevice/ai/sample/QwenChatControllerTest.kt": "178825fdac327fc601f4b0911a1ff7a2a87d2ed51cb516806305f7e89f881ceb",
+      "samples/android/qwen_sample.py": "fda8ffda42c4190af924e413d6ee31d4c33cdac9ecea655a0065d9f93466f0c6",
+      "samples/android/test_qwen_sample.py": "178a9f59e3845d6f3379b7f2dedae6b851207da54e2520f55c6ff22023b5e916"
+    },
+    "originalInstallerReportSha256": "4c094f96b4c4184f182d09c271f44fe217746725a56963d88b6637dc37685e28"
+  },
+  "hostVerification": {
+    "qwenDebugUnitTests": 53,
+    "newControllerRegressionTestsIncluded": 3,
+    "unitFailures": 0,
+    "unitErrors": 0,
+    "unitSkipped": 0,
+    "androidPythonToolingTests": 120,
+    "modelPreparationPythonTests": 16,
+    "apkBuild": "passed",
+    "kotlinStyle": "passed",
+    "remoteCiExecuted": false
+  },
+  "interruptedInstallAttempt": {
+    "schemaVersion": 1,
+    "action": "install-manual-sample",
+    "status": "failed",
+    "package": "dev.ondevice.ai.sample.qwen",
+    "recordedAt": "2026-12-07T18:54:56.442896+00:00",
+    "abi": "arm64-v8a",
+    "leaveInstalled": false,
+    "inferenceAssessed": false,
+    "transfers": {},
+    "modelId": "qwen2.5-1.5b-int8",
+    "lockSha256": "cf599114d924655a4692272b5870fdf3706cb94a48697bcdac519bfd54f0c457",
+    "apk": {
+      "sha256": "d604053d29c41419d989b9d2e8824e1969b4ab6495095fe05333d32f2af59a6a"
+    },
+    "cleanup": {
+      "removedPackages": [
+        "dev.ondevice.ai.sample.qwen"
+      ],
+      "errors": []
+    },
+    "failure": "Qwen sample installation was interrupted or could not complete"
+  },
+  "interpretation": {
+    "installerInferenceAssessed": false,
+    "uiChecksAssessedSeparately": true,
+    "uiNativeCancellationTimingMeasured": false,
+    "ordinarySampleAppPreserved": true,
+    "manualAppIntentionallyLeftInstalled": true,
+    "sustainedPerformanceOrQualityAssessed": false,
+    "checklistGateCountsChanged": false,
+    "historicalAttemptReason": "Root interrupted its owned installer to correct a review-discovered Stop/background-cleanup race before handoff; its newly installed package was removed without errors.",
+    "limits": [
+      "UI controls/status and nonempty output observed with Android UI Automator; this is separate from the earlier JUnit provider acceptance.",
+      "The manual app uses its own APK digest, not the earlier automation APK pair.",
+      "Home/foreground readiness observations do not measure native unload timing or process peaks.",
+      "No generated answers, raw UI dumps, screenshots, device selectors or private paths are retained in this receipt."
+    ]
+  }
+}

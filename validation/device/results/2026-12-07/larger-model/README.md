@@ -81,3 +81,20 @@ launch a non-exported activity. The first changed no packages; the second
 removed both owned installations cleanly. Neither attempted native inference.
 The final passing receipt is from a complete new run using one APK pair.
 Raw logs, device selectors, private paths and generated text are excluded.
+
+## Manual sample handoff
+
+The separate **OnDevice AI Qwen** app was then installed on Pixel 9 and
+intentionally left open with verified model files for user exploration.
+Its [manual receipt](manual-qwen-pixel-9.json) binds its own APK and source hashes.
+Android UI Automator observed a complete nonempty response, Stop clearing a
+subsequent active preview and enabling Send again, Ready after Home/foreground
+return, and another complete nonempty response. These UI observations are
+separate from the earlier provider JUnit result and do not time native cleanup.
+
+All 53 Qwen-flavor host tests passed, including three held-cleanup controller
+regressions, alongside 120 Android Python tooling tests, 16 model-preparation
+tests, the ARM64 build and Kotlin style. An initial owned manual installation
+was interrupted and removed cleanly to fix a review-discovered background
+cleanup/Stop-state race before handoff. The final installer preserves the
+ordinary sample and uses only `dev.ondevice.ai.sample.qwen`.
