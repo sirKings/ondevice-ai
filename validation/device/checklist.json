@@ -1,0 +1,2223 @@
+{
+  "schemaVersion": 1,
+  "title": "On-device release acceptance checklist",
+  "createdOn": "2026-12-07",
+  "updatedOn": "2026-12-07",
+  "statusDefinitions": {
+    "NOT_RUN": "No current execution/evidence has been recorded for this device and checklist item.",
+    "PASS": "All applicable acceptance criteria were observed using the stated evidence tier and matching tested artifacts.",
+    "FAIL": "A required assertion or declared threshold failed after prerequisites were available.",
+    "BLOCKED": "Execution cannot establish the required result because hardware, entitlement, signing, assets, conditions, thresholds or a harness are missing.",
+    "NOT_APPLICABLE": "The case is outside a declared platform/provider scope; provide a reason. It is not a substitute for unavailable claimed-provider inference.",
+    "OBSERVED_UNAVAILABLE": "The real availability API was observed to reject/not-ready the provider; no positive generation success is established."
+  },
+  "evidenceRules": [
+    "Keep device results independent. Never promote a simulator, host JVM, authored native fixture or scripted UI result to physical trained-model inference.",
+    "Every PASS needs evidence paths plus actual device/OS/ABI/page-size, provider/model/runtime identities, build configuration, source revision/dirty state and tested binary hashes as applicable.",
+    "Record cancellation race outcomes and whether actual native acknowledgement/kernel entry is observable; completed-first is not proof of interrupted inference.",
+    "Keep serials, signing secrets, App Check debug tokens, credentials, private prompts/documents/outputs and sensitive raw logs out of public receipts.",
+    "Run only synthetic/authored inputs. Never accept legal terms, enable billing, weaken attestation or change device connectivity/thermal/battery settings implicitly.",
+    "Existing host/simulator test files listed as supportingOnlyPaths do not implement a missing physical-device harness.",
+    "Initial results deliberately remain NOT_RUN, including inapplicable devices. The executor must record applicability and evidence rather than pre-awarding passes."
+  ],
+  "devices": [
+    {
+      "id": "pixel-8",
+      "label": "Pixel 8",
+      "platform": "android",
+      "kind": "physical",
+      "verificationStatus": "PASS",
+      "verifiedEnvironment": {
+        "model": "Pixel 8",
+        "os": "Android 17",
+        "apiLevel": 37,
+        "abi": "arm64-v8a",
+        "pageSizeBytes": 4096,
+        "kind": "physical",
+        "source": "adb getprop/getconf, explicit selected device"
+      },
+      "note": "Hardware and OS verified for this run. No device serial is recorded."
+    },
+    {
+      "id": "pixel-9",
+      "label": "Pixel 9",
+      "platform": "android",
+      "kind": "physical",
+      "verificationStatus": "PASS",
+      "verifiedEnvironment": {
+        "model": "Pixel 9 Pro XL",
+        "os": "Android 17",
+        "apiLevel": 37,
+        "abi": "arm64-v8a",
+        "pageSizeBytes": 4096,
+        "kind": "physical",
+        "source": "adb getprop/getconf, explicit selected device"
+      },
+      "note": "Hardware and OS verified for this run. No device serial is recorded."
+    },
+    {
+      "id": "iphone-12",
+      "label": "iPhone 12",
+      "platform": "ios",
+      "kind": "physical",
+      "verificationStatus": "PASS",
+      "verifiedEnvironment": {
+        "model": "iPhone 12",
+        "os": "iOS 26.6.2",
+        "developerMode": "enabled",
+        "kind": "physical",
+        "source": "successful devicectl details query",
+        "signingOwner": "LENCE LTD"
+      },
+      "note": "Xcode reports iOS26.6.2 on the connected phone; this supersedes the earlier planned iOS27 label. Native model eligibility still requires its actual OS API probe."
+    },
+    {
+      "id": "foundation-models-simulator",
+      "label": "Foundation Models simulator / host-backed execution",
+      "platform": "ios",
+      "kind": "simulator",
+      "verificationStatus": "NOT_RUN",
+      "verifiedEnvironment": {
+        "hostOs": "macOS 26.6.2",
+        "hostFoundationModelsAvailability": "available",
+        "installedRuntimeVersions": [
+          "27.0",
+          "27.2"
+        ],
+        "requestSentByReadinessProbe": false
+      },
+      "note": "Host model availability verified; simulator positive generation is not yet established and runtime compatibility must be tested."
+    }
+  ],
+  "releaseGates": {
+    "sourcePublication": "A source-only experimental repository may document open gaps, but must not present unrun or unavailable providers as validated support. Complete secret/history and license/release-policy review separately.",
+    "providerScopedAlpha": [
+      "Declare exactly which providers/platforms/device classes are supported experimentally and which remain disabled/unsupported.",
+      "Require passing relevant functional, integrity, authorization, cancellation and data-loss checks on the declared compatible physical matrix; evidence tiers and limitations must be visible.",
+      "NOT_RUN, BLOCKED and OBSERVED_UNAVAILABLE cannot count as successful inference. An alpha label does not waive privacy, authorization, artifact integrity or data-loss requirements.",
+      "Record unresolved production-envelope rows as open limitations; do not claim production support or a fully completed checklist."
+    ],
+    "production": [
+      "All applicable production gates for every claimed provider/platform/device class must pass on the intended release artifact.",
+      "Set acceptance thresholds, duration and device/model/corpus envelope before measuring performance, memory, energy, thermal and degraded-state behavior.",
+      "Resolve physical iOS, system-model availability, entitlement/cloud, cold recovery, device/OS/page-size and sustained-load gaps or remove those claims from the release scope.",
+      "No aggregate PASS may hide a per-device failure, unavailable provider or missing harness."
+    ]
+  },
+  "commands": {
+    "android-embeddings": {
+      "command": "python3 validation/embeddings/run_android.py --serial DEVICE_SERIAL --output NEW_RESULT_DIRECTORY",
+      "prerequisites": [
+        "Explicitly prepare pinned assets with python3 validation/embeddings/prepare.py or reverify a matching offline cache.",
+        "One authorized ARM64 device; validation package IDs absent; Android SDK/JDK toolchain available."
+      ],
+      "notes": [
+        "Runs four trained-model phases and removes only its installed validation packages.",
+        "--skip-build only deliberately reuses known APKs; source revision alone does not attest the APK."
+      ]
+    },
+    "android-model-sample": {
+      "command": "python3 samples/android/sample_device.py --serial DEVICE_SERIAL test --with-models --model-pack samples/android/build/demo-models-v1.zip --output NEW_RESULT_DIRECTORY",
+      "prerequisites": [
+        "Prepare/reverify the pinned ZIP explicitly with python3 samples/android/prepare_demo_pack.py.",
+        "Unlock the selected phone and keep it foreground-capable; isolated automation/test package IDs must be absent."
+      ],
+      "notes": [
+        "Runs six scripted UI checks plus four real-model phases. The system phase may report observed_unavailable.",
+        "Do not overwrite pre-existing test data or run another installer/instrumentation owner concurrently."
+      ]
+    },
+    "android-scripted-sample": {
+      "command": "python3 samples/android/sample_device.py --serial DEVICE_SERIAL test --output NEW_RESULT_DIRECTORY",
+      "prerequisites": [
+        "One unlocked foreground-capable authorized device; isolated package IDs absent."
+      ],
+      "notes": [
+        "Six scripted UI tests only; no model inference."
+      ]
+    },
+    "cmp-android-ui": {
+      "command": "./gradlew :sample-cmp-android:connectedDebugAndroidTest",
+      "prerequisites": [
+        "Use an explicitly selected authorized/disposable device, or a root-owned explicit adb invocation.",
+        "Preserve any existing ordinary dev.ondevice.ai.sample.cmp app installation/data."
+      ],
+      "notes": [
+        "Two scripted UI checks. Root may use explicit adb install/instrument/cleanup with ownership checks."
+      ]
+    },
+    "ios-embeddings": {
+      "command": "validation/embeddings/run-apple.sh",
+      "prerequisites": [
+        "Prepare verified MiniLM assets, python3 apple/scripts/prepare-onnx.py, and ./gradlew :apple-bindings:syncAppleFramework."
+      ],
+      "notes": [
+        "Current wrapper creates/removes its own iOS simulator and runs two real trained-model tests.",
+        "For physical iOS, a signed test host and explicit physical destination are required; no physical wrapper is currently supplied."
+      ]
+    },
+    "ios-scripted-ui": {
+      "command": "samples/scripts/test-apple-samples.sh native",
+      "prerequisites": [
+        "Prepare the local Swift package and aggregate debug XCFramework."
+      ],
+      "notes": [
+        "Current runner creates/removes a temporary simulator; eight unit/four scripted UI tests.",
+        "Physical execution requires a configured signing team and explicit physical destination."
+      ]
+    },
+    "cmp-ios-ui": {
+      "command": "samples/scripts/test-apple-samples.sh cmp",
+      "prerequisites": [
+        "./gradlew :sample-cmp-shared:linkDebugFrameworkIosSimulatorArm64"
+      ],
+      "notes": [
+        "Current runner creates/removes a temporary simulator and runs two scripted UI tests.",
+        "Physical execution requires device framework, signing and explicit physical destination."
+      ]
+    },
+    "ios-native-real": {
+      "command": null,
+      "prerequisites": [
+        "Verify actual Foundation Models eligibility from the OS API.",
+        "Select the real provider; never use --scripted or --unavailable; use synthetic input and an explicit destination."
+      ],
+      "notes": [
+        "Native sample provides manual real on-device streaming, but there is no existing automated positive Foundation Models generation/constraint harness.",
+        "A supported host-backed simulator is separate evidence and must identify the actual execution host."
+      ]
+    },
+    "ios-downloaded-real": {
+      "command": null,
+      "prerequisites": [
+        "Pinned licensed model, actual LiteRT runtime/framework embedding and explicit model lifecycle configuration."
+      ],
+      "notes": [
+        "Existing Swift LiteRT suite uses fake runtime seams and weight-free C configuration/link checks; it is not trained-model generation."
+      ]
+    },
+    "pcc-real": {
+      "command": null,
+      "prerequisites": [
+        "Actual assigned managed entitlement, eligible OS/hardware/settings and authorized remote policy."
+      ],
+      "notes": [
+        "Missing entitlement is a blocked positive-inference case, while fail-closed entitlement handling is supporting negative-path evidence."
+      ]
+    }
+  },
+  "items": [
+    {
+      "id": "AND-01",
+      "title": "Pinned MiniLM token and vector parity",
+      "category": "embeddings",
+      "evidenceTier": "real_model",
+      "platforms": [
+        "android"
+      ],
+      "scope": "Pinned FP32 all-MiniLM-L6-v2 / ONNX Runtime CPU / ASCII profile; no general model-quality claim.",
+      "acceptanceCriteria": [
+        "All 14 authored corpus cases match exact token IDs in unpadded and padded-to-256 modes.",
+        "Every vector has maximum component error <= 1e-4, cosine >= 0.99999 and norm error <= 1e-5; padding difference <= 1e-4.",
+        "Overflow and unsupported Unicode reject safely, followed by successful reuse; asset/reference/APK hashes bind the result."
+      ],
+      "harness": {
+        "status": "EXISTING",
+        "paths": [
+          "validation/embeddings/android/app/src/androidTest/kotlin/dev/ondevice/ai/validation/embeddings/DeviceEmbeddingAcceptanceTest.kt"
+        ],
+        "testIds": [
+          "DeviceEmbeddingAcceptanceTest.goldenTokensAndNativeVectors"
+        ],
+        "commandRef": "android-embeddings",
+        "supportingOnlyPaths": []
+      },
+      "providerGate": "onnx-android",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "AND-02",
+      "title": "Real MiniLM indexing and semantic ranking",
+      "category": "retrieval",
+      "evidenceTier": "real_model",
+      "platforms": [
+        "android"
+      ],
+      "scope": "Four authored documents and four queries using MemoryVectorStore; SQLite persistence is AND-07.",
+      "acceptanceCriteria": [
+        "Actual embeddings return the declared expected document first for all four queries.",
+        "Unchanged-source resubmission generates no new embedding and preserves index version.",
+        "Index deletion succeeds and provider unload confirms zero reservations."
+      ],
+      "harness": {
+        "status": "EXISTING",
+        "paths": [
+          "validation/embeddings/android/app/src/androidTest/kotlin/dev/ondevice/ai/validation/embeddings/DeviceEmbeddingAcceptanceTest.kt"
+        ],
+        "testIds": [
+          "DeviceEmbeddingAcceptanceTest.realIndexingAndSemanticRetrieval"
+        ],
+        "commandRef": "android-embeddings",
+        "supportingOnlyPaths": []
+      },
+      "providerGate": "onnx-android",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "AND-03",
+      "title": "Native embedding lifecycle and cancellation ordering",
+      "category": "resources-cancellation",
+      "evidenceTier": "real_model",
+      "platforms": [
+        "android"
+      ],
+      "scope": "Load/reload/unload, admission-queued cancellation and native terminal acknowledgement. Kernel entry is not exposed.",
+      "acceptanceCriteria": [
+        "Three real reload/embed/unload cycles complete; repeated load is idempotent and unload releases the reservation.",
+        "Cancellation while execution admission is held invokes no backend inference.",
+        "For an active-cancellation claim, cancelBeforeTerminalObserved must be true, native terminal acknowledgement must precede joined cancellation, and a subsequent real embedding must succeed. A completed-first attempt is inconclusive for that claim."
+      ],
+      "harness": {
+        "status": "EXISTING",
+        "paths": [
+          "validation/embeddings/android/app/src/androidTest/kotlin/dev/ondevice/ai/validation/embeddings/DeviceEmbeddingAcceptanceTest.kt"
+        ],
+        "testIds": [
+          "DeviceEmbeddingAcceptanceTest.lifecycleRepeatabilityAndCancellationDrain"
+        ],
+        "commandRef": "android-embeddings",
+        "supportingOnlyPaths": []
+      },
+      "providerGate": "onnx-android",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "AND-04",
+      "title": "Embedding timing and process-memory observations",
+      "category": "performance-environment",
+      "evidenceTier": "real_model",
+      "platforms": [
+        "android"
+      ],
+      "scope": "Debug observations under current device settings; no release performance, energy or peak-memory guarantee.",
+      "acceptanceCriteria": [
+        "Record session load/unload, two warmups and ten timed embeddings for both short and 256-token inputs.",
+        "Record process PSS/native-heap snapshots and battery/thermal state with units and uncontrolled cache state.",
+        "Retain raw samples and provenance; assess any product thresholds separately in CROSS-17."
+      ],
+      "harness": {
+        "status": "EXISTING",
+        "paths": [
+          "validation/embeddings/android/app/src/androidTest/kotlin/dev/ondevice/ai/validation/embeddings/DeviceEmbeddingAcceptanceTest.kt"
+        ],
+        "testIds": [
+          "DeviceEmbeddingAcceptanceTest.observationalTimingAndProcessMemory"
+        ],
+        "commandRef": "android-embeddings",
+        "supportingOnlyPaths": []
+      },
+      "providerGate": "onnx-android",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "AND-05",
+      "title": "Real downloaded LiteRT chat, persistence and Stop",
+      "category": "downloaded-text",
+      "evidenceTier": "real_model",
+      "platforms": [
+        "android"
+      ],
+      "scope": "Pinned SmolLM2-135M-Instruct LiteRT-LM CPU profile through the sample controller and public SDK.",
+      "acceptanceCriteria": [
+        "Verified pack import and actual model load complete; a nonblank real assistant turn is persisted without scripted substitution.",
+        "Repeated load retains one reservation; a second stream uses the loaded provider.",
+        "Record Stop outcome explicitly. Cancellation-discard requires an accepted Stop and no additional canonical turn; completed-before-stop and complete-turn-won-race do not prove that subcase.",
+        "Preview/pending prompt clear and confirmed unload returns text/search reservations to zero."
+      ],
+      "harness": {
+        "status": "EXISTING",
+        "paths": [
+          "samples/android/app/src/modelAcceptance/kotlin/dev/ondevice/ai/sample/SampleModelAcceptanceTest.kt"
+        ],
+        "testIds": [
+          "SampleModelAcceptanceTest.localTextStreamsPersistsReusesAndReleases"
+        ],
+        "commandRef": "android-model-sample",
+        "supportingOnlyPaths": []
+      },
+      "providerGate": "litert-android",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "AND-06",
+      "title": "Native-required constrained StudyCard generation",
+      "category": "structured-output",
+      "evidenceTier": "real_model",
+      "platforms": [
+        "android"
+      ],
+      "scope": "Actual LiteRT grammar plus strict Kotlin typed validation; factual correctness is not assessed.",
+      "acceptanceCriteria": [
+        "Request NATIVE_REQUIRED with zero correction attempts; actual native generation returns a complete validated StudyCard.",
+        "Question and answer are nonblank, generated tags do not identify the scripted fixture, and no raw-text/scripted fallback is substituted.",
+        "The complete object is validated before decoding and all model resources are released."
+      ],
+      "harness": {
+        "status": "EXISTING",
+        "paths": [
+          "samples/android/app/src/modelAcceptance/kotlin/dev/ondevice/ai/sample/SampleModelAcceptanceTest.kt"
+        ],
+        "testIds": [
+          "SampleModelAcceptanceTest.downloadedStudyCardUsesNativeConstraintsAndTypedValidation"
+        ],
+        "commandRef": "android-model-sample",
+        "supportingOnlyPaths": []
+      },
+      "providerGate": "litert-android",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "AND-07",
+      "title": "SQLite retrieval resume and real local RAG",
+      "category": "retrieval-persistence",
+      "evidenceTier": "real_model",
+      "platforms": [
+        "android"
+      ],
+      "scope": "Actual MiniLM embeddings, SQLite index and LiteRT text generation; Activity recreation only.",
+      "acceptanceCriteria": [
+        "Idempotent authored notes are indexed and the bicycle repair note ranks first for the fixture query.",
+        "After Activity recreation, a new retriever resumes the persisted SQLite index without reindexing.",
+        "Actual local generation completes a non-scripted answer with supplied passages; provenance and cleanup are recorded. Citations do not certify factual accuracy."
+      ],
+      "harness": {
+        "status": "EXISTING",
+        "paths": [
+          "samples/android/app/src/modelAcceptance/kotlin/dev/ondevice/ai/sample/SampleModelAcceptanceTest.kt"
+        ],
+        "testIds": [
+          "SampleModelAcceptanceTest.knowledgeIndexSurvivesRecreationAndSuppliesRealLocalGeneration"
+        ],
+        "commandRef": "android-model-sample",
+        "supportingOnlyPaths": []
+      },
+      "providerGate": "litert-and-onnx-android",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "AND-08",
+      "title": "System-model readiness and successful inference",
+      "category": "system-text",
+      "evidenceTier": "real_model",
+      "platforms": [
+        "android"
+      ],
+      "scope": "Actual foreground ML Kit readiness and generation when available. No model download is implicitly authorized by this row.",
+      "acceptanceCriteria": [
+        "Observe actual foreground readiness without silently downloading or switching to a scripted provider.",
+        "If ready, a real generated assistant turn must complete and persist.",
+        "If unavailable, record OBSERVED_UNAVAILABLE with generationAttempted=false; do not mark positive system inference PASS."
+      ],
+      "harness": {
+        "status": "EXISTING",
+        "paths": [
+          "samples/android/app/src/modelAcceptance/kotlin/dev/ondevice/ai/sample/SampleModelAcceptanceTest.kt"
+        ],
+        "testIds": [
+          "SampleModelAcceptanceTest.systemReadinessIsObservedWithoutDownloadingOrSubstituting"
+        ],
+        "commandRef": "android-model-sample",
+        "supportingOnlyPaths": []
+      },
+      "providerGate": "mlkit-android",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "IOS-01",
+      "title": "Foundation Models eligibility and real local streaming",
+      "category": "system-text",
+      "evidenceTier": "real_model",
+      "platforms": [
+        "ios"
+      ],
+      "scope": "Actual FoundationModelsBackend in on-device mode; verify execution host separately on simulator.",
+      "acceptanceCriteria": [
+        "Observe actual model availability and eligible hardware/language/settings; scripted/unavailable fixtures are excluded.",
+        "Actual cumulative model output completes through AppleProvider and the global stream API with local-only policy.",
+        "Unavailable hardware/settings are recorded OBSERVED_UNAVAILABLE or BLOCKED, never successful inference; native errors remain content-free."
+      ],
+      "harness": {
+        "status": "PARTIAL_MANUAL",
+        "paths": [
+          "samples/ios/OnDeviceAiIos/OnDeviceAiIosApp.swift",
+          "apple/Sources/OnDeviceAIApple/FoundationModelsBackend.swift"
+        ],
+        "testIds": [],
+        "commandRef": "ios-native-real",
+        "supportingOnlyPaths": []
+      },
+      "providerGate": "foundation-models-ios",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "IOS-02",
+      "title": "Foundation Models native constrained generation",
+      "category": "structured-output",
+      "evidenceTier": "real_model",
+      "platforms": [
+        "ios"
+      ],
+      "scope": "Real guided generation for supported schema/OS combinations; schema construction tests alone do not qualify.",
+      "acceptanceCriteria": [
+        "Use an actual AppleStructuredBackend with NATIVE_REQUIRED; record schema profile, OS and model capability.",
+        "A complete real generated object passes strict Kotlin validation before decoding; no repair or raw-text downgrade is hidden.",
+        "Unsupported optional/nullable/numeric/schema cases fail explicitly without silently dropping constraints."
+      ],
+      "harness": {
+        "status": "MISSING",
+        "paths": [
+          "apple/Sources/OnDeviceAIApple/FoundationModelConstraint.swift"
+        ],
+        "testIds": [],
+        "commandRef": "ios-native-real",
+        "supportingOnlyPaths": [
+          "apple/Tests/OnDeviceAIAppleTests/FoundationConstraintsTests.swift"
+        ]
+      },
+      "providerGate": "foundation-models-ios",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "IOS-03",
+      "title": "Foundation Models real token/context and lifecycle bounds",
+      "category": "context-cancellation",
+      "evidenceTier": "real_model",
+      "platforms": [
+        "ios"
+      ],
+      "scope": "Actual native tokenizer where available; otherwise explicitly estimated counts. Kotlin collection cleanup is distinct from native task exit.",
+      "acceptanceCriteria": [
+        "Record exact versus estimated token counting and reject a context/output overflow with a safe bounded failure.",
+        "Cancel an actual stream and verify UI/request ownership, no late output publication and successful later inference.",
+        "Record whether native task terminal acknowledgement is observable; never claim kernel/task-exit timing from Flow cleanup alone."
+      ],
+      "harness": {
+        "status": "MISSING",
+        "paths": [
+          "apple/Sources/OnDeviceAIApple/FoundationModelsBackend.swift",
+          "apple-bindings/src/commonMain/kotlin/dev/ondevice/ai/bindings/AppleAiStream.kt"
+        ],
+        "testIds": [],
+        "commandRef": "ios-native-real",
+        "supportingOnlyPaths": []
+      },
+      "providerGate": "foundation-models-ios",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "IOS-04",
+      "title": "Downloaded LiteRT real CPU inference and native grammar",
+      "category": "downloaded-text",
+      "evidenceTier": "real_model",
+      "platforms": [
+        "ios"
+      ],
+      "scope": "Real pinned model through LiteRTNativeBackend; existing fake-runtime/C-configuration tests are supporting evidence only.",
+      "acceptanceCriteria": [
+        "Verify the licensed model artifact, load the actual native engine, generate real text and validate an actual constrained object.",
+        "Test explicit unload/reload and cancellation followed by another successful real inference.",
+        "Confirm native framework embedding/signing and retain output/model/runtime identity without logging private prompt/output content."
+      ],
+      "harness": {
+        "status": "MISSING",
+        "paths": [
+          "apple/Sources/OnDeviceAILiteRT/LiteRTNativeBackend.swift",
+          "apple/Sources/OnDeviceAILiteRT/LiteRTCAPIRuntime.swift"
+        ],
+        "testIds": [],
+        "commandRef": "ios-downloaded-real",
+        "supportingOnlyPaths": [
+          "apple/Tests/OnDeviceAILiteRTTests/LiteRTNativeBackendTests.swift"
+        ]
+      },
+      "providerGate": "litert-ios",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "IOS-05",
+      "title": "Pinned iOS ONNX token/vector compatibility",
+      "category": "embeddings",
+      "evidenceTier": "real_model",
+      "platforms": [
+        "ios"
+      ],
+      "scope": "Actual Swift/C ONNX runtime with trained MiniLM assets and independent Double pooling; current wrapper targets a temporary simulator.",
+      "acceptanceCriteria": [
+        "Match all pinned token IDs and raw native tensor shapes, pool independently and meet vector/padding tolerances in the reference.",
+        "Record graph/vocabulary/runtime/corpus/reference hashes and actual physical or simulator execution environment.",
+        "A simulator run remains simulator evidence; a physical-device claim requires a device destination and signed test host."
+      ],
+      "harness": {
+        "status": "EXISTING_SIMULATOR_PHYSICAL_ADAPTATION",
+        "paths": [
+          "validation/embeddings/swift/Tests/TrainedEmbeddingAcceptanceTests/TrainedEmbeddingAcceptanceTests.swift"
+        ],
+        "testIds": [
+          "TrainedEmbeddingAcceptanceTests.testPinnedTokensAndPaddedNativeVectorsMatchIndependentReference"
+        ],
+        "commandRef": "ios-embeddings",
+        "supportingOnlyPaths": []
+      },
+      "providerGate": "onnx-ios",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "IOS-06",
+      "title": "iOS ONNX real embedding retrieval and lifecycle",
+      "category": "retrieval",
+      "evidenceTier": "real_model",
+      "platforms": [
+        "ios"
+      ],
+      "scope": "Current trained harness covers authored native-vector ranking; full Kotlin/SQLite retrieval and real lifecycle need additional device harness.",
+      "acceptanceCriteria": [
+        "All authored query rankings match expected documents using actual native embeddings.",
+        "For full provider acceptance, independently exercise real load/reload/unload, bounded cancellation, subsequent reuse and reservation cleanup.",
+        "Keep synthetic ranking, authored native tensor fixtures and trained-model lifecycle evidence separately identified."
+      ],
+      "harness": {
+        "status": "PARTIAL",
+        "paths": [
+          "validation/embeddings/swift/Tests/TrainedEmbeddingAcceptanceTests/TrainedEmbeddingAcceptanceTests.swift"
+        ],
+        "testIds": [
+          "TrainedEmbeddingAcceptanceTests.testSyntheticRetrievalTargetsMatchNativeEmbeddings"
+        ],
+        "commandRef": "ios-embeddings",
+        "supportingOnlyPaths": [
+          "apple/Tests/OnDeviceAIOnnxTests/OnnxNativeBackendTests.swift"
+        ]
+      },
+      "providerGate": "onnx-ios",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "IOS-07",
+      "title": "Private Cloud Compute eligibility, authorization and actual stream",
+      "category": "remote-provider",
+      "evidenceTier": "remote_inference",
+      "platforms": [
+        "ios"
+      ],
+      "scope": "Remote PCC is a distinct destination. Requires actual OS eligibility and the assigned managed entitlement.",
+      "acceptanceCriteria": [
+        "Check entitlement/configuration honestly; missing entitlement blocks native counting/generation and no flag is used to bypass eligibility.",
+        "With owner-authorized eligible configuration, use synthetic input and an explicit PCC routing allowlist to complete an actual PCC stream.",
+        "Observe safe refusal/quota/network/cancellation outcomes; PCC authorization never implicitly authorizes Gemini."
+      ],
+      "harness": {
+        "status": "MISSING",
+        "paths": [
+          "apple/Sources/OnDeviceAIApple/FoundationModelsBackend.swift"
+        ],
+        "testIds": [],
+        "commandRef": "pcc-real",
+        "supportingOnlyPaths": [
+          "apple/Tests/OnDeviceAIAppleTests/FoundationModelsBackendTests.swift"
+        ]
+      },
+      "providerGate": "pcc-ios",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "CROSS-01",
+      "title": "Installed model integrity and atomic import",
+      "category": "model-integrity",
+      "evidenceTier": "real_model",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "scope": "Bounded, app-private model import/verification; Android happy path is already included in model acceptance.",
+      "acceptanceCriteria": [
+        "A pinned valid pack/model imports, is reverified at load and performs real inference.",
+        "Tampered/truncated/extra-entry/path-traversal inputs fail without replacing a previously verified model or starting native execution.",
+        "Every temporary artifact and reservation is cleaned, with no access to personal documents."
+      ],
+      "harness": {
+        "status": "PARTIAL",
+        "paths": [
+          "samples/android/app/src/main/kotlin/dev/ondevice/ai/sample/ModelPackInstaller.kt"
+        ],
+        "testIds": [],
+        "commandRef": "android-model-sample",
+        "supportingOnlyPaths": [
+          "samples/android/app/src/test/kotlin/dev/ondevice/ai/sample/ModelPackInstallerTest.kt"
+        ]
+      },
+      "providerGate": "downloaded-models",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "CROSS-02",
+      "title": "Actual HTTP model download, interruption and resume",
+      "category": "model-download",
+      "evidenceTier": "operational",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "scope": "Application-owned trusted HTTPS model transport; local ZIP import is not evidence of HTTP resumption.",
+      "acceptanceCriteria": [
+        "Download a pinned artifact from an authorized endpoint and verify final size/hash before atomic installation.",
+        "Interrupt and resume under controlled conditions; exercise changed ETag/content, invalid range, redirect and digest mismatch safely.",
+        "Cancellation and restart leave recoverable bounded app-private staging data without publishing an invalid model."
+      ],
+      "harness": {
+        "status": "MISSING",
+        "paths": [],
+        "testIds": [],
+        "commandRef": null,
+        "supportingOnlyPaths": [
+          "model-management/src/commonTest"
+        ]
+      },
+      "providerGate": "model-management",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "CROSS-03",
+      "title": "Insufficient app-private storage and failed replacement",
+      "category": "model-integrity",
+      "evidenceTier": "operational",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "scope": "Controlled fixture failure in an isolated test app, never filling or corrupting the user device globally.",
+      "acceptanceCriteria": [
+        "Simulate or provide a bounded app-private storage failure during staging/installation.",
+        "Retain the prior verified model and coherent manifest/database; no partially installed model becomes loadable.",
+        "Recovery and cleanup succeed on retry, with measured remaining app-private files."
+      ],
+      "harness": {
+        "status": "MISSING",
+        "paths": [],
+        "testIds": [],
+        "commandRef": null,
+        "supportingOnlyPaths": [
+          "model-management/src/commonTest",
+          "samples/android/app/src/test/kotlin/dev/ondevice/ai/sample/ModelPackInstallerTest.kt"
+        ]
+      },
+      "providerGate": "downloaded-models",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "CROSS-04",
+      "title": "Shared resident-memory admission and overload",
+      "category": "resources-cancellation",
+      "evidenceTier": "real_model",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "scope": "Declared reservations are admission estimates, not measured OS memory caps.",
+      "acceptanceCriteria": [
+        "Load real text and embedding providers against a declared shared budget; admission never oversubscribes it.",
+        "An oversized/second model request fails safely without losing another provider reservation or usable model.",
+        "Unload and failure cleanup release only owned leases, and repeated load/unload remains usable."
+      ],
+      "harness": {
+        "status": "PARTIAL",
+        "paths": [
+          "samples/android/app/src/modelAcceptance/kotlin/dev/ondevice/ai/sample/SampleModelAcceptanceTest.kt"
+        ],
+        "testIds": [],
+        "commandRef": "android-model-sample",
+        "supportingOnlyPaths": [
+          "local-resources/src/commonTest"
+        ]
+      },
+      "providerGate": "downloaded-models",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "CROSS-05",
+      "title": "Independent concurrent requests and cancellation reuse",
+      "category": "resources-cancellation",
+      "evidenceTier": "real_model",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "scope": "Per-backend real execution and ownership; simulated protocol tests are supporting evidence.",
+      "acceptanceCriteria": [
+        "Exercise accepted parallelism or explicit serialization with real workloads.",
+        "Cancel one queued/active request without cancelling unrelated work; joined cancellation respects the backend acknowledgement contract.",
+        "No late/duplicate callback mutates completed UI/session state; subsequent real requests and unload remain safe."
+      ],
+      "harness": {
+        "status": "PARTIAL",
+        "paths": [
+          "validation/embeddings/android/app/src/androidTest/kotlin/dev/ondevice/ai/validation/embeddings/DeviceEmbeddingAcceptanceTest.kt"
+        ],
+        "testIds": [
+          "DeviceEmbeddingAcceptanceTest.lifecycleRepeatabilityAndCancellationDrain"
+        ],
+        "commandRef": "android-embeddings",
+        "supportingOnlyPaths": [
+          "runtime/src/commonTest",
+          "adapter-apple/src/commonTest",
+          "adapter-litert/src/commonTest"
+        ]
+      },
+      "providerGate": "claimed-provider",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "CROSS-06",
+      "title": "Structured raw-text repair and bounded self-correction",
+      "category": "structured-output",
+      "evidenceTier": "real_model",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "scope": "Validated-prompt backends only; native grammar success is a separate case.",
+      "acceptanceCriteria": [
+        "Exercise actual malformed raw model output against a declared schema; strict validation precedes typed success.",
+        "Only allowed syntax repair occurs, no missing semantic values are invented, and bounded correction remains on the same authorized provider.",
+        "Refusal, cancellation, unsupported schema and exhausted correction fail safely with no partial typed success."
+      ],
+      "harness": {
+        "status": "MISSING",
+        "paths": [],
+        "testIds": [],
+        "commandRef": null,
+        "supportingOnlyPaths": [
+          "structured-output/src/commonTest"
+        ]
+      },
+      "providerGate": "structured-validated-prompt",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "CROSS-07",
+      "title": "Real rolling context fit, eviction and overflow",
+      "category": "context-memory",
+      "evidenceTier": "real_model",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "scope": "Per-provider budgets must include framing, output reserve, constraints and retrieved passages.",
+      "acceptanceCriteria": [
+        "Run a multi-turn real-model conversation across its configured budget boundary.",
+        "Preserve required recent turns and coherent source history; record explicit eviction/compression choices and estimated versus exact counting.",
+        "Overflow returns a bounded typed failure rather than an unhandled native/context exception or unauthorized fallback."
+      ],
+      "harness": {
+        "status": "MISSING",
+        "paths": [],
+        "testIds": [],
+        "commandRef": null,
+        "supportingOnlyPaths": [
+          "sessions/src/commonTest",
+          "runtime/src/commonTest"
+        ]
+      },
+      "providerGate": "sessions",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "CROSS-08",
+      "title": "Actual local summarization/compression and restart",
+      "category": "context-memory",
+      "evidenceTier": "real_model",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "scope": "Current SDK exposes explicit local compression; automatic background summarization is not implied.",
+      "acceptanceCriteria": [
+        "Compress an authored older-turn prefix with the actual local provider, retaining source turns and summary provenance.",
+        "A stale/cancelled compression cannot overwrite newer source history or cleared memory.",
+        "Resume the saved summary after reopening the app/session and fit subsequent real requests without remote summary generation."
+      ],
+      "harness": {
+        "status": "PARTIAL_MANUAL",
+        "paths": [
+          "samples/android/app/src/main/kotlin/dev/ondevice/ai/sample/DefaultSampleRuntime.kt"
+        ],
+        "testIds": [],
+        "commandRef": null,
+        "supportingOnlyPaths": [
+          "sessions/src/commonTest"
+        ]
+      },
+      "providerGate": "local-compression",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "CROSS-09",
+      "title": "Cold process restart and device-restart persistence",
+      "category": "persistence-recovery",
+      "evidenceTier": "real_model",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "scope": "Isolated synthetic test data only; Activity recreation does not satisfy this case.",
+      "acceptanceCriteria": [
+        "Persist complete turns, notes, index versions and summaries as applicable, then terminate and relaunch the test process.",
+        "Resume without reindexing unchanged content or loading an invalid/stale model; no partial response becomes canonical.",
+        "If reboot recovery is claimed, test an explicitly authorized device restart and identify that evidence separately."
+      ],
+      "harness": {
+        "status": "MISSING",
+        "paths": [],
+        "testIds": [],
+        "commandRef": null,
+        "supportingOnlyPaths": [
+          "samples/android/app/src/modelAcceptance/kotlin/dev/ondevice/ai/sample/SampleModelAcceptanceTest.kt"
+        ]
+      },
+      "providerGate": "durable-sessions-and-retrieval",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "CROSS-10",
+      "title": "Interrupted durable commits, database migration and recovery",
+      "category": "persistence-recovery",
+      "evidenceTier": "operational",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "scope": "Only the isolated test app/database may be fault-injected.",
+      "acceptanceCriteria": [
+        "Interrupt append, summary replacement and index transactions at controlled boundaries; reopening yields one coherent committed version.",
+        "Upgrade from a declared prior schema fixture on actual platform SQLite drivers and verify source/index identities.",
+        "Recovery never duplicates a canonical turn or silently discards committed source data."
+      ],
+      "harness": {
+        "status": "MISSING",
+        "paths": [],
+        "testIds": [],
+        "commandRef": null,
+        "supportingOnlyPaths": [
+          "session-storage-sqldelight/src",
+          "retrieval-storage-sqldelight/src"
+        ]
+      },
+      "providerGate": "durable-storage",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "CROSS-11",
+      "title": "Persistent incremental index updates and source deletion",
+      "category": "retrieval-persistence",
+      "evidenceTier": "real_model",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "scope": "Actual embeddings and SQLite, including changed/deleted sources rather than unchanged-only reuse.",
+      "acceptanceCriteria": [
+        "Change one authored source and atomically replace only its affected vectors/version; reuse untouched source embeddings.",
+        "Delete a source and verify no stale matching chunk remains after reopening the store.",
+        "Cancelled/interrupted indexing preserves a coherent previous or new version, with no mixed snapshot."
+      ],
+      "harness": {
+        "status": "MISSING",
+        "paths": [],
+        "testIds": [],
+        "commandRef": null,
+        "supportingOnlyPaths": [
+          "retrieval/src/commonTest",
+          "retrieval-storage-sqldelight/src"
+        ]
+      },
+      "providerGate": "retrieval-storage",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "CROSS-12",
+      "title": "Actual RAG prompt assembly at the context limit",
+      "category": "retrieval-context",
+      "evidenceTier": "real_model",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "scope": "Small local context windows; supplied source citations are not factual certification.",
+      "acceptanceCriteria": [
+        "Retrieve real local embeddings and assemble ranked chunks within the selected provider input/output/framing budget.",
+        "Bound top-k/chunks and preserve source IDs under long/multi-turn requests; no unbounded overflow reaches generation.",
+        "Complete a real local response or return a safe explicit budget failure; no remote count/generation without authorization."
+      ],
+      "harness": {
+        "status": "PARTIAL",
+        "paths": [
+          "samples/android/app/src/modelAcceptance/kotlin/dev/ondevice/ai/sample/SampleModelAcceptanceTest.kt"
+        ],
+        "testIds": [
+          "SampleModelAcceptanceTest.knowledgeIndexSurvivesRecreationAndSuppliesRealLocalGeneration"
+        ],
+        "commandRef": "android-model-sample",
+        "supportingOnlyPaths": [
+          "retrieval/src/commonTest"
+        ]
+      },
+      "providerGate": "rag",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "CROSS-13",
+      "title": "Local-only privacy authorization before remote probes",
+      "category": "routing-privacy",
+      "evidenceTier": "operational",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "scope": "Actual device application routing plus observable transport boundaries; default local inference cannot authorize remote counting.",
+      "acceptanceCriteria": [
+        "With localOnly policy, verify no remote status, schema check, token count or generation receives synthetic prompt data.",
+        "Unavailable/cancelled local inference never silently substitutes a remote or scripted provider.",
+        "Domain telemetry/errors/logs remain content-free; record capture/instrumentation method and its limits."
+      ],
+      "harness": {
+        "status": "MISSING",
+        "paths": [],
+        "testIds": [],
+        "commandRef": null,
+        "supportingOnlyPaths": [
+          "routing/src/commonTest",
+          "runtime/src/commonTest"
+        ]
+      },
+      "providerGate": "all-routing",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "CROSS-14",
+      "title": "Authorized local-to-cloud fallback with actual providers",
+      "category": "routing-privacy",
+      "evidenceTier": "remote_inference",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "scope": "Optional provider-specific cloud gate; requires an owner-authorized configured project/proxy and synthetic inputs.",
+      "acceptanceCriteria": [
+        "Explicitly register and allow only the intended remote destination; distinguish Gemini and PCC identities.",
+        "Exercise an actual eligible local attempt and an actual cloud fallback before visible output, preserving request/attempt identity and token budgets.",
+        "After visible output, refusal or authentication failure, never retry through a different destination in violation of policy."
+      ],
+      "harness": {
+        "status": "MISSING",
+        "paths": [],
+        "testIds": [],
+        "commandRef": null,
+        "supportingOnlyPaths": [
+          "routing/src/commonTest",
+          "runtime/src/commonTest"
+        ]
+      },
+      "providerGate": "hybrid-cloud",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "CROSS-15",
+      "title": "Real Gemini streaming, App Check/auth and cancellation",
+      "category": "remote-provider",
+      "evidenceTier": "remote_inference",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "scope": "Cloud inference performed from a device; App Check token exchange alone is not model inference.",
+      "acceptanceCriteria": [
+        "Using owner-authorized service configuration and synthetic input, receive a genuine complete Gemini response through the adapter.",
+        "Observe correct provider identity, output cap, usage, cancellation, no duplicate terminal and safe auth/quota/network failures.",
+        "Verify intended App Check/auth protection; never publish debug secrets, tokens, private prompts or server keys."
+      ],
+      "harness": {
+        "status": "PARTIAL_MANUAL",
+        "paths": [
+          "adapter-gemini-firebase/src/androidMain",
+          "adapter-gemini/src/commonMain"
+        ],
+        "testIds": [],
+        "commandRef": null,
+        "supportingOnlyPaths": []
+      },
+      "providerGate": "gemini",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "CROSS-16",
+      "title": "Real-model foreground loss, rotation and return",
+      "category": "lifecycle",
+      "evidenceTier": "real_model",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "scope": "Real providers and native handles; scripted screen lifecycle remains UI-tier evidence.",
+      "acceptanceCriteria": [
+        "During actual model load/count/generation/indexing, leave foreground or recreate the screen using supported platform lifecycle actions.",
+        "Cancel owned work, suppress late output publication and release/reconcile resources according to the backend contract.",
+        "After returning, explicitly reload if required and complete another actual request without leaked locks or reservations."
+      ],
+      "harness": {
+        "status": "PARTIAL",
+        "paths": [
+          "samples/android/app/src/modelAcceptance/kotlin/dev/ondevice/ai/sample/SampleModelAcceptanceTest.kt"
+        ],
+        "testIds": [],
+        "commandRef": "android-model-sample",
+        "supportingOnlyPaths": []
+      },
+      "providerGate": "claimed-provider",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "CROSS-17",
+      "title": "Sustained inference, release latency, memory and energy",
+      "category": "performance-environment",
+      "evidenceTier": "real_model",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "scope": "Declare workload, release-build flags, acceptable thresholds, sampling interval and duration before execution.",
+      "acceptanceCriteria": [
+        "Run representative repeated real text/embedding/RAG workloads for a declared sustained duration on each claimed device class.",
+        "Measure release-build latency/throughput, true process/model memory peaks where observable, battery/energy and thermal evolution with method and units.",
+        "Meet predeclared product thresholds and complete cleanup; debug snapshots or a few warm samples cannot satisfy this gate."
+      ],
+      "harness": {
+        "status": "MISSING",
+        "paths": [],
+        "testIds": [],
+        "commandRef": null,
+        "supportingOnlyPaths": [
+          "validation/embeddings/android/app/src/androidTest/kotlin/dev/ondevice/ai/validation/embeddings/DeviceEmbeddingAcceptanceTest.kt"
+        ]
+      },
+      "providerGate": "production-performance",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "CROSS-18",
+      "title": "Actual memory pressure and graceful workload recovery",
+      "category": "performance-environment",
+      "evidenceTier": "real_model",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "scope": "Use supported scoped test mechanisms; do not destabilize unrelated user applications.",
+      "acceptanceCriteria": [
+        "Exercise available OS low-memory/pressure callbacks and real workload admission/failure under controlled measured conditions.",
+        "Fail safely or release/reload without native crash, invalid handles, corrupted sessions or incorrect reservation release.",
+        "A later supported request succeeds; distinguish a declared reservation test from actual OS pressure/OOM behavior."
+      ],
+      "harness": {
+        "status": "MISSING",
+        "paths": [],
+        "testIds": [],
+        "commandRef": null,
+        "supportingOnlyPaths": [
+          "local-resources/src/commonTest"
+        ]
+      },
+      "providerGate": "production-resource-envelope",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "CROSS-19",
+      "title": "Battery/thermal degraded-state routing and policy",
+      "category": "performance-environment",
+      "evidenceTier": "operational",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "scope": "Observe actual supported signals and declared host policy; low battery/thermal signal integration is not presumed implemented.",
+      "acceptanceCriteria": [
+        "Declare implemented battery/thermal thresholds and permitted behavior before evaluating them.",
+        "Under actual qualifying observed conditions, verify local defer/reject/fallback behavior and authorization; nominal sensor snapshots do not satisfy degraded-state acceptance.",
+        "If policy/signal integration or conditions are unavailable, record BLOCKED rather than inventing a synthetic hardware pass."
+      ],
+      "harness": {
+        "status": "MISSING",
+        "paths": [],
+        "testIds": [],
+        "commandRef": null,
+        "supportingOnlyPaths": []
+      },
+      "providerGate": "battery-thermal-policy",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "CROSS-20",
+      "title": "Offline local operation and controlled network loss",
+      "category": "offline-privacy",
+      "evidenceTier": "real_model",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "scope": "APK permission isolation and explicit transport capture are separate evidence from changing phone connectivity.",
+      "acceptanceCriteria": [
+        "Verified already-installed local models complete real text/embedding/retrieval without application Internet access or remote fallback.",
+        "Record the enforcement/capture method; Android isolated APKs must have no INTERNET permission.",
+        "When network-loss handling is claimed for cloud/downloads, exercise a controlled authorized transport outage separately without changing unrelated device/network settings."
+      ],
+      "harness": {
+        "status": "PARTIAL",
+        "paths": [
+          "samples/android/sample_device.py",
+          "validation/embeddings/run_android.py"
+        ],
+        "testIds": [],
+        "commandRef": "android-model-sample",
+        "supportingOnlyPaths": []
+      },
+      "providerGate": "offline-local",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "CROSS-21",
+      "title": "Declared hardware, OS, page-size and release-build matrix",
+      "category": "device-compatibility",
+      "evidenceTier": "operational",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "scope": "Physical matrix coverage; a simulator/emulator is a separate evidence tier.",
+      "acceptanceCriteria": [
+        "For every claimed device class, record actual model/OS/ABI/page size and run supported real providers from the intended release artifact.",
+        "Cover declared minimum/current OS, constrained/older hardware, and 4 KiB/16 KiB native-library compatibility where claimed; record missing combinations explicitly.",
+        "Unsupported provider/device combinations must reject safely and cannot become positive generation evidence."
+      ],
+      "harness": {
+        "status": "MISSING",
+        "paths": [],
+        "testIds": [],
+        "commandRef": null,
+        "supportingOnlyPaths": []
+      },
+      "providerGate": "production-support-envelope",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "UI-01",
+      "title": "Android lab scripted UI and foreground ownership",
+      "category": "sample-ui",
+      "evidenceTier": "scripted_ui",
+      "platforms": [
+        "android"
+      ],
+      "scope": "Six scripted checks execute on hardware but are not model inference.",
+      "acceptanceCriteria": [
+        "Global init/streaming and Stop/recreation pass through the actual global API with labelled scripted responses.",
+        "Scripted persisted chat, typed study-card display and note persistence/recreation pass.",
+        "Use isolated automation packages, verify no Internet permission and remove owned test packages."
+      ],
+      "harness": {
+        "status": "EXISTING",
+        "paths": [
+          "samples/android/app/src/androidTest/kotlin/dev/ondevice/ai/sample/BasicChatUiTest.kt",
+          "samples/android/app/src/androidTest/kotlin/dev/ondevice/ai/sample/SampleUiTest.kt"
+        ],
+        "testIds": [
+          "BasicChatUiTest.explicitScriptedExampleStreamsThroughTheInitializedGlobalApi",
+          "BasicChatUiTest.stopAndActivityRecreationDrainTheStreamBeforeAnotherRequest",
+          "SampleUiTest.scriptedReplyIsExplicitAndCompletedHistorySurvivesRecreation",
+          "SampleUiTest.stopDuringStreamingNeverSavesAnIncompleteTurn",
+          "SampleUiTest.studyCardIsDecodedAndDisplayedAsTypedFields",
+          "SampleUiTest.savedNoteAndIdempotentExampleNotesRemainVisibleAfterRecreation"
+        ],
+        "commandRef": "android-scripted-sample",
+        "supportingOnlyPaths": []
+      },
+      "providerGate": "sample-android",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "UI-02",
+      "title": "CMP Android scripted screen and recreation",
+      "category": "sample-ui",
+      "evidenceTier": "scripted_ui",
+      "platforms": [
+        "android"
+      ],
+      "scope": "Shared Kotlin UI/controller with explicit fixed output; ordinary CMP app identity is separate from the Android lab.",
+      "acceptanceCriteria": [
+        "Labelled scripted response completes through OnDeviceAi and displays the complete reply.",
+        "Activity recreation cancels/drains work without losing initialization or retaining a partial canonical reply.",
+        "Preserve an existing user installation; test APK cleanup and package ownership are explicit."
+      ],
+      "harness": {
+        "status": "EXISTING",
+        "paths": [
+          "samples/cmp/androidApp/src/androidTest/kotlin/dev/ondevice/ai/sample/cmp/CmpChatUiTest.kt"
+        ],
+        "testIds": [
+          "CmpChatUiTest.sharedScreenStreamsThroughTheGlobalLibrary",
+          "CmpChatUiTest.recreationStopsStreamingWithoutLosingInitialization"
+        ],
+        "commandRef": "cmp-android-ui",
+        "supportingOnlyPaths": []
+      },
+      "providerGate": "sample-cmp-android",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "UI-03",
+      "title": "Native SwiftUI scripted/unavailable screen checks",
+      "category": "sample-ui",
+      "evidenceTier": "scripted_ui",
+      "platforms": [
+        "ios"
+      ],
+      "scope": "Explicit debug-only scripted/unavailable fixtures; default Apple-provider wiring does not turn these into native model tests.",
+      "acceptanceCriteria": [
+        "Scripted completion, Stop, foreground loss and explicit unavailable notices pass with safe static errors.",
+        "Cancel/failure clears previews and Send remains disabled until Kotlin collection cleanup completes.",
+        "Record physical versus simulator destination and do not equate collection cleanup with native model task-exit acknowledgement."
+      ],
+      "harness": {
+        "status": "EXISTING_SIMULATOR_PHYSICAL_ADAPTATION",
+        "paths": [
+          "samples/ios/OnDeviceAiIosUITests/ChatUITests.swift"
+        ],
+        "testIds": [
+          "ChatUITests.testScriptedCompletionUsesGlobalSdkStream",
+          "ChatUITests.testStopAllowsAnotherRequestOnlyAfterCancellationDrains",
+          "ChatUITests.testLeavingForegroundCancelsGeneration",
+          "ChatUITests.testUnavailableProviderShowsFailureWithoutScriptedFallback"
+        ],
+        "commandRef": "ios-scripted-ui",
+        "supportingOnlyPaths": []
+      },
+      "providerGate": "sample-native-ios",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "UI-04",
+      "title": "CMP iOS scripted screen and Stop",
+      "category": "sample-ui",
+      "evidenceTier": "scripted_ui",
+      "platforms": [
+        "ios"
+      ],
+      "scope": "Actual shared Compose screen, with explicit slow fixture only for reliable Stop testing.",
+      "acceptanceCriteria": [
+        "Scripted reply completes and visible content is correct; keyboard tutorial handling is limited to the known test-simulator prompt.",
+        "Slow-stream Stop discards preview, publishes the exact cancellation notice and permits another message.",
+        "Retain screenshot/xcresult evidence and distinguish simulator from physical execution."
+      ],
+      "harness": {
+        "status": "EXISTING_SIMULATOR_PHYSICAL_ADAPTATION",
+        "paths": [
+          "samples/cmp/iosApp/OnDeviceAiCmpUITests/CmpChatUITests.swift"
+        ],
+        "testIds": [
+          "CmpChatUITests.testSharedComposeScreenCompletesAnExplicitScriptedResponse",
+          "CmpChatUITests.testStopDiscardsThePreviewAndAllowsAnotherMessage"
+        ],
+        "commandRef": "cmp-ios-ui",
+        "supportingOnlyPaths": []
+      },
+      "providerGate": "sample-cmp-ios",
+      "productionGate": true,
+      "results": {
+        "pixel-8": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "pixel-9": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "iphone-12": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        },
+        "foundation-models-simulator": {
+          "status": "NOT_RUN",
+          "evidence": [],
+          "note": ""
+        }
+      }
+    }
+  ]
+}
