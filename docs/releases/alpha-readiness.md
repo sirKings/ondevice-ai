@@ -101,15 +101,21 @@ public Maven and standalone Swift distribution still require their own gates.
   names were found in that local JSON. Project identifiers and values are not
   reproduced here. The [sample setup](../../samples/android/README.md)
   already requires each operator's own configuration.
-- [ ] **PENDING — final independent scan after candidate freeze.** The
-  [local scanning workflow](../../validation/security/README.md) now pins
-  Gitleaks 8.30.1 and prepares metadata-only, redacted reports without uploading
-  source. The preliminary run produced **one reviewed non-secret prose finding**;
-  it must not be described as zero matches. Final reachable-history and exact
-  candidate-archive scanning remains pending. Review safe fixtures explicitly.
-  The initial recognizer pass above is not an entropy scan,
-  archive-content scan, obfuscation detector, credential-validity check or
-  review of unreachable objects, external repositories, accounts or keychains.
+- [x] **PASS within scope — frozen source snapshot and reachable-history review.**
+  The [local scanning workflow](../../validation/security/README.md) used the
+  verified Gitleaks 8.30.1 binary on source snapshot `e18bb629` and its exact
+  5,672,960-byte plain TAR, with all reachable Git patch history scanned separately.
+  The [receipt](../../validation/releases/results/2026-12-07/source-security.json)
+  preserves **four matches at two ordinary prose locations**, repeated across
+  history and archive. Two reviewers verified the commit/TAR line bytes and
+  classified all four as non-secret documentation. No confirmed credential was
+  found within this scope; this is not a zero-match result. No rule suppression
+  or baseline was added, and no source was uploaded. A separate nonfunctional
+  synthetic pattern confirmed archive traversal with the same settings.
+  Pinned rules, built-in allowlists, depth/decode limits and unreachable objects
+  remain limitations. Later evidence/documentation commits are outside this
+  frozen archive and history execution. An eventual public release needs its
+  own exact candidate binding; this is not complete security clearance.
 - [ ] **NOT_RUN — persistent prevention.** Add a reviewed secret-scanning CI
   gate. [.gitignore](../../.gitignore) now explicitly covers local signing keys,
   key stores, certificate bundles and provisioning material, as well as build
@@ -251,8 +257,8 @@ public Maven and standalone Swift distribution still require their own gates.
    details, then populate reviewed public metadata and verify private reporting.
    No host, contact or identity should be invented by a build script.
 2. Add a per-target dependency/model inventory, applicable notice bundle, SBOM
-   and vulnerability review; complete the pending final source scan and a
-   reviewed secret-scanning CI gate. Keep service terms and sample-only
+   and vulnerability review; bind the eventual release source to a fresh scan
+   and add a reviewed secret-scanning CI gate. Keep service terms and sample-only
    dependencies distinguishable from redistributable SDK code.
 3. Decide whether the first Apple alpha is explicitly source-only or includes
    a separately verified binary distribution. Retain local staging/audit/consumer

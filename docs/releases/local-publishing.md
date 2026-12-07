@@ -99,10 +99,13 @@ None of these consumer results is physical inference or standalone Swift
 distribution evidence. The current local shared and native verification gates
 also passed; [alpha readiness](alpha-readiness.md) records their scope.
 
-The source candidate is not yet frozen. Any restage needs a new selected-file
+Any restage needs a new selected-file
 digest, artifact inspection and refreshed consumers; these results do not
-attest future bytes or approve publication. Final candidate source/history
-scanning remains pending, with one preliminary non-secret prose match reviewed.
+attest future bytes or approve publication. The separate
+[source snapshot review](../../validation/releases/results/2026-12-07/source-security.json)
+binds `e18bb629` and its exact TAR: four matches at two prose locations were
+independently reviewed as non-secret. Later evidence/docs commits are outside
+that scan, and the eventual public release needs its own candidate binding.
 No source has been uploaded.
 
 ## Owner-approved metadata

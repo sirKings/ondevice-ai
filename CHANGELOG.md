@@ -71,8 +71,10 @@ context/storage edges require their own recorded acceptance. Model schemas,
 summaries and supplied citations do not certify factual correctness.
 
 The first supported version window and API compatibility policy have not been
-declared. Final candidate source/history scanning is pending; a preliminary
-non-secret prose finding was reviewed, so no zero-match source scan is claimed.
+declared. Local source snapshot `e18bb629` and reachable history were scanned:
+four matches at two prose locations were independently reviewed as non-secret.
+No zero-match or complete security claim is made; subsequent evidence/docs
+commits and the eventual public-release candidate need their own binding.
 Dependency legal/vulnerability review, SBOM, verified security disclosure,
 namespace, version and source-publication decisions remain open. Source has not
 been uploaded, and no GitHub push, repository creation, tag or publication is

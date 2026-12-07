@@ -215,6 +215,8 @@ classifier, vulnerability database review, transitive dependency resolution,
 legal clearance or public-release approval. No remote publication, tag, signing
 operation, device execution or native/Gradle build was performed by this audit.
 The initial native-path and license-packaging findings are resolved for the
-fresh selected bytes. The candidate commit is not frozen, and public metadata,
+fresh selected bytes. At audit execution the candidate commit was not frozen;
+the later [source review](../../validation/releases/results/2026-12-07/source-security.json)
+binds snapshot `e18bb629` independently of these Maven artifacts. Public metadata,
 namespace ownership, signing and other release gates remain separate. Any
 further restage requires a new selection digest and completed scan.
