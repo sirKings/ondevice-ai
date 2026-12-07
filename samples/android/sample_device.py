@@ -70,6 +70,23 @@ def _adb(invoke, adb, serial, arguments, operation, timeout=30, check=True, stdi
     return _call(invoke, [str(adb), "-s", serial, *arguments], operation, timeout, check, stdin)
 
 
+def _require_test_device_ready(invoke, adb, serial):
+    """Read lock/power state without waking, unlocking, or changing device settings."""
+    policy = _adb(invoke, adb, serial, ["shell", "dumpsys", "window", "policy"],
+                  "Could not check whether the device is unlocked")
+    if re.search(r"(?im)^\s*(?:mShowingLockscreen|mKeyguardShowing|isStatusBarKeyguard|showing)=true\b", policy.stdout):
+        raise RunnerError("Unlock the selected device and keep its screen on before running sample tests")
+    power = _adb(invoke, adb, serial, ["shell", "dumpsys", "power"],
+                 "Could not check whether the device is awake")
+    wakefulness = re.search(r"(?im)^\s*mWakefulness=(\w+)\b", power.stdout)
+    interactive = re.search(r"(?im)^\s*mInteractive=(true|false)\b", power.stdout)
+    # Awake is the known interactive state. Dozing/Dreaming/Asleep and unknown
+    # output must not reach UI instrumentation, even if the keyguard is hidden.
+    if (wakefulness is None or wakefulness.group(1).lower() != "awake"
+            or interactive is not None and interactive.group(1).lower() != "true"):
+        raise RunnerError("The selected device is not confirmed awake and interactive; unlock it and keep its screen on before running sample tests")
+
+
 def _find_adb():
     sdk = os.environ.get("ANDROID_HOME") or os.environ.get("ANDROID_SDK_ROOT")
     candidate = Path(sdk) / "platform-tools/adb" if sdk else None
@@ -428,9 +445,7 @@ def run(action, serial, model_pack=None, with_models=False, abi="arm64-v8a", ski
         if abi not in device_abis.stdout.strip().split(","):
             raise RunnerError("The selected ABI is unsupported by this device")
         if action == "test":
-            policy = _adb(invoke, adb, serial, ["shell", "dumpsys", "window", "policy"], "Could not check whether the device is unlocked")
-            if re.search(r"(?im)^\s*(?:mShowingLockscreen|mKeyguardShowing|isStatusBarKeyguard|showing)=true\b", policy.stdout):
-                raise RunnerError("Unlock the selected device and keep its screen on before running sample tests")
+            _require_test_device_ready(invoke, adb, serial)
             for package in (HOST, TEST):
                 if _present(invoke, adb, serial, package):
                     raise RunnerError("An isolated test package already exists; no packages were changed")
@@ -478,6 +493,9 @@ def run(action, serial, model_pack=None, with_models=False, abi="arm64-v8a", ski
                 report["modelPackTransfer"] = _seed_pack(invoke, adb, serial, model_pack, expected)
             report["installedPackage"] = DEMO
         else:
+            # Building/installing can take minutes after the initial check. The
+            # phone may lock or doze meanwhile; cleanup still owns these APKs.
+            _require_test_device_ready(invoke, adb, serial)
             started = True
             count = 10 if with_models else 6
             classes = BASIC_UI_CLASS + "," + UI_CLASS + ("," + MODEL_CLASS if with_models else "")

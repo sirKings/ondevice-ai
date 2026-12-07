@@ -44,6 +44,10 @@ class FakeCommands:
         self.preexisting = {runner.DEMO}
         self.state = "device"
         self.locked = False
+        self.wakefulness = "Awake"
+        self.interactive = True
+        self.lock_after_test_install = False
+        self.wakefulness_after_test_install = None
         self.abi = "arm64-v8a"
         self.output = passing_output()
         self.instrument_code = 0
@@ -98,6 +102,8 @@ class FakeCommands:
             output = self.abi + ",armeabi-v7a\n"
         elif arguments == ["shell", "dumpsys", "window", "policy"]:
             output = "  KeyguardServiceDelegate\n    showing=" + str(self.locked).lower() + "\n"
+        elif arguments == ["shell", "dumpsys", "power"]:
+            output = "  mWakefulness=" + self.wakefulness + "\n  mInteractive=" + str(self.interactive).lower() + "\n"
         elif arguments[:3] == ["shell", "pm", "path"]:
             package = arguments[-1]
             self.package_checks[package] = self.package_checks.get(package, 0) + 1
@@ -112,6 +118,11 @@ class FakeCommands:
             if self.install_failure == package:
                 return subprocess.CompletedProcess(command, 1, "Failure\n", "private diagnostics")
             self.installed.add(package)
+            if package == runner.TEST:
+                if self.lock_after_test_install:
+                    self.locked = True
+                if self.wakefulness_after_test_install is not None:
+                    self.wakefulness = self.wakefulness_after_test_install
             if self.lost_install_reply == package:
                 raise subprocess.TimeoutExpired(command, 180, output="private diagnostics")
             output = "Performing Streamed Install\nSuccess\n"
@@ -425,6 +436,57 @@ class SampleDeviceTests(unittest.TestCase):
             self.run_action()
         self.assertFalse(any(item[0] in {"install", "uninstall"} for item in self.adb_arguments()))
         self.assertFalse(self.builds)
+
+    def test_sleeping_noninteractive_or_unknown_power_is_rejected_before_build(self):
+        for index, (wakefulness, interactive) in enumerate((("Dozing", True), ("Dreaming", True),
+                                                           ("Asleep", False), ("Awake", False), ("", True))):
+            with self.subTest(wakefulness=wakefulness, interactive=interactive):
+                self.commands.wakefulness = wakefulness
+                self.commands.interactive = interactive
+                with self.assertRaisesRegex(runner.RunnerError, "awake and interactive"):
+                    self.run_action(output=self.root / f"power-{index}")
+                self.assertFalse(any(item[0] in {"install", "uninstall"} or "instrument" in item for item in self.adb_arguments()))
+                self.assertFalse(self.builds)
+                self.assert_demo_untouched()
+
+    def test_device_locking_during_install_prevents_instrumentation_and_cleans_owned_packages(self):
+        self.commands.lock_after_test_install = True
+        with self.assertRaisesRegex(runner.RunnerError, "Unlock"):
+            self.run_action(with_models=True, model_pack=self.pack)
+        arguments = self.adb_arguments()
+        self.assertEqual(2, sum(item[0] == "install" for item in arguments))
+        self.assertFalse(any("instrument" in item for item in arguments))
+        policy_checks = [index for index, item in enumerate(arguments) if item == ["shell", "dumpsys", "window", "policy"]]
+        self.assertEqual(2, len(policy_checks))
+        self.assertGreater(policy_checks[-1], max(index for index, item in enumerate(arguments) if item[0] == "install"))
+        self.assertEqual([runner.TEST, runner.HOST], self.report()["cleanup"]["removedPackages"])
+        self.assertFalse(self.commands.installed)
+        self.assertEqual("failed", self.report()["status"])
+        self.assertEqual({}, self.report()["phases"])
+        self.assert_demo_untouched()
+
+    def test_device_dozing_after_install_prevents_instrumentation_and_cleans_owned_packages(self):
+        self.commands.wakefulness_after_test_install = "Dozing"
+        with self.assertRaisesRegex(runner.RunnerError, "awake and interactive"):
+            self.run_action()
+        arguments = self.adb_arguments()
+        self.assertEqual(2, sum(item[0] == "install" for item in arguments))
+        self.assertFalse(any("instrument" in item for item in arguments))
+        power_checks = [index for index, item in enumerate(arguments) if item == ["shell", "dumpsys", "power"]]
+        self.assertEqual(2, len(power_checks))
+        self.assertGreater(power_checks[-1], max(index for index, item in enumerate(arguments) if item[0] == "install"))
+        self.assertEqual([runner.TEST, runner.HOST], self.report()["cleanup"]["removedPackages"])
+        self.assertFalse(self.commands.installed)
+        self.assertEqual("failed", self.report()["status"])
+        self.assert_demo_untouched()
+
+    def test_install_action_needs_no_unlocked_or_awake_device(self):
+        self.commands.locked = True
+        self.commands.wakefulness = "Dozing"
+        result = self.run_action("install")
+        self.assertEqual("passed", result["status"])
+        self.assertFalse(any(item[:2] == ["shell", "dumpsys"] for item in self.adb_arguments()))
+        self.assertEqual({runner.DEMO}, self.commands.installed)
 
     def test_host_installed_during_build_is_not_replaced_or_removed(self):
         self.commands.appear_on_recheck = runner.HOST
