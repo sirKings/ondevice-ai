@@ -88,6 +88,16 @@ demo app or establish iOS coverage. Commands and implementation links are in the
 Harness availability alone is not a passing physical result; the JSON checklist
 and dated execution report remain authoritative.
 
+### Optional Android larger-model acceptance
+
+The [larger-model guide](../text-models/README.md) pins and prepares
+Qwen2.5-1.5B-Instruct INT8 separately from the small demo pack. Its explicit-device
+runner transfers the 1.60 GB model outside the APK and verifies its size and
+SHA-256 again on the device. One selected method checks real CPU streaming,
+native typed JSON, active cancellation acknowledgement, reuse, reload and
+reservation cleanup. This is a short debug functional experiment; it cannot
+close the sustained release performance, memory or energy gate `CROSS-17`.
+
 The ordinary CMP Android UI tests are separate:
 
 ```sh

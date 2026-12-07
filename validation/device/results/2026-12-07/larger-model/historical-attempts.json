@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "classification": "harness_pre_inference_failure",
+      "interpretation": "The APK guard rejected standard Kotlin debug metadata before any installation. The corrected policy allows only the exact bounded root DebugProbesKt.bin entry; model assets remain excluded.",
+      "originalReportSha256": "34ffe5cc490365bd625c1c757322e00b99c8eb534f618c13d9afe17189311805",
+      "runnerReport": {
+        "schemaVersion": 1,
+        "status": "failed",
+        "suite": "larger-model",
+        "abi": "arm64-v8a",
+        "recordedAt": "2026-12-07T18:37:02.764878+00:00",
+        "phases": {},
+        "modelId": "qwen2.5-1.5b-int8",
+        "lockSha256": "cf599114d924655a4692272b5870fdf3706cb94a48697bcdac519bfd54f0c457",
+        "cleanup": {
+          "removedPackages": [],
+          "errors": []
+        },
+        "failure": "Larger-model APKs must not embed model weights or ZIP archives"
+      }
+    },
+    {
+      "attempt": 2,
+      "classification": "harness_pre_inference_failure",
+      "interpretation": "The owned test packages installed, but the shell could not launch the non-exported advanced activity. Both packages were removed without errors. The runner now launches the exported MainActivity before transfer.",
+      "originalReportSha256": "aa0ec1e558952916188b294b90cfbba7c5f33e6be94397feeacbc208acbbb2a0",
+      "runnerReport": {
+        "schemaVersion": 1,
+        "status": "failed",
+        "suite": "larger-model",
+        "abi": "arm64-v8a",
+        "recordedAt": "2026-12-07T18:38:59.703253+00:00",
+        "phases": {},
+        "modelId": "qwen2.5-1.5b-int8",
+        "lockSha256": "cf599114d924655a4692272b5870fdf3706cb94a48697bcdac519bfd54f0c457",
+        "apks": {
+          "dev.ondevice.ai.sample.testhost": {
+            "sha256": "d9752de41847ea3a3e1a0380ee0cadb0d934a8cab8e78c85fa93108bcb2c00fc"
+          },
+          "dev.ondevice.ai.sample.testhost.test": {
+            "sha256": "6abefe8fd5f2060ecccd58bfd99ba1a71065b1ebab3eb8595e58f2e880e2373a"
+          }
+        },
+        "cleanup": {
+          "removedPackages": [
+            "dev.ondevice.ai.sample.testhost.test",
+            "dev.ondevice.ai.sample.testhost"
+          ],
+          "errors": []
+        },
+        "failure": "Could not launch the owned larger-model transfer window"
+      }
+    }
+  ]
+}

@@ -41,6 +41,12 @@ The [later reliability stage](reliability/README.md) records additional Android
 integrity, import-retry, resource-ownership and process-recovery evidence; use
 the live checklist for its updated counts.
 
+The subsequent [Qwen2.5-1.5B experiment](larger-model/README.md) passed one
+physical Pixel 9 method with real streaming, Kotlin-validated native JSON,
+active cancellation, reuse and reload. It adds a larger downloaded-model
+functional result; sustained release performance, memory and energy gates
+remain open.
+
 Additional regression verification passed: **52 Apple companion tests** and
 **120 offline Python tooling tests**, including eight new cached-asset tests.
 CI now runs the asset-tool tests and compiles the hosted Apple acceptance sources
@@ -98,8 +104,9 @@ successful requests do not establish a sustained stability envelope.
    latency/throughput, true memory peaks, energy/thermal behavior, actual pressure
    recovery, degraded-state routing, minimum OS and Android 16 KiB coverage.
 
-The 135M SmolLM2 model is a real licensed smoke model, not evidence for a 1B–3B
-production workload. MiniLM acceptance is restricted to the pinned FP32 CPU
+The 135M SmolLM2 model remains a real licensed smoke model. The separate 1.5B
+Qwen debug run extends functional model coverage on Pixel 9, without establishing
+a sustained production workload. MiniLM acceptance is restricted to the pinned FP32 CPU
 artifact, ASCII tokenization profile and authored corpus. Native guided boolean
 objects use strict Swift validation; that result does not close Kotlin typed
 structured-output acceptance. Native Foundation Models task exit cannot be

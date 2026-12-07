@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "suite": "larger-model",
+  "abi": "arm64-v8a",
+  "recordedAt": "2026-12-07T18:40:27.117880+00:00",
+  "phases": {
+    "larger-model": {
+      "schemaVersion": 1,
+      "status": "passed",
+      "metrics": {
+        "lockSha256": "cf599114d924655a4692272b5870fdf3706cb94a48697bcdac519bfd54f0c457",
+        "modelId": "qwen2.5-1.5b-int8",
+        "modelSha256": "c4a9b7289365ab80fe599b844b77ad253eb3c53fb0e5d963d699146a6f01255e",
+        "verifiedAssetSha256": {
+          "model": "c4a9b7289365ab80fe599b844b77ad253eb3c53fb0e5d963d699146a6f01255e",
+          "conversionCard": "4522a9f4d665fe8e4b57d49fa24d04ef4b03ff54c2c253bdee3de3e5f0f09d07",
+          "upstreamCard": "2e1bcd8bd964728a820be709fa0f7b9dd54817a94fd2254c535df70c5e67fada",
+          "license": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+        },
+        "verifiedAssetCount": 4,
+        "runtimeVersion": "0.20.0",
+        "backend": "CPU",
+        "contextWindowTokens": 2048,
+        "requestedOutputTokens": 64,
+        "estimatedResidentBytes": 4294967296,
+        "resourceBudgetBytes": 4294967296,
+        "memoryPreflight": {
+          "availableBytes": 3359956992,
+          "totalBytes": 16340099072,
+          "lowMemory": false,
+          "minimumAvailableBytes": 3221225472
+        },
+        "memorySnapshots": {
+          "beforeLoad": {
+            "processPssKb": 216292,
+            "nativeHeapAllocatedBytes": 18484432,
+            "scope": "process_snapshot_not_peak"
+          },
+          "afterLoad": {
+            "processPssKb": 611964,
+            "nativeHeapAllocatedBytes": 364945392,
+            "scope": "process_snapshot_not_peak"
+          },
+          "afterGeneration": {
+            "processPssKb": 2142788,
+            "nativeHeapAllocatedBytes": 374212768,
+            "scope": "process_snapshot_not_peak"
+          },
+          "afterUnload": {
+            "processPssKb": 254496,
+            "nativeHeapAllocatedBytes": 18582832,
+            "scope": "process_snapshot_not_peak"
+          }
+        },
+        "loadMillis": 4322,
+        "idempotentLoadReservationUnchanged": true,
+        "inputTokenCount": 166,
+        "inputCountAccuracy": "ESTIMATED",
+        "completed": true,
+        "firstVisibleMillis": 626,
+        "generationMillis": 2749,
+        "outputCharacters": 139,
+        "nativeUsageKnown": false,
+        "nativeRequiredTypedObjectValidated": true,
+        "structuredCorrections": 0,
+        "structuredRepaired": false,
+        "nativeStructuredCalls": 1,
+        "activeVisibleCancellationAcknowledged": true,
+        "nativeTerminalBeforeCollectorJoin": true,
+        "nativeCancelToAcknowledgementMillis": 97.279134,
+        "realReuseCompleted": true,
+        "reloadCompleted": true,
+        "cleanupReservedBytes": 0,
+        "nativeLoadCalls": 2,
+        "lateNativeCallbacks": 0,
+        "durationMillis": 18828
+      }
+    }
+  },
+  "modelId": "qwen2.5-1.5b-int8",
+  "lockSha256": "cf599114d924655a4692272b5870fdf3706cb94a48697bcdac519bfd54f0c457",
+  "apks": {
+    "dev.ondevice.ai.sample.testhost": {
+      "sha256": "d9752de41847ea3a3e1a0380ee0cadb0d934a8cab8e78c85fa93108bcb2c00fc"
+    },
+    "dev.ondevice.ai.sample.testhost.test": {
+      "sha256": "6abefe8fd5f2060ecccd58bfd99ba1a71065b1ebab3eb8595e58f2e880e2373a"
+    }
+  },
+  "transfers": {
+    "model": {
+      "sizeBytes": 1597922856,
+      "sha256": "c4a9b7289365ab80fe599b844b77ad253eb3c53fb0e5d963d699146a6f01255e",
+      "transport": "adb-shell-no-pty"
+    },
+    "conversionCard": {
+      "sizeBytes": 8822,
+      "sha256": "4522a9f4d665fe8e4b57d49fa24d04ef4b03ff54c2c253bdee3de3e5f0f09d07",
+      "transport": "adb-shell-no-pty"
+    },
+    "upstreamCard": {
+      "sizeBytes": 4917,
+      "sha256": "2e1bcd8bd964728a820be709fa0f7b9dd54817a94fd2254c535df70c5e67fada",
+      "transport": "adb-shell-no-pty"
+    },
+    "license": {
+      "sizeBytes": 11343,
+      "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+      "transport": "adb-shell-no-pty"
+    }
+  },
+  "passingTests": 1,
+  "cleanup": {
+    "removedPackages": [
+      "dev.ondevice.ai.sample.testhost.test",
+      "dev.ondevice.ai.sample.testhost"
+    ],
+    "errors": []
+  },
+  "evidenceTier": "physical_device_trained_model",
+  "executionEnvironment": {
+    "manufacturer": "Google",
+    "model": "Pixel 9 Pro XL",
+    "androidVersion": "17",
+    "apiLevel": 37,
+    "pageSizeBytes": 4096,
+    "buildType": "debug",
+    "flavor": "automation",
+    "internetPermissionPresent": false,
+    "deviceAlias": "pixel-9"
+  },
+  "source": {
+    "apkBuildBaseRevision": "89e2d450329f74f912b392c1d3c90c260c34b7d6",
+    "apkBuildState": "uncommitted_larger_model_acceptance_and_gradle_profile",
+    "executionStartBaseRevision": "053164f5379a0cd56edc737b0e6af5ee609aecab",
+    "runnerStateAtStart": "uncommitted_exported_launcher_correction",
+    "sourceMatchesPublishedCommit": "7833772d8b436eece71521f9bb03e9cca54df761",
+    "publishedCommitMatchOnly": true,
+    "relevantFileSha256": {
+      "samples/android/app/src/largerModelAcceptance/kotlin/dev/ondevice/ai/sample/SampleLargerModelAcceptanceTest.kt": "8e5a23977f941bea6f1b17b84d43d3b9c891a707ccecd76fafc1e0fb1e1832b0",
+      "samples/android/larger_model_device.py": "fff776d65c6ee62cba01e3281a5c12022da1685da8d4948cb9439d9eab418c4f",
+      "samples/android/test_larger_model_device.py": "0bf2058b7a204800d2cb54398a9df789078d79594b316408c166ae62c4686bee",
+      "samples/android/app/build.gradle.kts": "44f28d0ad728c7974a2ebe0ef22b41926435545c54ddcd484b127c2ea9ff5665",
+      "samples/android/app/src/main/AndroidManifest.xml": "9b5ed8270840dfd01aedf85331c2b2cf16f4cbc79a67ed45b87b042bd43b11e5",
+      "samples/android/app/src/main/kotlin/dev/ondevice/ai/sample/MainActivity.kt": "6b4d450570797231901dcfeacf48f43c5c3899f3ee7509863efdd189a42a7c9d",
+      "samples/android/app/src/main/kotlin/dev/ondevice/ai/sample/AdvancedExamplesActivity.kt": "240432003b9c649429f8476e4f00a8e4c758f07e46bb1a2c9d3f8b30b644e265",
+      "samples/android/app/src/main/kotlin/dev/ondevice/ai/sample/SampleApplication.kt": "22ec326e446a64202f15677654598fc2134470c3804d35030323749c7487c4b8",
+      "samples/android/app/src/androidTest/kotlin/dev/ondevice/ai/sample/SampleTestRunner.kt": "d7ed589266f3f2d0dd1d514a88579fda25a262074725db6a876c39846bfd1e90",
+      "adapter-litert/src/androidMain/kotlin/dev/ondevice/ai/litert/AndroidLiteRtBackend.kt": "28dff83d30ee966e33046ad8ddf002cf7ed1ef0c9fa2afc8a08b1ff32d3057ca",
+      "adapter-litert/src/commonMain/kotlin/dev/ondevice/ai/litert/LiteRtProvider.kt": "a6a5f3cfb1963802cd97e541aff0d0995cd4322616b899141eed45831e6bd3f1",
+      "local-resources/src/commonMain/kotlin/dev/ondevice/ai/resources/LocalInferenceResources.kt": "2e0b5472804c1e83a9b2e836eba07dcb9f7cd1702e44cd7102cb858ef8edf4f9",
+      "structured-output/src/commonMain/kotlin/dev/ondevice/ai/structured/StructuredAi.kt": "2ca258e5f6b2439f90bfb81b688863b91c176bf0340351578175afcda63275e3",
+      "gradle/libs.versions.toml": "9c896e30d5af3e2c0d956b5513e30138a8252cb06715e9ce7be8d56a8d73934d",
+      "validation/text-models/qwen2.5-1.5b-int8.lock.json": "cf599114d924655a4692272b5870fdf3706cb94a48697bcdac519bfd54f0c457",
+      "validation/text-models/prepare.py": "8c0ebcb29f7a33ec76f2bba31c4a97a67d0e7d00c3c4c2c6b1ce54dd801b5413"
+    },
+    "originalRunnerReportSha256": "b6093d59ec76a857959f222ba1d8c954ddcfa54626c80d6f5e75144fa1445f3e",
+    "binaryBinding": "APK hashes identify the exact artifact pair used for the one passing physical method. Relevant source hashes match the later published local commit; that match does not claim the APKs were built with that commit as HEAD."
+  },
+  "scope": {
+    "testClass": "dev.ondevice.ai.sample.SampleLargerModelAcceptanceTest",
+    "testMethod": "realQwenModelStreamsConstrainsCancelsReloadsAndReleases",
+    "license": "Apache-2.0",
+    "localInferenceOnly": true,
+    "weightsBundledInApk": false,
+    "ordinarySampleAppPreserved": true,
+    "pixel8Accessed": false,
+    "functionalAssertions": [
+      "four_pinned_assets_verified_on_device",
+      "real_cpu_stream_completed",
+      "estimated_input_token_count",
+      "native_required_kotlin_typed_object_without_repair",
+      "visible_active_cancellation_native_terminal_before_join",
+      "real_request_after_cancellation",
+      "idempotent_load",
+      "unload_reload_real_request",
+      "zero_final_declared_reservations",
+      "owned_packages_removed"
+    ]
+  },
+  "interpretation": {
+    "status": "short_debug_functional_pass_only",
+    "inputTokens": "estimated_utf8_rendering_not_native_tokenization",
+    "outputTokens": "unknown_native_usage_no_tokens_per_second_claim",
+    "memory": "whole_process_snapshots_not_peaks_not_model_attributed",
+    "resourceReservation": "declared_admission_estimate_not_os_limit_or_oom_protection",
+    "notEstablished": [
+      "release_build_performance",
+      "sustained_load",
+      "battery_or_energy",
+      "thermal_behavior",
+      "model_answer_accuracy",
+      "larger_model_pixel8_or_ios_support",
+      "ordinary_sample_import_of_this_larger_profile",
+      "production_release_acceptance"
+    ]
+  },
+  "hostVerification": {
+    "pythonAndroidToolingTests": 106,
+    "pythonModelPreparationTests": 16,
+    "largerModelRunnerTestsIncluded": 40,
+    "androidUnitTestTask": ":sample-android:testAutomationDebugUnitTest",
+    "androidUnitTaskState": "UP-TO-DATE",
+    "androidUnitXml": {
+      "tests": 50,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "kotlinStyle": "passed",
+    "arm64AutomationApkBuild": "passed",
+    "buildProperties": {
+      "sampleLargerModelTests": true,
+      "sampleModelTests": false,
+      "sampleAbi": "arm64-v8a"
+    },
+    "fullKmpSuiteRerun": false,
+    "abiValidationRerun": false,
+    "coverageRerun": false,
+    "remoteCiExecuted": false
+  }
+}

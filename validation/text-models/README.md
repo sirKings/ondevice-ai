@@ -5,6 +5,9 @@ It preserves the sample's separate SmolLM2-135M catalog and import limits.
 The model file is 1,597,922,856 bytes, approximately 1.60 GB. Weights and generated
 results stay in ignored `build/` directories.
 
+The [7 December Pixel 9 receipt](../device/results/2026-12-07/larger-model/README.md)
+records a passing physical functional run and its limits.
+
 The lock pins immutable revisions, sizes and SHA-256 values for the
 [LiteRT conversion](https://huggingface.co/litert-community/Qwen2.5-1.5B-Instruct/tree/60257f9f1d00ca1f24cc5ce3b829b4139be1ca2b)
 and [upstream model](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/tree/989aa7980e4cf806f80c7fef2b1adb7bc71aa306).

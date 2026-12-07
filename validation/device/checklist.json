@@ -2022,7 +2022,8 @@
         "testIds": [],
         "commandRef": null,
         "supportingOnlyPaths": [
-          "validation/embeddings/android/app/src/androidTest/kotlin/dev/ondevice/ai/validation/embeddings/DeviceEmbeddingAcceptanceTest.kt"
+          "validation/embeddings/android/app/src/androidTest/kotlin/dev/ondevice/ai/validation/embeddings/DeviceEmbeddingAcceptanceTest.kt",
+          "samples/android/app/src/largerModelAcceptance/kotlin/dev/ondevice/ai/sample/SampleLargerModelAcceptanceTest.kt"
         ]
       },
       "providerGate": "production-performance",
@@ -2038,9 +2039,10 @@
         "pixel-9": {
           "status": "BLOCKED",
           "evidence": [
-            "validation/device/results/2026-12-07/pixel-9-embeddings.json"
+            "validation/device/results/2026-12-07/pixel-9-embeddings.json",
+            "validation/device/results/2026-12-07/larger-model/pixel-9.json"
           ],
-          "note": "No predeclared sustained duration, production-sized model/workload, release artifacts or latency/memory/energy thresholds exist. Debug timing/PSS snapshots cannot close this gate."
+          "note": "A short Qwen2.5-1.5B INT8 debug functional run passed on Pixel 9. No predeclared sustained duration, release artifacts or latency/memory/energy thresholds exist. Process PSS snapshots are not peaks; this larger-model evidence does not close the production gate."
         },
         "iphone-12": {
           "status": "BLOCKED",
