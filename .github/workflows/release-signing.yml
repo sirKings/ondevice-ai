@@ -1,0 +1,162 @@
+name: Release signing (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      candidate_run_id:
+        description: Successful manual CI producer run ID from this exact main commit
+        required: true
+        type: string
+      candidate_run_attempt:
+        description: Producer run attempt
+        required: true
+        default: '1'
+        type: string
+      expected_plan_sha256:
+        description: SHA-256 of the candidate plan.json you reviewed
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-signing
+  cancel-in-progress: false
+
+jobs:
+  sign:
+    if: ${{ github.repository == 'sirKings/ondevice-ai' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: release-signing
+    permissions:
+      contents: read
+      actions: read
+    env:
+      CANDIDATE_RUN_ID: ${{ inputs.candidate_run_id }}
+      CANDIDATE_RUN_ATTEMPT: ${{ inputs.candidate_run_attempt }}
+      EXPECTED_PLAN_SHA256: ${{ inputs.expected_plan_sha256 }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Validate manual identifiers before network access
+        run: |
+          python3 - <<'PY'
+          import os, re, subprocess
+          for name in ("CANDIDATE_RUN_ID", "CANDIDATE_RUN_ATTEMPT"):
+              if re.fullmatch(r"[1-9][0-9]{0,18}", os.environ[name]) is None:
+                  raise SystemExit("A bounded positive producer identifier is required")
+          if re.fullmatch(r"[0-9a-f]{64}", os.environ["EXPECTED_PLAN_SHA256"]) is None:
+              raise SystemExit("The reviewed lowercase full plan SHA-256 is required")
+          if subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip() != os.environ["GITHUB_SHA"]:
+              raise SystemExit("Signer source must match the selected main commit")
+          PY
+      - name: Guard trusted committed signer source and reachable history
+        run: >-
+          python3 validation/security/guard.py --repo . --revision HEAD
+          --output "build/security-guard/signing-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+      - name: Validate producer and immutable artifact metadata
+        id: producer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p build/signing-api
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$CANDIDATE_RUN_ID" > build/signing-api/run-before.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$CANDIDATE_RUN_ID/artifacts?per_page=100" > build/signing-api/artifacts-before.json
+          python3 validation/releases/candidate.py api-check \
+            --run-json build/signing-api/run-before.json --artifacts-json build/signing-api/artifacts-before.json \
+            --source-sha "$GITHUB_SHA" --run-id "$CANDIDATE_RUN_ID" --run-attempt "$CANDIDATE_RUN_ATTEMPT" \
+            --policy validation/releases/signing-policy.json --output build/signing-api/metadata-before.json \
+            --github-output "$GITHUB_OUTPUT"
+      - name: Download only the selected producer artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ steps.producer.outputs.artifact-id }}
+          path: build/release-received
+          run-id: ${{ inputs.candidate_run_id }}
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          digest-mismatch: error
+      - name: Recheck producer and reviewed candidate contents
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$CANDIDATE_RUN_ID" > build/signing-api/run-after.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$CANDIDATE_RUN_ID/artifacts?per_page=100" > build/signing-api/artifacts-after.json
+          python3 validation/releases/candidate.py api-check \
+            --run-json build/signing-api/run-after.json --artifacts-json build/signing-api/artifacts-after.json \
+            --source-sha "$GITHUB_SHA" --run-id "$CANDIDATE_RUN_ID" --run-attempt "$CANDIDATE_RUN_ATTEMPT" \
+            --policy validation/releases/signing-policy.json --output build/signing-api/metadata-after.json \
+            --previous-metadata build/signing-api/metadata-before.json
+          python3 validation/releases/candidate.py check \
+            --directory build/release-received --expected-plan-sha256 "$EXPECTED_PLAN_SHA256" \
+            --source-sha "$GITHUB_SHA" --run-id "$CANDIDATE_RUN_ID" --run-attempt "$CANDIDATE_RUN_ATTEMPT" \
+            --policy validation/releases/signing-policy.json
+      - name: Freeze exact signing inputs and inspect the pinned public certificate
+        id: signing_inputs
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, shutil, sys
+          from pathlib import Path
+          sys.path.insert(0, "validation/releases")
+          import signing_workspace, verify_signatures
+          policy = json.loads(Path("validation/releases/signing-policy.json").read_bytes())
+          certificate = Path(policy["publicCertificate"])
+          if hashlib.sha256(certificate.read_bytes()).hexdigest() != policy["publicCertificateSha256"]:
+              raise SystemExit("Pinned public certificate digest mismatch")
+          verify_signatures.inspect_key(certificate, policy["primaryFingerprint"])
+          result = signing_workspace.prepare("build/release-received/review", "build/release-signing-output/workspace", policy["primaryFingerprint"])
+          shutil.copyfile(certificate, "build/release-signing-output/public-certificate.asc")
+          shutil.copyfile("build/release-received/candidate.json", "build/release-signing-output/candidate.json")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("manifest-sha256=" + result["workspaceManifestSha256"] + "\n")
+              output.write("fingerprint=" + policy["primaryFingerprint"] + "\n")
+          PY
+      - name: Prewarm the isolated Gradle signer without signing credentials
+        run: |
+          mkdir -m 700 "$RUNNER_TEMP/release-gradle-home" "$RUNNER_TEMP/release-project-cache"
+          env -u JAVA_TOOL_OPTIONS -u JDK_JAVA_OPTIONS -u JAVA_OPTS -u GRADLE_OPTS \
+            GRADLE_USER_HOME="$RUNNER_TEMP/release-gradle-home" ./gradlew \
+            -p validation/releases/signer help --no-daemon --no-configuration-cache --no-build-cache \
+            --no-watch-fs --console=plain --quiet --project-cache-dir "$RUNNER_TEMP/release-project-cache"
+      - name: Sign only the frozen payloads using protected environment secrets
+        env:
+          MAVEN_SIGNING_KEY: ${{ secrets.MAVEN_SIGNING_KEY }}
+          MAVEN_SIGNING_PASSWORD: ${{ secrets.MAVEN_SIGNING_PASSWORD }}
+          SIGNING_MANIFEST_SHA256: ${{ steps.signing_inputs.outputs.manifest-sha256 }}
+          SIGNING_PRIMARY_FINGERPRINT: ${{ steps.signing_inputs.outputs.fingerprint }}
+        run: |
+          python3 validation/releases/run_signer.py \
+            --workspace build/release-signing-output/workspace \
+            --manifest-sha256 "$SIGNING_MANIFEST_SHA256" --fingerprint "$SIGNING_PRIMARY_FINGERPRINT" \
+            --gradle-home "$RUNNER_TEMP/release-gradle-home" --project-cache "$RUNNER_TEMP/release-project-cache"
+      - name: Verify every detached signature before retaining any output
+        env:
+          SIGNING_PRIMARY_FINGERPRINT: ${{ steps.signing_inputs.outputs.fingerprint }}
+        run: |
+          python3 validation/releases/verify_signatures.py verify-all \
+            --workspace build/release-signing-output/workspace \
+            --public-key validation/releases/keys/sirkings.asc \
+            --expected-primary-fingerprint "$SIGNING_PRIMARY_FINGERPRINT" \
+            > build/release-signing-output/verification.json
+      - name: Retain only the verified signed candidate
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ondevice-ai-signed-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/release-signing-output/
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
+          overwrite: false
+          include-hidden-files: false

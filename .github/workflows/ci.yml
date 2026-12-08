@@ -10,6 +10,10 @@ on:
         description: Run all verification jobs for a release candidate
         type: boolean
         default: true
+      prepare_release_candidate:
+        description: Prepare an unsigned alpha candidate after full checks (main only)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -257,3 +261,54 @@ jobs:
         run: >-
           ./gradlew -p validation/consumers/kmp compileCommonMainKotlinMetadata
           compileKotlinJvm compileKotlinIosArm64 compileKotlinIosSimulatorArm64 --console=plain
+      # Explicit maintainer opt-in only. Build processes never receive signing secrets.
+      - name: Prepare the documented unsigned alpha candidate
+        id: release_candidate
+        if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.prepare_release_candidate }}
+        run: |
+          python3 - <<'PY'
+          import os, subprocess
+          if subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip() != os.environ["GITHUB_SHA"] or subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=all"]):
+              raise SystemExit("Candidate requires clean committed source before building")
+          PY
+          ./gradlew -Prelease.documentation=true \
+            -Prelease.group=io.github.sirkings.ondeviceai \
+            -Prelease.version=0.1.0-alpha1 \
+            -Prelease.stagingDirectory=build/maven-release-candidate \
+            -Prelease.projectUrl=https://github.com/sirKings/ondevice-ai \
+            -Prelease.scmUrl=https://github.com/sirKings/ondevice-ai \
+            -Prelease.scmConnection=scm:git:https://github.com/sirKings/ondevice-ai.git \
+            -Prelease.developerId=sirKings -Prelease.developerName=sirKings \
+            -Prelease.developerUrl=https://github.com/sirKings \
+            -Prelease.metadataApproved=true -Prelease.namespaceConfirmed=true \
+            stageLibraries validateReleaseMetadata --console=plain
+          python3 - <<'PY'
+          import os, subprocess
+          if subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip() != os.environ["GITHUB_SHA"] or subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=all"]):
+              raise SystemExit("Candidate source changed during building")
+          PY
+          python3 validation/releases/prepare_bundle.py prepare \
+            --repository build/maven-release-candidate \
+            --group io.github.sirkings.ondeviceai --version 0.1.0-alpha1 \
+            --output build/unsigned-release-review
+          python3 validation/releases/candidate.py prepare \
+            --review-directory build/unsigned-release-review --output build/release-candidate \
+            --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" \
+            --policy validation/releases/signing-policy.json --github-output "$GITHUB_OUTPUT"
+      - name: Show the candidate plan digest for review
+        if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.prepare_release_candidate && steps.release_candidate.outcome == 'success' }}
+        env:
+          REVIEW_PLAN_SHA256: ${{ steps.release_candidate.outputs.plan-sha256 }}
+        run: |
+          printf 'Reviewed candidate plan SHA-256: `%s`\n' "$REVIEW_PLAN_SHA256" >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain the unsigned candidate for explicit review
+        if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.prepare_release_candidate && steps.release_candidate.outcome == 'success' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ondevice-ai-unsigned-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/release-candidate/
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
+          overwrite: false
+          include-hidden-files: false
