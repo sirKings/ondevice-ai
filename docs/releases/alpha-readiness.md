@@ -381,6 +381,16 @@ historical `e18bb629` review above and does not establish complete security.
   selected payload and only the revocation information supplied in its public
   certificate; complete signed-candidate validation remains open. Interactive
   real-key creation, backup, distribution and publisher setup remain pending.
+- [x] **PASS within local scope — actual public release certificate and key pin.**
+  After maintainer-run creation, the [public-key receipt](../../validation/releases/results/2026-12-08/release-key.json)
+  records successful inspection of `sirKings`, RSA 3,072, no email, expiring
+  8 December 2027. New `central-signing-workspace-02` pins its complete primary
+  fingerprint and matches the prior unsigned review. All 581 payload signatures
+  remain missing; public checks establish no private-key possession, passphrase
+  protection or backup/recovery proof. No code changed or test suite was rerun;
+  all 30 prior tooling source bindings still match committed bytes. Release CI,
+  protected secrets, public-certificate distribution and complete signed-artifact
+  checks remain pending.
 - [ ] **BLOCKED for public Maven binaries — publisher and final artifact gates.**
   The earlier alpha staging command supplied group/version/staging-directory overrides
   only; optional project/SCM/developer POM fields were omitted in that selection. A separate

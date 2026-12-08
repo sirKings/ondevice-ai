@@ -4,7 +4,7 @@ Maven Central requires OpenPGP signatures for published library artifacts. A
 consumer can verify those signatures against the maintainer's public key. This
 is separate from Android or Apple application signing: developers sign their
 apps with their own credentials. Building this repository or using its libraries
-requires no access to the maintainer's private release key. The key is never
+requires no access to the maintainer's private release key. The private key is never
 shipped in an SDK, sample or repository. Apple sample signing remains LENCE LTD.
 
 This workflow covers local preparation and verification. It does not upload a
@@ -36,8 +36,8 @@ python3 validation/releases/create_key.py create \
 
 Enter a strong, nonempty passphrase into GnuPG's Pinentry prompt. Cancel creation
 if you cannot set one; the helper cannot prove passphrase protection from GPG's
-exit code. Never put the passphrase in chat,
-command arguments, source code or environment variables. The helper accepts no
+exit code. For this local creation command, keep the passphrase out of chat,
+command arguments, source code and environment variables. The helper accepts no
 passphrase argument. It requires an interactive terminal and a new, private
 directory outside source trees, under an existing parent owned by you. It rejects
 existing homes, symlink paths and writable shared parents. It
@@ -59,6 +59,32 @@ exposes its user ID and fingerprint; a keyserver upload can be retained by
 others. A name-only user ID also needs a compatible distribution route. Do not
 assume that a certificate can be removed after publication. Keyserver discovery
 and Central acceptance have not been established by these local commands.
+
+## Verified public key — 8 December 2026
+
+After the maintainer reported local creation complete, the actual public
+certificate passed the existing offline profile/self-certification checks:
+
+- User ID: `sirKings`, with no email address.
+- RSA primary: 3,072 bits, certification and signing usage, no subkeys.
+- Full primary fingerprint: `0D8D02AEC66DDFAE6FC4555AA6D356AE5677F8F8`.
+- Expiry: 8 December 2027 (UTC).
+
+The [public-key receipt](../../validation/releases/results/2026-12-08/release-key.json)
+binds the certificate digest to new `build/central-signing-workspace-02`. Its
+581 payloads and 2,324 checksum sidecars match the unchanged unsigned review;
+all 581 detached signatures remain missing. The unpinned workspace remains
+historical evidence. Public-certificate checks copied only the dedicated public
+keyring into a temporary isolated home; no private-key files or passphrase were
+read, and the source public keyring was unchanged.
+
+Backup/recovery, passphrase protection and private-key possession have not been
+verified by these public checks. Current CI still runs validation/builds only.
+A release-only signing workflow and protected CI secrets are the next stage;
+the signing key/passphrase and the Sonatype publisher token have separate roles.
+In CI, the signing job will receive credentials through the protected secret
+mechanism. Local creation continues to use Pinentry. No CI secrets, private-key
+export, keyserver upload or release publication occurred in this check.
 
 ## Freeze the signing inputs
 

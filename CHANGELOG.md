@@ -29,6 +29,15 @@ remain open. See the [publication record](docs/releases/publication-proposal.md)
 
 ### Local signing preparation — 8 December 2026
 
+- After maintainer-run key creation, verified the actual public `sirKings`
+  certificate (RSA 3,072, no email, expiry 8 December 2027) and pinned its full
+  fingerprint to a fresh checked unsigned workspace. The
+  [public-key receipt](validation/releases/results/2026-12-08/release-key.json)
+  retains both certificate and workspace digests. All 581 signatures remain
+  missing. No private key/passphrase was read or exported, no CI secret created,
+  and no signing or publication performed. Code is unchanged; the prior 30
+  tooling source bindings still match. The preparation bullets below remain
+  historical results from before maintainer key creation.
 - Added an interactive, user-run `sirKings` release-key setup outside source
   trees, an exact unsigned signing workspace and an offline public-certificate /
   single-payload verifier. Library users keep their own application signing.

@@ -1,0 +1,244 @@
+{
+  "controls": {
+    "allReleaseSignaturesVerified": false,
+    "backupRecoveryVerified": false,
+    "ciSecretsCreated": false,
+    "defaultKeyringModified": false,
+    "gitPushPerformed": false,
+    "hostedActionsStarted": false,
+    "keyserverPublicationPerformed": false,
+    "legalClearance": false,
+    "liveInference": false,
+    "networkCallsPerformed": false,
+    "passphraseProtectionVerified": false,
+    "passphraseRead": false,
+    "physicalDeviceWork": false,
+    "privateKeyExported": false,
+    "privateKeyFilesRead": false,
+    "privateKeyPossessionVerified": false,
+    "publicationAuthorized": false,
+    "publicationPerformed": false,
+    "publisherTokenCreated": false,
+    "releaseSignaturesCreated": false,
+    "securityClearance": false,
+    "sourcePublicKeyringModified": false,
+    "uploadReady": false,
+    "verifiedProductionPayloadCount": 0
+  },
+  "keyGenerationObservedByAgent": false,
+  "keyGenerationReportedCompleteByMaintainer": true,
+  "limitations": [
+    "Local self-certification/profile verification does not establish external identity, keyserver distribution, Central acceptance or private-key possession.",
+    "Revocation checks cover only the supplied certificate snapshot; certificate freshness is unverified.",
+    "Maven library signing is separate from developers app signing. Apple sample signing remains LENCE LTD."
+  ],
+  "publicDiscovery": {
+    "method": "Copy only the conventional dedicated public keyring into a temporary isolated GPG home, list public metadata, assert exact selected UID, export PUBLIC certificate, and recheck original public-keyring digest. No private-key file read or export.",
+    "report": {
+      "path": "build/release-signing/public-key-01/discovery.json",
+      "sha256": "8f66b32b9b3bab82c404ef6f9216c7914ebba262eebe275cda8c87bc904f502e",
+      "sizeBytes": 589
+    },
+    "result": {
+      "emailIncluded": false,
+      "networkAccess": false,
+      "primaryFingerprint": "0D8D02AEC66DDFAE6FC4555AA6D356AE5677F8F8",
+      "privateKeyExported": false,
+      "privateKeyFilesRead": false,
+      "publicCertificateSha256": "de5dab68fcd25e9d81456e3e50f7cd120a5270c9b0041e5e0e98e0c5197aa2f3",
+      "publicKeyringBytes": 1094,
+      "publicKeyringSha256": "591f27c3ef3f75acf7cca8e27a0e80f536e15b0589eb590b0470ef65e6618cc9",
+      "selectedPublicUserId": "sirKings",
+      "signatureCreated": false,
+      "sourcePublicKeyringUnchanged": true,
+      "status": "public-only-discovery-passed",
+      "userKeyringModified": false
+    }
+  },
+  "publicIdentity": {
+    "algorithm": "RSA",
+    "bits": 3072,
+    "certificateSha256": "de5dab68fcd25e9d81456e3e50f7cd120a5270c9b0041e5e0e98e0c5197aa2f3",
+    "createdAtUtc": "2026-12-08T19:51:30+00:00",
+    "emailIncluded": false,
+    "expiresAtUtc": "2027-12-08T19:51:30+00:00",
+    "primaryFingerprint": "0D8D02AEC66DDFAE6FC4555AA6D356AE5677F8F8",
+    "publicSubkeyCount": 0,
+    "userId": "sirKings"
+  },
+  "publicInspection": {
+    "publicCertificate": {
+      "path": "build/release-signing/public-key-01/sirKings-public.asc",
+      "sha256": "de5dab68fcd25e9d81456e3e50f7cd120a5270c9b0041e5e0e98e0c5197aa2f3",
+      "sizeBytes": 1314
+    },
+    "recheckReport": {
+      "path": "build/release-signing/workspace-checks-02/03.json",
+      "sha256": "e391ba5b61a401cbc68d3939343c65461129bcf92e9fd41bae571e99d4c2992f",
+      "sizeBytes": 852
+    },
+    "report": {
+      "path": "build/release-signing/public-key-01/inspection.json",
+      "sha256": "203080dde62177f8a901be822675357f2cbbafdef7cf6a62cfeedf57f47261b8",
+      "sizeBytes": 775
+    },
+    "result": {
+      "certificateFreshnessVerified": false,
+      "certificateSha256": "de5dab68fcd25e9d81456e3e50f7cd120a5270c9b0041e5e0e98e0c5197aa2f3",
+      "gpgVersion": "2.5.20",
+      "keyBits": 3072,
+      "keyCreatedAt": 1796759490,
+      "keyExpiresAt": 1828295490,
+      "networkAccess": false,
+      "primaryFingerprint": "0D8D02AEC66DDFAE6FC4555AA6D356AE5677F8F8",
+      "profile": "central-rsa-primary-v1",
+      "publicKeyAlgorithm": "RSA",
+      "publicSubkeyCount": 0,
+      "publicationAuthorized": false,
+      "publicationPerformed": false,
+      "revocationScope": "supplied-public-certificate-only",
+      "signatureVerified": false,
+      "signingPerformed": false,
+      "status": "public-certificate-profile-verified",
+      "uploadReady": false,
+      "userKeyringAccess": false,
+      "verifiedAt": 1796759658,
+      "verifiedPayloadCount": 0
+    }
+  },
+  "recordedOn": "2026-12-08",
+  "remainingSteps": [
+    "Protect and validate private-key/revocation backups locally; no private backup material was inspected.",
+    "Prepare a release-only CI signing workflow and supply private key/passphrase through protected CI secrets. Current CI still only validates/builds.",
+    "Verify every release signature and complete source/notice/candidate gates before remote delivery.",
+    "Establish deliberate public-certificate distribution/retrieval and obtain separate Sonatype publisher credentials for upload."
+  ],
+  "schemaVersion": 1,
+  "scope": "Public certificate inspection and local unsigned workspace binding only.",
+  "sourceRevision": "ae4236e1d420f2e0a4eee4dc2a693e2183400285",
+  "status": "passed_public_certificate_and_pinned_unsigned_workspace",
+  "validation": {
+    "gnupgVersion": "2.5.20",
+    "newUnitTestsOrBuildsRun": false,
+    "priorPassedTests": 694,
+    "priorRegressionReport": {
+      "path": "build/release-signing/python-checks-02/report.json",
+      "sha256": "7402dd44c622083808e23865f9000915b05fd19142aa4d00360cc03d38c6bc45",
+      "sizeBytes": 10450
+    },
+    "priorSuiteCount": 12,
+    "priorToolSourceBindingsStillMatchCommittedBytes": 30,
+    "reason": "No code or build input changed; existing checkers were applied to the new public certificate and workspace.",
+    "sourceBindings": [
+      {
+        "path": "validation/releases/create_key.py",
+        "sha256": "bbb4d8c8ee11f424dde0aadb55c54765332fac93f65f706a462d49e4bbc1ad3e",
+        "sizeBytes": 4940
+      },
+      {
+        "path": "validation/releases/prepare_bundle.py",
+        "sha256": "c02ff4cde5d08bc6d3e6e67cf5aba4b41505466e3540c57c869c117ef2f4e491",
+        "sizeBytes": 27537
+      },
+      {
+        "path": "validation/releases/signing_workspace.py",
+        "sha256": "fc091d7398d80b45300c2e27705b98834e9c86bb6301b192a8fd203151f54ec9",
+        "sizeBytes": 20769
+      },
+      {
+        "path": "validation/releases/verify_signatures.py",
+        "sha256": "014db2aed96b640c82ebda969c086d82d6f989aede9fb93e926dfb132b55212e",
+        "sizeBytes": 22262
+      }
+    ]
+  },
+  "workspace": {
+    "checkReport": {
+      "path": "build/release-signing/workspace-checks-02/02.json",
+      "sha256": "eee0f4ef990f64481eb00683a41244b289a58fc941868fedcd2e083f2666f46d",
+      "sizeBytes": 782
+    },
+    "directory": "build/central-signing-workspace-02",
+    "evidence": [
+      {
+        "frozenCopy": {
+          "path": "build/central-signing-workspace-02/evidence/unsigned-review.zip",
+          "sha256": "193dc1ef6eab57c8e8375cb461e6f0dfe3365a487da665ff203314b80d5049ab",
+          "sizeBytes": 76932357
+        },
+        "original": {
+          "path": "build/central-unsigned-review-02/unsigned-review.zip",
+          "sha256": "193dc1ef6eab57c8e8375cb461e6f0dfe3365a487da665ff203314b80d5049ab",
+          "sizeBytes": 76932357
+        }
+      },
+      {
+        "frozenCopy": {
+          "path": "build/central-signing-workspace-02/evidence/plan.json",
+          "sha256": "5c8bc4a7c14d022999e3e1977778d2f301821aae2ba48a63e3c5fddf81a76f9a",
+          "sizeBytes": 983644
+        },
+        "original": {
+          "path": "build/central-unsigned-review-02/plan.json",
+          "sha256": "5c8bc4a7c14d022999e3e1977778d2f301821aae2ba48a63e3c5fddf81a76f9a",
+          "sizeBytes": 983644
+        }
+      },
+      {
+        "frozenCopy": {
+          "path": "build/central-signing-workspace-02/evidence/audit.json",
+          "sha256": "b01f0d27aa37a0464bb5622e7e5fab1758e4cc9eeb9c89c0adf51b5fff5b712a",
+          "sizeBytes": 143214
+        },
+        "original": {
+          "path": "build/central-unsigned-review-02/audit.json",
+          "sha256": "b01f0d27aa37a0464bb5622e7e5fab1758e4cc9eeb9c89c0adf51b5fff5b712a",
+          "sizeBytes": 143214
+        }
+      }
+    ],
+    "expectedPrimaryFingerprint": "0D8D02AEC66DDFAE6FC4555AA6D356AE5677F8F8",
+    "group": "io.github.sirkings.ondeviceai",
+    "manifest": {
+      "path": "build/central-signing-workspace-02/workspace.json",
+      "sha256": "a50ffc93340ff32f13dbd35b878779d4b4d57aefffa546c5d12e316e89049c34",
+      "sizeBytes": 1161443
+    },
+    "missingSignatureCount": 581,
+    "payloadCount": 581,
+    "prepareAndCheckResultsMatch": true,
+    "prepareReport": {
+      "path": "build/release-signing/workspace-checks-02/01.json",
+      "sha256": "eee0f4ef990f64481eb00683a41244b289a58fc941868fedcd2e083f2666f46d",
+      "sizeBytes": 782
+    },
+    "presentSignatureCount": 0,
+    "previousWorkspace": "build/central-signing-workspace-01 retained unchanged as unpinned historical preparation",
+    "repositoryFileCount": 2905,
+    "requiredSignatureCount": 581,
+    "result": {
+      "controls": {
+        "legalClearance": false,
+        "namespaceOwnershipVerifiedByThisTool": false,
+        "ownerApprovalEstablishedByThisTool": false,
+        "publicationAuthorized": false,
+        "publicationPerformed": false,
+        "ready": false,
+        "securityClearance": false,
+        "signatureVerificationPerformed": false,
+        "signatureVerified": false,
+        "signed": false,
+        "signingPerformed": false,
+        "signingReady": false,
+        "uploadReady": false
+      },
+      "missingSignatureCount": 581,
+      "presentUnverifiedSignatureCount": 0,
+      "requiredSignatureCount": 581,
+      "status": "valid-pristine-signing-workspace",
+      "workspaceManifestSha256": "a50ffc93340ff32f13dbd35b878779d4b4d57aefffa546c5d12e316e89049c34"
+    },
+    "selectionManifestSha256": "15c6a100da1199a2be8c6616aad44ac3c512bf842d23bc8009dcec3599a2a853",
+    "version": "0.1.0-alpha1"
+  }
+}

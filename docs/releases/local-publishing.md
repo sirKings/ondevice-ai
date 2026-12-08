@@ -165,6 +165,16 @@ physical-device operation occurred in this stage.
 
 ## Local release signing preparation — 8 December 2026
 
+The maintainer subsequently created the key locally. Its actual public
+certificate passed inspection as `sirKings`, RSA 3,072, no email, expiring
+8 December 2027. The [public-key receipt](../../validation/releases/results/2026-12-08/release-key.json)
+binds full fingerprint `0D8D02AEC66DDFAE6FC4555AA6D356AE5677F8F8` and certificate
+digest to a new checked `build/central-signing-workspace-02`. All 581 signatures
+remain missing. Only public material was read/exported; no private-key export,
+secret creation, signing or publication occurred. The earlier unpinned result
+below is retained as historical preparation. No code changed or test suite was
+rerun; all 30 prior tooling source bindings still match committed bytes.
+
 The [signing guide](signing.md) separates library release signatures from
 developers' app signing. It provides a user-run interactive `sirKings` key setup,
 a frozen unsigned signing workspace and an offline public-certificate /
