@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bounded, local-only audit of metadata-selected Maven snapshot publications.
+"""Bounded, local-only audit of selected Maven snapshot or exact release publications.
 
 Never extracts or executes archive contents, contacts repositories, or prints
 matched credential/path values. This is not legal clearance, an SBOM, or a full
@@ -34,6 +34,7 @@ MAX_ARCHIVE_ENTRIES = 10000
 MAX_ARCHIVE_DEPTH = 2
 MAX_LICENSE_BYTES = 16384
 SDK_LICENSE_SHA256 = "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+HASH_ALGORITHMS = ("sha256", "sha512", "sha1", "md5")
 NS = {"m": "http://maven.apache.org/POM/4.0.0"}
 RECOGNIZERS = {
     "private_key_material": re.compile(rb"-----BEGIN (?:RSA |EC |OPENSSH |ENCRYPTED |DSA )?PRIVATE KEY-----"),
@@ -66,6 +67,14 @@ def expected_publications():
         for target in targets:
             result[library + target] = library
     return result
+
+
+def expected_packaging(artifact):
+    library = expected_publications()[artifact]
+    # Root/common publications have an unclassified metadata JAR in this
+    # publisher layout. Native *classified* metadata JARs do not change KLIB POMs.
+    return {"": "jar", "-android": "aar", "-jvm": "jar", "-iosarm64": "klib",
+            "-iossimulatorarm64": "klib"}[artifact.removeprefix(library)]
 
 
 def _xml(raw):
@@ -113,7 +122,14 @@ class Auditor:
         self.digests = {}
         self.top_archives_with_license = 0
         self.metadata_digests = {}
+        self.release_inputs = {}
+        self.release_directories = {}
+        self.release_coordinate_inventory = None
         self.authored_fixtures = _authored_fixture_hashes()
+
+    @property
+    def is_release(self):
+        return not self.version.endswith("-SNAPSHOT")
 
     def finding(self, location, kind, severity="error", **extra):
         self.findings.append({"path": _safe_label(location), "classification": kind, "severity": severity, **extra})
@@ -140,7 +156,89 @@ class Auditor:
             if pattern.search(raw):
                 self.finding(location, kind, "review" if kind == "absolute_home_or_workspace_path" else "error", textual=textual)
 
+    def owned_directory(self, path):
+        return (path.resolve().is_relative_to(self.root)
+                and not any(p.is_symlink() for p in (path, *path.parents)) and path.is_dir())
+
+    def release_targets(self, artifact):
+        primary = expected_packaging(artifact)
+        targets = {("pom", ""), ("module", ""), ("jar", "sources"), ("txt", "license"), (primary, ""), ("jar", "javadoc")}
+        if primary == "klib":
+            targets.add(("jar", "metadata"))
+        if expected_publications()[artifact] == artifact:
+            targets.add(("json", "kotlin-tooling-metadata"))
+        return {artifact + "-" + self.version + ("-" + classifier if classifier else "") + "." + extension:
+                (extension, classifier) for extension, classifier in targets}, primary
+
+    def release_coordinates(self, group_directory):
+        if not self.owned_directory(group_directory):
+            raise AuditError("The selected release group is not an owned directory")
+        coordinates = []
+        for entry in sorted(group_directory.iterdir()):
+            version_directory = entry / self.version
+            if entry.is_symlink():
+                coordinates.append((entry.name, "artifact-symlink"))
+            elif version_directory.exists() or version_directory.is_symlink():
+                kind = ("version-symlink" if version_directory.is_symlink() else
+                        "version-directory" if version_directory.is_dir() else "version-nondirectory")
+                coordinates.append((entry.name, kind))
+        return tuple(coordinates)
+
+    def inventory_release(self):
+        group_directory = self.root.joinpath(*self.group.split("."))
+        if not self.owned_directory(group_directory):
+            self.finding(self.label(group_directory), "invalid_release_group_directory")
+            return
+        # Only the chosen version of known publications is selected. Artifact-level
+        # metadata and other versions do not control or enlarge a release selection.
+        self.release_coordinate_inventory = self.release_coordinates(group_directory)
+        for artifact, _ in self.release_coordinate_inventory:
+            if artifact not in expected_publications():
+                self.finding(self.label(group_directory / artifact), "unexpected_publication_coordinate")
+        for artifact in sorted(expected_publications()):
+            directory = group_directory / artifact / self.version
+            if not directory.exists() and not directory.is_symlink():
+                continue
+            if not self.owned_directory(directory):
+                self.finding(self.label(directory), "invalid_release_publication_directory")
+                continue
+            entries = sorted(directory.iterdir())
+            self.release_directories[directory] = tuple(entry.name for entry in entries)
+            targets, primary = self.release_targets(artifact)
+            files = {}
+            checksums = []
+            for entry in entries:
+                if entry.is_symlink() or not entry.is_file():
+                    self.finding(self.label(entry), "unsafe_release_publication_entry")
+                    continue
+                if entry.name in targets:
+                    extension, classifier = targets[entry.name]
+                    if (extension, classifier) in {(row[1], row[2]) for row in files.values()}:
+                        self.finding(self.label(entry), "duplicate_release_publication_target")
+                        continue
+                    files[entry.name] = (entry, extension, classifier)
+                    continue
+                payload, separator, algorithm = entry.name.rpartition(".")
+                if separator and payload in targets and algorithm in HASH_ALGORITHMS:
+                    checksums.append((entry, payload))
+                else:
+                    self.finding(self.label(entry), "unexpected_release_publication_file")
+            for checksum, payload in checksums:
+                if payload not in files:
+                    self.finding(self.label(checksum), "orphan_release_checksum_sidecar")
+            if not any(extension == primary and not classifier for _, extension, classifier in files.values()):
+                self.finding(artifact, "publication_missing_expected_release_payload")
+            self.selected[artifact] = {"files": files, "snapshotValues": []}
+
     def inventory(self):
+        if self.is_release:
+            self.inventory_release()
+        else:
+            self.inventory_snapshot()
+        for artifact in sorted(set(expected_publications()) - set(self.selected)):
+            self.finding(artifact, "missing_expected_publication")
+
+    def inventory_snapshot(self):
         for metadata in sorted(self.root.rglob("maven-metadata.xml")):
             try:
                 raw_metadata = self.read(metadata, MAX_METADATA_BYTES)
@@ -181,8 +279,10 @@ class Auditor:
                 self.metadata_digests[metadata] = hashlib.sha256(raw_metadata).hexdigest()
             except (AuditError, OSError, ET.ParseError):
                 self.finding(self.label(metadata), "invalid_or_unbounded_maven_metadata")
-        for artifact in sorted(set(expected_publications()) - set(self.selected)):
-            self.finding(artifact, "missing_expected_publication")
+
+    def bind_release_input(self, path, raw, maximum):
+        if self.is_release:
+            self.release_inputs[path] = (hashlib.sha256(raw).hexdigest(), len(raw), maximum)
 
     def archive(self, raw, location, depth=0):
         try:
@@ -250,6 +350,9 @@ class Auditor:
         fields = {name: root.findtext("m:" + name, namespaces=NS) for name in ("groupId", "artifactId", "version", "packaging")}
         if (fields["groupId"], fields["artifactId"], fields["version"]) != (self.group, artifact, self.version):
             self.finding(location, "pom_coordinate_mismatch")
+        packaging = fields["packaging"].strip() if fields["packaging"] is not None else "jar"
+        if packaging != expected_packaging(artifact) or len(root.findall("m:packaging", NS)) > 1:
+            self.finding(location, "pom_packaging_mismatch")
         licenses = [row.findtext("m:name", namespaces=NS) for row in root.findall("m:licenses/m:license", NS)]
         if licenses != ["The Apache License, Version 2.0"]:
             self.finding(location, "sdk_source_license_declaration_differs")
@@ -269,7 +372,7 @@ class Auditor:
                 pass
             if parsed.scheme not in {"http", "https"} or parsed.username or parsed.password or parsed.query or parsed.fragment or private_host:
                 self.finding(location, "nonpublic_or_credential_bearing_pom_url")
-        self.poms.append({"artifact": artifact, "packaging": fields["packaging"] or "jar",
+        self.poms.append({"artifact": artifact, "packaging": packaging,
                           "sourceLicenseNames": [_safe_label(value) for value in licenses], "projectUrlPresent": root.find("m:url", NS) is not None,
                           "scmPresent": root.find("m:scm", NS) is not None, "developersPresent": root.find("m:developers", NS) is not None,
                           "dependencies": [{key: _safe_label(value) if value is not None else None for key, value in row.items()} for row in dependencies]})
@@ -295,13 +398,17 @@ class Auditor:
                 location = self.label(path)
                 try:
                     raw = self.read(path, MAX_LICENSE_BYTES if extension == "txt" and classifier == "license" else MAX_ARTIFACT_BYTES)
+                    self.bind_release_input(path, raw, MAX_LICENSE_BYTES if extension == "txt" and classifier == "license" else MAX_ARTIFACT_BYTES)
                     self.counts["selectedFiles"] += 1
                     self.counts[extension + "Files"] += 1
-                    self.digests[location] = {algorithm: hashlib.new(algorithm, raw).hexdigest() for algorithm in ("sha256", "sha512", "sha1", "md5")}
+                    self.digests[location] = {algorithm: hashlib.new(algorithm, raw).hexdigest() for algorithm in HASH_ALGORITHMS}
                     self.scan(raw, location, extension not in {"jar", "aar", "klib"})
                     for algorithm, digest in self.digests[location].items():
                         sidecar = Path(str(path) + "." + algorithm)
-                        if not sidecar.is_file() or self.read(sidecar, 512).decode().strip() != digest:
+                        checksum = self.read(sidecar, 512) if sidecar.is_file() else None
+                        if checksum is not None:
+                            self.bind_release_input(sidecar, checksum, 512)
+                        if checksum is None or checksum.decode().strip() != digest:
                             self.finding(location, "missing_or_mismatched_checksum_sidecar")
                         self.counts["sidecarChecks"] += 1
                     if extension == "txt" and classifier == "license":
@@ -404,11 +511,41 @@ class Auditor:
             if not unchanged:
                 self.finding(self.label(metadata), "staging_metadata_changed_during_audit")
         manifest = "\n".join(path + " " + values["sha256"] for path, values in sorted(self.digests.items()))
+        release_binding = {}
+        if self.is_release:
+            for directory, expected_names in self.release_directories.items():
+                try:
+                    unchanged = self.owned_directory(directory) and tuple(sorted(entry.name for entry in directory.iterdir())) == expected_names
+                except OSError:
+                    unchanged = False
+                if not unchanged:
+                    self.finding(self.label(directory), "release_directory_changed_during_audit")
+            for path, (expected_digest, expected_size, maximum) in self.release_inputs.items():
+                try:
+                    raw = self.read(path, maximum)
+                    unchanged = len(raw) == expected_size and hashlib.sha256(raw).hexdigest() == expected_digest
+                except (AuditError, OSError):
+                    unchanged = False
+                if not unchanged:
+                    self.finding(self.label(path), "release_input_changed_during_audit")
+            if self.release_coordinate_inventory is not None:
+                group_directory = self.root.joinpath(*self.group.split("."))
+                try:
+                    unchanged = self.release_coordinates(group_directory) == self.release_coordinate_inventory
+                except (AuditError, OSError):
+                    unchanged = False
+                if not unchanged:
+                    self.finding(self.label(group_directory), "release_coordinate_inventory_changed_during_audit")
+            manifest = "\n".join(path + " " + digest for path, digest in
+                                 sorted((self.label(path), values[0]) for path, values in self.release_inputs.items()))
+            release_binding = {"selectionMode": "exact-release", "selectionManifestFileCount": len(self.release_inputs),
+                               "selectionManifestBytes": sum(values[1] for values in self.release_inputs.values())}
         return {
             "schemaVersion": 1, "status": "needs_review" if self.findings else "passed",
             "group": self.group, "version": self.version, "libraryCount": len(LIBRARIES),
             "selectedPublicationCount": len(self.selected), "counts": dict(self.counts),
             "selectionManifestSha256": hashlib.sha256(manifest.encode()).hexdigest(),
+            **release_binding,
             "selectedPublications": {name: {"library": expected_publications()[name], "snapshotValues": [_safe_label(value) for value in row["snapshotValues"]]}
                                      for name, row in sorted(self.selected.items())},
             "configuredInventory": configured, "sourceJars": self.sources, "poms": self.poms,
@@ -416,7 +553,8 @@ class Auditor:
             "findingCounts": dict(Counter(row["classification"] for row in self.findings)), "findings": self.findings,
             "limitations": ["Bounded recognizers do not establish complete credential or private-content absence.",
                             "No dependency resolution, vulnerability database, SBOM or legal clearance is performed.",
-                            "Only metadata-selected files for this version are inspected; older snapshot files are excluded."]}
+                            ("Only exact files and checksum sidecars in known publication directories for this release are selected; other versions are excluded."
+                             if self.is_release else "Only metadata-selected files for this version are inspected; older snapshot files are excluded.")]}
 
 
 def audit(repository, inventory_log=None, group="dev.ondevice.ai", version="0.1.0-SNAPSHOT"):

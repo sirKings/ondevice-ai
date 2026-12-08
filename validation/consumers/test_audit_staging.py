@@ -114,6 +114,36 @@ class StagingAuditTests(unittest.TestCase):
         edit(value)
         self.save(path, json.dumps(value).encode())
 
+    def release_fixture(self):
+        self.release_sequence = getattr(self, "release_sequence", 0) + 1
+        root = self.root.parent / ("release-" + str(self.release_sequence))
+        group, version = "io.github.sirkings.ondeviceai", "0.1.0-alpha1"
+        paths = {}
+        for artifact, files in self.files.items():
+            for alias, (source, extension, classifier) in files.items():
+                name = alias.replace("0.1.0-SNAPSHOT", version)
+                path = root.joinpath(*group.split("."), artifact, version, name)
+                raw = source.read_bytes()
+                if extension == "pom":
+                    raw = raw.replace(b"dev.ondevice.ai", group.encode()).replace(b"0.1.0-SNAPSHOT", version.encode())
+                elif extension == "module":
+                    value = json.loads(raw)
+                    value["component"].update(group=group, version=version)
+                    if "url" in value["component"]:
+                        value["component"]["url"] = value["component"]["url"].replace("0.1.0-SNAPSHOT", version)
+                    for variant in value["variants"]:
+                        for row in variant.get("files", []):
+                            for key in ("name", "url"):
+                                row[key] = row[key].replace("0.1.0-SNAPSHOT", version)
+                    raw = json.dumps(value).encode()
+                self.save(path, raw)
+                paths[(artifact, extension, classifier)] = path
+        return root, group, version, paths
+
+    def release_result(self, fixture):
+        root, group, version, _ = fixture
+        return audit.audit(root, group=group, version=version)
+
     def test_complete_latest_snapshots_sources_variants_and_sidecars_pass(self):
         result = self.result()
         self.assertEqual("passed", result["status"])
@@ -301,6 +331,215 @@ class StagingAuditTests(unittest.TestCase):
         self.assertEqual(2, status)
         self.assertNotIn(str(self.root), output.getvalue())
         self.assertEqual("failed", json.loads(output.getvalue())["status"])
+
+    def test_exact_release_without_snapshot_metadata_binds_all_payload_and_checksum_bytes(self):
+        fixture = self.release_fixture()
+        root, _, _, _ = fixture
+        result = self.release_result(fixture)
+        self.assertEqual("passed", result["status"])
+        self.assertEqual("exact-release", result["selectionMode"])
+        self.assertEqual(5, result["selectedPublicationCount"])
+        self.assertEqual(25, result["counts"]["selectedFiles"])
+        self.assertEqual(100, result["counts"]["sidecarChecks"])
+        self.assertEqual(125, result["selectionManifestFileCount"])
+        self.assertEqual(sum(path.stat().st_size for path in root.rglob("*") if path.is_file()), result["selectionManifestBytes"])
+        self.assertTrue(all(row["snapshotValues"] == [] for row in result["selectedPublications"].values()))
+        inputs = sorted((path.relative_to(root).as_posix(), hashlib.sha256(path.read_bytes()).hexdigest())
+                        for path in root.rglob("*") if path.is_file())
+        manifest = "\n".join(path + " " + digest for path, digest in inputs)
+        self.assertEqual(hashlib.sha256(manifest.encode()).hexdigest(), result["selectionManifestSha256"])
+
+    def test_release_checksum_bytes_are_bound_even_when_trimmed_value_is_unchanged(self):
+        fixture = self.release_fixture()
+        before = self.release_result(fixture)
+        path = Path(str(fixture[3][("core", "jar", "")]) + ".sha256")
+        path.write_bytes(path.read_bytes() + b"\n")
+        after = self.release_result(fixture)
+        self.assertEqual("passed", after["status"])
+        self.assertNotEqual(before["selectionManifestSha256"], after["selectionManifestSha256"])
+        self.assertEqual(before["selectionManifestBytes"] + 1, after["selectionManifestBytes"])
+
+    def test_release_selects_only_chosen_version_and_known_publications(self):
+        fixture = self.release_fixture()
+        root, group, version, paths = fixture
+        ignored = root.joinpath(*group.split("."), "core", "0.0.1", "core-0.0.1.jar")
+        self.save(ignored, zipped({"assets/model.litertlm": b"unselected fixture"}))
+        self.assertEqual("passed", self.release_result(fixture)["status"])
+        unknown = paths[("core", "pom", "")].parents[2] / "sample-android" / version / ("sample-android-" + version + ".pom")
+        self.save(unknown, b"unselected fixture")
+        self.has(self.release_result(fixture), "unexpected_publication_coordinate")
+
+    def test_release_requires_all_known_publications_and_primary_target(self):
+        fixture = self.release_fixture()
+        directory = fixture[3][("core-iosarm64", "klib", "")].parent
+        for path in directory.iterdir():
+            path.unlink()
+        directory.rmdir()
+        self.has(self.release_result(fixture), "missing_expected_publication")
+        fixture = self.release_fixture()
+        fixture[3][("core-iosarm64", "klib", "")].unlink()
+        result = self.release_result(fixture)
+        self.has(result, "publication_missing_expected_release_payload")
+        self.has(result, "orphan_release_checksum_sidecar")
+        self.has(result, "unresolved_gradle_variant_file")
+
+    def test_release_only_allows_anchored_target_specific_types_and_classifiers(self):
+        for artifact, suffix in (("core", "-other.jar"), ("core", ".jar.jar"), ("core", ".aar"),
+                                 ("core", "-metadata.jar"), ("core-iosarm64", ".jar"),
+                                 ("core-jvm", "-kotlin-tooling-metadata.json"), ("core", "-license.jar"),
+                                 ("core", ".jar.sha256.sha256"), ("core", ".jar.asc")):
+            with self.subTest(artifact=artifact, suffix=suffix):
+                fixture = self.release_fixture()
+                _, _, version, paths = fixture
+                directory = next(path.parent for (name, _, _), path in paths.items() if name == artifact)
+                (directory / (artifact + "-" + version + suffix)).write_bytes(b"unexpected fixture")
+                self.has(self.release_result(fixture), "unexpected_release_publication_file")
+        fixture = self.release_fixture()
+        directory = fixture[3][("core", "pom", "")].parent
+        (directory / "core-0.1.0-alpha10.pom").write_bytes(b"wrong version fixture")
+        self.has(self.release_result(fixture), "unexpected_release_publication_file")
+
+    def test_release_accepts_known_native_metadata_and_root_tooling_payloads(self):
+        fixture = self.release_fixture()
+        _, _, version, paths = fixture
+        native = paths[("core-iosarm64", "klib", "")].parent / ("core-iosarm64-" + version + "-metadata.jar")
+        self.save(native, zipped({"META-INF/LICENSE": self.sdk_license}))
+        tooling = paths[("core", "pom", "")].parent / ("core-" + version + "-kotlin-tooling-metadata.json")
+        self.save(tooling, b'{"kotlinVersion":"2.4.21"}')
+        result = self.release_result(fixture)
+        self.assertEqual("passed", result["status"])
+        self.assertEqual(27, result["counts"]["selectedFiles"])
+
+    def test_release_rejects_symlinked_directories_payloads_checksums_and_nested_entries(self):
+        for target in ("directory", "payload", "checksum", "nested"):
+            with self.subTest(target=target):
+                fixture = self.release_fixture()
+                path = fixture[3][("core", "jar", "")]
+                if target == "directory":
+                    directory = path.parent
+                    original = directory.with_name("original")
+                    directory.rename(original)
+                    directory.symlink_to(original, target_is_directory=True)
+                    self.has(self.release_result(fixture), "invalid_release_publication_directory")
+                elif target == "nested":
+                    (path.parent / "nested").mkdir()
+                    self.has(self.release_result(fixture), "unsafe_release_publication_entry")
+                else:
+                    if target == "checksum":
+                        path = Path(str(path) + ".sha256")
+                    path.unlink()
+                    path.symlink_to(fixture[3][("core-jvm", "jar", "")])
+                    self.has(self.release_result(fixture), "unsafe_release_publication_entry")
+
+    def test_release_preserves_pom_module_archive_license_and_native_redirect_checks(self):
+        fixture = self.release_fixture()
+        paths = fixture[3]
+        pom = paths[("core", "pom", "")]
+        self.save(pom, pom.read_bytes().replace(b"<version>0.1.0-alpha1</version>", b"<version>wrong</version>"))
+        self.save(paths[("core", "txt", "license")], b"placeholder")
+        self.save(paths[("core", "jar", "sources")], zipped({"README.txt": b"no sources"}))
+        self.save(paths[("core-iosarm64", "klib", "")], zipped({"default/ir/strings.knt": b"/" + b"Users/fixture-user/private/Fixture.kt"}))
+        module_path = paths[("core-iosarm64", "module", "")]
+        module = json.loads(module_path.read_bytes())
+        module["component"]["url"] = "../../wrong/0.1.0-alpha1/wrong-0.1.0-alpha1.module"
+        self.save(module_path, json.dumps(module).encode())
+        result = self.release_result(fixture)
+        for classification in ("pom_coordinate_mismatch", "sdk_license_sidecar_digest_mismatch", "source_jar_contains_no_source_files",
+                               "absolute_home_or_workspace_path", "unresolved_or_nonlocal_component_redirect", "gradle_variant_digest_mismatch"):
+            self.has(result, classification)
+        self.assertNotIn("fixture-user", json.dumps(result))
+
+    def test_release_rechecks_payload_checksum_and_directory_inventory_after_inspection(self):
+        for target in ("payload", "checksum", "addition"):
+            with self.subTest(target=target):
+                fixture = self.release_fixture()
+                root, group, version, paths = fixture
+                auditor = audit.Auditor(root, group, version)
+
+                def mutate():
+                    path = paths[("core", "jar", "")]
+                    if target == "checksum":
+                        path = Path(str(path) + ".sha256")
+                    elif target == "addition":
+                        path = path.parent / "unexpected.txt"
+                    path.write_bytes(b"changed after inspection")
+
+                with mock.patch.object(auditor, "check_variants", side_effect=mutate):
+                    result = auditor.result()
+                self.has(result, "release_directory_changed_during_audit" if target == "addition" else "release_input_changed_during_audit")
+
+    def test_pom_packaging_matches_known_variant_even_with_updated_checksums(self):
+        for mode in ("snapshot", "release"):
+            for artifact, correct, wrong in (("core", "jar", "pom"), ("core-android", "aar", "jar"),
+                                              ("core-jvm", "jar", "aar"), ("core-iosarm64", "klib", "jar"),
+                                              ("core-iossimulatorarm64", "klib", "aar")):
+                with self.subTest(mode=mode, artifact=artifact):
+                    fixture = self.release_fixture() if mode == "release" else None
+                    path = fixture[3][(artifact, "pom", "")] if fixture else self.target(artifact, "pom")
+                    original = path.read_bytes()
+                    try:
+                        self.save(path, original.replace(("<packaging>" + correct + "</packaging>").encode(),
+                                                         ("<packaging>" + wrong + "</packaging>").encode()))
+                        result = self.release_result(fixture) if fixture else self.result()
+                        self.assertEqual({"pom_packaging_mismatch": 1}, result["findingCounts"])
+                    finally:
+                        self.save(path, original)
+
+    def test_pom_packaging_default_and_duplicate_declarations_are_checked(self):
+        for mode in ("snapshot", "release"):
+            for artifact, correct in (("core", "jar"), ("core-jvm", "jar"), ("core-android", "aar"), ("core-iosarm64", "klib")):
+                with self.subTest(mode=mode, artifact=artifact):
+                    fixture = self.release_fixture() if mode == "release" else None
+                    path = fixture[3][(artifact, "pom", "")] if fixture else self.target(artifact, "pom")
+                    original = path.read_bytes()
+                    try:
+                        self.save(path, original.replace(("<packaging>" + correct + "</packaging>").encode(), b""))
+                        result = self.release_result(fixture) if fixture else self.result()
+                        if correct == "jar":
+                            self.assertEqual("passed", result["status"])
+                        else:
+                            self.assertEqual({"pom_packaging_mismatch": 1}, result["findingCounts"])
+                        self.save(path, original.replace(("<packaging>" + correct + "</packaging>").encode(),
+                                                         ("<packaging>" + correct + "</packaging><packaging>pom</packaging>").encode()))
+                        result = self.release_result(fixture) if fixture else self.result()
+                        self.assertEqual({"pom_packaging_mismatch": 1}, result["findingCounts"])
+                    finally:
+                        self.save(path, original)
+
+    def test_release_rechecks_unknown_current_version_coordinates_added_after_inventory(self):
+        for target in ("directory", "version-symlink", "artifact-symlink", "other-version"):
+            with self.subTest(target=target):
+                fixture = self.release_fixture()
+                root, group, version, _ = fixture
+                auditor = audit.Auditor(root, group, version)
+
+                def mutate():
+                    artifact = root.joinpath(*group.split("."), "sample-android")
+                    if target == "artifact-symlink":
+                        artifact.symlink_to(root / "missing-artifact", target_is_directory=True)
+                    elif target == "version-symlink":
+                        artifact.mkdir()
+                        (artifact / version).symlink_to(root / "missing-version", target_is_directory=True)
+                    else:
+                        (artifact / ("0.0.1" if target == "other-version" else version)).mkdir(parents=True)
+
+                with mock.patch.object(auditor, "check_variants", side_effect=mutate):
+                    result = auditor.result()
+                if target == "other-version":
+                    self.assertEqual("passed", result["status"])
+                else:
+                    self.assertEqual({"release_coordinate_inventory_changed_during_audit": 1}, result["findingCounts"])
+
+    def test_release_rejects_unknown_current_version_dangling_symlink(self):
+        fixture = self.release_fixture()
+        root, group, version, _ = fixture
+        artifact = root.joinpath(*group.split("."), "sample-android")
+        artifact.mkdir()
+        path = artifact / version
+        path.symlink_to(root / "missing-version", target_is_directory=True)
+        self.assertFalse(path.exists())
+        self.assertTrue(path.is_symlink())
+        self.assertEqual({"unexpected_publication_coordinate": 1}, self.release_result(fixture)["findingCounts"])
 
 
 if __name__ == "__main__":
