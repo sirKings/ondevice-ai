@@ -32,3 +32,13 @@ kotlin {
         }
     }
 }
+
+dependencies {
+    constraints {
+        add(kotlin.sourceSets.getByName("androidMain").implementationConfigurationName, libs.guava.android.get()) {
+            because(
+                "Upgrade transitive Android Guava for CVE-2020-8908, CVE-2023-2976 and CVE-2026-102554",
+            )
+        }
+    }
+}

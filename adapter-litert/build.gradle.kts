@@ -44,3 +44,11 @@ kotlin {
         }
     }
 }
+
+dependencies {
+    constraints {
+        add(kotlin.sourceSets.getByName("androidMain").implementationConfigurationName, libs.guava.android.get()) {
+            because("Guava 33.7.2-android fixes CVE-2026-102554 in the Android runtime dependency graph")
+        }
+    }
+}

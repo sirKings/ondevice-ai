@@ -8,6 +8,7 @@ ktor = "3.6.2"
 serialization = "1.13.0"
 okio = "3.18.2"
 litertlm = "0.20.0"
+guava = "33.7.2-android"
 sqldelight = "2.4.1"
 firebase-bom = "35.2.0"
 google-services = "4.6.0"
@@ -23,6 +24,7 @@ serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-jso
 okio-core = { module = "com.squareup.okio:okio", version.ref = "okio" }
 okio-fakefilesystem = { module = "com.squareup.okio:okio-fakefilesystem", version.ref = "okio" }
 litertlm-android = { module = "com.google.ai.edge.litertlm:litertlm-android", version.ref = "litertlm" }
+guava-android = { module = "com.google.guava:guava", version.ref = "guava" }
 sqldelight-runtime = { module = "app.cash.sqldelight:runtime", version.ref = "sqldelight" }
 sqldelight-sqlite-driver = { module = "app.cash.sqldelight:sqlite-driver", version.ref = "sqldelight" }
 sqldelight-native-driver = { module = "app.cash.sqldelight:native-driver", version.ref = "sqldelight" }
