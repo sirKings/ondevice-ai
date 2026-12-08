@@ -49,7 +49,8 @@ print(types[0]["identifier"])
 ')
 sdk_simulator_id=$(xcrun simctl create "OnDeviceAI SDK Tests" "$sdk_device_type" "$sdk_runtime")
 xcrun simctl boot "$sdk_simulator_id"
-xcrun simctl bootstatus "$sdk_simulator_id" -b
+python3 "$sdk_script_dir/run_with_timeout.py" --timeout-seconds 180 -- \
+    xcrun simctl bootstatus "$sdk_simulator_id" -b
 
 cd "$sdk_package_dir"
 python3 "$sdk_script_dir/run_with_timeout.py" --timeout-seconds 600 -- \
