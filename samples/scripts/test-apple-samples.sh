@@ -108,7 +108,7 @@ run_sample() {
     sample_name=$1
     sample_project=$2
     sample_scheme=$3
-    python3 "$sample_timeout" --timeout-seconds 600 -- \
+    python3 "$sample_timeout" --timeout-seconds 1200 -- \
         xcodebuild -project "$sample_project" -scheme "$sample_scheme" \
         -destination "platform=iOS Simulator,id=$sample_simulator_id" \
         -destination-timeout 60 -parallel-testing-enabled NO \

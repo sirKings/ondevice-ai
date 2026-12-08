@@ -118,8 +118,9 @@ class SimulatorLifecycleTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assert_owned_cleanup(records)
                 budgets = {row["phase"]: row["seconds"] for row in records if row["kind"] == "budget"}
+                test_budget = 600 if caller == "apple/scripts/test.sh" else 1200
                 self.assertEqual(budgets, {"create": 60, "boot": 60, "bootstatus": 180,
-                                           "xcodebuild": 600, "shutdown": 30, "delete": 30})
+                                           "xcodebuild": test_budget, "shutdown": 30, "delete": 30})
 
     def test_readiness_timeout_and_held_cleanup_preserve_timeout_and_sanitize_diagnostics(self):
         for caller in self.callers():
