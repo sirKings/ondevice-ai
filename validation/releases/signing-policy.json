@@ -1,0 +1,11 @@
+{
+  "allowedBranch": "main",
+  "group": "io.github.sirkings.ondeviceai",
+  "primaryFingerprint": "0D8D02AEC66DDFAE6FC4555AA6D356AE5677F8F8",
+  "producerWorkflow": ".github/workflows/ci.yml",
+  "publicCertificate": "validation/releases/keys/sirkings.asc",
+  "publicCertificateSha256": "de5dab68fcd25e9d81456e3e50f7cd120a5270c9b0041e5e0e98e0c5197aa2f3",
+  "repository": "sirKings/ondevice-ai",
+  "schemaVersion": 1,
+  "version": "0.1.0-alpha1"
+}
