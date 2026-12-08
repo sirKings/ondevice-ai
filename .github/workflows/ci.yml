@@ -35,6 +35,7 @@ jobs:
           python3 -m unittest discover -s validation/text-models -p 'test_*.py'
           python3 -m unittest discover -s validation/consumers -p 'test_*.py'
           python3 -m unittest discover -s validation/security -p 'test_*.py'
+          python3 -m unittest discover -s validation/dependencies -p 'test_*.py'
       - name: Test, lint, and verify migrations, public API, and JVM coverage
         run: >-
           ./gradlew jvmTest testAndroidHostTest ktlintCheck checkKotlinAbi

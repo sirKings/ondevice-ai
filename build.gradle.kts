@@ -22,6 +22,7 @@ allprojects {
 }
 
 apply(from = "gradle/publishing.gradle.kts")
+apply(from = "gradle/dependency-inventory.gradle.kts")
 
 val libraryPublicationPaths: List<String> by extra
 val nativeSourcePathBase = rootProject.projectDir.canonicalPath
