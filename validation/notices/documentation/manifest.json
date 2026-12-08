@@ -1,0 +1,2045 @@
+{
+  "assets": [
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "images/abstract-class-kotlin.svg",
+      "sha256": "95fca188807014a6dc0982d88010228abb187f7841962888dc24aaac755a59bb",
+      "sizeBytes": 1779,
+      "sourceMember": "dokka/images/abstract-class-kotlin.svg"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "images/abstract-class.svg",
+      "sha256": "0b8855c991d74117699c26cf0c99caf706bed4ca562949584632eb5314b6d412",
+      "sizeBytes": 1491,
+      "sourceMember": "dokka/images/abstract-class.svg"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "images/anchor-copy-icon.svg",
+      "sha256": "b9deb6b00611bcf706e757a89295c69cd104620d1b658d5c85064e553dcc8385",
+      "sizeBytes": 816,
+      "sourceMember": "dokka/images/anchor-copy-icon.svg"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "images/annotation-kotlin.svg",
+      "sha256": "919ae88fb766d6a6e83322f2869ff7f8ee1ed7eb0b75e387f6e13a51e82819a5",
+      "sizeBytes": 1859,
+      "sourceMember": "dokka/images/annotation-kotlin.svg"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "images/annotation.svg",
+      "sha256": "9c0f1832359992aacb494e6d5888f41226c07e6aeb999bfcd286140309e66448",
+      "sizeBytes": 1834,
+      "sourceMember": "dokka/images/annotation.svg"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "images/arrow-down.svg",
+      "sha256": "6cc546f26789d9dba2c213dcdb3c725d87fb2d55ea9863dba0b78fe6f4c49421",
+      "sizeBytes": 173,
+      "sourceMember": "dokka/images/arrow-down.svg"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "images/burger.svg",
+      "sha256": "b79bd74b243bf41d9d1ace6d2da1a3ed296676b74a48679f11247cf185896019",
+      "sizeBytes": 340,
+      "sourceMember": "dokka/images/burger.svg"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "images/check.svg",
+      "sha256": "3319f675d1a580ec0973543fb18b2f33e282d09988ff2efbc7cd82346b6eacf6",
+      "sizeBytes": 280,
+      "sourceMember": "dokka/images/check.svg"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "images/checkbox-off.svg",
+      "sha256": "a27b87197bd2b14ce5f8dc2e5b4bbb1cf15c32af043cc6c4505a1c981dc9288b",
+      "sizeBytes": 187,
+      "sourceMember": "dokka/images/checkbox-off.svg"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "images/checkbox-on.svg",
+      "sha256": "2aaa4f9d864df773a27a35c3a3b61a51626114cb9b7606142e130dbe2ecb1d6c",
+      "sizeBytes": 317,
+      "sourceMember": "dokka/images/checkbox-on.svg"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "images/class-kotlin.svg",
+      "sha256": "21a098f0a5d9f11780d10c0ac86c85800ed347d0c361306550efea666e123fb7",
+      "sizeBytes": 982,
+      "sourceMember": "dokka/images/class-kotlin.svg"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "images/class.svg",
+      "sha256": "e66041ef0067938ed449e07d8edfeb4501339809c0cab740dbe7a1432fe506bc",
+      "sizeBytes": 886,
+      "sourceMember": "dokka/images/class.svg"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "images/copy-icon.svg",
+      "sha256": "6a4f5c1adf7f6c05e54a1e2b0001c7b3e3e2baee5ddff1fabd385de13a3872aa",
+      "sizeBytes": 216,
+      "sourceMember": "dokka/images/copy-icon.svg"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "images/cross.svg",
+      "sha256": "559a5753a7883937c6a558ec8bffb1d7ecbbac9ba2edffcdd523af2277b92921",
+      "sizeBytes": 354,
+      "sourceMember": "dokka/images/cross.svg"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "images/enum-kotlin.svg",
+      "sha256": "d577b519295aacddbea3e5e13ae61c6958a67cadd1c0598b432487924ad3247d",
+      "sizeBytes": 702,
+      "sourceMember": "dokka/images/enum-kotlin.svg"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "images/enum.svg",
+      "sha256": "5bf84798cd605c31817a021a9d4a9fd59e69a98c280b59446c73a4e2e7107bc6",
+      "sizeBytes": 536,
+      "sourceMember": "dokka/images/enum.svg"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "images/exception-class.svg",
+      "sha256": "f5661bfcf84c0c2bdec9445eae8eff45527246ce85c532f1b687be560385534a",
+      "sizeBytes": 483,
+      "sourceMember": "dokka/images/exception-class.svg"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "images/field-value.svg",
+      "sha256": "abfe987bb0221ffbc3ecdd6600c0f4dabb22784d863c69e9c9ca1cbe6f25760d",
+      "sizeBytes": 534,
+      "sourceMember": "dokka/images/field-value.svg"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "images/field-variable.svg",
+      "sha256": "686c4a2496ae22cbf54bbfd86116d2bd7c2f033431085d444093dde2f2573397",
+      "sizeBytes": 596,
+      "sourceMember": "dokka/images/field-variable.svg"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "images/filter.svg",
+      "sha256": "41b5c0f55584549567cb2e519962d0887d5a5829c8a2802ea36716d048dc0947",
+      "sizeBytes": 631,
+      "sourceMember": "dokka/images/filter.svg"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "images/function.svg",
+      "sha256": "c532e3930dedac4ec39a56e000f22db3347cc7c18e75052d93f79d05553a6d15",
+      "sizeBytes": 1033,
+      "sourceMember": "dokka/images/function.svg"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "images/go-to-top-icon.svg",
+      "sha256": "454df7fc60f0b5d784694673a64ab5d7a3f65c1c86aa1b073e65ddd292050005",
+      "sizeBytes": 284,
+      "sourceMember": "dokka/images/go-to-top-icon.svg"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "images/homepage.svg",
+      "sha256": "2fb54d7e36761158ab32b8ab799df1c4d6ce75bc2cabe6e914447c5dc8151cd0",
+      "sizeBytes": 185,
+      "sourceMember": "dokka/images/homepage.svg"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "images/interface-kotlin.svg",
+      "sha256": "7e8be25ac89b401313870933effaa94f71f1d2b19c1c4e65efe4e87520c14b96",
+      "sizeBytes": 674,
+      "sourceMember": "dokka/images/interface-kotlin.svg"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "images/interface.svg",
+      "sha256": "8d844af23e934361de48c01f6dd1b2bde773dbbe561f2cfec4186c369c2b65da",
+      "sizeBytes": 542,
+      "sourceMember": "dokka/images/interface.svg"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "images/logo-icon.svg",
+      "sha256": "18a49da3650ef7b109429e8cd4309835194a6c3da3df3f272d6bb45e14a1014a",
+      "sizeBytes": 675,
+      "sourceMember": "dokka/images/logo-icon.svg"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "images/object.svg",
+      "sha256": "6d81202d2f95e92c8607c15561150483aa3d1817999a9441c37508b1c7337852",
+      "sizeBytes": 953,
+      "sourceMember": "dokka/images/object.svg"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "images/placeholder.svg",
+      "sha256": "80cfd7f3197048179a50bd727991e285a7415b4abf4c7232206e98744b2581fb",
+      "sizeBytes": 221,
+      "sourceMember": "dokka/images/placeholder.svg"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "images/success-icon.svg",
+      "sha256": "4e1d279363b9d349b1350be1ad5f491a4e0ab5f52a3c0446cb7c0d938c96dfd2",
+      "sizeBytes": 708,
+      "sourceMember": "dokka/images/success-icon.svg"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "images/theme-toggle.svg",
+      "sha256": "3ca0aa1da0d7c6ed1857ce8d4ead97a953c71535199461f48abbcf64f9548ecd",
+      "sizeBytes": 855,
+      "sourceMember": "dokka/images/theme-toggle.svg"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "images/typealias-kotlin.svg",
+      "sha256": "ce6831cdce871bc7e9e9de90e7bab52c84d3d824a719929b97e42b514aae9764",
+      "sizeBytes": 705,
+      "sourceMember": "dokka/images/typealias-kotlin.svg"
+    },
+    {
+      "componentIds": [
+        "dokka",
+        "npm-array-buffer-byte-length-1.0.2",
+        "npm-available-typed-arrays-1.0.7",
+        "npm-babel-runtime-7.27.1",
+        "npm-call-bind-1.0.8",
+        "npm-call-bind-apply-helpers-1.0.2",
+        "npm-call-bound-1.0.4",
+        "npm-classnames-2.5.1",
+        "npm-clsx-1.2.1",
+        "npm-column-resizer-core-1.4.0",
+        "npm-combokeys-3.0.1",
+        "npm-core-js-3.42.0",
+        "npm-csstype-3.1.3",
+        "npm-deep-equal-2.2.3",
+        "npm-define-data-property-1.1.4",
+        "npm-define-properties-1.2.1",
+        "npm-dom-helpers-5.2.1",
+        "npm-dunder-proto-1.0.1",
+        "npm-es-define-property-1.0.1",
+        "npm-es-errors-1.3.0",
+        "npm-es-get-iterator-1.1.3",
+        "npm-es-object-atoms-1.1.1",
+        "npm-for-each-0.3.5",
+        "npm-function-bind-1.1.2",
+        "npm-functions-have-names-1.2.3",
+        "npm-get-intrinsic-1.3.0",
+        "npm-get-proto-1.0.1",
+        "npm-gopd-1.2.0",
+        "npm-has-bigints-1.1.0",
+        "npm-has-property-descriptors-1.0.2",
+        "npm-has-symbols-1.1.0",
+        "npm-has-tostringtag-1.0.2",
+        "npm-hasown-2.0.2",
+        "npm-internal-slot-1.1.0",
+        "npm-is-arguments-1.2.0",
+        "npm-is-array-buffer-3.0.5",
+        "npm-is-bigint-1.1.0",
+        "npm-is-boolean-object-1.2.2",
+        "npm-is-callable-1.2.7",
+        "npm-is-date-object-1.1.0",
+        "npm-is-map-2.0.3",
+        "npm-is-number-object-1.1.1",
+        "npm-is-regex-1.2.1",
+        "npm-is-set-2.0.3",
+        "npm-is-shared-array-buffer-1.0.4",
+        "npm-is-string-1.1.1",
+        "npm-is-symbol-1.1.1",
+        "npm-is-weakmap-2.0.2",
+        "npm-is-weakset-2.0.4",
+        "npm-isarray-2.0.5",
+        "npm-jetbrains-icons-3.24.0",
+        "npm-jetbrains-logos-1.4.27",
+        "npm-jetbrains-ring-ui-5.1.28",
+        "npm-js-tokens-4.0.0",
+        "npm-lodash-4.17.21",
+        "npm-loose-envify-1.4.0",
+        "npm-math-intrinsics-1.1.0",
+        "npm-memoize-one-6.0.0",
+        "npm-object-assign-4.1.1",
+        "npm-object-inspect-1.13.4",
+        "npm-object-is-1.1.6",
+        "npm-object-keys-1.1.1",
+        "npm-object.assign-4.1.7",
+        "npm-possible-typed-array-names-1.1.0",
+        "npm-prismjs-1.29.0",
+        "npm-prop-types-15.8.1",
+        "npm-react-17.0.2",
+        "npm-react-dom-17.0.2",
+        "npm-react-is-16.13.1",
+        "npm-react-lifecycles-compat-3.0.4",
+        "npm-react-virtualized-9.22.6",
+        "npm-regexp.prototype.flags-1.5.4",
+        "npm-safe-regex-test-1.1.0",
+        "npm-scheduler-0.20.2",
+        "npm-set-function-length-1.2.2",
+        "npm-set-function-name-2.0.2",
+        "npm-side-channel-1.1.0",
+        "npm-side-channel-list-1.0.0",
+        "npm-side-channel-map-1.0.1",
+        "npm-side-channel-weakmap-1.0.2",
+        "npm-sniffr-1.3.2",
+        "npm-stop-iteration-iterator-1.1.0",
+        "npm-util-deprecate-1.0.2",
+        "npm-which-boxed-primitive-1.1.1",
+        "npm-which-collection-1.0.2",
+        "npm-which-typed-array-1.1.19"
+      ],
+      "correspondence": "Conservative pinned runtime/static-import candidates; compiled dependency graph is not proven complete",
+      "path": "scripts/main.js",
+      "sha256": "f67b38f8e9805d566f137a37a95e2622aa7eb018ae24ddafdf3c7e05f9eed84e",
+      "sizeBytes": 692091,
+      "sourceMember": "dokka/scripts/main.js"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "scripts/navigation-loader.js",
+      "sha256": "9811629d892da1d3185acc621fbec4af6cee3513f9c207548d763d5d0c4c9d95",
+      "sizeBytes": 7833,
+      "sourceMember": "dokka/scripts/navigation-loader.js"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "scripts/platform-content-handler.js",
+      "sha256": "62da13cd4807ecc5ff9b18cb9f5dbb7cb3c0f7f8681cf1651ff0a96b135cb987",
+      "sizeBytes": 11204,
+      "sourceMember": "dokka/scripts/platform-content-handler.js"
+    },
+    {
+      "componentIds": [
+        "dokka",
+        "npm-prismjs-1.29.0"
+      ],
+      "correspondence": "Ten complete vendored Prism component byte matches to pinned1.29.0 package",
+      "path": "scripts/prism.js",
+      "sha256": "73995d49b765f3938d508a956eba6f74fead5133b78c2a351f6da226c8b93290",
+      "sizeBytes": 25995,
+      "sourceMember": "dokka/scripts/prism.js"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "scripts/safe-local-storage_blocking.js",
+      "sha256": "259d21ed2a2d01a0cb5ae9fb1fcc4ec0851c8950e19994f29aeb745b03bad294",
+      "sizeBytes": 2327,
+      "sourceMember": "dokka/scripts/safe-local-storage_blocking.js"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "styles/logo-styles.css",
+      "sha256": "f3a637c37807b399420f46ecce5f4f905de092f979031e4771b7f57ccf836a26",
+      "sizeBytes": 242,
+      "sourceMember": "dokka/styles/logo-styles.css"
+    },
+    {
+      "componentIds": [
+        "dokka",
+        "npm-array-buffer-byte-length-1.0.2",
+        "npm-available-typed-arrays-1.0.7",
+        "npm-babel-runtime-7.27.1",
+        "npm-call-bind-1.0.8",
+        "npm-call-bind-apply-helpers-1.0.2",
+        "npm-call-bound-1.0.4",
+        "npm-classnames-2.5.1",
+        "npm-clsx-1.2.1",
+        "npm-column-resizer-core-1.4.0",
+        "npm-combokeys-3.0.1",
+        "npm-core-js-3.42.0",
+        "npm-csstype-3.1.3",
+        "npm-deep-equal-2.2.3",
+        "npm-define-data-property-1.1.4",
+        "npm-define-properties-1.2.1",
+        "npm-dom-helpers-5.2.1",
+        "npm-dunder-proto-1.0.1",
+        "npm-es-define-property-1.0.1",
+        "npm-es-errors-1.3.0",
+        "npm-es-get-iterator-1.1.3",
+        "npm-es-object-atoms-1.1.1",
+        "npm-for-each-0.3.5",
+        "npm-function-bind-1.1.2",
+        "npm-functions-have-names-1.2.3",
+        "npm-get-intrinsic-1.3.0",
+        "npm-get-proto-1.0.1",
+        "npm-gopd-1.2.0",
+        "npm-has-bigints-1.1.0",
+        "npm-has-property-descriptors-1.0.2",
+        "npm-has-symbols-1.1.0",
+        "npm-has-tostringtag-1.0.2",
+        "npm-hasown-2.0.2",
+        "npm-internal-slot-1.1.0",
+        "npm-is-arguments-1.2.0",
+        "npm-is-array-buffer-3.0.5",
+        "npm-is-bigint-1.1.0",
+        "npm-is-boolean-object-1.2.2",
+        "npm-is-callable-1.2.7",
+        "npm-is-date-object-1.1.0",
+        "npm-is-map-2.0.3",
+        "npm-is-number-object-1.1.1",
+        "npm-is-regex-1.2.1",
+        "npm-is-set-2.0.3",
+        "npm-is-shared-array-buffer-1.0.4",
+        "npm-is-string-1.1.1",
+        "npm-is-symbol-1.1.1",
+        "npm-is-weakmap-2.0.2",
+        "npm-is-weakset-2.0.4",
+        "npm-isarray-2.0.5",
+        "npm-jetbrains-icons-3.24.0",
+        "npm-jetbrains-logos-1.4.27",
+        "npm-jetbrains-ring-ui-5.1.28",
+        "npm-js-tokens-4.0.0",
+        "npm-lodash-4.17.21",
+        "npm-loose-envify-1.4.0",
+        "npm-math-intrinsics-1.1.0",
+        "npm-memoize-one-6.0.0",
+        "npm-object-assign-4.1.1",
+        "npm-object-inspect-1.13.4",
+        "npm-object-is-1.1.6",
+        "npm-object-keys-1.1.1",
+        "npm-object.assign-4.1.7",
+        "npm-possible-typed-array-names-1.1.0",
+        "npm-prismjs-1.29.0",
+        "npm-prop-types-15.8.1",
+        "npm-react-17.0.2",
+        "npm-react-dom-17.0.2",
+        "npm-react-is-16.13.1",
+        "npm-react-lifecycles-compat-3.0.4",
+        "npm-react-virtualized-9.22.6",
+        "npm-regexp.prototype.flags-1.5.4",
+        "npm-safe-regex-test-1.1.0",
+        "npm-scheduler-0.20.2",
+        "npm-set-function-length-1.2.2",
+        "npm-set-function-name-2.0.2",
+        "npm-side-channel-1.1.0",
+        "npm-side-channel-list-1.0.0",
+        "npm-side-channel-map-1.0.1",
+        "npm-side-channel-weakmap-1.0.2",
+        "npm-sniffr-1.3.2",
+        "npm-stop-iteration-iterator-1.1.0",
+        "npm-util-deprecate-1.0.2",
+        "npm-which-boxed-primitive-1.1.1",
+        "npm-which-collection-1.0.2",
+        "npm-which-typed-array-1.1.19"
+      ],
+      "correspondence": "Conservative pinned runtime/static-import candidates; compiled dependency graph is not proven complete",
+      "path": "styles/main.css",
+      "sha256": "cda28c3c2238ada240a128be569b05c863a51d0c5ef489650d9a6b293edfd250",
+      "sizeBytes": 19034,
+      "sourceMember": "dokka/styles/main.css"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "styles/prism.css",
+      "sha256": "40bff4d1711e9246cba3719abfc4bb54f50be4d36335628e1f91c5826669c7ec",
+      "sizeBytes": 2656,
+      "sourceMember": "dokka/styles/prism.css"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "styles/style.css",
+      "sha256": "e2e5d9684087767a3768f3fbf9a07771c801a7415cd4d18fff8985ba9422733d",
+      "sizeBytes": 9053,
+      "sourceMember": "dokka/styles/style.css"
+    },
+    {
+      "componentIds": [
+        "dokka",
+        "font-inter"
+      ],
+      "correspondence": "Exact locked font npm/source/archive byte correspondence; font-source attribution variants retained",
+      "path": "ui-kit/fonts/inter-latin-400-italic.woff",
+      "sha256": "d888301b30fa6a5092ff7c868c22f5efde1b85aa9b4bb8a7bdd5484645d3f6c9",
+      "sizeBytes": 32944,
+      "sourceMember": "dokka/ui-kit/fonts/inter-latin-400-italic.woff"
+    },
+    {
+      "componentIds": [
+        "dokka",
+        "font-inter"
+      ],
+      "correspondence": "Exact locked font npm/source/archive byte correspondence; font-source attribution variants retained",
+      "path": "ui-kit/fonts/inter-latin-400-italic.woff2",
+      "sha256": "9597029649a66e17e8c8038da497d94e4f57cccd7a4097f7a78bcb0c221a413e",
+      "sizeBytes": 25080,
+      "sourceMember": "dokka/ui-kit/fonts/inter-latin-400-italic.woff2"
+    },
+    {
+      "componentIds": [
+        "dokka",
+        "font-inter"
+      ],
+      "correspondence": "Exact locked font npm/source/archive byte correspondence; font-source attribution variants retained",
+      "path": "ui-kit/fonts/inter-latin-400-normal.woff",
+      "sha256": "31656ddbb58d39790f910df827596106a5d91ce80dd4309a6aad91e08a90f9e4",
+      "sizeBytes": 31196,
+      "sourceMember": "dokka/ui-kit/fonts/inter-latin-400-normal.woff"
+    },
+    {
+      "componentIds": [
+        "dokka",
+        "font-inter"
+      ],
+      "correspondence": "Exact locked font npm/source/archive byte correspondence; font-source attribution variants retained",
+      "path": "ui-kit/fonts/inter-latin-400-normal.woff2",
+      "sha256": "dd05e326cf8eac3b55acecf29c842ed73e6e6dd06491cf47f7e8800680ab3e33",
+      "sizeBytes": 23692,
+      "sourceMember": "dokka/ui-kit/fonts/inter-latin-400-normal.woff2"
+    },
+    {
+      "componentIds": [
+        "dokka",
+        "font-inter"
+      ],
+      "correspondence": "Exact locked font npm/source/archive byte correspondence; font-source attribution variants retained",
+      "path": "ui-kit/fonts/inter-latin-600-normal.woff",
+      "sha256": "a96e5ee7ab248008e5e6cc92dd561eceb892d19a10a537aa1b2e64f979351add",
+      "sizeBytes": 31780,
+      "sourceMember": "dokka/ui-kit/fonts/inter-latin-600-normal.woff"
+    },
+    {
+      "componentIds": [
+        "dokka",
+        "font-inter"
+      ],
+      "correspondence": "Exact locked font npm/source/archive byte correspondence; font-source attribution variants retained",
+      "path": "ui-kit/fonts/inter-latin-600-normal.woff2",
+      "sha256": "62553d159189834af73c9a6264704be5b2bee9a08da66a14768d8e5c6ffd2cdb",
+      "sizeBytes": 24304,
+      "sourceMember": "dokka/ui-kit/fonts/inter-latin-600-normal.woff2"
+    },
+    {
+      "componentIds": [
+        "dokka",
+        "font-jetbrains-mono"
+      ],
+      "correspondence": "Exact locked font npm/source/archive byte correspondence; font-source attribution variants retained",
+      "path": "ui-kit/fonts/jetbrains-mono-latin-400-normal.woff",
+      "sha256": "1344bb9acc1eb3f3fd41088bb76d34ae9e1f78cb9e257071e95299dd2141b864",
+      "sizeBytes": 27848,
+      "sourceMember": "dokka/ui-kit/fonts/jetbrains-mono-latin-400-normal.woff"
+    },
+    {
+      "componentIds": [
+        "dokka",
+        "font-jetbrains-mono"
+      ],
+      "correspondence": "Exact locked font npm/source/archive byte correspondence; font-source attribution variants retained",
+      "path": "ui-kit/fonts/jetbrains-mono-latin-400-normal.woff2",
+      "sha256": "14425ba9c695763c1547f48a206b7aa60350a33ae23de09f0407877f3fcd89eb",
+      "sizeBytes": 21168,
+      "sourceMember": "dokka/ui-kit/fonts/jetbrains-mono-latin-400-normal.woff2"
+    },
+    {
+      "componentIds": [
+        "dokka",
+        "font-jetbrains-mono"
+      ],
+      "correspondence": "Exact locked font npm/source/archive byte correspondence; font-source attribution variants retained",
+      "path": "ui-kit/fonts/jetbrains-mono-latin-600-normal.woff",
+      "sha256": "51cf3db5220703ac0b68e2620e9eece2182666a528dd42bda7e9b06f53c4c2eb",
+      "sizeBytes": 28532,
+      "sourceMember": "dokka/ui-kit/fonts/jetbrains-mono-latin-600-normal.woff"
+    },
+    {
+      "componentIds": [
+        "dokka",
+        "font-jetbrains-mono"
+      ],
+      "correspondence": "Exact locked font npm/source/archive byte correspondence; font-source attribution variants retained",
+      "path": "ui-kit/fonts/jetbrains-mono-latin-600-normal.woff2",
+      "sha256": "400c6bfda18d5d14acad1c15d6dcb9f8e13c015e7286317e0b9a482539bef147",
+      "sizeBytes": 21860,
+      "sourceMember": "dokka/ui-kit/fonts/jetbrains-mono-latin-600-normal.woff2"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "ui-kit/ui-kit.min.css",
+      "sha256": "a97a939f4d3abfce0f31bebf3d8683818b646925cf1a1fa2d2fd0d44960abc36",
+      "sizeBytes": 45881,
+      "sourceMember": "dokka/ui-kit/ui-kit.min.css"
+    },
+    {
+      "componentIds": [
+        "dokka"
+      ],
+      "correspondence": "Exact matching cached Dokka2.3.0 static resource; root terms and upstream subcomponents remain distinct",
+      "path": "ui-kit/ui-kit.min.js",
+      "sha256": "850086e62c237c4137fb8cbda71662c3dabe886b4507cd862164bfe69103c914",
+      "sizeBytes": 25538,
+      "sourceMember": "dokka/ui-kit/ui-kit.min.js"
+    }
+  ],
+  "baseArchiveSha256": "25f9cce85729aa04d5f906cd67cbac3cdf43e144899cd5344b31355e4700c397",
+  "components": [
+    {
+      "correspondence": "Dokka root terms; does not override third-party terms",
+      "id": "dokka",
+      "name": "Dokka",
+      "noticePaths": [
+        "licenses/javascript/dokka/2.3.0/LICENSE.txt",
+        "licenses/javascript/dokka/2.3.0/NOTICE.txt"
+      ],
+      "version": "2.3.0"
+    },
+    {
+      "archiveSha256": "7a28955ae798992b00a9f86cfff20a191f0a740128612f33798704dd17e78395",
+      "correspondence": "Exact font bytes across locked npm package, Dokka archive and official source blobs; package/project attribution variants retained unchanged",
+      "fontProjectRevision": "66647c0bbbe41a850d79d9c76fb13add3378940f",
+      "fontProjectVersionEvidence": "Inter font internal Version 4.001;git-66647c0bb",
+      "id": "font-inter",
+      "lockIntegrity": "sha512-kbsPKj0S4p44JdYRFiW78Td8Ge2sBVxi/PIBwmih+RpSXUdvS9nbs1HIiuUSPtRMi14CqLEZ/fbk7dj7vni1Sg==",
+      "name": "@fontsource/inter",
+      "noticePaths": [
+        "licenses/fonts/inter/fontsource-5.2.5-LICENSE.txt",
+        "licenses/fonts/inter/google-fonts-OFL.txt",
+        "licenses/fonts/inter/project-4.001-LICENSE.txt"
+      ],
+      "version": "5.2.5"
+    },
+    {
+      "archiveSha256": "9c36755fdb8bded449e985d6be3173f0f59b32396233b06e7f326d092c397557",
+      "correspondence": "Exact font bytes across locked npm package, Dokka archive and official source blobs; package/project attribution variants retained unchanged",
+      "fontProjectRevision": "bb91b14fbbf0c5295165d993983571b9e70eaca8",
+      "fontProjectVersionEvidence": "Official commit message 2.211 and its TTF name table Version 2.211; no v2.211 release tag asserted",
+      "id": "font-jetbrains-mono",
+      "lockIntegrity": "sha512-TPZ9b/uq38RMdrlZZkl0RwN8Ju9JxuqMETrw76pUQFbGtE1QbwQaNsLlnUrACNNBNbd0NZRXiJJSkC8ajPgbew==",
+      "name": "@fontsource/jetbrains-mono",
+      "noticePaths": [
+        "licenses/fonts/jetbrains-mono/fontsource-5.2.5-LICENSE.txt",
+        "licenses/fonts/jetbrains-mono/project-2.211-OFL.txt"
+      ],
+      "version": "5.2.5"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-array-buffer-byte-length-1.0.2",
+      "name": "array-buffer-byte-length",
+      "noticePaths": [
+        "licenses/javascript/array-buffer-byte-length/1.0.2/LICENSE"
+      ],
+      "version": "1.0.2"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-available-typed-arrays-1.0.7",
+      "name": "available-typed-arrays",
+      "noticePaths": [
+        "licenses/javascript/available-typed-arrays/1.0.7/LICENSE"
+      ],
+      "version": "1.0.7"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-babel-runtime-7.27.1",
+      "name": "@babel/runtime",
+      "noticePaths": [
+        "licenses/javascript/babel-runtime/7.27.1/LICENSE"
+      ],
+      "version": "7.27.1"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-call-bind-1.0.8",
+      "name": "call-bind",
+      "noticePaths": [
+        "licenses/javascript/call-bind/1.0.8/LICENSE"
+      ],
+      "version": "1.0.8"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-call-bind-apply-helpers-1.0.2",
+      "name": "call-bind-apply-helpers",
+      "noticePaths": [
+        "licenses/javascript/call-bind-apply-helpers/1.0.2/LICENSE"
+      ],
+      "version": "1.0.2"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-call-bound-1.0.4",
+      "name": "call-bound",
+      "noticePaths": [
+        "licenses/javascript/call-bound/1.0.4/LICENSE"
+      ],
+      "version": "1.0.4"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-classnames-2.5.1",
+      "name": "classnames",
+      "noticePaths": [
+        "licenses/javascript/classnames/2.5.1/LICENSE"
+      ],
+      "version": "2.5.1"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-clsx-1.2.1",
+      "name": "clsx",
+      "noticePaths": [
+        "licenses/javascript/clsx/1.2.1/license"
+      ],
+      "version": "1.2.1"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-column-resizer-core-1.4.0",
+      "name": "@column-resizer/core",
+      "noticePaths": [
+        "licenses/javascript/column-resizer-core/1.4.0/LICENSE"
+      ],
+      "version": "1.4.0"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-combokeys-3.0.1",
+      "name": "combokeys",
+      "noticePaths": [
+        "licenses/javascript/combokeys/3.0.1/COPYRIGHT",
+        "licenses/javascript/combokeys/3.0.1/LICENSE.txt"
+      ],
+      "version": "3.0.1"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-core-js-3.42.0",
+      "name": "core-js",
+      "noticePaths": [
+        "licenses/javascript/core-js/3.42.0/LICENSE"
+      ],
+      "version": "3.42.0"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-csstype-3.1.3",
+      "name": "csstype",
+      "noticePaths": [
+        "licenses/javascript/csstype/3.1.3/LICENSE"
+      ],
+      "version": "3.1.3"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-deep-equal-2.2.3",
+      "name": "deep-equal",
+      "noticePaths": [
+        "licenses/javascript/deep-equal/2.2.3/LICENSE"
+      ],
+      "version": "2.2.3"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-define-data-property-1.1.4",
+      "name": "define-data-property",
+      "noticePaths": [
+        "licenses/javascript/define-data-property/1.1.4/LICENSE"
+      ],
+      "version": "1.1.4"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-define-properties-1.2.1",
+      "name": "define-properties",
+      "noticePaths": [
+        "licenses/javascript/define-properties/1.2.1/LICENSE"
+      ],
+      "version": "1.2.1"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-dom-helpers-5.2.1",
+      "name": "dom-helpers",
+      "noticePaths": [
+        "licenses/javascript/dom-helpers/5.2.1/LICENSE"
+      ],
+      "version": "5.2.1"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-dunder-proto-1.0.1",
+      "name": "dunder-proto",
+      "noticePaths": [
+        "licenses/javascript/dunder-proto/1.0.1/LICENSE"
+      ],
+      "version": "1.0.1"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-es-define-property-1.0.1",
+      "name": "es-define-property",
+      "noticePaths": [
+        "licenses/javascript/es-define-property/1.0.1/LICENSE"
+      ],
+      "version": "1.0.1"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-es-errors-1.3.0",
+      "name": "es-errors",
+      "noticePaths": [
+        "licenses/javascript/es-errors/1.3.0/LICENSE"
+      ],
+      "version": "1.3.0"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-es-get-iterator-1.1.3",
+      "name": "es-get-iterator",
+      "noticePaths": [
+        "licenses/javascript/es-get-iterator/1.1.3/LICENSE"
+      ],
+      "version": "1.1.3"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-es-object-atoms-1.1.1",
+      "name": "es-object-atoms",
+      "noticePaths": [
+        "licenses/javascript/es-object-atoms/1.1.1/LICENSE"
+      ],
+      "version": "1.1.1"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-for-each-0.3.5",
+      "name": "for-each",
+      "noticePaths": [
+        "licenses/javascript/for-each/0.3.5/LICENSE"
+      ],
+      "version": "0.3.5"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-function-bind-1.1.2",
+      "name": "function-bind",
+      "noticePaths": [
+        "licenses/javascript/function-bind/1.1.2/LICENSE"
+      ],
+      "version": "1.1.2"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-functions-have-names-1.2.3",
+      "name": "functions-have-names",
+      "noticePaths": [
+        "licenses/javascript/functions-have-names/1.2.3/LICENSE"
+      ],
+      "version": "1.2.3"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-get-intrinsic-1.3.0",
+      "name": "get-intrinsic",
+      "noticePaths": [
+        "licenses/javascript/get-intrinsic/1.3.0/LICENSE"
+      ],
+      "version": "1.3.0"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-get-proto-1.0.1",
+      "name": "get-proto",
+      "noticePaths": [
+        "licenses/javascript/get-proto/1.0.1/LICENSE"
+      ],
+      "version": "1.0.1"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-gopd-1.2.0",
+      "name": "gopd",
+      "noticePaths": [
+        "licenses/javascript/gopd/1.2.0/LICENSE"
+      ],
+      "version": "1.2.0"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-has-bigints-1.1.0",
+      "name": "has-bigints",
+      "noticePaths": [
+        "licenses/javascript/has-bigints/1.1.0/LICENSE"
+      ],
+      "version": "1.1.0"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-has-property-descriptors-1.0.2",
+      "name": "has-property-descriptors",
+      "noticePaths": [
+        "licenses/javascript/has-property-descriptors/1.0.2/LICENSE"
+      ],
+      "version": "1.0.2"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-has-symbols-1.1.0",
+      "name": "has-symbols",
+      "noticePaths": [
+        "licenses/javascript/has-symbols/1.1.0/LICENSE"
+      ],
+      "version": "1.1.0"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-has-tostringtag-1.0.2",
+      "name": "has-tostringtag",
+      "noticePaths": [
+        "licenses/javascript/has-tostringtag/1.0.2/LICENSE"
+      ],
+      "version": "1.0.2"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-hasown-2.0.2",
+      "name": "hasown",
+      "noticePaths": [
+        "licenses/javascript/hasown/2.0.2/LICENSE"
+      ],
+      "version": "2.0.2"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-internal-slot-1.1.0",
+      "name": "internal-slot",
+      "noticePaths": [
+        "licenses/javascript/internal-slot/1.1.0/LICENSE"
+      ],
+      "version": "1.1.0"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-is-arguments-1.2.0",
+      "name": "is-arguments",
+      "noticePaths": [
+        "licenses/javascript/is-arguments/1.2.0/LICENSE"
+      ],
+      "version": "1.2.0"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-is-array-buffer-3.0.5",
+      "name": "is-array-buffer",
+      "noticePaths": [
+        "licenses/javascript/is-array-buffer/3.0.5/LICENSE"
+      ],
+      "version": "3.0.5"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-is-bigint-1.1.0",
+      "name": "is-bigint",
+      "noticePaths": [
+        "licenses/javascript/is-bigint/1.1.0/LICENSE"
+      ],
+      "version": "1.1.0"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-is-boolean-object-1.2.2",
+      "name": "is-boolean-object",
+      "noticePaths": [
+        "licenses/javascript/is-boolean-object/1.2.2/LICENSE"
+      ],
+      "version": "1.2.2"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-is-callable-1.2.7",
+      "name": "is-callable",
+      "noticePaths": [
+        "licenses/javascript/is-callable/1.2.7/LICENSE"
+      ],
+      "version": "1.2.7"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-is-date-object-1.1.0",
+      "name": "is-date-object",
+      "noticePaths": [
+        "licenses/javascript/is-date-object/1.1.0/LICENSE"
+      ],
+      "version": "1.1.0"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-is-map-2.0.3",
+      "name": "is-map",
+      "noticePaths": [
+        "licenses/javascript/is-map/2.0.3/LICENSE"
+      ],
+      "version": "2.0.3"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-is-number-object-1.1.1",
+      "name": "is-number-object",
+      "noticePaths": [
+        "licenses/javascript/is-number-object/1.1.1/LICENSE"
+      ],
+      "version": "1.1.1"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-is-regex-1.2.1",
+      "name": "is-regex",
+      "noticePaths": [
+        "licenses/javascript/is-regex/1.2.1/LICENSE"
+      ],
+      "version": "1.2.1"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-is-set-2.0.3",
+      "name": "is-set",
+      "noticePaths": [
+        "licenses/javascript/is-set/2.0.3/LICENSE"
+      ],
+      "version": "2.0.3"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-is-shared-array-buffer-1.0.4",
+      "name": "is-shared-array-buffer",
+      "noticePaths": [
+        "licenses/javascript/is-shared-array-buffer/1.0.4/LICENSE"
+      ],
+      "version": "1.0.4"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-is-string-1.1.1",
+      "name": "is-string",
+      "noticePaths": [
+        "licenses/javascript/is-string/1.1.1/LICENSE"
+      ],
+      "version": "1.1.1"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-is-symbol-1.1.1",
+      "name": "is-symbol",
+      "noticePaths": [
+        "licenses/javascript/is-symbol/1.1.1/LICENSE"
+      ],
+      "version": "1.1.1"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-is-weakmap-2.0.2",
+      "name": "is-weakmap",
+      "noticePaths": [
+        "licenses/javascript/is-weakmap/2.0.2/LICENSE"
+      ],
+      "version": "2.0.2"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-is-weakset-2.0.4",
+      "name": "is-weakset",
+      "noticePaths": [
+        "licenses/javascript/is-weakset/2.0.4/LICENSE"
+      ],
+      "version": "2.0.4"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-isarray-2.0.5",
+      "name": "isarray",
+      "noticePaths": [
+        "licenses/javascript/isarray/2.0.5/LICENSE"
+      ],
+      "version": "2.0.5"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-jetbrains-icons-3.24.0",
+      "name": "@jetbrains/icons",
+      "noticePaths": [
+        "licenses/javascript/jetbrains-icons/3.24.0/LICENSE.txt"
+      ],
+      "version": "3.24.0"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-jetbrains-logos-1.4.27",
+      "name": "@jetbrains/logos",
+      "noticePaths": [
+        "licenses/javascript/jetbrains-logos/1.4.27/LICENSE.txt"
+      ],
+      "version": "1.4.27"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-jetbrains-ring-ui-5.1.28",
+      "name": "@jetbrains/ring-ui",
+      "noticePaths": [
+        "licenses/javascript/jetbrains-ring-ui/5.1.28/LICENSE.txt"
+      ],
+      "version": "5.1.28"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-js-tokens-4.0.0",
+      "name": "js-tokens",
+      "noticePaths": [
+        "licenses/javascript/js-tokens/4.0.0/LICENSE"
+      ],
+      "version": "4.0.0"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-lodash-4.17.21",
+      "name": "lodash",
+      "noticePaths": [
+        "licenses/javascript/lodash/4.17.21/LICENSE"
+      ],
+      "version": "4.17.21"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-loose-envify-1.4.0",
+      "name": "loose-envify",
+      "noticePaths": [
+        "licenses/javascript/loose-envify/1.4.0/LICENSE"
+      ],
+      "version": "1.4.0"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-math-intrinsics-1.1.0",
+      "name": "math-intrinsics",
+      "noticePaths": [
+        "licenses/javascript/math-intrinsics/1.1.0/LICENSE"
+      ],
+      "version": "1.1.0"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-memoize-one-6.0.0",
+      "name": "memoize-one",
+      "noticePaths": [
+        "licenses/javascript/memoize-one/6.0.0/LICENSE"
+      ],
+      "version": "6.0.0"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-object-assign-4.1.1",
+      "name": "object-assign",
+      "noticePaths": [
+        "licenses/javascript/object-assign/4.1.1/license"
+      ],
+      "version": "4.1.1"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-object-inspect-1.13.4",
+      "name": "object-inspect",
+      "noticePaths": [
+        "licenses/javascript/object-inspect/1.13.4/LICENSE"
+      ],
+      "version": "1.13.4"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-object-is-1.1.6",
+      "name": "object-is",
+      "noticePaths": [
+        "licenses/javascript/object-is/1.1.6/LICENSE"
+      ],
+      "version": "1.1.6"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-object-keys-1.1.1",
+      "name": "object-keys",
+      "noticePaths": [
+        "licenses/javascript/object-keys/1.1.1/LICENSE"
+      ],
+      "version": "1.1.1"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-object.assign-4.1.7",
+      "name": "object.assign",
+      "noticePaths": [
+        "licenses/javascript/object.assign/4.1.7/LICENSE"
+      ],
+      "version": "4.1.7"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-possible-typed-array-names-1.1.0",
+      "name": "possible-typed-array-names",
+      "noticePaths": [
+        "licenses/javascript/possible-typed-array-names/1.1.0/LICENSE"
+      ],
+      "version": "1.1.0"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-prismjs-1.29.0",
+      "name": "prismjs",
+      "noticePaths": [
+        "licenses/javascript/prismjs/1.29.0/LICENSE"
+      ],
+      "version": "1.29.0"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-prop-types-15.8.1",
+      "name": "prop-types",
+      "noticePaths": [
+        "licenses/javascript/prop-types/15.8.1/LICENSE"
+      ],
+      "version": "15.8.1"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-react-17.0.2",
+      "name": "react",
+      "noticePaths": [
+        "licenses/javascript/react/17.0.2/LICENSE"
+      ],
+      "version": "17.0.2"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-react-dom-17.0.2",
+      "name": "react-dom",
+      "noticePaths": [
+        "licenses/javascript/react-dom/17.0.2/LICENSE"
+      ],
+      "version": "17.0.2"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-react-is-16.13.1",
+      "name": "react-is",
+      "noticePaths": [
+        "licenses/javascript/react-is/16.13.1/LICENSE"
+      ],
+      "version": "16.13.1"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-react-lifecycles-compat-3.0.4",
+      "name": "react-lifecycles-compat",
+      "noticePaths": [
+        "licenses/javascript/react-lifecycles-compat/3.0.4/LICENSE.md"
+      ],
+      "version": "3.0.4"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-react-virtualized-9.22.6",
+      "name": "react-virtualized",
+      "noticePaths": [
+        "licenses/javascript/react-virtualized/9.22.6/LICENSE"
+      ],
+      "version": "9.22.6"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-regexp.prototype.flags-1.5.4",
+      "name": "regexp.prototype.flags",
+      "noticePaths": [
+        "licenses/javascript/regexp.prototype.flags/1.5.4/LICENSE"
+      ],
+      "version": "1.5.4"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-safe-regex-test-1.1.0",
+      "name": "safe-regex-test",
+      "noticePaths": [
+        "licenses/javascript/safe-regex-test/1.1.0/LICENSE"
+      ],
+      "version": "1.1.0"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-scheduler-0.20.2",
+      "name": "scheduler",
+      "noticePaths": [
+        "licenses/javascript/scheduler/0.20.2/LICENSE"
+      ],
+      "version": "0.20.2"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-set-function-length-1.2.2",
+      "name": "set-function-length",
+      "noticePaths": [
+        "licenses/javascript/set-function-length/1.2.2/LICENSE"
+      ],
+      "version": "1.2.2"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-set-function-name-2.0.2",
+      "name": "set-function-name",
+      "noticePaths": [
+        "licenses/javascript/set-function-name/2.0.2/LICENSE"
+      ],
+      "version": "2.0.2"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-side-channel-1.1.0",
+      "name": "side-channel",
+      "noticePaths": [
+        "licenses/javascript/side-channel/1.1.0/LICENSE"
+      ],
+      "version": "1.1.0"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-side-channel-list-1.0.0",
+      "name": "side-channel-list",
+      "noticePaths": [
+        "licenses/javascript/side-channel-list/1.0.0/LICENSE"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-side-channel-map-1.0.1",
+      "name": "side-channel-map",
+      "noticePaths": [
+        "licenses/javascript/side-channel-map/1.0.1/LICENSE"
+      ],
+      "version": "1.0.1"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-side-channel-weakmap-1.0.2",
+      "name": "side-channel-weakmap",
+      "noticePaths": [
+        "licenses/javascript/side-channel-weakmap/1.0.2/LICENSE"
+      ],
+      "version": "1.0.2"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-sniffr-1.3.2",
+      "name": "sniffr",
+      "noticePaths": [
+        "licenses/javascript/sniffr/1.3.2/LICENSE"
+      ],
+      "version": "1.3.2"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-stop-iteration-iterator-1.1.0",
+      "name": "stop-iteration-iterator",
+      "noticePaths": [
+        "licenses/javascript/stop-iteration-iterator/1.1.0/LICENSE"
+      ],
+      "version": "1.1.0"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-util-deprecate-1.0.2",
+      "name": "util-deprecate",
+      "noticePaths": [
+        "licenses/javascript/util-deprecate/1.0.2/LICENSE"
+      ],
+      "version": "1.0.2"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-which-boxed-primitive-1.1.1",
+      "name": "which-boxed-primitive",
+      "noticePaths": [
+        "licenses/javascript/which-boxed-primitive/1.1.1/LICENSE"
+      ],
+      "version": "1.1.1"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-which-collection-1.0.2",
+      "name": "which-collection",
+      "noticePaths": [
+        "licenses/javascript/which-collection/1.0.2/LICENSE"
+      ],
+      "version": "1.0.2"
+    },
+    {
+      "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
+      "id": "npm-which-typed-array-1.1.19",
+      "name": "which-typed-array",
+      "noticePaths": [
+        "licenses/javascript/which-typed-array/1.1.19/LICENSE"
+      ],
+      "version": "1.1.19"
+    }
+  ],
+  "controls": {
+    "completeDependencyAttribution": false,
+    "legalClearance": false,
+    "publicationAuthorized": false,
+    "sourceMappingComplete": false
+  },
+  "dokkaSourceCommit": "c6cd48aeb43513a45dfe81bcbc8e4a59972fd627",
+  "dokkaVersion": "2.3.0",
+  "files": [
+    {
+      "path": "index.md",
+      "sha256": "aa014efaa130c7b5abedb9f55d0938037e373e023a92ea2c39bf1818a9b8dff6",
+      "sizeBytes": 12358
+    },
+    {
+      "path": "licenses/fonts/inter/fontsource-5.2.5-LICENSE.txt",
+      "sha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3",
+      "sizeBytes": 4314
+    },
+    {
+      "path": "licenses/fonts/inter/google-fonts-OFL.txt",
+      "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57",
+      "sizeBytes": 4377
+    },
+    {
+      "path": "licenses/fonts/inter/project-4.001-LICENSE.txt",
+      "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+      "sizeBytes": 4380
+    },
+    {
+      "path": "licenses/fonts/jetbrains-mono/fontsource-5.2.5-LICENSE.txt",
+      "sha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3",
+      "sizeBytes": 4314
+    },
+    {
+      "path": "licenses/fonts/jetbrains-mono/project-2.211-OFL.txt",
+      "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d",
+      "sizeBytes": 4399
+    },
+    {
+      "path": "licenses/javascript/array-buffer-byte-length/1.0.2/LICENSE",
+      "sha256": "499507afc8a14166950bd5e445a8206d0b38fab61ea54e436b8bf2fa073cd59a",
+      "sizeBytes": 1067
+    },
+    {
+      "path": "licenses/javascript/available-typed-arrays/1.0.7/LICENSE",
+      "sha256": "6d0917530cf3b3dca12c1ab7798e4d38ad0a6798ecc1bd27849a3048ba91d265",
+      "sizeBytes": 1067
+    },
+    {
+      "path": "licenses/javascript/babel-runtime/7.27.1/LICENSE",
+      "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76",
+      "sizeBytes": 1106
+    },
+    {
+      "path": "licenses/javascript/call-bind-apply-helpers/1.0.2/LICENSE",
+      "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292",
+      "sizeBytes": 1071
+    },
+    {
+      "path": "licenses/javascript/call-bind/1.0.8/LICENSE",
+      "sha256": "39c5ec504cf6bd5cd782a7c695828e09189df79f5d94840e4f08feb97b9fd416",
+      "sizeBytes": 1071
+    },
+    {
+      "path": "licenses/javascript/call-bound/1.0.4/LICENSE",
+      "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292",
+      "sizeBytes": 1071
+    },
+    {
+      "path": "licenses/javascript/classnames/2.5.1/LICENSE",
+      "sha256": "0c1c24dcc129cb0c02ee9803cfa7a50061c236a3b59b36a714c27f3ade66d7be",
+      "sizeBytes": 1077
+    },
+    {
+      "path": "licenses/javascript/clsx/1.2.1/license",
+      "sha256": "9a9edad7baae52622bddf3c15b2ef8a33d2c89f2d25408ad13e8a7481c6b0c97",
+      "sizeBytes": 1104
+    },
+    {
+      "path": "licenses/javascript/column-resizer-core/1.4.0/LICENSE",
+      "sha256": "77482a2b637fe99c6b53068e6ca9d5ea01e2d6c1bd6b8edbd7efdca185ed5e11",
+      "sizeBytes": 1063
+    },
+    {
+      "path": "licenses/javascript/combokeys/3.0.1/COPYRIGHT",
+      "sha256": "98d82acbd0fd54a281580640b8a72cb835d68e61796d980d85d1651211d52478",
+      "sizeBytes": 551
+    },
+    {
+      "path": "licenses/javascript/combokeys/3.0.1/LICENSE.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "sizeBytes": 11358
+    },
+    {
+      "path": "licenses/javascript/core-js/3.42.0/LICENSE",
+      "sha256": "83ed88fba5135357a011243ac1d518ddd3f0a2815ff0faabdd2fd7a85ba4aa98",
+      "sizeBytes": 1064
+    },
+    {
+      "path": "licenses/javascript/csstype/3.1.3/LICENSE",
+      "sha256": "11d55bd4541c75ee7879547ac49089c489163dae49551389713c3d026cab383e",
+      "sizeBytes": 1062
+    },
+    {
+      "path": "licenses/javascript/deep-equal/2.2.3/LICENSE",
+      "sha256": "4839125439c51ef70db530780f90cfa90e3a09b7e18694fc914d5daa2e463d14",
+      "sizeBytes": 1140
+    },
+    {
+      "path": "licenses/javascript/define-data-property/1.1.4/LICENSE",
+      "sha256": "b41d08bc3624d8c436fc80237d73ebb361985a67f4504bbcd703e5ca2b27254c",
+      "sizeBytes": 1071
+    },
+    {
+      "path": "licenses/javascript/define-properties/1.2.1/LICENSE",
+      "sha256": "00d402c2bbe7c67369bd01ce2c16b8ed46ccc949a1ee2d6bb8f9606afa8c7434",
+      "sizeBytes": 1080
+    },
+    {
+      "path": "licenses/javascript/dokka/2.3.0/LICENSE.txt",
+      "sha256": "e230dcbf6df796df008e9a7fc916153458c6895814fcb761648ef289cf309673",
+      "sizeBytes": 11351
+    },
+    {
+      "path": "licenses/javascript/dokka/2.3.0/NOTICE.txt",
+      "sha256": "c37577ee5a40d4f73e69e54e08220871263012983707d077dc7c48e480dc20f6",
+      "sizeBytes": 403
+    },
+    {
+      "path": "licenses/javascript/dom-helpers/5.2.1/LICENSE",
+      "sha256": "1b0a9ba95a67bc484e028b13c61b83fc5aa1ca7957d1e2d43c2b0f70d9e9dd45",
+      "sizeBytes": 1078
+    },
+    {
+      "path": "licenses/javascript/dunder-proto/1.0.1/LICENSE",
+      "sha256": "2b770a704c15de238c3f622b01b0044ddd60b49ee30608ea6991ebf19db7a7a1",
+      "sizeBytes": 1073
+    },
+    {
+      "path": "licenses/javascript/es-define-property/1.0.1/LICENSE",
+      "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292",
+      "sizeBytes": 1071
+    },
+    {
+      "path": "licenses/javascript/es-errors/1.3.0/LICENSE",
+      "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292",
+      "sizeBytes": 1071
+    },
+    {
+      "path": "licenses/javascript/es-get-iterator/1.1.3/LICENSE",
+      "sha256": "cfc3f455254c0af0655cc3ff46a41ed644b67599f6043346169d285bf2b3cf3b",
+      "sizeBytes": 1071
+    },
+    {
+      "path": "licenses/javascript/es-object-atoms/1.1.1/LICENSE",
+      "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292",
+      "sizeBytes": 1071
+    },
+    {
+      "path": "licenses/javascript/for-each/0.3.5/LICENSE",
+      "sha256": "d07913d776eef217a95d7ee3ee83577fc3c365b9c870f5a3411f785b81090614",
+      "sizeBytes": 1075
+    },
+    {
+      "path": "licenses/javascript/function-bind/1.1.2/LICENSE",
+      "sha256": "773e131a7684726005a7e4688a80b4620033bc08499bc1404dd1a1eb3bca725e",
+      "sizeBytes": 1052
+    },
+    {
+      "path": "licenses/javascript/functions-have-names/1.2.3/LICENSE",
+      "sha256": "cfc3f455254c0af0655cc3ff46a41ed644b67599f6043346169d285bf2b3cf3b",
+      "sizeBytes": 1071
+    },
+    {
+      "path": "licenses/javascript/get-intrinsic/1.3.0/LICENSE",
+      "sha256": "39c5ec504cf6bd5cd782a7c695828e09189df79f5d94840e4f08feb97b9fd416",
+      "sizeBytes": 1071
+    },
+    {
+      "path": "licenses/javascript/get-proto/1.0.1/LICENSE",
+      "sha256": "be46ce1e3b0479af9ce82d22b465a6d7d2ff084fca0aaf3d54172da2b5eb5781",
+      "sizeBytes": 1071
+    },
+    {
+      "path": "licenses/javascript/gopd/1.2.0/LICENSE",
+      "sha256": "d90bf0a089da4cf43d644ed240a0b3825dcdb705e64e38371d56995a4cc9e4c5",
+      "sizeBytes": 1071
+    },
+    {
+      "path": "licenses/javascript/has-bigints/1.1.0/LICENSE",
+      "sha256": "cfc3f455254c0af0655cc3ff46a41ed644b67599f6043346169d285bf2b3cf3b",
+      "sizeBytes": 1071
+    },
+    {
+      "path": "licenses/javascript/has-property-descriptors/1.0.2/LICENSE",
+      "sha256": "0f0ca96f50793990031ebc488a38f7292ff70bce8ab6a8e5eeda674abc32ccdf",
+      "sizeBytes": 1067
+    },
+    {
+      "path": "licenses/javascript/has-symbols/1.1.0/LICENSE",
+      "sha256": "206c1adcf206dc0031b11232f5b054ec5f1662407ab1ca415247921cab2068ab",
+      "sizeBytes": 1071
+    },
+    {
+      "path": "licenses/javascript/has-tostringtag/1.0.2/LICENSE",
+      "sha256": "e2560e002e13281578c75c850061d9255c33d16d732939e8c2db64c2506642fa",
+      "sizeBytes": 1067
+    },
+    {
+      "path": "licenses/javascript/hasown/2.0.2/LICENSE",
+      "sha256": "bf9b0d665be2a689851eea667ca9f42066ea1d903b38349c51e6a44b2577680a",
+      "sizeBytes": 1083
+    },
+    {
+      "path": "licenses/javascript/internal-slot/1.1.0/LICENSE",
+      "sha256": "cfc3f455254c0af0655cc3ff46a41ed644b67599f6043346169d285bf2b3cf3b",
+      "sizeBytes": 1071
+    },
+    {
+      "path": "licenses/javascript/is-arguments/1.2.0/LICENSE",
+      "sha256": "dc0fe5a22d9336f345ee984f9bf56f11f22877a3aa5fd16a1db9a8ca0e23a5d1",
+      "sizeBytes": 1081
+    },
+    {
+      "path": "licenses/javascript/is-array-buffer/3.0.5/LICENSE",
+      "sha256": "b505862c2bf0b38f98a4629efe0d17fb87690cbd35a9f3ae95d2fd769d7cea23",
+      "sizeBytes": 1082
+    },
+    {
+      "path": "licenses/javascript/is-bigint/1.1.0/LICENSE",
+      "sha256": "971e376febf7afbcceab6857e243f2ccb3ea88f520b68c324af15a28171f5de3",
+      "sizeBytes": 1071
+    },
+    {
+      "path": "licenses/javascript/is-boolean-object/1.2.2/LICENSE",
+      "sha256": "c61652db3d2808f667b48af0a358f0d85fd07ad4a0d0b1a50882dec3b764c522",
+      "sizeBytes": 1082
+    },
+    {
+      "path": "licenses/javascript/is-callable/1.2.7/LICENSE",
+      "sha256": "c61652db3d2808f667b48af0a358f0d85fd07ad4a0d0b1a50882dec3b764c522",
+      "sizeBytes": 1082
+    },
+    {
+      "path": "licenses/javascript/is-date-object/1.1.0/LICENSE",
+      "sha256": "c61652db3d2808f667b48af0a358f0d85fd07ad4a0d0b1a50882dec3b764c522",
+      "sizeBytes": 1082
+    },
+    {
+      "path": "licenses/javascript/is-map/2.0.3/LICENSE",
+      "sha256": "5a26e47b9d7020848f061bcad66f8e73cab95f529dab5c02588b21e57c4f876c",
+      "sizeBytes": 1067
+    },
+    {
+      "path": "licenses/javascript/is-number-object/1.1.1/LICENSE",
+      "sha256": "c61652db3d2808f667b48af0a358f0d85fd07ad4a0d0b1a50882dec3b764c522",
+      "sizeBytes": 1082
+    },
+    {
+      "path": "licenses/javascript/is-regex/1.2.1/LICENSE",
+      "sha256": "dc0fe5a22d9336f345ee984f9bf56f11f22877a3aa5fd16a1db9a8ca0e23a5d1",
+      "sizeBytes": 1081
+    },
+    {
+      "path": "licenses/javascript/is-set/2.0.3/LICENSE",
+      "sha256": "5a26e47b9d7020848f061bcad66f8e73cab95f529dab5c02588b21e57c4f876c",
+      "sizeBytes": 1067
+    },
+    {
+      "path": "licenses/javascript/is-shared-array-buffer/1.0.4/LICENSE",
+      "sha256": "e2560e002e13281578c75c850061d9255c33d16d732939e8c2db64c2506642fa",
+      "sizeBytes": 1067
+    },
+    {
+      "path": "licenses/javascript/is-string/1.1.1/LICENSE",
+      "sha256": "c61652db3d2808f667b48af0a358f0d85fd07ad4a0d0b1a50882dec3b764c522",
+      "sizeBytes": 1082
+    },
+    {
+      "path": "licenses/javascript/is-symbol/1.1.1/LICENSE",
+      "sha256": "c61652db3d2808f667b48af0a358f0d85fd07ad4a0d0b1a50882dec3b764c522",
+      "sizeBytes": 1082
+    },
+    {
+      "path": "licenses/javascript/is-weakmap/2.0.2/LICENSE",
+      "sha256": "5a26e47b9d7020848f061bcad66f8e73cab95f529dab5c02588b21e57c4f876c",
+      "sizeBytes": 1067
+    },
+    {
+      "path": "licenses/javascript/is-weakset/2.0.4/LICENSE",
+      "sha256": "5a26e47b9d7020848f061bcad66f8e73cab95f529dab5c02588b21e57c4f876c",
+      "sizeBytes": 1067
+    },
+    {
+      "path": "licenses/javascript/isarray/2.0.5/LICENSE",
+      "sha256": "68f12f6e2c33688699249c01d8f9623c534da20aa71989c57b061b7bc1676d14",
+      "sizeBytes": 1096
+    },
+    {
+      "path": "licenses/javascript/jetbrains-icons/3.24.0/LICENSE.txt",
+      "sha256": "32af8a0ffa5f9106ecf2901ad99a1346d46a3b07f7f9ebb9cca29f6f3bc97e42",
+      "sizeBytes": 558
+    },
+    {
+      "path": "licenses/javascript/jetbrains-logos/1.4.27/LICENSE.txt",
+      "sha256": "d015587c0549fcddc7bff19bcfe07552206d4e8f9d5cd046eb19df0620151b9a",
+      "sizeBytes": 1899
+    },
+    {
+      "path": "licenses/javascript/jetbrains-ring-ui/5.1.28/LICENSE.txt",
+      "sha256": "8c1e966c7855fb54027bcaf6ebe7a43abe4785791e8cf9148c363761d493d097",
+      "sizeBytes": 11352
+    },
+    {
+      "path": "licenses/javascript/js-tokens/4.0.0/LICENSE",
+      "sha256": "2213d91c606205c71eb051a199478cdc2adde945893404d7f1421436dd6d5cc1",
+      "sizeBytes": 1103
+    },
+    {
+      "path": "licenses/javascript/lodash/4.17.21/LICENSE",
+      "sha256": "f71e8ed126b46346494aad5486874cd8f0aafe95092ed67d2e3cb6110f939abc",
+      "sizeBytes": 1952
+    },
+    {
+      "path": "licenses/javascript/loose-envify/1.4.0/LICENSE",
+      "sha256": "4eb7543b08d955a6d23fcc224601d43ff566e775be918805e26210d7f6eb4893",
+      "sizeBytes": 1100
+    },
+    {
+      "path": "licenses/javascript/math-intrinsics/1.1.0/LICENSE",
+      "sha256": "2b770a704c15de238c3f622b01b0044ddd60b49ee30608ea6991ebf19db7a7a1",
+      "sizeBytes": 1073
+    },
+    {
+      "path": "licenses/javascript/memoize-one/6.0.0/LICENSE",
+      "sha256": "b1c501095de70182748cb8e8d97ac5577701a4ef3b755ba30d59fd87b24bdb0f",
+      "sizeBytes": 1073
+    },
+    {
+      "path": "licenses/javascript/object-assign/4.1.1/license",
+      "sha256": "6fb9754611c20f6649f68805e8c990e83261f29316e29de9e6cedae607b8634c",
+      "sizeBytes": 1119
+    },
+    {
+      "path": "licenses/javascript/object-inspect/1.13.4/LICENSE",
+      "sha256": "bd40cc437e28a3ad7bef2ad34e6b72e757b182e67bda1acadbab4ef0476f8232",
+      "sizeBytes": 1071
+    },
+    {
+      "path": "licenses/javascript/object-is/1.1.6/LICENSE",
+      "sha256": "dc0fe5a22d9336f345ee984f9bf56f11f22877a3aa5fd16a1db9a8ca0e23a5d1",
+      "sizeBytes": 1081
+    },
+    {
+      "path": "licenses/javascript/object-keys/1.1.1/LICENSE",
+      "sha256": "5640e5cbe2e9f57f6ccfdd8dbfbeadb875495bdbcb69d2666ce3177ccd0942e4",
+      "sizeBytes": 1080
+    },
+    {
+      "path": "licenses/javascript/object.assign/4.1.7/LICENSE",
+      "sha256": "a596744eec6b05682ed972bf93937668bbc8da2caed93fbf6510389de019b5c0",
+      "sizeBytes": 1080
+    },
+    {
+      "path": "licenses/javascript/possible-typed-array-names/1.1.0/LICENSE",
+      "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292",
+      "sizeBytes": 1071
+    },
+    {
+      "path": "licenses/javascript/prismjs/1.29.0/LICENSE",
+      "sha256": "2b947f0901a7ffcf08a89957da9783c0e9c6e72cb6ce8e959f501ab5409e4d2b",
+      "sizeBytes": 1066
+    },
+    {
+      "path": "licenses/javascript/prop-types/15.8.1/LICENSE",
+      "sha256": "f657f99d3fb9647db92628e96007aabb46e5f04f33e49999075aab8e250ca7ce",
+      "sizeBytes": 1080
+    },
+    {
+      "path": "licenses/javascript/react-dom/17.0.2/LICENSE",
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+      "sizeBytes": 1086
+    },
+    {
+      "path": "licenses/javascript/react-is/16.13.1/LICENSE",
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+      "sizeBytes": 1086
+    },
+    {
+      "path": "licenses/javascript/react-lifecycles-compat/3.0.4/LICENSE.md",
+      "sha256": "2a4be07005467fe561cfc967903dcf9b414ca4d768fead609e42d2db0df55cc7",
+      "sizeBytes": 1079
+    },
+    {
+      "path": "licenses/javascript/react-virtualized/9.22.6/LICENSE",
+      "sha256": "5949e37f2f4750f0e486cf8dd9db6f7bba26c0eab3596febeeb1d2317d6818da",
+      "sizeBytes": 1080
+    },
+    {
+      "path": "licenses/javascript/react/17.0.2/LICENSE",
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+      "sizeBytes": 1086
+    },
+    {
+      "path": "licenses/javascript/regexp.prototype.flags/1.5.4/LICENSE",
+      "sha256": "9616325393b574ca774a0409b95b05cb0f640393513f72da00c5e3191de4a1ea",
+      "sizeBytes": 1082
+    },
+    {
+      "path": "licenses/javascript/safe-regex-test/1.1.0/LICENSE",
+      "sha256": "d90bf0a089da4cf43d644ed240a0b3825dcdb705e64e38371d56995a4cc9e4c5",
+      "sizeBytes": 1071
+    },
+    {
+      "path": "licenses/javascript/scheduler/0.20.2/LICENSE",
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+      "sizeBytes": 1086
+    },
+    {
+      "path": "licenses/javascript/set-function-length/1.2.2/LICENSE",
+      "sha256": "bf9b0d665be2a689851eea667ca9f42066ea1d903b38349c51e6a44b2577680a",
+      "sizeBytes": 1083
+    },
+    {
+      "path": "licenses/javascript/set-function-name/2.0.2/LICENSE",
+      "sha256": "bf9b0d665be2a689851eea667ca9f42066ea1d903b38349c51e6a44b2577680a",
+      "sizeBytes": 1083
+    },
+    {
+      "path": "licenses/javascript/side-channel-list/1.0.0/LICENSE",
+      "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292",
+      "sizeBytes": 1071
+    },
+    {
+      "path": "licenses/javascript/side-channel-map/1.0.1/LICENSE",
+      "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292",
+      "sizeBytes": 1071
+    },
+    {
+      "path": "licenses/javascript/side-channel-weakmap/1.0.2/LICENSE",
+      "sha256": "cfc3f455254c0af0655cc3ff46a41ed644b67599f6043346169d285bf2b3cf3b",
+      "sizeBytes": 1071
+    },
+    {
+      "path": "licenses/javascript/side-channel/1.1.0/LICENSE",
+      "sha256": "cfc3f455254c0af0655cc3ff46a41ed644b67599f6043346169d285bf2b3cf3b",
+      "sizeBytes": 1071
+    },
+    {
+      "path": "licenses/javascript/sniffr/1.3.2/LICENSE",
+      "sha256": "df1d71bc02c84db006b10c898ce874cd0555702a51956868a72d5d3fb5816cc6",
+      "sizeBytes": 1087
+    },
+    {
+      "path": "licenses/javascript/stop-iteration-iterator/1.1.0/LICENSE",
+      "sha256": "b41d08bc3624d8c436fc80237d73ebb361985a67f4504bbcd703e5ca2b27254c",
+      "sizeBytes": 1071
+    },
+    {
+      "path": "licenses/javascript/util-deprecate/1.0.2/LICENSE",
+      "sha256": "0154425673db15cdfa80ecba2c9b1f1a867f7197a006764712849bfc3a93cbb7",
+      "sizeBytes": 1102
+    },
+    {
+      "path": "licenses/javascript/which-boxed-primitive/1.1.1/LICENSE",
+      "sha256": "cfc3f455254c0af0655cc3ff46a41ed644b67599f6043346169d285bf2b3cf3b",
+      "sizeBytes": 1071
+    },
+    {
+      "path": "licenses/javascript/which-collection/1.0.2/LICENSE",
+      "sha256": "5a26e47b9d7020848f061bcad66f8e73cab95f529dab5c02588b21e57c4f876c",
+      "sizeBytes": 1067
+    },
+    {
+      "path": "licenses/javascript/which-typed-array/1.1.19/LICENSE",
+      "sha256": "c61652db3d2808f667b48af0a358f0d85fd07ad4a0d0b1a50882dec3b764c522",
+      "sizeBytes": 1082
+    },
+    {
+      "path": "provenance/fonts.json",
+      "sha256": "80f2065ca62be9ea534ed5d4bf03c1b30c2e23636f00dba983289627d8a8c28b",
+      "sizeBytes": 33073
+    },
+    {
+      "path": "provenance/javascript-base.json",
+      "sha256": "adba80747307ade8328e44c461640d009dd7866678aebeef80c43d2e5f1eb688",
+      "sizeBytes": 18883
+    },
+    {
+      "path": "provenance/javascript.json",
+      "sha256": "b936d288ce601c04f69f2221006f417189c6d4b3a2a8ed1b5586f2b75b1f4afe",
+      "sizeBytes": 45268
+    },
+    {
+      "path": "provenance/notice-origins.json",
+      "sha256": "9bdf395da58fcafa6daae0cb55cc13084013334fe861450eba78c15819025db6",
+      "sizeBytes": 59850
+    },
+    {
+      "path": "third-party-notices.html",
+      "sha256": "d5b9027756f83392a4d474a9a5e2699d30caf7a4b96ea8ce2057e4914a3d54ec",
+      "sizeBytes": 161574
+    }
+  ],
+  "generatedMetadata": [
+    "scripts/pages.json",
+    "scripts/sourceset_dependencies.js"
+  ],
+  "schemaVersion": 1,
+  "scope": "Pinned asset-byte and retained notice delivery evidence; not complete compiled-component/source mapping, legal clearance or publication approval.",
+  "unresolved": {
+    "compiledFrontend": [
+      "Complete surviving-module/source correspondence for compiled main.js and main.css remains unproven; no JavaScript/webpack frontend build or downloaded frontend/npm code was executed.",
+      "Source-map/bundler output proof, classification of optimized-away/type-only candidates, and any applicable notices outside the recorded selected closure remain review work.",
+      "Exact original license text retention is not a determination of license compatibility, trademark permission, final recipient accessibility or legal sufficiency."
+    ],
+    "fontAttributionVariants": [
+      {
+        "classification": "attribution_header_difference",
+        "detail": "Both exact npm licenses start with Google Inc.; font name tables and official project OFLs identify the font project authors. Retain original package texts and author-specific upstream texts; the final attribution presentation requires review."
+      },
+      {
+        "classification": "inter_copyright_year_difference",
+        "detail": "The embedded Inter fonts and exact project-revision license use 2016; the retained official Google Fonts OFL uses 2020. Texts remain unchanged and no legal-equivalence decision is made."
+      },
+      {
+        "classification": "hosted_recipient_accessibility_review",
+        "detail": "Tracked notice resources and exact local archive delivery are verified. Presentation and recipient access through eventual hosted documentation remain unverified."
+      }
+    ]
+  }
+}

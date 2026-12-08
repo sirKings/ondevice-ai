@@ -1,0 +1,1389 @@
+[
+  {
+    "resourcePath": "licenses/javascript/react/17.0.2/LICENSE",
+    "source": {
+      "archivePath": "archives/react-17.0.2.tgz",
+      "archiveUrl": "https://registry.npmjs.org/react/-/react-17.0.2.tgz",
+      "classification": "exact_release_package_notice_candidate",
+      "component": "react",
+      "lockIntegrityVerified": true,
+      "path": "notices/react/17.0.2/LICENSE",
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+      "sizeBytes": 1086,
+      "sourceMember": "package/LICENSE",
+      "version": "17.0.2"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/react-dom/17.0.2/LICENSE",
+    "source": {
+      "archivePath": "archives/react-dom-17.0.2.tgz",
+      "archiveUrl": "https://registry.npmjs.org/react-dom/-/react-dom-17.0.2.tgz",
+      "classification": "exact_release_package_notice_candidate",
+      "component": "react-dom",
+      "lockIntegrityVerified": true,
+      "path": "notices/react-dom/17.0.2/LICENSE",
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+      "sizeBytes": 1086,
+      "sourceMember": "package/LICENSE",
+      "version": "17.0.2"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/scheduler/0.20.2/LICENSE",
+    "source": {
+      "archivePath": "archives/scheduler-0.20.2.tgz",
+      "archiveUrl": "https://registry.npmjs.org/scheduler/-/scheduler-0.20.2.tgz",
+      "classification": "exact_release_package_notice_candidate",
+      "component": "scheduler",
+      "lockIntegrityVerified": true,
+      "path": "notices/scheduler/0.20.2/LICENSE",
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+      "sizeBytes": 1086,
+      "sourceMember": "package/LICENSE",
+      "version": "0.20.2"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/object-assign/4.1.1/license",
+    "source": {
+      "archivePath": "archives/object-assign-4.1.1.tgz",
+      "archiveUrl": "https://registry.npmjs.org/object-assign/-/object-assign-4.1.1.tgz",
+      "classification": "exact_release_package_notice_candidate",
+      "component": "object-assign",
+      "lockIntegrityVerified": true,
+      "path": "notices/object-assign/4.1.1/license",
+      "sha256": "6fb9754611c20f6649f68805e8c990e83261f29316e29de9e6cedae607b8634c",
+      "sizeBytes": 1119,
+      "sourceMember": "package/license",
+      "version": "4.1.1"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/classnames/2.5.1/LICENSE",
+    "source": {
+      "archivePath": "archives/classnames-2.5.1.tgz",
+      "archiveUrl": "https://registry.npmjs.org/classnames/-/classnames-2.5.1.tgz",
+      "classification": "exact_release_package_notice_candidate",
+      "component": "classnames",
+      "lockIntegrityVerified": true,
+      "path": "notices/classnames/2.5.1/LICENSE",
+      "sha256": "0c1c24dcc129cb0c02ee9803cfa7a50061c236a3b59b36a714c27f3ade66d7be",
+      "sizeBytes": 1077,
+      "sourceMember": "package/LICENSE",
+      "version": "2.5.1"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/loose-envify/1.4.0/LICENSE",
+    "source": {
+      "archivePath": "archives/loose-envify-1.4.0.tgz",
+      "archiveUrl": "https://registry.npmjs.org/loose-envify/-/loose-envify-1.4.0.tgz",
+      "classification": "exact_release_package_notice_candidate",
+      "component": "loose-envify",
+      "lockIntegrityVerified": true,
+      "path": "notices/loose-envify/1.4.0/LICENSE",
+      "sha256": "4eb7543b08d955a6d23fcc224601d43ff566e775be918805e26210d7f6eb4893",
+      "sizeBytes": 1100,
+      "sourceMember": "package/LICENSE",
+      "version": "1.4.0"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/js-tokens/4.0.0/LICENSE",
+    "source": {
+      "archivePath": "archives/js-tokens-4.0.0.tgz",
+      "archiveUrl": "https://registry.npmjs.org/js-tokens/-/js-tokens-4.0.0.tgz",
+      "classification": "exact_release_package_notice_candidate",
+      "component": "js-tokens",
+      "lockIntegrityVerified": true,
+      "path": "notices/js-tokens/4.0.0/LICENSE",
+      "sha256": "2213d91c606205c71eb051a199478cdc2adde945893404d7f1421436dd6d5cc1",
+      "sizeBytes": 1103,
+      "sourceMember": "package/LICENSE",
+      "version": "4.0.0"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/lodash/4.17.21/LICENSE",
+    "source": {
+      "archivePath": "archives/lodash-4.17.21.tgz",
+      "archiveUrl": "https://registry.npmjs.org/lodash/-/lodash-4.17.21.tgz",
+      "classification": "exact_release_package_notice_candidate",
+      "component": "lodash",
+      "lockIntegrityVerified": true,
+      "path": "notices/lodash/4.17.21/LICENSE",
+      "sha256": "f71e8ed126b46346494aad5486874cd8f0aafe95092ed67d2e3cb6110f939abc",
+      "sizeBytes": 1952,
+      "sourceMember": "package/LICENSE",
+      "version": "4.17.21"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/core-js/3.42.0/LICENSE",
+    "source": {
+      "archivePath": "archives/core-js-3.42.0.tgz",
+      "archiveUrl": "https://registry.npmjs.org/core-js/-/core-js-3.42.0.tgz",
+      "classification": "exact_release_package_notice_candidate",
+      "component": "core-js",
+      "lockIntegrityVerified": true,
+      "path": "notices/core-js/3.42.0/LICENSE",
+      "sha256": "83ed88fba5135357a011243ac1d518ddd3f0a2815ff0faabdd2fd7a85ba4aa98",
+      "sizeBytes": 1064,
+      "sourceMember": "package/LICENSE",
+      "version": "3.42.0"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/jetbrains-ring-ui/5.1.28/LICENSE.txt",
+    "source": {
+      "archivePath": "archives/jetbrains-ring-ui-5.1.28.tgz",
+      "archiveUrl": "https://registry.npmjs.org/@jetbrains/ring-ui/-/ring-ui-5.1.28.tgz",
+      "classification": "exact_release_package_notice_candidate",
+      "component": "@jetbrains/ring-ui",
+      "lockIntegrityVerified": true,
+      "path": "notices/jetbrains-ring-ui/5.1.28/LICENSE.txt",
+      "sha256": "8c1e966c7855fb54027bcaf6ebe7a43abe4785791e8cf9148c363761d493d097",
+      "sizeBytes": 11352,
+      "sourceMember": "package/LICENSE.txt",
+      "version": "5.1.28"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/column-resizer-core/1.4.0/LICENSE",
+    "source": {
+      "archivePath": "archives/column-resizer-core-1.4.0.tgz",
+      "archiveUrl": "https://registry.npmjs.org/@column-resizer/core/-/core-1.4.0.tgz",
+      "classification": "exact_release_package_notice_candidate",
+      "component": "@column-resizer/core",
+      "lockIntegrityVerified": true,
+      "path": "notices/column-resizer-core/1.4.0/LICENSE",
+      "sha256": "77482a2b637fe99c6b53068e6ca9d5ea01e2d6c1bd6b8edbd7efdca185ed5e11",
+      "sizeBytes": 1063,
+      "sourceMember": "package/LICENSE",
+      "version": "1.4.0"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/prismjs/1.29.0/LICENSE",
+    "source": {
+      "archivePath": "archives/prismjs-1.29.0.tgz",
+      "archiveUrl": "https://registry.npmjs.org/prismjs/-/prismjs-1.29.0.tgz",
+      "classification": "exact_release_package_notice_candidate",
+      "component": "prismjs",
+      "lockIntegrityVerified": false,
+      "path": "notices/prismjs/1.29.0/LICENSE",
+      "sha256": "2b947f0901a7ffcf08a89957da9783c0e9c6e72cb6ce8e959f501ab5409e4d2b",
+      "sizeBytes": 1066,
+      "sourceMember": "package/LICENSE",
+      "version": "1.29.0"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/jetbrains-icons/3.24.0/LICENSE.txt",
+    "source": {
+      "archivePath": "archives/jetbrains-icons-3.24.0.tgz",
+      "archiveUrl": "https://registry.npmjs.org/@jetbrains/icons/-/icons-3.24.0.tgz",
+      "classification": "exact_release_package_notice_candidate",
+      "component": "@jetbrains/icons",
+      "lockIntegrityVerified": true,
+      "path": "notices/jetbrains-icons/3.24.0/LICENSE.txt",
+      "sha256": "32af8a0ffa5f9106ecf2901ad99a1346d46a3b07f7f9ebb9cca29f6f3bc97e42",
+      "sizeBytes": 558,
+      "sourceMember": "package/LICENSE.txt",
+      "version": "3.24.0"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/combokeys/3.0.1/COPYRIGHT",
+    "source": {
+      "archivePath": "archives/combokeys-3.0.1.tgz",
+      "archiveUrl": "https://registry.npmjs.org/combokeys/-/combokeys-3.0.1.tgz",
+      "classification": "exact_release_package_notice_candidate",
+      "component": "combokeys",
+      "lockIntegrityVerified": true,
+      "path": "notices/combokeys/3.0.1/COPYRIGHT",
+      "sha256": "98d82acbd0fd54a281580640b8a72cb835d68e61796d980d85d1651211d52478",
+      "sizeBytes": 551,
+      "sourceMember": "package/COPYRIGHT",
+      "version": "3.0.1"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/combokeys/3.0.1/LICENSE.txt",
+    "source": {
+      "archivePath": "archives/combokeys-3.0.1.tgz",
+      "archiveUrl": "https://registry.npmjs.org/combokeys/-/combokeys-3.0.1.tgz",
+      "classification": "exact_release_package_notice_candidate",
+      "component": "combokeys",
+      "lockIntegrityVerified": true,
+      "path": "notices/combokeys/3.0.1/LICENSE.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "sizeBytes": 11358,
+      "sourceMember": "package/LICENSE.txt",
+      "version": "3.0.1"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/deep-equal/2.2.3/LICENSE",
+    "source": {
+      "archivePath": "archives/deep-equal-2.2.3.tgz",
+      "archiveUrl": "https://registry.npmjs.org/deep-equal/-/deep-equal-2.2.3.tgz",
+      "classification": "exact_release_package_notice_candidate",
+      "component": "deep-equal",
+      "lockIntegrityVerified": true,
+      "path": "notices/deep-equal/2.2.3/LICENSE",
+      "sha256": "4839125439c51ef70db530780f90cfa90e3a09b7e18694fc914d5daa2e463d14",
+      "sizeBytes": 1140,
+      "sourceMember": "package/LICENSE",
+      "version": "2.2.3"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/memoize-one/6.0.0/LICENSE",
+    "source": {
+      "archivePath": "archives/memoize-one-6.0.0.tgz",
+      "archiveUrl": "https://registry.npmjs.org/memoize-one/-/memoize-one-6.0.0.tgz",
+      "classification": "exact_release_package_notice_candidate",
+      "component": "memoize-one",
+      "lockIntegrityVerified": true,
+      "path": "notices/memoize-one/6.0.0/LICENSE",
+      "sha256": "b1c501095de70182748cb8e8d97ac5577701a4ef3b755ba30d59fd87b24bdb0f",
+      "sizeBytes": 1073,
+      "sourceMember": "package/LICENSE",
+      "version": "6.0.0"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/prop-types/15.8.1/LICENSE",
+    "source": {
+      "archivePath": "archives/prop-types-15.8.1.tgz",
+      "archiveUrl": "https://registry.npmjs.org/prop-types/-/prop-types-15.8.1.tgz",
+      "classification": "exact_release_package_notice_candidate",
+      "component": "prop-types",
+      "lockIntegrityVerified": true,
+      "path": "notices/prop-types/15.8.1/LICENSE",
+      "sha256": "f657f99d3fb9647db92628e96007aabb46e5f04f33e49999075aab8e250ca7ce",
+      "sizeBytes": 1080,
+      "sourceMember": "package/LICENSE",
+      "version": "15.8.1"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/react-virtualized/9.22.6/LICENSE",
+    "source": {
+      "archivePath": "archives/react-virtualized-9.22.6.tgz",
+      "archiveUrl": "https://registry.npmjs.org/react-virtualized/-/react-virtualized-9.22.6.tgz",
+      "classification": "exact_release_package_notice_candidate",
+      "component": "react-virtualized",
+      "lockIntegrityVerified": true,
+      "path": "notices/react-virtualized/9.22.6/LICENSE",
+      "sha256": "5949e37f2f4750f0e486cf8dd9db6f7bba26c0eab3596febeeb1d2317d6818da",
+      "sizeBytes": 1080,
+      "sourceMember": "package/LICENSE",
+      "version": "9.22.6"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/sniffr/1.3.2/LICENSE",
+    "source": {
+      "archivePath": "archives/sniffr-1.3.2.tgz",
+      "archiveUrl": "https://registry.npmjs.org/sniffr/-/sniffr-1.3.2.tgz",
+      "classification": "exact_release_package_notice_candidate",
+      "component": "sniffr",
+      "lockIntegrityVerified": true,
+      "path": "notices/sniffr/1.3.2/LICENSE",
+      "sha256": "df1d71bc02c84db006b10c898ce874cd0555702a51956868a72d5d3fb5816cc6",
+      "sizeBytes": 1087,
+      "sourceMember": "package/LICENSE",
+      "version": "1.3.2"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/util-deprecate/1.0.2/LICENSE",
+    "source": {
+      "archivePath": "archives/util-deprecate-1.0.2.tgz",
+      "archiveUrl": "https://registry.npmjs.org/util-deprecate/-/util-deprecate-1.0.2.tgz",
+      "classification": "exact_release_package_notice_candidate",
+      "component": "util-deprecate",
+      "lockIntegrityVerified": true,
+      "path": "notices/util-deprecate/1.0.2/LICENSE",
+      "sha256": "0154425673db15cdfa80ecba2c9b1f1a867f7197a006764712849bfc3a93cbb7",
+      "sizeBytes": 1102,
+      "sourceMember": "package/LICENSE",
+      "version": "1.0.2"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/dokka/2.3.0/LICENSE.txt",
+    "source": {
+      "archivePath": "archives/dokka-c6cd48a.zip",
+      "archiveUrl": "https://codeload.github.com/Kotlin/dokka/zip/c6cd48aeb43513a45dfe81bcbc8e4a59972fd627",
+      "classification": "exact_pinned_project_root_notice",
+      "component": "Dokka",
+      "path": "notices/dokka/2.3.0/LICENSE.txt",
+      "sha256": "e230dcbf6df796df008e9a7fc916153458c6895814fcb761648ef289cf309673",
+      "sizeBytes": 11351,
+      "sourceCommit": "c6cd48aeb43513a45dfe81bcbc8e4a59972fd627",
+      "sourceMember": "dokka-c6cd48aeb43513a45dfe81bcbc8e4a59972fd627/LICENSE.txt",
+      "version": "2.3.0"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/dokka/2.3.0/NOTICE.txt",
+    "source": {
+      "archivePath": "archives/dokka-c6cd48a.zip",
+      "archiveUrl": "https://codeload.github.com/Kotlin/dokka/zip/c6cd48aeb43513a45dfe81bcbc8e4a59972fd627",
+      "classification": "exact_pinned_project_root_notice",
+      "component": "Dokka",
+      "path": "notices/dokka/2.3.0/NOTICE.txt",
+      "sha256": "c37577ee5a40d4f73e69e54e08220871263012983707d077dc7c48e480dc20f6",
+      "sizeBytes": 403,
+      "sourceCommit": "c6cd48aeb43513a45dfe81bcbc8e4a59972fd627",
+      "sourceMember": "dokka-c6cd48aeb43513a45dfe81bcbc8e4a59972fd627/NOTICE.txt",
+      "version": "2.3.0"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/babel-runtime/7.27.1/LICENSE",
+    "source": {
+      "archivePath": "archives/babel-runtime-7.27.1.tgz",
+      "archiveUrl": "https://registry.npmjs.org/@babel/runtime/-/runtime-7.27.1.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "@babel/runtime",
+      "lockIntegrityVerified": true,
+      "path": "notices/babel-runtime/7.27.1/LICENSE",
+      "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76",
+      "sizeBytes": 1106,
+      "sourceMember": "package/LICENSE",
+      "version": "7.27.1"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/array-buffer-byte-length/1.0.2/LICENSE",
+    "source": {
+      "archivePath": "archives/array-buffer-byte-length-1.0.2.tgz",
+      "archiveUrl": "https://registry.npmjs.org/array-buffer-byte-length/-/array-buffer-byte-length-1.0.2.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "array-buffer-byte-length",
+      "lockIntegrityVerified": true,
+      "path": "notices/array-buffer-byte-length/1.0.2/LICENSE",
+      "sha256": "499507afc8a14166950bd5e445a8206d0b38fab61ea54e436b8bf2fa073cd59a",
+      "sizeBytes": 1067,
+      "sourceMember": "package/LICENSE",
+      "version": "1.0.2"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/available-typed-arrays/1.0.7/LICENSE",
+    "source": {
+      "archivePath": "archives/available-typed-arrays-1.0.7.tgz",
+      "archiveUrl": "https://registry.npmjs.org/available-typed-arrays/-/available-typed-arrays-1.0.7.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "available-typed-arrays",
+      "lockIntegrityVerified": true,
+      "path": "notices/available-typed-arrays/1.0.7/LICENSE",
+      "sha256": "6d0917530cf3b3dca12c1ab7798e4d38ad0a6798ecc1bd27849a3048ba91d265",
+      "sizeBytes": 1067,
+      "sourceMember": "package/LICENSE",
+      "version": "1.0.7"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/call-bind/1.0.8/LICENSE",
+    "source": {
+      "archivePath": "archives/call-bind-1.0.8.tgz",
+      "archiveUrl": "https://registry.npmjs.org/call-bind/-/call-bind-1.0.8.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "call-bind",
+      "lockIntegrityVerified": true,
+      "path": "notices/call-bind/1.0.8/LICENSE",
+      "sha256": "39c5ec504cf6bd5cd782a7c695828e09189df79f5d94840e4f08feb97b9fd416",
+      "sizeBytes": 1071,
+      "sourceMember": "package/LICENSE",
+      "version": "1.0.8"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/call-bind-apply-helpers/1.0.2/LICENSE",
+    "source": {
+      "archivePath": "archives/call-bind-apply-helpers-1.0.2.tgz",
+      "archiveUrl": "https://registry.npmjs.org/call-bind-apply-helpers/-/call-bind-apply-helpers-1.0.2.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "call-bind-apply-helpers",
+      "lockIntegrityVerified": true,
+      "path": "notices/call-bind-apply-helpers/1.0.2/LICENSE",
+      "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292",
+      "sizeBytes": 1071,
+      "sourceMember": "package/LICENSE",
+      "version": "1.0.2"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/call-bound/1.0.4/LICENSE",
+    "source": {
+      "archivePath": "archives/call-bound-1.0.4.tgz",
+      "archiveUrl": "https://registry.npmjs.org/call-bound/-/call-bound-1.0.4.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "call-bound",
+      "lockIntegrityVerified": true,
+      "path": "notices/call-bound/1.0.4/LICENSE",
+      "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292",
+      "sizeBytes": 1071,
+      "sourceMember": "package/LICENSE",
+      "version": "1.0.4"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/clsx/1.2.1/license",
+    "source": {
+      "archivePath": "archives/clsx-1.2.1.tgz",
+      "archiveUrl": "https://registry.npmjs.org/clsx/-/clsx-1.2.1.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "clsx",
+      "lockIntegrityVerified": true,
+      "path": "notices/clsx/1.2.1/license",
+      "sha256": "9a9edad7baae52622bddf3c15b2ef8a33d2c89f2d25408ad13e8a7481c6b0c97",
+      "sizeBytes": 1104,
+      "sourceMember": "package/license",
+      "version": "1.2.1"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/csstype/3.1.3/LICENSE",
+    "source": {
+      "archivePath": "archives/csstype-3.1.3.tgz",
+      "archiveUrl": "https://registry.npmjs.org/csstype/-/csstype-3.1.3.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "csstype",
+      "lockIntegrityVerified": true,
+      "path": "notices/csstype/3.1.3/LICENSE",
+      "sha256": "11d55bd4541c75ee7879547ac49089c489163dae49551389713c3d026cab383e",
+      "sizeBytes": 1062,
+      "sourceMember": "package/LICENSE",
+      "version": "3.1.3"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/define-data-property/1.1.4/LICENSE",
+    "source": {
+      "archivePath": "archives/define-data-property-1.1.4.tgz",
+      "archiveUrl": "https://registry.npmjs.org/define-data-property/-/define-data-property-1.1.4.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "define-data-property",
+      "lockIntegrityVerified": true,
+      "path": "notices/define-data-property/1.1.4/LICENSE",
+      "sha256": "b41d08bc3624d8c436fc80237d73ebb361985a67f4504bbcd703e5ca2b27254c",
+      "sizeBytes": 1071,
+      "sourceMember": "package/LICENSE",
+      "version": "1.1.4"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/define-properties/1.2.1/LICENSE",
+    "source": {
+      "archivePath": "archives/define-properties-1.2.1.tgz",
+      "archiveUrl": "https://registry.npmjs.org/define-properties/-/define-properties-1.2.1.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "define-properties",
+      "lockIntegrityVerified": true,
+      "path": "notices/define-properties/1.2.1/LICENSE",
+      "sha256": "00d402c2bbe7c67369bd01ce2c16b8ed46ccc949a1ee2d6bb8f9606afa8c7434",
+      "sizeBytes": 1080,
+      "sourceMember": "package/LICENSE",
+      "version": "1.2.1"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/dom-helpers/5.2.1/LICENSE",
+    "source": {
+      "archivePath": "archives/dom-helpers-5.2.1.tgz",
+      "archiveUrl": "https://registry.npmjs.org/dom-helpers/-/dom-helpers-5.2.1.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "dom-helpers",
+      "lockIntegrityVerified": true,
+      "path": "notices/dom-helpers/5.2.1/LICENSE",
+      "sha256": "1b0a9ba95a67bc484e028b13c61b83fc5aa1ca7957d1e2d43c2b0f70d9e9dd45",
+      "sizeBytes": 1078,
+      "sourceMember": "package/LICENSE",
+      "version": "5.2.1"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/dunder-proto/1.0.1/LICENSE",
+    "source": {
+      "archivePath": "archives/dunder-proto-1.0.1.tgz",
+      "archiveUrl": "https://registry.npmjs.org/dunder-proto/-/dunder-proto-1.0.1.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "dunder-proto",
+      "lockIntegrityVerified": true,
+      "path": "notices/dunder-proto/1.0.1/LICENSE",
+      "sha256": "2b770a704c15de238c3f622b01b0044ddd60b49ee30608ea6991ebf19db7a7a1",
+      "sizeBytes": 1073,
+      "sourceMember": "package/LICENSE",
+      "version": "1.0.1"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/es-define-property/1.0.1/LICENSE",
+    "source": {
+      "archivePath": "archives/es-define-property-1.0.1.tgz",
+      "archiveUrl": "https://registry.npmjs.org/es-define-property/-/es-define-property-1.0.1.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "es-define-property",
+      "lockIntegrityVerified": true,
+      "path": "notices/es-define-property/1.0.1/LICENSE",
+      "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292",
+      "sizeBytes": 1071,
+      "sourceMember": "package/LICENSE",
+      "version": "1.0.1"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/es-errors/1.3.0/LICENSE",
+    "source": {
+      "archivePath": "archives/es-errors-1.3.0.tgz",
+      "archiveUrl": "https://registry.npmjs.org/es-errors/-/es-errors-1.3.0.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "es-errors",
+      "lockIntegrityVerified": true,
+      "path": "notices/es-errors/1.3.0/LICENSE",
+      "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292",
+      "sizeBytes": 1071,
+      "sourceMember": "package/LICENSE",
+      "version": "1.3.0"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/es-get-iterator/1.1.3/LICENSE",
+    "source": {
+      "archivePath": "archives/es-get-iterator-1.1.3.tgz",
+      "archiveUrl": "https://registry.npmjs.org/es-get-iterator/-/es-get-iterator-1.1.3.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "es-get-iterator",
+      "lockIntegrityVerified": true,
+      "path": "notices/es-get-iterator/1.1.3/LICENSE",
+      "sha256": "cfc3f455254c0af0655cc3ff46a41ed644b67599f6043346169d285bf2b3cf3b",
+      "sizeBytes": 1071,
+      "sourceMember": "package/LICENSE",
+      "version": "1.1.3"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/es-object-atoms/1.1.1/LICENSE",
+    "source": {
+      "archivePath": "archives/es-object-atoms-1.1.1.tgz",
+      "archiveUrl": "https://registry.npmjs.org/es-object-atoms/-/es-object-atoms-1.1.1.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "es-object-atoms",
+      "lockIntegrityVerified": true,
+      "path": "notices/es-object-atoms/1.1.1/LICENSE",
+      "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292",
+      "sizeBytes": 1071,
+      "sourceMember": "package/LICENSE",
+      "version": "1.1.1"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/for-each/0.3.5/LICENSE",
+    "source": {
+      "archivePath": "archives/for-each-0.3.5.tgz",
+      "archiveUrl": "https://registry.npmjs.org/for-each/-/for-each-0.3.5.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "for-each",
+      "lockIntegrityVerified": true,
+      "path": "notices/for-each/0.3.5/LICENSE",
+      "sha256": "d07913d776eef217a95d7ee3ee83577fc3c365b9c870f5a3411f785b81090614",
+      "sizeBytes": 1075,
+      "sourceMember": "package/LICENSE",
+      "version": "0.3.5"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/function-bind/1.1.2/LICENSE",
+    "source": {
+      "archivePath": "archives/function-bind-1.1.2.tgz",
+      "archiveUrl": "https://registry.npmjs.org/function-bind/-/function-bind-1.1.2.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "function-bind",
+      "lockIntegrityVerified": true,
+      "path": "notices/function-bind/1.1.2/LICENSE",
+      "sha256": "773e131a7684726005a7e4688a80b4620033bc08499bc1404dd1a1eb3bca725e",
+      "sizeBytes": 1052,
+      "sourceMember": "package/LICENSE",
+      "version": "1.1.2"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/functions-have-names/1.2.3/LICENSE",
+    "source": {
+      "archivePath": "archives/functions-have-names-1.2.3.tgz",
+      "archiveUrl": "https://registry.npmjs.org/functions-have-names/-/functions-have-names-1.2.3.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "functions-have-names",
+      "lockIntegrityVerified": true,
+      "path": "notices/functions-have-names/1.2.3/LICENSE",
+      "sha256": "cfc3f455254c0af0655cc3ff46a41ed644b67599f6043346169d285bf2b3cf3b",
+      "sizeBytes": 1071,
+      "sourceMember": "package/LICENSE",
+      "version": "1.2.3"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/get-intrinsic/1.3.0/LICENSE",
+    "source": {
+      "archivePath": "archives/get-intrinsic-1.3.0.tgz",
+      "archiveUrl": "https://registry.npmjs.org/get-intrinsic/-/get-intrinsic-1.3.0.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "get-intrinsic",
+      "lockIntegrityVerified": true,
+      "path": "notices/get-intrinsic/1.3.0/LICENSE",
+      "sha256": "39c5ec504cf6bd5cd782a7c695828e09189df79f5d94840e4f08feb97b9fd416",
+      "sizeBytes": 1071,
+      "sourceMember": "package/LICENSE",
+      "version": "1.3.0"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/get-proto/1.0.1/LICENSE",
+    "source": {
+      "archivePath": "archives/get-proto-1.0.1.tgz",
+      "archiveUrl": "https://registry.npmjs.org/get-proto/-/get-proto-1.0.1.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "get-proto",
+      "lockIntegrityVerified": true,
+      "path": "notices/get-proto/1.0.1/LICENSE",
+      "sha256": "be46ce1e3b0479af9ce82d22b465a6d7d2ff084fca0aaf3d54172da2b5eb5781",
+      "sizeBytes": 1071,
+      "sourceMember": "package/LICENSE",
+      "version": "1.0.1"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/gopd/1.2.0/LICENSE",
+    "source": {
+      "archivePath": "archives/gopd-1.2.0.tgz",
+      "archiveUrl": "https://registry.npmjs.org/gopd/-/gopd-1.2.0.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "gopd",
+      "lockIntegrityVerified": true,
+      "path": "notices/gopd/1.2.0/LICENSE",
+      "sha256": "d90bf0a089da4cf43d644ed240a0b3825dcdb705e64e38371d56995a4cc9e4c5",
+      "sizeBytes": 1071,
+      "sourceMember": "package/LICENSE",
+      "version": "1.2.0"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/has-bigints/1.1.0/LICENSE",
+    "source": {
+      "archivePath": "archives/has-bigints-1.1.0.tgz",
+      "archiveUrl": "https://registry.npmjs.org/has-bigints/-/has-bigints-1.1.0.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "has-bigints",
+      "lockIntegrityVerified": true,
+      "path": "notices/has-bigints/1.1.0/LICENSE",
+      "sha256": "cfc3f455254c0af0655cc3ff46a41ed644b67599f6043346169d285bf2b3cf3b",
+      "sizeBytes": 1071,
+      "sourceMember": "package/LICENSE",
+      "version": "1.1.0"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/has-property-descriptors/1.0.2/LICENSE",
+    "source": {
+      "archivePath": "archives/has-property-descriptors-1.0.2.tgz",
+      "archiveUrl": "https://registry.npmjs.org/has-property-descriptors/-/has-property-descriptors-1.0.2.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "has-property-descriptors",
+      "lockIntegrityVerified": true,
+      "path": "notices/has-property-descriptors/1.0.2/LICENSE",
+      "sha256": "0f0ca96f50793990031ebc488a38f7292ff70bce8ab6a8e5eeda674abc32ccdf",
+      "sizeBytes": 1067,
+      "sourceMember": "package/LICENSE",
+      "version": "1.0.2"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/has-symbols/1.1.0/LICENSE",
+    "source": {
+      "archivePath": "archives/has-symbols-1.1.0.tgz",
+      "archiveUrl": "https://registry.npmjs.org/has-symbols/-/has-symbols-1.1.0.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "has-symbols",
+      "lockIntegrityVerified": true,
+      "path": "notices/has-symbols/1.1.0/LICENSE",
+      "sha256": "206c1adcf206dc0031b11232f5b054ec5f1662407ab1ca415247921cab2068ab",
+      "sizeBytes": 1071,
+      "sourceMember": "package/LICENSE",
+      "version": "1.1.0"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/has-tostringtag/1.0.2/LICENSE",
+    "source": {
+      "archivePath": "archives/has-tostringtag-1.0.2.tgz",
+      "archiveUrl": "https://registry.npmjs.org/has-tostringtag/-/has-tostringtag-1.0.2.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "has-tostringtag",
+      "lockIntegrityVerified": true,
+      "path": "notices/has-tostringtag/1.0.2/LICENSE",
+      "sha256": "e2560e002e13281578c75c850061d9255c33d16d732939e8c2db64c2506642fa",
+      "sizeBytes": 1067,
+      "sourceMember": "package/LICENSE",
+      "version": "1.0.2"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/hasown/2.0.2/LICENSE",
+    "source": {
+      "archivePath": "archives/hasown-2.0.2.tgz",
+      "archiveUrl": "https://registry.npmjs.org/hasown/-/hasown-2.0.2.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "hasown",
+      "lockIntegrityVerified": true,
+      "path": "notices/hasown/2.0.2/LICENSE",
+      "sha256": "bf9b0d665be2a689851eea667ca9f42066ea1d903b38349c51e6a44b2577680a",
+      "sizeBytes": 1083,
+      "sourceMember": "package/LICENSE",
+      "version": "2.0.2"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/internal-slot/1.1.0/LICENSE",
+    "source": {
+      "archivePath": "archives/internal-slot-1.1.0.tgz",
+      "archiveUrl": "https://registry.npmjs.org/internal-slot/-/internal-slot-1.1.0.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "internal-slot",
+      "lockIntegrityVerified": true,
+      "path": "notices/internal-slot/1.1.0/LICENSE",
+      "sha256": "cfc3f455254c0af0655cc3ff46a41ed644b67599f6043346169d285bf2b3cf3b",
+      "sizeBytes": 1071,
+      "sourceMember": "package/LICENSE",
+      "version": "1.1.0"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/is-arguments/1.2.0/LICENSE",
+    "source": {
+      "archivePath": "archives/is-arguments-1.2.0.tgz",
+      "archiveUrl": "https://registry.npmjs.org/is-arguments/-/is-arguments-1.2.0.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "is-arguments",
+      "lockIntegrityVerified": true,
+      "path": "notices/is-arguments/1.2.0/LICENSE",
+      "sha256": "dc0fe5a22d9336f345ee984f9bf56f11f22877a3aa5fd16a1db9a8ca0e23a5d1",
+      "sizeBytes": 1081,
+      "sourceMember": "package/LICENSE",
+      "version": "1.2.0"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/is-array-buffer/3.0.5/LICENSE",
+    "source": {
+      "archivePath": "archives/is-array-buffer-3.0.5.tgz",
+      "archiveUrl": "https://registry.npmjs.org/is-array-buffer/-/is-array-buffer-3.0.5.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "is-array-buffer",
+      "lockIntegrityVerified": true,
+      "path": "notices/is-array-buffer/3.0.5/LICENSE",
+      "sha256": "b505862c2bf0b38f98a4629efe0d17fb87690cbd35a9f3ae95d2fd769d7cea23",
+      "sizeBytes": 1082,
+      "sourceMember": "package/LICENSE",
+      "version": "3.0.5"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/is-bigint/1.1.0/LICENSE",
+    "source": {
+      "archivePath": "archives/is-bigint-1.1.0.tgz",
+      "archiveUrl": "https://registry.npmjs.org/is-bigint/-/is-bigint-1.1.0.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "is-bigint",
+      "lockIntegrityVerified": true,
+      "path": "notices/is-bigint/1.1.0/LICENSE",
+      "sha256": "971e376febf7afbcceab6857e243f2ccb3ea88f520b68c324af15a28171f5de3",
+      "sizeBytes": 1071,
+      "sourceMember": "package/LICENSE",
+      "version": "1.1.0"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/is-boolean-object/1.2.2/LICENSE",
+    "source": {
+      "archivePath": "archives/is-boolean-object-1.2.2.tgz",
+      "archiveUrl": "https://registry.npmjs.org/is-boolean-object/-/is-boolean-object-1.2.2.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "is-boolean-object",
+      "lockIntegrityVerified": true,
+      "path": "notices/is-boolean-object/1.2.2/LICENSE",
+      "sha256": "c61652db3d2808f667b48af0a358f0d85fd07ad4a0d0b1a50882dec3b764c522",
+      "sizeBytes": 1082,
+      "sourceMember": "package/LICENSE",
+      "version": "1.2.2"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/is-callable/1.2.7/LICENSE",
+    "source": {
+      "archivePath": "archives/is-callable-1.2.7.tgz",
+      "archiveUrl": "https://registry.npmjs.org/is-callable/-/is-callable-1.2.7.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "is-callable",
+      "lockIntegrityVerified": true,
+      "path": "notices/is-callable/1.2.7/LICENSE",
+      "sha256": "c61652db3d2808f667b48af0a358f0d85fd07ad4a0d0b1a50882dec3b764c522",
+      "sizeBytes": 1082,
+      "sourceMember": "package/LICENSE",
+      "version": "1.2.7"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/is-date-object/1.1.0/LICENSE",
+    "source": {
+      "archivePath": "archives/is-date-object-1.1.0.tgz",
+      "archiveUrl": "https://registry.npmjs.org/is-date-object/-/is-date-object-1.1.0.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "is-date-object",
+      "lockIntegrityVerified": true,
+      "path": "notices/is-date-object/1.1.0/LICENSE",
+      "sha256": "c61652db3d2808f667b48af0a358f0d85fd07ad4a0d0b1a50882dec3b764c522",
+      "sizeBytes": 1082,
+      "sourceMember": "package/LICENSE",
+      "version": "1.1.0"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/is-map/2.0.3/LICENSE",
+    "source": {
+      "archivePath": "archives/is-map-2.0.3.tgz",
+      "archiveUrl": "https://registry.npmjs.org/is-map/-/is-map-2.0.3.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "is-map",
+      "lockIntegrityVerified": true,
+      "path": "notices/is-map/2.0.3/LICENSE",
+      "sha256": "5a26e47b9d7020848f061bcad66f8e73cab95f529dab5c02588b21e57c4f876c",
+      "sizeBytes": 1067,
+      "sourceMember": "package/LICENSE",
+      "version": "2.0.3"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/is-number-object/1.1.1/LICENSE",
+    "source": {
+      "archivePath": "archives/is-number-object-1.1.1.tgz",
+      "archiveUrl": "https://registry.npmjs.org/is-number-object/-/is-number-object-1.1.1.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "is-number-object",
+      "lockIntegrityVerified": true,
+      "path": "notices/is-number-object/1.1.1/LICENSE",
+      "sha256": "c61652db3d2808f667b48af0a358f0d85fd07ad4a0d0b1a50882dec3b764c522",
+      "sizeBytes": 1082,
+      "sourceMember": "package/LICENSE",
+      "version": "1.1.1"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/is-regex/1.2.1/LICENSE",
+    "source": {
+      "archivePath": "archives/is-regex-1.2.1.tgz",
+      "archiveUrl": "https://registry.npmjs.org/is-regex/-/is-regex-1.2.1.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "is-regex",
+      "lockIntegrityVerified": true,
+      "path": "notices/is-regex/1.2.1/LICENSE",
+      "sha256": "dc0fe5a22d9336f345ee984f9bf56f11f22877a3aa5fd16a1db9a8ca0e23a5d1",
+      "sizeBytes": 1081,
+      "sourceMember": "package/LICENSE",
+      "version": "1.2.1"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/is-set/2.0.3/LICENSE",
+    "source": {
+      "archivePath": "archives/is-set-2.0.3.tgz",
+      "archiveUrl": "https://registry.npmjs.org/is-set/-/is-set-2.0.3.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "is-set",
+      "lockIntegrityVerified": true,
+      "path": "notices/is-set/2.0.3/LICENSE",
+      "sha256": "5a26e47b9d7020848f061bcad66f8e73cab95f529dab5c02588b21e57c4f876c",
+      "sizeBytes": 1067,
+      "sourceMember": "package/LICENSE",
+      "version": "2.0.3"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/is-shared-array-buffer/1.0.4/LICENSE",
+    "source": {
+      "archivePath": "archives/is-shared-array-buffer-1.0.4.tgz",
+      "archiveUrl": "https://registry.npmjs.org/is-shared-array-buffer/-/is-shared-array-buffer-1.0.4.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "is-shared-array-buffer",
+      "lockIntegrityVerified": true,
+      "path": "notices/is-shared-array-buffer/1.0.4/LICENSE",
+      "sha256": "e2560e002e13281578c75c850061d9255c33d16d732939e8c2db64c2506642fa",
+      "sizeBytes": 1067,
+      "sourceMember": "package/LICENSE",
+      "version": "1.0.4"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/is-string/1.1.1/LICENSE",
+    "source": {
+      "archivePath": "archives/is-string-1.1.1.tgz",
+      "archiveUrl": "https://registry.npmjs.org/is-string/-/is-string-1.1.1.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "is-string",
+      "lockIntegrityVerified": true,
+      "path": "notices/is-string/1.1.1/LICENSE",
+      "sha256": "c61652db3d2808f667b48af0a358f0d85fd07ad4a0d0b1a50882dec3b764c522",
+      "sizeBytes": 1082,
+      "sourceMember": "package/LICENSE",
+      "version": "1.1.1"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/is-symbol/1.1.1/LICENSE",
+    "source": {
+      "archivePath": "archives/is-symbol-1.1.1.tgz",
+      "archiveUrl": "https://registry.npmjs.org/is-symbol/-/is-symbol-1.1.1.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "is-symbol",
+      "lockIntegrityVerified": true,
+      "path": "notices/is-symbol/1.1.1/LICENSE",
+      "sha256": "c61652db3d2808f667b48af0a358f0d85fd07ad4a0d0b1a50882dec3b764c522",
+      "sizeBytes": 1082,
+      "sourceMember": "package/LICENSE",
+      "version": "1.1.1"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/is-weakmap/2.0.2/LICENSE",
+    "source": {
+      "archivePath": "archives/is-weakmap-2.0.2.tgz",
+      "archiveUrl": "https://registry.npmjs.org/is-weakmap/-/is-weakmap-2.0.2.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "is-weakmap",
+      "lockIntegrityVerified": true,
+      "path": "notices/is-weakmap/2.0.2/LICENSE",
+      "sha256": "5a26e47b9d7020848f061bcad66f8e73cab95f529dab5c02588b21e57c4f876c",
+      "sizeBytes": 1067,
+      "sourceMember": "package/LICENSE",
+      "version": "2.0.2"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/is-weakset/2.0.4/LICENSE",
+    "source": {
+      "archivePath": "archives/is-weakset-2.0.4.tgz",
+      "archiveUrl": "https://registry.npmjs.org/is-weakset/-/is-weakset-2.0.4.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "is-weakset",
+      "lockIntegrityVerified": true,
+      "path": "notices/is-weakset/2.0.4/LICENSE",
+      "sha256": "5a26e47b9d7020848f061bcad66f8e73cab95f529dab5c02588b21e57c4f876c",
+      "sizeBytes": 1067,
+      "sourceMember": "package/LICENSE",
+      "version": "2.0.4"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/isarray/2.0.5/LICENSE",
+    "source": {
+      "archivePath": "archives/isarray-2.0.5.tgz",
+      "archiveUrl": "https://registry.npmjs.org/isarray/-/isarray-2.0.5.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "isarray",
+      "lockIntegrityVerified": true,
+      "path": "notices/isarray/2.0.5/LICENSE",
+      "sha256": "68f12f6e2c33688699249c01d8f9623c534da20aa71989c57b061b7bc1676d14",
+      "sizeBytes": 1096,
+      "sourceMember": "package/LICENSE",
+      "version": "2.0.5"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/math-intrinsics/1.1.0/LICENSE",
+    "source": {
+      "archivePath": "archives/math-intrinsics-1.1.0.tgz",
+      "archiveUrl": "https://registry.npmjs.org/math-intrinsics/-/math-intrinsics-1.1.0.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "math-intrinsics",
+      "lockIntegrityVerified": true,
+      "path": "notices/math-intrinsics/1.1.0/LICENSE",
+      "sha256": "2b770a704c15de238c3f622b01b0044ddd60b49ee30608ea6991ebf19db7a7a1",
+      "sizeBytes": 1073,
+      "sourceMember": "package/LICENSE",
+      "version": "1.1.0"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/object-inspect/1.13.4/LICENSE",
+    "source": {
+      "archivePath": "archives/object-inspect-1.13.4.tgz",
+      "archiveUrl": "https://registry.npmjs.org/object-inspect/-/object-inspect-1.13.4.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "object-inspect",
+      "lockIntegrityVerified": true,
+      "path": "notices/object-inspect/1.13.4/LICENSE",
+      "sha256": "bd40cc437e28a3ad7bef2ad34e6b72e757b182e67bda1acadbab4ef0476f8232",
+      "sizeBytes": 1071,
+      "sourceMember": "package/LICENSE",
+      "version": "1.13.4"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/object-is/1.1.6/LICENSE",
+    "source": {
+      "archivePath": "archives/object-is-1.1.6.tgz",
+      "archiveUrl": "https://registry.npmjs.org/object-is/-/object-is-1.1.6.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "object-is",
+      "lockIntegrityVerified": true,
+      "path": "notices/object-is/1.1.6/LICENSE",
+      "sha256": "dc0fe5a22d9336f345ee984f9bf56f11f22877a3aa5fd16a1db9a8ca0e23a5d1",
+      "sizeBytes": 1081,
+      "sourceMember": "package/LICENSE",
+      "version": "1.1.6"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/object-keys/1.1.1/LICENSE",
+    "source": {
+      "archivePath": "archives/object-keys-1.1.1.tgz",
+      "archiveUrl": "https://registry.npmjs.org/object-keys/-/object-keys-1.1.1.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "object-keys",
+      "lockIntegrityVerified": true,
+      "path": "notices/object-keys/1.1.1/LICENSE",
+      "sha256": "5640e5cbe2e9f57f6ccfdd8dbfbeadb875495bdbcb69d2666ce3177ccd0942e4",
+      "sizeBytes": 1080,
+      "sourceMember": "package/LICENSE",
+      "version": "1.1.1"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/object.assign/4.1.7/LICENSE",
+    "source": {
+      "archivePath": "archives/object.assign-4.1.7.tgz",
+      "archiveUrl": "https://registry.npmjs.org/object.assign/-/object.assign-4.1.7.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "object.assign",
+      "lockIntegrityVerified": true,
+      "path": "notices/object.assign/4.1.7/LICENSE",
+      "sha256": "a596744eec6b05682ed972bf93937668bbc8da2caed93fbf6510389de019b5c0",
+      "sizeBytes": 1080,
+      "sourceMember": "package/LICENSE",
+      "version": "4.1.7"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/possible-typed-array-names/1.1.0/LICENSE",
+    "source": {
+      "archivePath": "archives/possible-typed-array-names-1.1.0.tgz",
+      "archiveUrl": "https://registry.npmjs.org/possible-typed-array-names/-/possible-typed-array-names-1.1.0.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "possible-typed-array-names",
+      "lockIntegrityVerified": true,
+      "path": "notices/possible-typed-array-names/1.1.0/LICENSE",
+      "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292",
+      "sizeBytes": 1071,
+      "sourceMember": "package/LICENSE",
+      "version": "1.1.0"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/react-is/16.13.1/LICENSE",
+    "source": {
+      "archivePath": "archives/react-is-16.13.1.tgz",
+      "archiveUrl": "https://registry.npmjs.org/react-is/-/react-is-16.13.1.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "react-is",
+      "lockIntegrityVerified": true,
+      "path": "notices/react-is/16.13.1/LICENSE",
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+      "sizeBytes": 1086,
+      "sourceMember": "package/LICENSE",
+      "version": "16.13.1"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/react-lifecycles-compat/3.0.4/LICENSE.md",
+    "source": {
+      "archivePath": "archives/react-lifecycles-compat-3.0.4.tgz",
+      "archiveUrl": "https://registry.npmjs.org/react-lifecycles-compat/-/react-lifecycles-compat-3.0.4.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "react-lifecycles-compat",
+      "lockIntegrityVerified": true,
+      "path": "notices/react-lifecycles-compat/3.0.4/LICENSE.md",
+      "sha256": "2a4be07005467fe561cfc967903dcf9b414ca4d768fead609e42d2db0df55cc7",
+      "sizeBytes": 1079,
+      "sourceMember": "package/LICENSE.md",
+      "version": "3.0.4"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/regexp.prototype.flags/1.5.4/LICENSE",
+    "source": {
+      "archivePath": "archives/regexp.prototype.flags-1.5.4.tgz",
+      "archiveUrl": "https://registry.npmjs.org/regexp.prototype.flags/-/regexp.prototype.flags-1.5.4.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "regexp.prototype.flags",
+      "lockIntegrityVerified": true,
+      "path": "notices/regexp.prototype.flags/1.5.4/LICENSE",
+      "sha256": "9616325393b574ca774a0409b95b05cb0f640393513f72da00c5e3191de4a1ea",
+      "sizeBytes": 1082,
+      "sourceMember": "package/LICENSE",
+      "version": "1.5.4"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/safe-regex-test/1.1.0/LICENSE",
+    "source": {
+      "archivePath": "archives/safe-regex-test-1.1.0.tgz",
+      "archiveUrl": "https://registry.npmjs.org/safe-regex-test/-/safe-regex-test-1.1.0.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "safe-regex-test",
+      "lockIntegrityVerified": true,
+      "path": "notices/safe-regex-test/1.1.0/LICENSE",
+      "sha256": "d90bf0a089da4cf43d644ed240a0b3825dcdb705e64e38371d56995a4cc9e4c5",
+      "sizeBytes": 1071,
+      "sourceMember": "package/LICENSE",
+      "version": "1.1.0"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/set-function-length/1.2.2/LICENSE",
+    "source": {
+      "archivePath": "archives/set-function-length-1.2.2.tgz",
+      "archiveUrl": "https://registry.npmjs.org/set-function-length/-/set-function-length-1.2.2.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "set-function-length",
+      "lockIntegrityVerified": true,
+      "path": "notices/set-function-length/1.2.2/LICENSE",
+      "sha256": "bf9b0d665be2a689851eea667ca9f42066ea1d903b38349c51e6a44b2577680a",
+      "sizeBytes": 1083,
+      "sourceMember": "package/LICENSE",
+      "version": "1.2.2"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/set-function-name/2.0.2/LICENSE",
+    "source": {
+      "archivePath": "archives/set-function-name-2.0.2.tgz",
+      "archiveUrl": "https://registry.npmjs.org/set-function-name/-/set-function-name-2.0.2.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "set-function-name",
+      "lockIntegrityVerified": true,
+      "path": "notices/set-function-name/2.0.2/LICENSE",
+      "sha256": "bf9b0d665be2a689851eea667ca9f42066ea1d903b38349c51e6a44b2577680a",
+      "sizeBytes": 1083,
+      "sourceMember": "package/LICENSE",
+      "version": "2.0.2"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/side-channel/1.1.0/LICENSE",
+    "source": {
+      "archivePath": "archives/side-channel-1.1.0.tgz",
+      "archiveUrl": "https://registry.npmjs.org/side-channel/-/side-channel-1.1.0.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "side-channel",
+      "lockIntegrityVerified": true,
+      "path": "notices/side-channel/1.1.0/LICENSE",
+      "sha256": "cfc3f455254c0af0655cc3ff46a41ed644b67599f6043346169d285bf2b3cf3b",
+      "sizeBytes": 1071,
+      "sourceMember": "package/LICENSE",
+      "version": "1.1.0"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/side-channel-list/1.0.0/LICENSE",
+    "source": {
+      "archivePath": "archives/side-channel-list-1.0.0.tgz",
+      "archiveUrl": "https://registry.npmjs.org/side-channel-list/-/side-channel-list-1.0.0.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "side-channel-list",
+      "lockIntegrityVerified": true,
+      "path": "notices/side-channel-list/1.0.0/LICENSE",
+      "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292",
+      "sizeBytes": 1071,
+      "sourceMember": "package/LICENSE",
+      "version": "1.0.0"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/side-channel-map/1.0.1/LICENSE",
+    "source": {
+      "archivePath": "archives/side-channel-map-1.0.1.tgz",
+      "archiveUrl": "https://registry.npmjs.org/side-channel-map/-/side-channel-map-1.0.1.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "side-channel-map",
+      "lockIntegrityVerified": true,
+      "path": "notices/side-channel-map/1.0.1/LICENSE",
+      "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292",
+      "sizeBytes": 1071,
+      "sourceMember": "package/LICENSE",
+      "version": "1.0.1"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/side-channel-weakmap/1.0.2/LICENSE",
+    "source": {
+      "archivePath": "archives/side-channel-weakmap-1.0.2.tgz",
+      "archiveUrl": "https://registry.npmjs.org/side-channel-weakmap/-/side-channel-weakmap-1.0.2.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "side-channel-weakmap",
+      "lockIntegrityVerified": true,
+      "path": "notices/side-channel-weakmap/1.0.2/LICENSE",
+      "sha256": "cfc3f455254c0af0655cc3ff46a41ed644b67599f6043346169d285bf2b3cf3b",
+      "sizeBytes": 1071,
+      "sourceMember": "package/LICENSE",
+      "version": "1.0.2"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/stop-iteration-iterator/1.1.0/LICENSE",
+    "source": {
+      "archivePath": "archives/stop-iteration-iterator-1.1.0.tgz",
+      "archiveUrl": "https://registry.npmjs.org/stop-iteration-iterator/-/stop-iteration-iterator-1.1.0.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "stop-iteration-iterator",
+      "lockIntegrityVerified": true,
+      "path": "notices/stop-iteration-iterator/1.1.0/LICENSE",
+      "sha256": "b41d08bc3624d8c436fc80237d73ebb361985a67f4504bbcd703e5ca2b27254c",
+      "sizeBytes": 1071,
+      "sourceMember": "package/LICENSE",
+      "version": "1.1.0"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/which-boxed-primitive/1.1.1/LICENSE",
+    "source": {
+      "archivePath": "archives/which-boxed-primitive-1.1.1.tgz",
+      "archiveUrl": "https://registry.npmjs.org/which-boxed-primitive/-/which-boxed-primitive-1.1.1.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "which-boxed-primitive",
+      "lockIntegrityVerified": true,
+      "path": "notices/which-boxed-primitive/1.1.1/LICENSE",
+      "sha256": "cfc3f455254c0af0655cc3ff46a41ed644b67599f6043346169d285bf2b3cf3b",
+      "sizeBytes": 1071,
+      "sourceMember": "package/LICENSE",
+      "version": "1.1.1"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/which-collection/1.0.2/LICENSE",
+    "source": {
+      "archivePath": "archives/which-collection-1.0.2.tgz",
+      "archiveUrl": "https://registry.npmjs.org/which-collection/-/which-collection-1.0.2.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "which-collection",
+      "lockIntegrityVerified": true,
+      "path": "notices/which-collection/1.0.2/LICENSE",
+      "sha256": "5a26e47b9d7020848f061bcad66f8e73cab95f529dab5c02588b21e57c4f876c",
+      "sizeBytes": 1067,
+      "sourceMember": "package/LICENSE",
+      "version": "1.0.2"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/which-typed-array/1.1.19/LICENSE",
+    "source": {
+      "archivePath": "archives/which-typed-array-1.1.19.tgz",
+      "archiveUrl": "https://registry.npmjs.org/which-typed-array/-/which-typed-array-1.1.19.tgz",
+      "classification": "exact_lock_integrity_verified_declared_runtime_transitive_notice_candidate",
+      "component": "which-typed-array",
+      "lockIntegrityVerified": true,
+      "path": "notices/which-typed-array/1.1.19/LICENSE",
+      "sha256": "c61652db3d2808f667b48af0a358f0d85fd07ad4a0d0b1a50882dec3b764c522",
+      "sizeBytes": 1082,
+      "sourceMember": "package/LICENSE",
+      "version": "1.1.19"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/jetbrains-logos/1.4.27/LICENSE.txt",
+    "source": {
+      "classification": "exact_official_source_tag_license; npm artifact omitted named license; package inclusion unproven",
+      "component": "@jetbrains/logos",
+      "path": "notices/jetbrains-logos/1.4.27/LICENSE.txt",
+      "sha256": "d015587c0549fcddc7bff19bcfe07552206d4e8f9d5cd046eb19df0620151b9a",
+      "sizeBytes": 1899,
+      "sourceCommit": "db6fbc6ffd187a100f3484708c34456695578ffd",
+      "sourceGitBlobSha1": "f7cf12cc742ec47a159a988a15d6c313e8488948",
+      "sourceMember": "LICENSE.txt",
+      "sourceUrl": "https://raw.githubusercontent.com/JetBrains/logos/db6fbc6ffd187a100f3484708c34456695578ffd/LICENSE.txt",
+      "version": "1.4.27"
+    }
+  },
+  {
+    "resourcePath": "licenses/fonts/inter/fontsource-5.2.5-LICENSE.txt",
+    "source": {
+      "bytesUnchanged": true,
+      "declaredLicense": "OFL-1.1",
+      "id": "fontsource-inter",
+      "researchInput": "package-metadata/inter/LICENSE",
+      "resourcePath": "licenses/fonts/inter/fontsource-5.2.5-LICENSE.txt",
+      "sha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3",
+      "sizeBytes": 4314,
+      "sourceArchiveMember": "package/LICENSE",
+      "sourceUrl": "https://registry.npmjs.org/@fontsource/inter/-/inter-5.2.5.tgz"
+    }
+  },
+  {
+    "resourcePath": "licenses/fonts/inter/project-4.001-LICENSE.txt",
+    "source": {
+      "bytesUnchanged": true,
+      "declaredLicense": "OFL-1.1",
+      "id": "inter-project",
+      "researchInput": "upstream/inter-LICENSE.txt",
+      "resourcePath": "licenses/fonts/inter/project-4.001-LICENSE.txt",
+      "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+      "sizeBytes": 4380,
+      "sourceUrl": "https://raw.githubusercontent.com/rsms/inter/66647c0bbbe41a850d79d9c76fb13add3378940f/LICENSE.txt"
+    }
+  },
+  {
+    "resourcePath": "licenses/fonts/inter/google-fonts-OFL.txt",
+    "source": {
+      "bytesUnchanged": true,
+      "declaredLicense": "OFL-1.1",
+      "id": "inter-google-fonts",
+      "researchInput": "upstream/google-fonts-inter-OFL.txt",
+      "resourcePath": "licenses/fonts/inter/google-fonts-OFL.txt",
+      "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57",
+      "sizeBytes": 4377,
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/b0928647ba26c8d55548aa19feb2f7aeba622d4a/ofl/inter/OFL.txt"
+    }
+  },
+  {
+    "resourcePath": "licenses/fonts/jetbrains-mono/fontsource-5.2.5-LICENSE.txt",
+    "source": {
+      "bytesUnchanged": true,
+      "declaredLicense": "OFL-1.1",
+      "id": "fontsource-jetbrains-mono",
+      "researchInput": "package-metadata/jetbrains-mono/LICENSE",
+      "resourcePath": "licenses/fonts/jetbrains-mono/fontsource-5.2.5-LICENSE.txt",
+      "sha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3",
+      "sizeBytes": 4314,
+      "sourceArchiveMember": "package/LICENSE",
+      "sourceUrl": "https://registry.npmjs.org/@fontsource/jetbrains-mono/-/jetbrains-mono-5.2.5.tgz"
+    }
+  },
+  {
+    "resourcePath": "licenses/fonts/jetbrains-mono/project-2.211-OFL.txt",
+    "source": {
+      "bytesUnchanged": true,
+      "declaredLicense": "OFL-1.1",
+      "id": "jetbrains-mono-project",
+      "researchInput": "upstream/jetbrains-mono-2.211-OFL.txt",
+      "resourcePath": "licenses/fonts/jetbrains-mono/project-2.211-OFL.txt",
+      "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d",
+      "sizeBytes": 4399,
+      "sourceUrl": "https://raw.githubusercontent.com/JetBrains/JetBrainsMono/bb91b14fbbf0c5295165d993983571b9e70eaca8/OFL.txt"
+    }
+  }
+]

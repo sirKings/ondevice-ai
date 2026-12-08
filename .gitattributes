@@ -2,3 +2,8 @@
 *.bat text eol=crlf
 # Kotlin's ABI generator intentionally ends JVM dumps with a blank line.
 **/api/**/*.api whitespace=-blank-at-eof
+# Retain downloaded licence/notice bytes, including original line endings.
+/validation/notices/documentation/licenses/** -text whitespace=-blank-at-eof,-trailing-space
+# Generated mirrors preserve the retained texts and their canonical layout.
+/validation/notices/documentation/third-party-notices.html whitespace=-trailing-space
+/validation/notices/documentation/index.md whitespace=-blank-at-eof

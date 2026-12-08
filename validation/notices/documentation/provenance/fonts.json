@@ -1,0 +1,588 @@
+{
+  "assets": [
+    {
+      "cachedJarBytesEqual": true,
+      "cachedJarMember": "dokka/ui-kit/fonts/inter-latin-400-italic.woff",
+      "dokkaGitBlobSha1": "131b25952c172054519ba95573b1199b33dc503e",
+      "dokkaSource": "dokka-subprojects/plugin-base/src/main/resources/dokka/ui-kit/fonts/inter-latin-400-italic.woff",
+      "dokkaSourceUrl": "https://github.com/Kotlin/dokka/blob/c6cd48aeb43513a45dfe81bcbc8e4a59972fd627/dokka-subprojects/plugin-base/src/main/resources/dokka/ui-kit/fonts/inter-latin-400-italic.woff",
+      "embeddedCopyright": "Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)",
+      "family": "inter",
+      "fontInternalVersion": "Version 4.001;git-66647c0bb",
+      "generatedPath": "core/build/dokka/html/ui-kit/fonts/inter-latin-400-italic.woff",
+      "licenseResourceIds": [
+        "fontsource-inter",
+        "inter-project",
+        "inter-google-fonts"
+      ],
+      "metadataInspectedFromPairedWoff": "inter-latin-400-italic.woff",
+      "npmBytesEqual": true,
+      "npmMember": "package/files/inter-latin-400-italic.woff",
+      "npmPackage": "@fontsource/inter",
+      "npmSha256": "d888301b30fa6a5092ff7c868c22f5efde1b85aa9b4bb8a7bdd5484645d3f6c9",
+      "npmVersion": "5.2.5",
+      "sha256": "d888301b30fa6a5092ff7c868c22f5efde1b85aa9b4bb8a7bdd5484645d3f6c9",
+      "sizeBytes": 32944,
+      "sourceBlobMatches": true
+    },
+    {
+      "cachedJarBytesEqual": true,
+      "cachedJarMember": "dokka/ui-kit/fonts/inter-latin-400-italic.woff2",
+      "dokkaGitBlobSha1": "ec07ef7dd6bb53bcbdeeb5da6a9b468d1bb191c5",
+      "dokkaSource": "dokka-subprojects/plugin-base/src/main/resources/dokka/ui-kit/fonts/inter-latin-400-italic.woff2",
+      "dokkaSourceUrl": "https://github.com/Kotlin/dokka/blob/c6cd48aeb43513a45dfe81bcbc8e4a59972fd627/dokka-subprojects/plugin-base/src/main/resources/dokka/ui-kit/fonts/inter-latin-400-italic.woff2",
+      "embeddedCopyright": "Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)",
+      "family": "inter",
+      "fontInternalVersion": "Version 4.001;git-66647c0bb",
+      "generatedPath": "core/build/dokka/html/ui-kit/fonts/inter-latin-400-italic.woff2",
+      "licenseResourceIds": [
+        "fontsource-inter",
+        "inter-project",
+        "inter-google-fonts"
+      ],
+      "metadataInspectedFromPairedWoff": "inter-latin-400-italic.woff",
+      "npmBytesEqual": true,
+      "npmMember": "package/files/inter-latin-400-italic.woff2",
+      "npmPackage": "@fontsource/inter",
+      "npmSha256": "9597029649a66e17e8c8038da497d94e4f57cccd7a4097f7a78bcb0c221a413e",
+      "npmVersion": "5.2.5",
+      "sha256": "9597029649a66e17e8c8038da497d94e4f57cccd7a4097f7a78bcb0c221a413e",
+      "sizeBytes": 25080,
+      "sourceBlobMatches": true
+    },
+    {
+      "cachedJarBytesEqual": true,
+      "cachedJarMember": "dokka/ui-kit/fonts/inter-latin-400-normal.woff",
+      "dokkaGitBlobSha1": "2468d6f0271a9c53f55e46f7557cad69ec7cbb87",
+      "dokkaSource": "dokka-subprojects/plugin-base/src/main/resources/dokka/ui-kit/fonts/inter-latin-400-normal.woff",
+      "dokkaSourceUrl": "https://github.com/Kotlin/dokka/blob/c6cd48aeb43513a45dfe81bcbc8e4a59972fd627/dokka-subprojects/plugin-base/src/main/resources/dokka/ui-kit/fonts/inter-latin-400-normal.woff",
+      "embeddedCopyright": "Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)",
+      "family": "inter",
+      "fontInternalVersion": "Version 4.001;git-66647c0bb",
+      "generatedPath": "core/build/dokka/html/ui-kit/fonts/inter-latin-400-normal.woff",
+      "licenseResourceIds": [
+        "fontsource-inter",
+        "inter-project",
+        "inter-google-fonts"
+      ],
+      "metadataInspectedFromPairedWoff": "inter-latin-400-normal.woff",
+      "npmBytesEqual": true,
+      "npmMember": "package/files/inter-latin-400-normal.woff",
+      "npmPackage": "@fontsource/inter",
+      "npmSha256": "31656ddbb58d39790f910df827596106a5d91ce80dd4309a6aad91e08a90f9e4",
+      "npmVersion": "5.2.5",
+      "sha256": "31656ddbb58d39790f910df827596106a5d91ce80dd4309a6aad91e08a90f9e4",
+      "sizeBytes": 31196,
+      "sourceBlobMatches": true
+    },
+    {
+      "cachedJarBytesEqual": true,
+      "cachedJarMember": "dokka/ui-kit/fonts/inter-latin-400-normal.woff2",
+      "dokkaGitBlobSha1": "33002f12853a3d37d7b7eba39623fae3bca94a3b",
+      "dokkaSource": "dokka-subprojects/plugin-base/src/main/resources/dokka/ui-kit/fonts/inter-latin-400-normal.woff2",
+      "dokkaSourceUrl": "https://github.com/Kotlin/dokka/blob/c6cd48aeb43513a45dfe81bcbc8e4a59972fd627/dokka-subprojects/plugin-base/src/main/resources/dokka/ui-kit/fonts/inter-latin-400-normal.woff2",
+      "embeddedCopyright": "Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)",
+      "family": "inter",
+      "fontInternalVersion": "Version 4.001;git-66647c0bb",
+      "generatedPath": "core/build/dokka/html/ui-kit/fonts/inter-latin-400-normal.woff2",
+      "licenseResourceIds": [
+        "fontsource-inter",
+        "inter-project",
+        "inter-google-fonts"
+      ],
+      "metadataInspectedFromPairedWoff": "inter-latin-400-normal.woff",
+      "npmBytesEqual": true,
+      "npmMember": "package/files/inter-latin-400-normal.woff2",
+      "npmPackage": "@fontsource/inter",
+      "npmSha256": "dd05e326cf8eac3b55acecf29c842ed73e6e6dd06491cf47f7e8800680ab3e33",
+      "npmVersion": "5.2.5",
+      "sha256": "dd05e326cf8eac3b55acecf29c842ed73e6e6dd06491cf47f7e8800680ab3e33",
+      "sizeBytes": 23692,
+      "sourceBlobMatches": true
+    },
+    {
+      "cachedJarBytesEqual": true,
+      "cachedJarMember": "dokka/ui-kit/fonts/inter-latin-600-normal.woff",
+      "dokkaGitBlobSha1": "71a902b54882ff6cf09fdb75fdd595dc13b8ed2e",
+      "dokkaSource": "dokka-subprojects/plugin-base/src/main/resources/dokka/ui-kit/fonts/inter-latin-600-normal.woff",
+      "dokkaSourceUrl": "https://github.com/Kotlin/dokka/blob/c6cd48aeb43513a45dfe81bcbc8e4a59972fd627/dokka-subprojects/plugin-base/src/main/resources/dokka/ui-kit/fonts/inter-latin-600-normal.woff",
+      "embeddedCopyright": "Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)",
+      "family": "inter",
+      "fontInternalVersion": "Version 4.001;git-66647c0bb",
+      "generatedPath": "core/build/dokka/html/ui-kit/fonts/inter-latin-600-normal.woff",
+      "licenseResourceIds": [
+        "fontsource-inter",
+        "inter-project",
+        "inter-google-fonts"
+      ],
+      "metadataInspectedFromPairedWoff": "inter-latin-600-normal.woff",
+      "npmBytesEqual": true,
+      "npmMember": "package/files/inter-latin-600-normal.woff",
+      "npmPackage": "@fontsource/inter",
+      "npmSha256": "a96e5ee7ab248008e5e6cc92dd561eceb892d19a10a537aa1b2e64f979351add",
+      "npmVersion": "5.2.5",
+      "sha256": "a96e5ee7ab248008e5e6cc92dd561eceb892d19a10a537aa1b2e64f979351add",
+      "sizeBytes": 31780,
+      "sourceBlobMatches": true
+    },
+    {
+      "cachedJarBytesEqual": true,
+      "cachedJarMember": "dokka/ui-kit/fonts/inter-latin-600-normal.woff2",
+      "dokkaGitBlobSha1": "fb50a02b2af82000d87d8c8b8161aa254b3b1593",
+      "dokkaSource": "dokka-subprojects/plugin-base/src/main/resources/dokka/ui-kit/fonts/inter-latin-600-normal.woff2",
+      "dokkaSourceUrl": "https://github.com/Kotlin/dokka/blob/c6cd48aeb43513a45dfe81bcbc8e4a59972fd627/dokka-subprojects/plugin-base/src/main/resources/dokka/ui-kit/fonts/inter-latin-600-normal.woff2",
+      "embeddedCopyright": "Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)",
+      "family": "inter",
+      "fontInternalVersion": "Version 4.001;git-66647c0bb",
+      "generatedPath": "core/build/dokka/html/ui-kit/fonts/inter-latin-600-normal.woff2",
+      "licenseResourceIds": [
+        "fontsource-inter",
+        "inter-project",
+        "inter-google-fonts"
+      ],
+      "metadataInspectedFromPairedWoff": "inter-latin-600-normal.woff",
+      "npmBytesEqual": true,
+      "npmMember": "package/files/inter-latin-600-normal.woff2",
+      "npmPackage": "@fontsource/inter",
+      "npmSha256": "62553d159189834af73c9a6264704be5b2bee9a08da66a14768d8e5c6ffd2cdb",
+      "npmVersion": "5.2.5",
+      "sha256": "62553d159189834af73c9a6264704be5b2bee9a08da66a14768d8e5c6ffd2cdb",
+      "sizeBytes": 24304,
+      "sourceBlobMatches": true
+    },
+    {
+      "cachedJarBytesEqual": true,
+      "cachedJarMember": "dokka/ui-kit/fonts/jetbrains-mono-latin-400-normal.woff",
+      "dokkaGitBlobSha1": "2a9fff0e7c88219a3b3928ff50772d2b95f3adf3",
+      "dokkaSource": "dokka-subprojects/plugin-base/src/main/resources/dokka/ui-kit/fonts/jetbrains-mono-latin-400-normal.woff",
+      "dokkaSourceUrl": "https://github.com/Kotlin/dokka/blob/c6cd48aeb43513a45dfe81bcbc8e4a59972fd627/dokka-subprojects/plugin-base/src/main/resources/dokka/ui-kit/fonts/jetbrains-mono-latin-400-normal.woff",
+      "embeddedCopyright": "Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)",
+      "family": "jetbrains-mono",
+      "fontInternalVersion": "Version 2.211",
+      "generatedPath": "core/build/dokka/html/ui-kit/fonts/jetbrains-mono-latin-400-normal.woff",
+      "licenseResourceIds": [
+        "fontsource-jetbrains-mono",
+        "jetbrains-mono-project"
+      ],
+      "metadataInspectedFromPairedWoff": "jetbrains-mono-latin-400-normal.woff",
+      "npmBytesEqual": true,
+      "npmMember": "package/files/jetbrains-mono-latin-400-normal.woff",
+      "npmPackage": "@fontsource/jetbrains-mono",
+      "npmSha256": "1344bb9acc1eb3f3fd41088bb76d34ae9e1f78cb9e257071e95299dd2141b864",
+      "npmVersion": "5.2.5",
+      "sha256": "1344bb9acc1eb3f3fd41088bb76d34ae9e1f78cb9e257071e95299dd2141b864",
+      "sizeBytes": 27848,
+      "sourceBlobMatches": true
+    },
+    {
+      "cachedJarBytesEqual": true,
+      "cachedJarMember": "dokka/ui-kit/fonts/jetbrains-mono-latin-400-normal.woff2",
+      "dokkaGitBlobSha1": "585887339efd032b6b715466ae72d86e306bec79",
+      "dokkaSource": "dokka-subprojects/plugin-base/src/main/resources/dokka/ui-kit/fonts/jetbrains-mono-latin-400-normal.woff2",
+      "dokkaSourceUrl": "https://github.com/Kotlin/dokka/blob/c6cd48aeb43513a45dfe81bcbc8e4a59972fd627/dokka-subprojects/plugin-base/src/main/resources/dokka/ui-kit/fonts/jetbrains-mono-latin-400-normal.woff2",
+      "embeddedCopyright": "Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)",
+      "family": "jetbrains-mono",
+      "fontInternalVersion": "Version 2.211",
+      "generatedPath": "core/build/dokka/html/ui-kit/fonts/jetbrains-mono-latin-400-normal.woff2",
+      "licenseResourceIds": [
+        "fontsource-jetbrains-mono",
+        "jetbrains-mono-project"
+      ],
+      "metadataInspectedFromPairedWoff": "jetbrains-mono-latin-400-normal.woff",
+      "npmBytesEqual": true,
+      "npmMember": "package/files/jetbrains-mono-latin-400-normal.woff2",
+      "npmPackage": "@fontsource/jetbrains-mono",
+      "npmSha256": "14425ba9c695763c1547f48a206b7aa60350a33ae23de09f0407877f3fcd89eb",
+      "npmVersion": "5.2.5",
+      "sha256": "14425ba9c695763c1547f48a206b7aa60350a33ae23de09f0407877f3fcd89eb",
+      "sizeBytes": 21168,
+      "sourceBlobMatches": true
+    },
+    {
+      "cachedJarBytesEqual": true,
+      "cachedJarMember": "dokka/ui-kit/fonts/jetbrains-mono-latin-600-normal.woff",
+      "dokkaGitBlobSha1": "23e642dacc550370b3844f5622c6a494b0a9ba7c",
+      "dokkaSource": "dokka-subprojects/plugin-base/src/main/resources/dokka/ui-kit/fonts/jetbrains-mono-latin-600-normal.woff",
+      "dokkaSourceUrl": "https://github.com/Kotlin/dokka/blob/c6cd48aeb43513a45dfe81bcbc8e4a59972fd627/dokka-subprojects/plugin-base/src/main/resources/dokka/ui-kit/fonts/jetbrains-mono-latin-600-normal.woff",
+      "embeddedCopyright": "Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)",
+      "family": "jetbrains-mono",
+      "fontInternalVersion": "Version 2.211",
+      "generatedPath": "core/build/dokka/html/ui-kit/fonts/jetbrains-mono-latin-600-normal.woff",
+      "licenseResourceIds": [
+        "fontsource-jetbrains-mono",
+        "jetbrains-mono-project"
+      ],
+      "metadataInspectedFromPairedWoff": "jetbrains-mono-latin-600-normal.woff",
+      "npmBytesEqual": true,
+      "npmMember": "package/files/jetbrains-mono-latin-600-normal.woff",
+      "npmPackage": "@fontsource/jetbrains-mono",
+      "npmSha256": "51cf3db5220703ac0b68e2620e9eece2182666a528dd42bda7e9b06f53c4c2eb",
+      "npmVersion": "5.2.5",
+      "sha256": "51cf3db5220703ac0b68e2620e9eece2182666a528dd42bda7e9b06f53c4c2eb",
+      "sizeBytes": 28532,
+      "sourceBlobMatches": true
+    },
+    {
+      "cachedJarBytesEqual": true,
+      "cachedJarMember": "dokka/ui-kit/fonts/jetbrains-mono-latin-600-normal.woff2",
+      "dokkaGitBlobSha1": "59c24e7cb8bdff26638068aac0afff3dcbe9b2c1",
+      "dokkaSource": "dokka-subprojects/plugin-base/src/main/resources/dokka/ui-kit/fonts/jetbrains-mono-latin-600-normal.woff2",
+      "dokkaSourceUrl": "https://github.com/Kotlin/dokka/blob/c6cd48aeb43513a45dfe81bcbc8e4a59972fd627/dokka-subprojects/plugin-base/src/main/resources/dokka/ui-kit/fonts/jetbrains-mono-latin-600-normal.woff2",
+      "embeddedCopyright": "Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)",
+      "family": "jetbrains-mono",
+      "fontInternalVersion": "Version 2.211",
+      "generatedPath": "core/build/dokka/html/ui-kit/fonts/jetbrains-mono-latin-600-normal.woff2",
+      "licenseResourceIds": [
+        "fontsource-jetbrains-mono",
+        "jetbrains-mono-project"
+      ],
+      "metadataInspectedFromPairedWoff": "jetbrains-mono-latin-600-normal.woff",
+      "npmBytesEqual": true,
+      "npmMember": "package/files/jetbrains-mono-latin-600-normal.woff2",
+      "npmPackage": "@fontsource/jetbrains-mono",
+      "npmSha256": "400c6bfda18d5d14acad1c15d6dcb9f8e13c015e7286317e0b9a482539bef147",
+      "npmVersion": "5.2.5",
+      "sha256": "400c6bfda18d5d14acad1c15d6dcb9f8e13c015e7286317e0b9a482539bef147",
+      "sizeBytes": 21860,
+      "sourceBlobMatches": true
+    }
+  ],
+  "classification": "documentation_font_notice_research",
+  "components": [
+    {
+      "archiveSha256": "7a28955ae798992b00a9f86cfff20a191f0a740128612f33798704dd17e78395",
+      "archiveSizeBytes": 3914918,
+      "declaredLicense": "OFL-1.1",
+      "declaredRange": "^5.1.1",
+      "fontProject": "https://github.com/rsms/inter",
+      "fontProjectRevision": "66647c0bbbe41a850d79d9c76fb13add3378940f",
+      "fontProjectVersionEvidence": "Inter font internal Version 4.001;git-66647c0bb",
+      "fontsourcePublishCommit": "90f4206a30838317875479a13ee5046613af42f7",
+      "fontsourceRepository": "https://github.com/fontsource/font-files",
+      "fontsourceSourceDirectory": "fonts/google/inter",
+      "googleFontsDistributionVersion": "v18",
+      "id": "inter",
+      "lockIntegrity": "sha512-kbsPKj0S4p44JdYRFiW78Td8Ge2sBVxi/PIBwmih+RpSXUdvS9nbs1HIiuUSPtRMi14CqLEZ/fbk7dj7vni1Sg==",
+      "lockIntegrityVerified": true,
+      "lockVersion": "5.2.5",
+      "metadataLastModified": "2024-09-04",
+      "npmPackage": "@fontsource/inter",
+      "npmVersion": "5.2.5"
+    },
+    {
+      "archiveSha256": "9c36755fdb8bded449e985d6be3173f0f59b32396233b06e7f326d092c397557",
+      "archiveSizeBytes": 1581958,
+      "declaredLicense": "OFL-1.1",
+      "declaredRange": "^5.1.2",
+      "fontProject": "https://github.com/JetBrains/JetBrainsMono",
+      "fontProjectRevision": "bb91b14fbbf0c5295165d993983571b9e70eaca8",
+      "fontProjectVersionEvidence": "Official commit message 2.211 and its TTF name table Version 2.211; no v2.211 release tag asserted",
+      "fontsourcePublishCommit": "90f4206a30838317875479a13ee5046613af42f7",
+      "fontsourceRepository": "https://github.com/fontsource/font-files",
+      "fontsourceSourceDirectory": "fonts/google/jetbrains-mono",
+      "googleFontsDistributionVersion": "v20",
+      "id": "jetbrains-mono",
+      "lockIntegrity": "sha512-TPZ9b/uq38RMdrlZZkl0RwN8Ju9JxuqMETrw76pUQFbGtE1QbwQaNsLlnUrACNNBNbd0NZRXiJJSkC8ajPgbew==",
+      "lockIntegrityVerified": true,
+      "lockVersion": "5.2.5",
+      "metadataLastModified": "2024-09-30",
+      "npmPackage": "@fontsource/jetbrains-mono",
+      "npmVersion": "5.2.5"
+    }
+  ],
+  "controls": {
+    "assetsExecuted": false,
+    "exactAssetByteMappings": true,
+    "fontInstalled": false,
+    "fullLicenseTextsRetained": true,
+    "legalClearance": false,
+    "modelCloudOrDeviceCalls": false,
+    "noticeResourcesApplied": false,
+    "signingPerformed": false,
+    "sourceUploaded": false
+  },
+  "dokka": {
+    "artifact": "org.jetbrains.dokka:dokka-base:2.3.0",
+    "artifactSha256": "25f9cce85729aa04d5f906cd67cbac3cdf43e144899cd5344b31355e4700c397",
+    "commit": "c6cd48aeb43513a45dfe81bcbc8e4a59972fd627",
+    "lockGitBlobSha1": "300e9d79266cb10939daba6334c6696c9ad73017",
+    "lockMatchesPinnedSourceTree": true,
+    "lockSha256": "c5c15cc3e5bff0fca11ac13818852fa2151e3faad18f292c56d7a4bbcc4b2c77",
+    "lockSourceUrl": "https://github.com/Kotlin/dokka/blob/c6cd48aeb43513a45dfe81bcbc8e4a59972fd627/dokka-subprojects/plugin-base-frontend/package-lock.json",
+    "tag": "v2.3.0",
+    "version": "2.3.0"
+  },
+  "fontMetadata": {
+    "jetbrainsExactRevisionRecords": "jetbrains-2.211-upstream-metadata.json",
+    "method": "Read bounded WOFF/SFNT name, head and OS/2 tables as data; no font installation or execution. WOFF2 assets are byte-matched; name records are taken from the paired static WOFF asset.",
+    "recordsFile": "font-metadata.json"
+  },
+  "fullLicenseResources": [
+    {
+      "bytesUnchanged": true,
+      "declaredLicense": "OFL-1.1",
+      "id": "fontsource-inter",
+      "researchInput": "package-metadata/inter/LICENSE",
+      "resourcePath": "licenses/fonts/inter/fontsource-5.2.5-LICENSE.txt",
+      "sha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3",
+      "sizeBytes": 4314,
+      "sourceArchiveMember": "package/LICENSE",
+      "sourceUrl": "https://registry.npmjs.org/@fontsource/inter/-/inter-5.2.5.tgz"
+    },
+    {
+      "bytesUnchanged": true,
+      "declaredLicense": "OFL-1.1",
+      "id": "inter-project",
+      "researchInput": "upstream/inter-LICENSE.txt",
+      "resourcePath": "licenses/fonts/inter/project-4.001-LICENSE.txt",
+      "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+      "sizeBytes": 4380,
+      "sourceUrl": "https://raw.githubusercontent.com/rsms/inter/66647c0bbbe41a850d79d9c76fb13add3378940f/LICENSE.txt"
+    },
+    {
+      "bytesUnchanged": true,
+      "declaredLicense": "OFL-1.1",
+      "id": "inter-google-fonts",
+      "researchInput": "upstream/google-fonts-inter-OFL.txt",
+      "resourcePath": "licenses/fonts/inter/google-fonts-OFL.txt",
+      "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57",
+      "sizeBytes": 4377,
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/b0928647ba26c8d55548aa19feb2f7aeba622d4a/ofl/inter/OFL.txt"
+    },
+    {
+      "bytesUnchanged": true,
+      "declaredLicense": "OFL-1.1",
+      "id": "fontsource-jetbrains-mono",
+      "researchInput": "package-metadata/jetbrains-mono/LICENSE",
+      "resourcePath": "licenses/fonts/jetbrains-mono/fontsource-5.2.5-LICENSE.txt",
+      "sha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3",
+      "sizeBytes": 4314,
+      "sourceArchiveMember": "package/LICENSE",
+      "sourceUrl": "https://registry.npmjs.org/@fontsource/jetbrains-mono/-/jetbrains-mono-5.2.5.tgz"
+    },
+    {
+      "bytesUnchanged": true,
+      "declaredLicense": "OFL-1.1",
+      "id": "jetbrains-mono-project",
+      "researchInput": "upstream/jetbrains-mono-2.211-OFL.txt",
+      "resourcePath": "licenses/fonts/jetbrains-mono/project-2.211-OFL.txt",
+      "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d",
+      "sizeBytes": 4399,
+      "sourceUrl": "https://raw.githubusercontent.com/JetBrains/JetBrainsMono/bb91b14fbbf0c5295165d993983571b9e70eaca8/OFL.txt"
+    }
+  ],
+  "limitations": [
+    "Byte equality with the locked npm packages establishes exact redistributed-file correspondence, not an independently reproduced Fontsource subsetting/build process.",
+    "Dokka retains the Inter italic resource even though the inspected current UI entry imports normal 400/600 styles. All bundled files are included in this mapping regardless of runtime use.",
+    "This research does not complete the JavaScript/CSS/image documentation-asset review or legal clearance."
+  ],
+  "schemaVersion": 1,
+  "scope": {
+    "generatedFontCount": 10,
+    "generatedModule": "core",
+    "scopeNote": "Ten generated core font assets only; repeated copies in other publication archives are not counted here."
+  },
+  "sourceDownloads": [
+    {
+      "finalUrl": "https://api.github.com/repos/Kotlin/dokka/git/ref/tags/v2.3.0",
+      "path": "dokka-tag-v2.3.0.json",
+      "sha256": "9e6cb2773966b6197de63e1ac5fb989359fbdb2c0e6c272a5c333413b096062d",
+      "sizeBytes": 333,
+      "url": "https://api.github.com/repos/Kotlin/dokka/git/ref/tags/v2.3.0"
+    },
+    {
+      "finalUrl": "https://api.github.com/repos/Kotlin/dokka/git/trees/c6cd48aeb43513a45dfe81bcbc8e4a59972fd627?recursive=1",
+      "path": "dokka-tree.json",
+      "sha256": "54b4cb850be733252cab260bcdefbee28f06f2e6a8033bcd6261267148804f45",
+      "sizeBytes": 1870648,
+      "url": "https://api.github.com/repos/Kotlin/dokka/git/trees/c6cd48aeb43513a45dfe81bcbc8e4a59972fd627?recursive=1"
+    },
+    {
+      "finalUrl": "https://raw.githubusercontent.com/Kotlin/dokka/c6cd48aeb43513a45dfe81bcbc8e4a59972fd627/dokka-subprojects/plugin-base-frontend/package.json",
+      "path": "dokka-source/dokka-subprojects/plugin-base-frontend/package.json",
+      "sha256": "d66fcce3183e755530b940dac3e12f3f49d6d151563c603bfed15ff81c1fe589",
+      "sizeBytes": 3499,
+      "url": "https://raw.githubusercontent.com/Kotlin/dokka/c6cd48aeb43513a45dfe81bcbc8e4a59972fd627/dokka-subprojects/plugin-base-frontend/package.json"
+    },
+    {
+      "finalUrl": "https://raw.githubusercontent.com/Kotlin/dokka/c6cd48aeb43513a45dfe81bcbc8e4a59972fd627/dokka-subprojects/plugin-base-frontend/webpack.config-ui-kit.js",
+      "path": "dokka-source/dokka-subprojects/plugin-base-frontend/webpack.config-ui-kit.js",
+      "sha256": "b3e8305c40aaa54fd0c78a6474fb43cf12fa6eea8454c504433fe15e877a3bd4",
+      "sizeBytes": 4617,
+      "url": "https://raw.githubusercontent.com/Kotlin/dokka/c6cd48aeb43513a45dfe81bcbc8e4a59972fd627/dokka-subprojects/plugin-base-frontend/webpack.config-ui-kit.js"
+    },
+    {
+      "finalUrl": "https://raw.githubusercontent.com/Kotlin/dokka/c6cd48aeb43513a45dfe81bcbc8e4a59972fd627/dokka-subprojects/plugin-base-frontend/src/main/ui-kit/_tokens/typography.scss",
+      "path": "dokka-source/dokka-subprojects/plugin-base-frontend/src/main/ui-kit/_tokens/typography.scss",
+      "sha256": "3cf3bd7bfd3d460f857c9a12d2e836fd51a00840f7ef2863c8ae94df57c7e1bf",
+      "sizeBytes": 798,
+      "url": "https://raw.githubusercontent.com/Kotlin/dokka/c6cd48aeb43513a45dfe81bcbc8e4a59972fd627/dokka-subprojects/plugin-base-frontend/src/main/ui-kit/_tokens/typography.scss"
+    },
+    {
+      "finalUrl": "https://registry.npmjs.org/@fontsource/inter/-/inter-5.2.5.tgz",
+      "integrityVerified": true,
+      "lockIntegrity": "sha512-kbsPKj0S4p44JdYRFiW78Td8Ge2sBVxi/PIBwmih+RpSXUdvS9nbs1HIiuUSPtRMi14CqLEZ/fbk7dj7vni1Sg==",
+      "path": "npm/inter-5.2.5.tgz",
+      "sha256": "7a28955ae798992b00a9f86cfff20a191f0a740128612f33798704dd17e78395",
+      "sizeBytes": 3914918,
+      "url": "https://registry.npmjs.org/@fontsource/inter/-/inter-5.2.5.tgz"
+    },
+    {
+      "finalUrl": "https://registry.npmjs.org/@fontsource/inter/5.2.5",
+      "path": "npm/inter-5.2.5-registry.json",
+      "sha256": "ba75119d8893f4d0c051b590850c318811e40a2ecc921ca1896ad75843382ac2",
+      "sizeBytes": 2297,
+      "url": "https://registry.npmjs.org/@fontsource/inter/5.2.5"
+    },
+    {
+      "finalUrl": "https://registry.npmjs.org/@fontsource/jetbrains-mono/-/jetbrains-mono-5.2.5.tgz",
+      "integrityVerified": true,
+      "lockIntegrity": "sha512-TPZ9b/uq38RMdrlZZkl0RwN8Ju9JxuqMETrw76pUQFbGtE1QbwQaNsLlnUrACNNBNbd0NZRXiJJSkC8ajPgbew==",
+      "path": "npm/jetbrains-mono-5.2.5.tgz",
+      "sha256": "9c36755fdb8bded449e985d6be3173f0f59b32396233b06e7f326d092c397557",
+      "sizeBytes": 1581958,
+      "url": "https://registry.npmjs.org/@fontsource/jetbrains-mono/-/jetbrains-mono-5.2.5.tgz"
+    },
+    {
+      "finalUrl": "https://registry.npmjs.org/@fontsource/jetbrains-mono/5.2.5",
+      "path": "npm/jetbrains-mono-5.2.5-registry.json",
+      "sha256": "7266b3c8b801426f734cdf2bbf2f59f05982e0b2893f909762802af80c5e361c",
+      "sizeBytes": 2395,
+      "url": "https://registry.npmjs.org/@fontsource/jetbrains-mono/5.2.5"
+    },
+    {
+      "finalUrl": "https://raw.githubusercontent.com/Kotlin/dokka/c6cd48aeb43513a45dfe81bcbc8e4a59972fd627/dokka-subprojects/plugin-base-frontend/src/main/ui-kit/index.ts",
+      "path": "dokka-source/dokka-subprojects/plugin-base-frontend/src/main/ui-kit/index.ts",
+      "sha256": "2d9d12ad1711cc88dfc2157aee500732bb8aaac16a088a24c4793e7925d1b375",
+      "sizeBytes": 1446,
+      "url": "https://raw.githubusercontent.com/Kotlin/dokka/c6cd48aeb43513a45dfe81bcbc8e4a59972fd627/dokka-subprojects/plugin-base-frontend/src/main/ui-kit/index.ts"
+    },
+    {
+      "finalUrl": "https://api.github.com/repos/rsms/inter/commits/66647c0bb",
+      "path": "upstream/inter-commit.json",
+      "sha256": "fbeb3fb4e9a8d26f97f208d2e69f583cd1244fc3aaf0d75bcf59b51c1f264e34",
+      "sizeBytes": 4835,
+      "url": "https://api.github.com/repos/rsms/inter/commits/66647c0bb"
+    },
+    {
+      "finalUrl": "https://raw.githubusercontent.com/fontsource/font-files/90f4206a30838317875479a13ee5046613af42f7/fonts/google/inter/LICENSE",
+      "path": "upstream/fontsource-inter-LICENSE",
+      "sha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3",
+      "sizeBytes": 4314,
+      "url": "https://raw.githubusercontent.com/fontsource/font-files/90f4206a30838317875479a13ee5046613af42f7/fonts/google/inter/LICENSE"
+    },
+    {
+      "finalUrl": "https://raw.githubusercontent.com/fontsource/font-files/90f4206a30838317875479a13ee5046613af42f7/fonts/google/jetbrains-mono/LICENSE",
+      "path": "upstream/fontsource-jetbrains-mono-LICENSE",
+      "sha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3",
+      "sizeBytes": 4314,
+      "url": "https://raw.githubusercontent.com/fontsource/font-files/90f4206a30838317875479a13ee5046613af42f7/fonts/google/jetbrains-mono/LICENSE"
+    },
+    {
+      "finalUrl": "https://raw.githubusercontent.com/rsms/inter/66647c0bbbe41a850d79d9c76fb13add3378940f/LICENSE.txt",
+      "path": "upstream/inter-LICENSE.txt",
+      "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+      "sizeBytes": 4380,
+      "url": "https://raw.githubusercontent.com/rsms/inter/66647c0bbbe41a850d79d9c76fb13add3378940f/LICENSE.txt"
+    },
+    {
+      "finalUrl": "https://api.github.com/repos/JetBrains/JetBrainsMono/tags?per_page=100",
+      "path": "upstream/jetbrains-mono-tags.json",
+      "sha256": "7d1c40d3362a6c85d7692a5ba4057b4d421d9ae25558cb33bbe03117a91735a6",
+      "sizeBytes": 6926,
+      "url": "https://api.github.com/repos/JetBrains/JetBrainsMono/tags?per_page=100"
+    },
+    {
+      "finalUrl": "https://api.github.com/repos/google/fonts/commits?path=ofl/inter/OFL.txt&per_page=1",
+      "path": "upstream/google-fonts-inter-license-commit.json",
+      "sha256": "532be8a687bad324e468e65d56d310c91c40748275bbf8cbdd0498a5193dbe3a",
+      "sizeBytes": 4039,
+      "url": "https://api.github.com/repos/google/fonts/commits?path=ofl/inter/OFL.txt&per_page=1"
+    },
+    {
+      "finalUrl": "https://api.github.com/repos/google/fonts/commits?path=ofl/jetbrainsmono/OFL.txt&per_page=1",
+      "path": "upstream/google-fonts-jetbrainsmono-license-commit.json",
+      "sha256": "28335f0b01d590a202c7b9df3fbce61918f6b22d0137e0fcfe5f7ea261d89902",
+      "sizeBytes": 4942,
+      "url": "https://api.github.com/repos/google/fonts/commits?path=ofl/jetbrainsmono/OFL.txt&per_page=1"
+    },
+    {
+      "finalUrl": "https://raw.githubusercontent.com/google/fonts/b0928647ba26c8d55548aa19feb2f7aeba622d4a/ofl/inter/OFL.txt",
+      "path": "upstream/google-fonts-inter-OFL.txt",
+      "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57",
+      "sizeBytes": 4377,
+      "url": "https://raw.githubusercontent.com/google/fonts/b0928647ba26c8d55548aa19feb2f7aeba622d4a/ofl/inter/OFL.txt"
+    },
+    {
+      "finalUrl": "https://raw.githubusercontent.com/google/fonts/2e05c1cf00a6e4f40a4b931600a90881c26e15cd/ofl/jetbrainsmono/OFL.txt",
+      "path": "upstream/google-fonts-jetbrainsmono-OFL.txt",
+      "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d",
+      "sizeBytes": 4399,
+      "url": "https://raw.githubusercontent.com/google/fonts/2e05c1cf00a6e4f40a4b931600a90881c26e15cd/ofl/jetbrainsmono/OFL.txt"
+    },
+    {
+      "finalUrl": "https://api.github.com/repos/JetBrains/JetBrainsMono/git/trees/40e4dea999d21eb6d5d84f5d754e087ae332f018?recursive=1",
+      "path": "upstream/jetbrains-mono-v2.210-tree.json",
+      "sha256": "cf0612ab68547c63662ef88063581e72f14adff8af4a056611e0f2f49f19b108",
+      "sizeBytes": 25093,
+      "url": "https://api.github.com/repos/JetBrains/JetBrainsMono/git/trees/40e4dea999d21eb6d5d84f5d754e087ae332f018?recursive=1"
+    },
+    {
+      "finalUrl": "https://raw.githubusercontent.com/JetBrains/JetBrainsMono/40e4dea999d21eb6d5d84f5d754e087ae332f018/OFL.txt",
+      "path": "upstream/jetbrains-mono-v2.210-OFL.txt",
+      "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d",
+      "sizeBytes": 4399,
+      "url": "https://raw.githubusercontent.com/JetBrains/JetBrainsMono/40e4dea999d21eb6d5d84f5d754e087ae332f018/OFL.txt"
+    },
+    {
+      "finalUrl": "https://raw.githubusercontent.com/JetBrains/JetBrainsMono/40e4dea999d21eb6d5d84f5d754e087ae332f018/fonts/ttf/JetBrainsMono-Regular.ttf",
+      "path": "upstream/JetBrainsMono-Regular-v2.210.ttf",
+      "sha256": "8c7f27df5824afe4d83ec4827646aef4b845e31a967bd1c2d635a7b324202054",
+      "sizeBytes": 163964,
+      "url": "https://raw.githubusercontent.com/JetBrains/JetBrainsMono/40e4dea999d21eb6d5d84f5d754e087ae332f018/fonts/ttf/JetBrainsMono-Regular.ttf"
+    },
+    {
+      "finalUrl": "https://api.github.com/search/commits?q=repo%3AJetBrains%2FJetBrainsMono%202.211",
+      "path": "upstream/jetbrains-mono-2.211-commit-search.json",
+      "sha256": "9d3a4ebfe5bc8ea7bebad38af24b4ee3e8c2cf437b8c541a8711ca5e90b706ee",
+      "sizeBytes": 8096,
+      "url": "https://api.github.com/search/commits?q=repo%3AJetBrains%2FJetBrainsMono%202.211"
+    },
+    {
+      "finalUrl": "https://api.github.com/repos/fontsource/font-files/commits/90f4206a30838317875479a13ee5046613af42f7",
+      "path": "upstream/fontsource-publish-commit.json",
+      "sha256": "6a8478895c1d9283c130dbb385c35257cc0a593f1a2c997aa3c2ef233d0c8d15",
+      "sizeBytes": 390810,
+      "url": "https://api.github.com/repos/fontsource/font-files/commits/90f4206a30838317875479a13ee5046613af42f7"
+    },
+    {
+      "finalUrl": "https://raw.githubusercontent.com/JetBrains/JetBrainsMono/bb91b14fbbf0c5295165d993983571b9e70eaca8/OFL.txt",
+      "path": "upstream/jetbrains-mono-2.211-OFL.txt",
+      "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d",
+      "sizeBytes": 4399,
+      "url": "https://raw.githubusercontent.com/JetBrains/JetBrainsMono/bb91b14fbbf0c5295165d993983571b9e70eaca8/OFL.txt"
+    },
+    {
+      "finalUrl": "https://raw.githubusercontent.com/JetBrains/JetBrainsMono/bb91b14fbbf0c5295165d993983571b9e70eaca8/fonts/ttf/JetBrainsMono-Regular.ttf",
+      "path": "upstream/JetBrainsMono-Regular-2.211.ttf",
+      "sha256": "08546b840f12407615e5bdf257bfdd2b42fc49a020ee51e4fd766ad2587f4bc5",
+      "sizeBytes": 164176,
+      "url": "https://raw.githubusercontent.com/JetBrains/JetBrainsMono/bb91b14fbbf0c5295165d993983571b9e70eaca8/fonts/ttf/JetBrainsMono-Regular.ttf"
+    }
+  ],
+  "status": "exact_asset_mapping_complete_attribution_review_open",
+  "unresolved": [
+    {
+      "classification": "attribution_header_difference",
+      "detail": "Both exact npm licenses start with Google Inc.; font name tables and official project OFLs identify the font project authors. Retain original package texts and author-specific upstream texts; the final attribution presentation requires review."
+    },
+    {
+      "classification": "inter_copyright_year_difference",
+      "detail": "The embedded Inter fonts and exact project-revision license use 2016; the retained official Google Fonts OFL uses 2020. Texts remain unchanged and no legal-equivalence decision is made."
+    },
+    {
+      "classification": "final_notice_delivery_not_applied",
+      "detail": "Proposed notice resources have not been added to tracked source or rebuilt/staged documentation. Their final placement and accessibility remain unverified."
+    }
+  ]
+}
