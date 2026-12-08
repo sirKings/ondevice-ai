@@ -165,6 +165,12 @@ Use the separate [native/model inventory](native-components.json) and
 [native review](../../docs/releases/native-dependency-review.md) for their scoped
 evidence; neither file completes a transitive native SBOM or terms review.
 
+The separate [offline notice-evidence collectors](../notices/README.md) retain
+candidate license/notice bytes from hash-matched cached Maven and Apple native
+archives. They preserve provenance and gaps without changing direct-only POM
+license findings or concluding redistribution rights. Their generated bundles
+are review inputs, not automatically packaged or approved release notices.
+
 **PENDING:** bind generated inventory, schema-validation results and advisory
 captures/reports to the actual release candidate after execution and review.
 Commands and fixture tests alone do not establish that result.

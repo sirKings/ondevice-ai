@@ -3,10 +3,15 @@
 This is an unreleased foundation, not a production-certified inference SDK.
 Only the current development branch receives fixes until a release policy exists.
 
-Do not disclose exploitable vulnerabilities or private data in public issues.
-When this repository is hosted on GitHub with private vulnerability reporting
-enabled, use its Security tab to report privately. A verified disclosure contact
-and private reporting must be configured before the first public release.
+Do not disclose exploitable vulnerabilities or private data in public issues or
+pull requests. This repository is currently private on GitHub. GitHub's
+[private vulnerability reporting is available only for public repositories](https://docs.github.com/en/code-security/concepts/vulnerability-reporting-and-management/repository-security-advisories),
+so that reporting route is unavailable here while the repository remains private.
+
+Before the first public release, the maintainer must approve a disclosure contact
+and monitored private reporting route, and verify delivery. Neither is established
+by this policy file. Do not reuse personal email obtained through account lookup
+as a published disclosure contact.
 
 Reports should identify the affected version, prerequisites, minimal reproduction,
 and impact using synthetic data. Never include real API keys, private documents,

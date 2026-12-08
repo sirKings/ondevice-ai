@@ -203,6 +203,20 @@ historical `e18bb629` review above and does not establish complete security.
   from actual redistribution/attribution requirements. External SBOM license
   entries retain declared names/URLs, without invented SPDX IDs or dual-license
   choices. `licenseReviewComplete` remains false.
+- [x] **PASS within local scope — repeatable notice evidence collection.**
+  The [offline workflow](../../validation/notices/README.md) and
+  [local receipt](../../validation/releases/results/2026-12-08/notice-evidence.json)
+  retain exact candidate bytes and gaps. Maven collection verified **275
+  archives**, inspected **96 supported nested archives**, and retained **84
+  occurrences / 32 distinct contents**. Coordinate statuses remain **40 found,
+  10 empty, 214 no candidate and 41 metadata-only**, with **26 uninspected nested
+  paths**. Native collection retained **361 records / 127 distinct objects**,
+  including **355 occurrence-aware LiteRT entries** and exact ONNX resources.
+  All **512 local tooling tests** pass, including **48 notice tests**. These are
+  uncommitted-tooling/input/output bindings over base `f4f0318`, not a hosted
+  execution or frozen public-candidate attestation. Native source mapping,
+  applicability, corresponding source, final artifact delivery/accessibility,
+  service terms and clearance remain open. No hosted CI was started in this stage.
 - [ ] **PENDING — optional service/runtime terms and product eligibility.**
   Initial POM evidence identifies nine coordinates declaring Android SDK terms,
   three Play Core terms and three ML Kit terms, across distinct optional
@@ -233,13 +247,22 @@ historical `e18bb629` review above and does not establish complete security.
   and an owned publication namespace before setting POM URLs or claiming usable
   coordinates. Account-lookup contact information is not approved public POM
   metadata, and future public visibility requires an authorship/privacy decision.
-  Select the
-  alpha version deliberately; this assessment changes no version or tag.
+  The maintainer selected group `io.github.sirkings.ondeviceai`, version
+  `0.1.0-alpha1` and public display name `sirKings`, without a personal POM email.
+  The [publication record](publication-proposal.md) keeps those choices separate
+  from registry ownership and actual artifacts. No Central namespace access is
+  verified, and the current build coordinates and tags remain unchanged.
 - [ ] **BLOCKED — verified private security reporting.**
   [SECURITY.md](../../SECURITY.md) explicitly requires a verified disclosure
   contact and configured private reporting before first public release.
   Neither a working disclosure contact nor a verified reporting route is established here.
-  Configure and verify these without publishing private reports or tokens.
+  GitHub private vulnerability reporting is available only for public repositories;
+  the current authenticated repository GET succeeds while the reporting-status
+  GET returns 404. This is a capability constraint, not evidence that the private
+  repository is missing. GitHub private reporting is the selected public-launch
+  route; verify it and notification delivery before release. It requires a separately approved
+  public-visibility change first. Do not publish private reports, account-lookup
+  contact details or tokens, or send a test report without authorization.
 - [x] **PASS — 7 December local Maven staging and bounded artifact inspection.** The
   [publication convention](local-publishing.md) staged **19 libraries / 88
   publications**. The [artifact audit](staged-artifact-review.md) passed for
@@ -294,9 +317,11 @@ historical `e18bb629` review above and does not establish complete security.
   `OnDeviceAI.xcframework` and `onnxruntime.xcframework` paths. The documented
   sync task creates a **debug** aggregate framework. A source-checkout workflow
   exists; a public package requiring no local preparation is not ready.
-  Choose and verify the distribution model, release configuration, supported
-  slices, checksums, embedding/signing and single Kotlin runtime ownership
-  before advertising independently consumable Swift binaries.
+  The [publication record](publication-proposal.md) requires both native Swift
+  and KMP consumers. Prepare the standalone Swift package and app-owned KMP
+  umbrella integration, then verify release configuration, supported slices,
+  checksums, notice delivery, embedding/signing and single Kotlin core ownership
+  before advertising either installation path as independently consumable.
 - [ ] **NOT_RUN — final source/binary provenance.** Define frozen candidate
   artifacts, content hashes, signing/attestation policy and reproducible source
   provenance. The selected Maven archives have passed the bounded inspection
@@ -452,19 +477,21 @@ longer describe the current hosted result.
 
 ## Next source changes
 
-1. Confirm the public-release namespace, alpha version, authorship/contact and
-   security-reporting decisions, then populate reviewed public metadata and
-   verify private reporting. The current private GitHub owner is already verified.
-   No host, contact or identity should be invented by a build script.
+1. Verify Central access for the selected group and preserve the selected alpha
+   version/display identity in the [publication record](publication-proposal.md).
+   Decide public exposure of historical authorship metadata, then prepare the
+   reviewed POM values and selected GitHub private-reporting transition. The
+   current private GitHub owner is already verified; no contact or ownership
+   proof should be invented by a build script.
 2. Finish the applicable third-party notice/legal review and excluded
    native/tooling/model scopes. Retain the scoped Guava artifact/consumer/SBOM,
    ancestor and Qwen evidence, and keep initial/patched advisory histories separate.
    Bind the eventual release source to a fresh scan and retain the hosted
    secret-scanning gate. Keep service terms and sample-only dependencies distinguishable from
    redistributable SDK code.
-3. Decide whether the first Apple alpha is explicitly source-only or includes
-   a separately verified binary distribution. Retain local staging/audit/consumer
-   bindings and rerun them whenever the selected artifacts change.
+3. Prepare the standalone Swift distribution and the KMP app-owned framework
+   integration as separate consumer paths, with one Kotlin core owner. Retain
+   local staging/audit/consumer bindings and rerun them when artifacts change.
 4. Freeze the candidate, rerun the declared CI/device scope and final archive/
    history checks, then review the concrete staged outputs. Publication, tags,
    public-visibility changes and release uploads remain separate actions from

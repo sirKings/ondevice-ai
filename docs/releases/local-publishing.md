@@ -189,8 +189,10 @@ Supply approved values through Gradle properties; no repository host, maintainer
 identity or namespace ownership is invented by the convention.
 
 The personal GitHub identity `sirKings` and private `sirKings/ondevice-ai`
-repository are verified. `io.github.sirkings` remains a proposed Maven group,
-subject to explicit namespace approval and registry ownership verification.
+repository are verified. The maintainer selected `io.github.sirkings.ondeviceai`,
+version `0.1.0-alpha1` and public display name `sirKings`, omitting a personal POM
+email. The [publication record](publication-proposal.md) separates these approved
+values from unverified Central namespace/subgroup access and release artifacts.
 Private repository creation does not populate POM defaults or approve a public
 project URL, maintainer identity or contact. Account-lookup contact information
 is not publication metadata; do not copy it into POMs. Before any public-visibility
@@ -231,10 +233,14 @@ metadata gate, authenticated/signing setup and candidate checks after review.
 ## Separate public-release requirements
 
 Local staging is not release approval. Before publication, confirm repository
-identity/namespace, configure and test private vulnerability reporting, settle
+identity/namespace, configure and test an approved private disclosure route, settle
 documentation artifacts/distribution requirements for the selected registry,
 complete dependency/license/SBOM and credential scans, and run fresh applicable
 tests, migrations, ABI, coverage and consumer checks against the frozen candidate.
+GitHub private vulnerability reporting is the selected public-launch route, but
+is unavailable while this repository is private. It requires a separately approved public-visibility
+change, followed by enablement and verification before release. Route selection
+alone does not establish notification delivery or authorize sending a test report.
 
 Use fresh isolated JVM, Android and KMP consumers that resolve only from this
 staging repository plus approved dependency repositories. Do not let existing

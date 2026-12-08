@@ -252,6 +252,31 @@ rights, embedded-native review, Google terms review or compatibility review.
 This addendum read local inventory/POM/cache bytes only and performed no new
 network requests, inference calls, Gradle/device execution or dependency changes.
 
+## Offline archive notice evidence — 8 December 2026
+
+The [notice collector](../../validation/notices/README.md) now processes the
+frozen patched inventory using existing cached artifacts only. Its
+[local receipt](../../validation/releases/results/2026-12-08/notice-evidence.json)
+binds the uncommitted tooling bytes over base `f4f0318`, real output hashes and
+all **512 local tooling tests**, including **48 notice tests**. No Gradle, SDK,
+device, service or network operation was used for this collection stage.
+
+All **275 distinct selected archives** matched their expected sizes/hashes:
+**120 JAR / 97 AAR / 58 KLIB**. The collector inspected **96 explicitly supported
+nested archives**, retaining **84 candidate occurrences / 32 distinct contents /
+9,079,577 bytes**. Coordinate statuses remain **40 CANDIDATES_FOUND,
+10 EMPTY_BUNDLE, 214 NO_CANDIDATE and 41 METADATA_ONLY**. It records **26
+uninspected nested archive paths** rather than treating them as covered.
+
+Exact bytes, duplicate positions and graph membership are retained; candidate
+filenames do not establish applicability or complete attribution. Dedicated
+named texts were absent from selected ONNX, Reactive Streams and datastore
+external-protobuf archives; supplementary source/javadoc and ancestor texts
+are outside this collector's scope. OkHttp's publicsuffix notice needs its own
+embedded-component review. Existing POM findings, Google terms and shipping
+content decisions remain separate. Full candidate material stays under ignored
+`validation/notices/build/maven-01`; no blanket root NOTICE was invented.
+
 ## Notice and release work still required
 
 - Preserve the selected child/ancestor POM hashes and retrieve applicable full

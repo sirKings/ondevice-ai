@@ -2,10 +2,11 @@
 
 ## Unreleased
 
-No version has been published. `0.1.0-alpha1` is a proposed first experimental
-release name; the build remains `0.1.0-SNAPSHOT` with provisional group
-`dev.ondevice.ai`. Private repository ownership is verified; public-release
-metadata, publication namespace and version decisions remain open.
+No version has been published. The maintainer selected `0.1.0-alpha1`, group
+`io.github.sirkings.ondeviceai` and public display name `sirKings`, without a
+personal POM email. The build remains `0.1.0-SNAPSHOT` with provisional group
+`dev.ondevice.ai`; Central access, final artifacts and public-release gates
+remain open. See the [publication record](docs/releases/publication-proposal.md).
 
 ### Added
 
@@ -25,6 +26,32 @@ metadata, publication namespace and version decisions remain open.
   publications, source JARs and verified SDK license packaging. This prepares
   inspectable local artifacts and does not enable a public repository, signing
   or release upload.
+
+### Release notice preparation — 8 December 2026
+
+- Added [offline notice collectors](validation/notices/README.md) with 48 focused
+  tests. The combined ten local tooling suites pass **512 tests**; CI wiring
+  includes the new synthetic suite without collecting real SDKs on the runner.
+- A [scoped local receipt](validation/releases/results/2026-12-08/notice-evidence.json)
+  binds 275 cached Maven archives and 96 supported nested archives to 84
+  candidate occurrences / 32 distinct contents. It retains empty, missing and
+  metadata-only statuses, plus 26 uninspected nested archive paths.
+- The native collector retains 361 provenance records, including all 355
+  occurrence-aware LiteRT notice entries and exact ONNX CRLF notice resources.
+  The original cached LiteRT ZIP now has independently verified size/hash
+  evidence. No SDK binaries, weights or complete SDK archives are copied into
+  either generated notice bundle.
+- Source mapping, applicable license obligations, final notice packaging,
+  service terms and legal clearance remain open. Generated material and raw
+  logs remain local; committed receipts contain metadata/hashes. This stage
+  ran no Gradle/Xcode, cloud inference, physical-device or hosted-CI work.
+- Recorded both native Swift and KMP consumers as release requirements. The
+  standalone Swift installation path still needs packaging and separate
+  consumer proof with one Kotlin core owner; current source-checkout examples
+  are not evidence of that standalone distribution.
+- GitHub private vulnerability reporting is selected for public launch. It is
+  unavailable for the current private repository; no route was enabled, report
+  sent, visibility changed or release published.
 
 ### Private hosting — 8 December 2026
 

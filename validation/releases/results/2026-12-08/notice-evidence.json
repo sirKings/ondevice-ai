@@ -1,0 +1,322 @@
+{
+  "schemaVersion": 1,
+  "recordedOn": "2026-12-08",
+  "status": "passed_scoped_local_notice_evidence_collection",
+  "sourceBinding": {
+    "baseRevision": "f4f0318029336682f4f816dd0ee63dd61aa7979c",
+    "state": "uncommitted_tooling_candidate_over_named_base",
+    "exactTestedCommittedHeadClaimed": false,
+    "toolingSourceBindings": [
+      {
+        "path": "validation/notices/maven.py",
+        "sizeBytes": 19795,
+        "sha256": "cd67734c02ab851cb7297bb12fcd93a1c623bf4d90225b3023053d0aaf4ca785"
+      },
+      {
+        "path": "validation/notices/test_maven.py",
+        "sizeBytes": 16273,
+        "sha256": "c4a3c93363bdb58eaa9531dd56ee968f6672ceafd9b256fc5ad532b80bbc7ea0"
+      },
+      {
+        "path": "validation/notices/native.py",
+        "sizeBytes": 15947,
+        "sha256": "1ae94fecdcac0032b2f65f492942be586bdc48bbdeb87543114fe5513d29dd26"
+      },
+      {
+        "path": "validation/notices/test_native.py",
+        "sizeBytes": 15657,
+        "sha256": "d09305e35c39ad1b6e506a966b03836d8313e81ce0710bbd6b55749babd0b603"
+      },
+      {
+        "path": "validation/dependencies/sbom.py",
+        "sizeBytes": 18795,
+        "sha256": "040ee2068ae0a5740abfd48c38a4969193c9b267a64c63743d53e935a09a948e"
+      },
+      {
+        "path": "validation/dependencies/native-components.json",
+        "sizeBytes": 111096,
+        "sha256": "b4ccaad0a72e76cda054e481e89f7f615282918036fce1d2d2b137d4d07eb14c"
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "sizeBytes": 13598,
+        "sha256": "99a166909eaa3a9a0502661d26f9acf1126fcaaae1a44b0b59d48aa565e984c8"
+      },
+      {
+        "path": "validation/ci/scope.py",
+        "sizeBytes": 8248,
+        "sha256": "394f5edd4c55b3e1890e7f1d77e3e1a65b0fef9d32825f2a0106f9053c07a6ed"
+      },
+      {
+        "path": "validation/ci/test_scope.py",
+        "sizeBytes": 10849,
+        "sha256": "3a41440700b8e15a1e77b8e5eca4307685bb25fed33f414080b4674e977d2ca2"
+      },
+      {
+        "path": "validation/ci/test_workflow.py",
+        "sizeBytes": 11379,
+        "sha256": "f305f43e7b85e83d74b8051907432fd990d2107ddae8242347944683b93cdaa5"
+      }
+    ]
+  },
+  "execution": {
+    "networkDownloads": false,
+    "gradleOrXcodeBuilds": false,
+    "inferenceCalls": false,
+    "physicalDeviceWork": false,
+    "hostedCiForThisCandidate": "NOT_RUN"
+  },
+  "localTests": {
+    "passedTests": 512,
+    "failedSuites": 0,
+    "pythonVersion": "3.12.5",
+    "aggregateReport": {
+      "sizeBytes": 6005,
+      "sha256": "8f607a995a2aeb8b31ae879b42517436ed05b21f5a6ad82fe98fb64d41f2369e"
+    },
+    "suites": [
+      {
+        "suite": "validation/ci",
+        "passedTests": 33,
+        "exitCode": 0,
+        "startedAt": "2026-12-08T16:07:59.230999+00:00",
+        "finishedAt": "2026-12-08T16:08:01.568307+00:00",
+        "log": {
+          "file": "validation-ci.log",
+          "sizeBytes": 132,
+          "sha256": "db1cb09527da48ce50dd51f387caaacffb4f04605130412fd781f25f40d90427"
+        }
+      },
+      {
+        "suite": "validation/embeddings",
+        "passedTests": 43,
+        "exitCode": 0,
+        "startedAt": "2026-12-08T16:08:01.568377+00:00",
+        "finishedAt": "2026-12-08T16:08:02.338542+00:00",
+        "log": {
+          "file": "validation-embeddings.log",
+          "sizeBytes": 142,
+          "sha256": "26a615fae64532ce38625edb2af640a7515aae465022b442d0d2b5d684e12ac8"
+        }
+      },
+      {
+        "suite": "apple/scripts",
+        "passedTests": 38,
+        "exitCode": 0,
+        "startedAt": "2026-12-08T16:08:02.338631+00:00",
+        "finishedAt": "2026-12-08T16:08:30.316852+00:00",
+        "log": {
+          "file": "apple-scripts.log",
+          "sizeBytes": 138,
+          "sha256": "6a00f9077338bb62954f383e732761da7f37cc1442b1a5fa3ff7c64f4859856a"
+        }
+      },
+      {
+        "suite": "samples/android",
+        "passedTests": 188,
+        "exitCode": 0,
+        "startedAt": "2026-12-08T16:08:30.317002+00:00",
+        "finishedAt": "2026-12-08T16:08:31.823258+00:00",
+        "log": {
+          "file": "samples-android.log",
+          "sizeBytes": 288,
+          "sha256": "7650681ab71bdcf34a31328fbf78e68f8e0fb9e2bbb5631d18ee5cde4f3894c0"
+        }
+      },
+      {
+        "suite": "validation/device",
+        "passedTests": 8,
+        "exitCode": 0,
+        "startedAt": "2026-12-08T16:08:31.823318+00:00",
+        "finishedAt": "2026-12-08T16:08:32.021179+00:00",
+        "log": {
+          "file": "validation-device.log",
+          "sizeBytes": 106,
+          "sha256": "ab375eafefc78c1d3b1b90c8db1a8fc977ca803445defb14698267cf6ec055b3"
+        }
+      },
+      {
+        "suite": "validation/text-models",
+        "passedTests": 16,
+        "exitCode": 0,
+        "startedAt": "2026-12-08T16:08:32.021228+00:00",
+        "finishedAt": "2026-12-08T16:08:32.168250+00:00",
+        "log": {
+          "file": "validation-text-models.log",
+          "sizeBytes": 115,
+          "sha256": "aba24d1b23207c3c26c36f71b7d94f5c61345f281a93b71724b84cd0cb9b3f1e"
+        }
+      },
+      {
+        "suite": "validation/consumers",
+        "passedTests": 24,
+        "exitCode": 0,
+        "startedAt": "2026-12-08T16:08:32.168301+00:00",
+        "finishedAt": "2026-12-08T16:08:33.824586+00:00",
+        "log": {
+          "file": "validation-consumers.log",
+          "sizeBytes": 123,
+          "sha256": "0bac0f6df72f4a44b1c552bf06793ad090a13d0a9ba5f63c1aa17b67b61d2150"
+        }
+      },
+      {
+        "suite": "validation/security",
+        "passedTests": 49,
+        "exitCode": 0,
+        "startedAt": "2026-12-08T16:08:33.824654+00:00",
+        "finishedAt": "2026-12-08T16:08:38.489097+00:00",
+        "log": {
+          "file": "validation-security.log",
+          "sizeBytes": 473,
+          "sha256": "45aea5bddf958b8075e4bdd869dc2065bfed411e804c8bfbaad91e27009f1ca7"
+        }
+      },
+      {
+        "suite": "validation/dependencies",
+        "passedTests": 65,
+        "exitCode": 0,
+        "startedAt": "2026-12-08T16:08:38.489212+00:00",
+        "finishedAt": "2026-12-08T16:08:38.630179+00:00",
+        "log": {
+          "file": "validation-dependencies.log",
+          "sizeBytes": 510,
+          "sha256": "e25873cd9f553ceefe8b692f1dbf248b26a1625646f1dba1348ed56d09bad29a"
+        }
+      },
+      {
+        "suite": "validation/notices",
+        "passedTests": 48,
+        "exitCode": 0,
+        "startedAt": "2026-12-08T16:08:38.630237+00:00",
+        "finishedAt": "2026-12-08T16:08:40.048883+00:00",
+        "log": {
+          "file": "validation-notices.log",
+          "sizeBytes": 147,
+          "sha256": "9a24a4f7beed12e424122b52b737d02a98954df2bc2282058635f291de7f3646"
+        }
+      }
+    ]
+  },
+  "maven": {
+    "status": "collected_scoped_notice_candidates",
+    "inputInventory": {
+      "canonicalSha256": "dde920d0b4249c5fc341aa6e748ee8bb65f5452d154566d6215475f196326541",
+      "sha256": "2ade14f0e31bcf306d277825110e7307e962f560ee1e80d3587cbffb05b4f998",
+      "sizeBytes": 5590874
+    },
+    "inputSummary": {
+      "sha256": "ec5f0ee5d57613f6d6d236134fac0c04fc33fffb049e63bf8edd751612c2b750",
+      "sizeBytes": 285389
+    },
+    "tools": {
+      "collectorSha256": "cd67734c02ab851cb7297bb12fcd93a1c623bf4d90225b3023053d0aaf4ca785",
+      "dependencyValidatorSha256": "040ee2068ae0a5740abfd48c38a4969193c9b267a64c63743d53e935a09a948e"
+    },
+    "counts": {
+      "artifactGraphInstanceCount": 1132,
+      "artifactStatuses": {
+        "CANDIDATES_FOUND": 40,
+        "EMPTY_BUNDLE": 10,
+        "NO_CANDIDATE": 225
+      },
+      "artifactTypes": {
+        "aar": 97,
+        "jar": 120,
+        "klib": 58
+      },
+      "candidateOccurrenceCount": 84,
+      "componentGraphInstanceCount": 2164,
+      "coordinateCount": 305,
+      "coordinateStatuses": {
+        "CANDIDATES_FOUND": 40,
+        "EMPTY_BUNDLE": 10,
+        "METADATA_ONLY": 41,
+        "NO_CANDIDATE": 214
+      },
+      "distinctArtifactCount": 275,
+      "distinctCandidateContentCount": 32,
+      "duplicateMemberOccurrenceCount": 0,
+      "graphCount": 123,
+      "nestedArchiveCount": 96,
+      "processedTextBytes": 18322605,
+      "retainedBytes": 9079577,
+      "uninspectedNestedArchiveCount": 26
+    },
+    "outputReport": {
+      "sizeBytes": 487693,
+      "sha256": "a3df05b5c3fdab3ec206335ade276a6079a134361bbd7c1de2c5086503633530"
+    },
+    "outputReceipt": {
+      "sizeBytes": 8275,
+      "sha256": "6d9c369b7f04e0da51ec8685e2f8fb34a907a60398631889c9699d188fcd36aa"
+    },
+    "retainedFilesIndependentlyRehashed": 32,
+    "directOnlyPomFindingsChanged": false,
+    "licenseReviewComplete": false,
+    "securityComplete": false,
+    "transitiveNativeComponentsAssessed": false
+  },
+  "native": {
+    "inventory": {
+      "sizeBytes": 111096,
+      "sha256": "b4ccaad0a72e76cda054e481e89f7f615282918036fce1d2d2b137d4d07eb14c"
+    },
+    "sourceArchives": [
+      {
+        "name": "CLiteRTLM.xcframework.zip",
+        "sizeBytes": 94534683,
+        "sha256": "ae6b2b2ea3e46964152110ad5bd64b754f39273add2eb4cc417bbbbd72c5e6e7"
+      },
+      {
+        "name": "Microsoft.ML.OnnxRuntime.1.24.3.nupkg",
+        "sizeBytes": 125168387,
+        "sha256": "e4ab3b236c1b803e1e7167fe9a75caa1b82a2fd4ae82abbd130937c07517bcdb"
+      }
+    ],
+    "outputManifest": {
+      "sizeBytes": 149383,
+      "sha256": "ec7ac63f60ed81b8ed4e069d9b77e572dadd92e96c418b8ca5014ba878cbfc24"
+    },
+    "outputIndex": {
+      "sizeBytes": 54419,
+      "sha256": "7cc81664e56be56c52b03be5a4176ec54249a7b123615331dceb1eabc0c549ab"
+    },
+    "provenanceRecords": 361,
+    "nestedNoticeOccurrences": 355,
+    "nestedOccurrencesBySlice": {
+      "ios-arm64": 178,
+      "ios-arm64-simulator": 177
+    },
+    "distinctObjectsIndependentlyRehashed": 127,
+    "retainedObjectBytes": 3033418,
+    "duplicateOccurrenceIdentityPreserved": true,
+    "suppliedOssArchivesRetained": true,
+    "onnxCrLfPreserved": true,
+    "sdkBinariesAndCompleteSdkArchivesCopied": false,
+    "legalClearance": false,
+    "sourceMappingComplete": false,
+    "finalDistributionVerified": false
+  },
+  "publicationSelections": {
+    "group": "io.github.sirkings.ondeviceai",
+    "selectedReleaseVersion": "0.1.0-alpha1",
+    "publicDeveloperId": "sirKings",
+    "publicDeveloperDisplayName": "sirKings",
+    "developerEmailIncluded": false,
+    "metadataSelectedByMaintainer": true,
+    "centralNamespaceAccess": "NOT_VERIFIED",
+    "buildCoordinatesChanged": false,
+    "privateReportingRouteSelected": "GitHub_at_public_launch",
+    "reportingEnabledOrDeliveryVerified": false,
+    "visibility": "private"
+  },
+  "limits": [
+    "The tools and ten local test suites ran against uncommitted tooling bytes over the named base; this is not an exact tested committed-HEAD, hosted-CI or final-candidate attestation.",
+    "Maven filenames identify candidate material; applicability, ancestor fulltexts, source/javadoc contents, embedded native source mapping and redistribution approval remain unestablished.",
+    "The Maven report explicitly retains empty/no-candidate/metadata-only statuses and 26 uninspected nested archive paths; a collection pass does not close those gaps.",
+    "Native notices retain supplied bytes and duplicate occurrences, not proof of each linked component, corresponding source, final consumer packaging or recipient accessibility.",
+    "Fulltexts, original SDK caches and raw test logs remain ignored local evidence; this receipt commits metadata and hashes only.",
+    "GitHub private reporting requires a public repository. The selected future route is not enabled or delivery verified, and no test report or message was sent.",
+    "Selected group/version/display identity do not establish Central ownership, approve exposing historical author metadata, enable remote publishing, or authorize public visibility, tags or package uploads."
+  ]
+}
