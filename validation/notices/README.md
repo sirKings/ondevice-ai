@@ -1,9 +1,11 @@
 # Offline notice evidence
 
-These collectors retain candidate license and notice material from exact cached
-dependency archives. They use Python's standard library and make no network,
-Gradle, SDK-execution, inference or device calls. They do not enable publication,
-change dependencies, render HTML, or decide license compatibility.
+These tools retain candidate license and notice material from exact cached
+dependency archives and verify its delivery in documentation JARs. They use
+Python's standard library and make no network, Gradle, SDK-execution, inference
+or device calls. They do not enable publication,
+change dependencies or decide license compatibility. They never execute HTML,
+JavaScript or fonts.
 
 Run commands from the repository root. Prepare a parent directory, then choose
 new output directories; existing outputs are never overwritten:
@@ -89,6 +91,56 @@ source revision, cover the Kotlin aggregate's complete native runtime, or prove
 final app/archive packaging and notice accessibility. Tool-only licenses, OS
 frameworks, optional model weights and hosted-service terms remain separate.
 See the [native review](../../docs/releases/native-dependency-review.md).
+
+## Dokka documentation notices
+
+The tracked [documentation bundle](documentation/index.md) retains **93 original
+license/notice texts** for **88 component or candidate records**, with original
+bytes and whitespace intact. JS package notices, Dokka root/Prism terms and font
+package/project license variants are retained together. Git attributes disable
+text normalization and whitespace diagnostics for original licence paths.
+Narrow whitespace-only rules also preserve the generated index layout and the
+readable page's mirrored text.
+
+The [offline verifier](dokka.py) pins **52 static assets** and validates two
+generated metadata files. After an explicit alpha documentation build, inspect
+the generated assets or the actual packaged archive:
+
+```sh
+python3 validation/notices/dokka.py \
+  --documentation core/build/dokka/html --module core
+
+python3 validation/notices/dokka.py \
+  --archive core/build/libs/core-0.1.0-alpha1-javadoc.jar --module core
+```
+
+Directory mode checks asset bytes. Archive mode additionally verifies the exact
+**100 resource files** under `META-INF/documentation-notices` and an identical,
+self-contained `third-party-notices.html` at the documentation root. The readable
+page contains escaped retained texts; it loads no scripts, bundled fonts or
+remote assets. The opt-in Gradle documentation JAR task always runs this verifier,
+including when generation is up to date, and publication depends on its success.
+The new verifier requires Python 3.12 only for the opt-in documentation maintainer
+build; ordinary no-Dokka behavior is unchanged.
+
+Final `build/maven-staging-alpha-notices-02` passed staging, metadata validation
+and ktlint; all **88 staged javadoc aliases** passed actual-byte notice delivery.
+The [receipt](../releases/results/2026-12-08/documentation-notice-delivery.json)
+records **649 Python tests across twelve suites** passing on the corrected source,
+including 16 notice and 22 unsigned-bundle tests. All three checker findings are
+closed. The [unsigned local review](../../docs/releases/unsigned-review.md) covers **581 payloads /
+2,324 checksum sidecars / 2,905 ZIP entries**, **76,932,357 ZIP bytes**, with
+**581 missing signatures / 0 present**. All readiness/signing/upload/legal flags
+remain false. Corrected-code preparation/checking at
+`build/central-unsigned-review-02` produced ZIP, plan and audit byte-identical to
+prototype `review-01`; the initial 645-test result remains historical.
+No credentials/keys, signing, GitHub push, Actions or account change
+occurred in this stage; no new inference, device, simulator or ABI tests ran.
+
+Exact byte retention and delivery do not close complete surviving-module/source
+correspondence for compiled `main.js`/`main.css`, or overall native/Maven source
+and legal review. These controls remain false in the bundle. Earlier notice
+collection receipts retain their own scope and counts.
 
 ## Verification and release use
 

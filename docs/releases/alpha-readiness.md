@@ -353,6 +353,23 @@ historical `e18bb629` review above and does not establish complete security.
   Generated-asset attribution remains open: the core documentation contains
   seven JavaScript files and ten fonts. The shape pass is not legal clearance,
   publication approval or a new ABI result; default/alpha ABI proof is separate.
+- [x] **PASS within local scope — documentation notice bytes and unsigned review.**
+  The [notice-delivery receipt](../../validation/releases/results/2026-12-08/documentation-notice-delivery.json)
+  binds final `build/maven-staging-alpha-notices-02`, which passed
+  `stageLibraries`, `validateReleaseMetadata` and ktlint. All **88 staged javadoc
+  aliases** deliver the verified **100 resource files / 93 original license and
+  notice texts / 88 component or candidate records**, plus a readable root
+  `third-party-notices.html`. **52 static assets** are pinned and the two
+  generated metadata files validated. Original bytes and whitespace are retained;
+  package/root/Prism and font-package/project terms remain distinct.
+  [Unsigned preparation and checking](unsigned-review.md) passed for local
+  `build/central-unsigned-review-02` using corrected code:
+  **581 payloads / 2,324 sidecars / 2,905 ZIP
+  entries**, **76,932,357 ZIP bytes**, **581 missing signatures / 0 present**.
+  ZIP, plan and audit match prototype `review-01` byte for byte. All
+  readiness/signing/upload/legal flags remain false. Compiled
+  `main.js`/`main.css` surviving-module correspondence and overall native/Maven
+  source/legal review remain open; byte delivery is not complete compliance.
 - [ ] **BLOCKED for public Maven binaries — publisher and final artifact gates.**
   The earlier alpha staging command supplied group/version/staging-directory overrides
   only; optional project/SCM/developer POM fields were omitted in that selection. A separate
@@ -387,6 +404,17 @@ historical `e18bb629` review above and does not establish complete security.
 
 ## Candidate verification
 
+- [x] **PASS within local scope — notice and unsigned-bundle tooling.**
+  The [new receipt](../../validation/releases/results/2026-12-08/documentation-notice-delivery.json)
+  records **649 Python tests across twelve suites** passing on the corrected source,
+  including **16 notice + 22 unsigned-bundle tests**, with all three checker
+  findings closed. The initial 645-test run remains historical. Normal no-Dokka
+  behavior is unchanged; the new Python 3.12 verifier is required only for the
+  opt-in documentation maintainer build.
+  This stage adds no inference, device, simulator or ABI test result and changes
+  no SDK public API. It generated no credentials/keys, performed no signing,
+  push, Actions run or account change; repository privacy and namespace status
+  remain as previously verified.
 - [x] **PASS within local scope — feed and documentation preparation checks.**
   The [delivery receipt](../../validation/releases/results/2026-12-08/public-delivery.json)
   records **611 Python tests across eleven suites**, including **22 feed tests**.

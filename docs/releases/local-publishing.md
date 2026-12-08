@@ -163,6 +163,38 @@ confirmed the library repository remains private. No source push, hosted-CI run,
 publisher token, GPG/Apple signing, artifact upload, tag, model/cloud inference or
 physical-device operation occurred in this stage.
 
+## Documentation notice delivery and unsigned review — 8 December 2026
+
+The later `build/maven-staging-alpha-notices-02` passed `stageLibraries`,
+`validateReleaseMetadata` and ktlint. All 88 staged javadoc aliases passed the
+actual-byte notice verifier. Each JAR contains **100 resource files**, including
+**93 unchanged original license/notice texts** and **88 component or candidate
+records**, under `META-INF/documentation-notices`; a self-contained readable
+`third-party-notices.html` also sits at its documentation root. **52 static
+assets** are pinned and two generated metadata files validated. Original
+whitespace is retained through attributes scoped to the license path. JS package
+notices, Dokka root/Prism terms and font package/project variants are retained
+together. Normal builds still avoid Dokka; the Python 3.12 verifier is required
+only for the opt-in documentation maintainer build.
+
+The [unsigned review](unsigned-review.md) tool prepared and checked local
+`build/central-unsigned-review-02` with corrected code:
+**581 payloads / 2,324 checksum sidecars /
+2,905 ZIP entries**, with a **76,932,357-byte ZIP**. It reports **581 missing
+signatures / 0 present**. All readiness/signing/upload/legal flags are false.
+The [new receipt](../../validation/releases/results/2026-12-08/documentation-notice-delivery.json)
+also records **649 Python tests across twelve suites** passing on the corrected source,
+including 16 notice and 22 unsigned-bundle tests, with all three checker findings
+closed. ZIP, plan and audit are byte-identical to prototype `review-01`; the
+initial 645-test run and earlier selection hashes, counts and receipts remain
+historical.
+
+This stage ran no new inference, device, simulator or ABI tests and changed no
+SDK public API. It created no credentials/keys and performed no signing, GitHub
+push, Actions run or account change. Repository privacy and the verified
+namespace are unchanged. Complete compiled `main.js`/`main.css` surviving-module
+correspondence and overall native/Maven source/legal review remain open.
+
 ## Local results — 7 December 2026
 
 All **19 libraries / 88 publications** staged successfully. The

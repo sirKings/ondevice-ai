@@ -27,6 +27,41 @@ remain open. See the [publication record](docs/releases/publication-proposal.md)
   inspectable local artifacts and does not enable a public repository, signing
   or release upload.
 
+### Documentation notice delivery and unsigned review — 8 December 2026
+
+- Added exact documentation notice delivery for **52 pinned static assets +
+  2 generated metadata files**. Each documentation JAR carries **100 resource
+  files**, including **93 original license/notice texts** and **88 component or
+  candidate records**, under `META-INF/documentation-notices`. A self-contained
+  `third-party-notices.html` is also delivered at the documentation root.
+  All 88 staged javadoc aliases passed actual-byte verification. Original
+  whitespace is retained with Git attributes for licence paths and narrow
+  whitespace rules for generated mirrors. JS package notices, Dokka root/Prism terms and font
+  package/project license variants are retained together.
+- Final local `build/maven-staging-alpha-notices-02` passed `stageLibraries`,
+  `validateReleaseMetadata` and ktlint. The [new receipt](validation/releases/results/2026-12-08/documentation-notice-delivery.json)
+  keeps this result separate from earlier documented-alpha and Apple receipts.
+  Ordinary builds still avoid Dokka; the new Python 3.12 verifier is required only
+  by the opt-in documentation maintainer build.
+- The [unsigned review](docs/releases/unsigned-review.md) preparation and check
+  passed with corrected code for `build/central-unsigned-review-02`:
+  **581 payloads / 2,324 checksum
+  sidecars / 2,905 ZIP entries**, in a **76,932,357-byte ZIP**. It records
+  **581 missing signatures / 0 present**. Readiness, signing, upload and legal
+  flags remain false; this is a local review artifact, not a publishable release.
+  Its ZIP, plan and audit are byte-identical to prototype `review-01`.
+- The corrected source passed **649 Python tests across twelve suites**, including
+  16 notice tests and 22 unsigned-bundle tests. The initial 645-test run remains
+  historical. All three checker review findings are closed. No new inference,
+  device, simulator or ABI
+  tests ran, and the SDK public API is unchanged. No credentials or keys were
+  generated, signing performed, GitHub source pushed, Actions started or account
+  settings changed in this stage. The private library repository and verified
+  namespace are unchanged.
+- Complete surviving-module/source correspondence for compiled `main.js` and
+  `main.css`, and overall native/Maven source and legal review, remain open.
+  Exact retained-text delivery does not establish complete compliance.
+
 ### Public delivery preparation — 8 December 2026
 
 - The maintainer approved creation of the empty public

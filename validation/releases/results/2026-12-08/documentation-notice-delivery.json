@@ -1,0 +1,1170 @@
+{
+  "schemaVersion": 1,
+  "recordedOn": "2026-12-08",
+  "status": "passed_scoped_documentation_notice_delivery_and_unsigned_review",
+  "sourceBinding": {
+    "baseRevision": "9c226af64a321a709cca1d6ddec933117865c3b5",
+    "state": "worktree_candidate_over_named_base",
+    "exactTestedCommittedHeadClaimed": false,
+    "toolingSourceBindings": [
+      {
+        "path": ".gitattributes",
+        "sizeBytes": 551,
+        "sha256": "64b352ed95856ba30b3549f8a4dcbf07ae2fcf90c3c1aebfeade5238ed068d5d"
+      },
+      {
+        "path": "validation/notices/dokka.py",
+        "sizeBytes": 14321,
+        "sha256": "f6a0e80cc5d4d3a22e64d1b78e1a921bdc393f823efa526475e4f5572a150d01"
+      },
+      {
+        "path": "validation/notices/test_dokka.py",
+        "sizeBytes": 11122,
+        "sha256": "bb5f23a8badb2d7203b2dca11015e6ca67fe8a9350be185cfffe02171be6b3b1"
+      },
+      {
+        "path": "validation/releases/prepare_bundle.py",
+        "sizeBytes": 26793,
+        "sha256": "43d38addc6332d61016951d9d882b8830a4cfef7762965579075960ef7adbee9"
+      },
+      {
+        "path": "validation/releases/test_prepare_bundle.py",
+        "sizeBytes": 22827,
+        "sha256": "6659f3a22c9fa75ebf645559fd79d6b2563ec3f0d9121a9e57026490824573ef"
+      },
+      {
+        "path": "validation/notices/documentation/manifest.json",
+        "sizeBytes": 78411,
+        "sha256": "908970b40122dbe55718551447b652d51708239b674336f3a1646deb272491fd"
+      },
+      {
+        "path": "apple/scripts/prepare_swift_feed.py",
+        "sizeBytes": 15572,
+        "sha256": "c543db8b5827dbb83a9a51421ac124d80c5cd035ffc6ce167433fac64ca7e862"
+      },
+      {
+        "path": "apple/scripts/test_prepare_swift_feed.py",
+        "sizeBytes": 18360,
+        "sha256": "c511055ca15805abbd2c1c05d55df0b4d86a7a6d416e28626f6bb49bc324e21c"
+      },
+      {
+        "path": "gradle/documentation.gradle",
+        "sizeBytes": 6107,
+        "sha256": "a4e3c517d3e9bb85cca203d18b0c42aa1b69e3dd4560b95cad9e5f62b6a218d4"
+      },
+      {
+        "path": "apple/scripts/build_distribution_framework.py",
+        "sizeBytes": 8877,
+        "sha256": "add5f6b417e56abac55a2752802a56fe66a8a7f9183df75331d3682713f3b56a"
+      },
+      {
+        "path": "apple/scripts/package_distribution.py",
+        "sizeBytes": 31758,
+        "sha256": "83bf9bca0bd9110fff148a761e8399f46f3aff4cc45e6af8141db63fb40fa7bd"
+      },
+      {
+        "path": "apple/scripts/test_build_distribution_framework.py",
+        "sizeBytes": 17010,
+        "sha256": "369cad9718a8eec19574dbd9a21960829caaf2f5fd18f1961b099ff995ac46d1"
+      },
+      {
+        "path": "apple/scripts/test_package_distribution.py",
+        "sizeBytes": 22252,
+        "sha256": "3b354e022446a059ba8ee0cb1728d9a7202be833d7e3d82c1826e7bd347b9f8d"
+      },
+      {
+        "path": "validation/consumers/apple-swift/prepare.py",
+        "sizeBytes": 11039,
+        "sha256": "64c9642fae1095e25a57e06bb30c5b16f7070713191ec70ec65f251b80cbe978"
+      },
+      {
+        "path": "validation/consumers/apple-swift/test_prepare.py",
+        "sizeBytes": 11510,
+        "sha256": "e4ad6c01608cc5dae177f4366a1102287b59cdc4e45c1030eab4109445d95714"
+      },
+      {
+        "path": "validation/consumers/audit_staging.py",
+        "sizeBytes": 44842,
+        "sha256": "17de0d141274c0577c15a14bf9876960d625c99ff4aa4027d37a0ebfed64c1ce"
+      },
+      {
+        "path": "validation/consumers/test_audit_staging.py",
+        "sizeBytes": 43028,
+        "sha256": "b311c5b5b518569b7c5cc00d9ee80da5cec8f4066cbbf4b8bcb19f0db4c1bbe2"
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "sizeBytes": 13765,
+        "sha256": "947c3b9fdb3e3425169f62880e4e68fee6d41cd3981098111fdbf9a962c61326"
+      },
+      {
+        "path": "validation/ci/scope.py",
+        "sizeBytes": 8326,
+        "sha256": "0573c42f96cce3805e59e25465e4907f59ffb2325ca23b46c09e21f2db91923d"
+      },
+      {
+        "path": "validation/ci/test_scope.py",
+        "sizeBytes": 10960,
+        "sha256": "abd7e98560d68964488fb12567aee9df309cd1112f6b4772a2929c3603e7fde9"
+      },
+      {
+        "path": "validation/ci/test_workflow.py",
+        "sizeBytes": 11460,
+        "sha256": "da13f77c9592323ad13b93c01b604b37fef6350dbb0da3014f27ac41382fe96b"
+      },
+      {
+        "path": "build.gradle.kts",
+        "sizeBytes": 4973,
+        "sha256": "78820d6b1af98aaf05ca694f024a7c765572d6637e05299886146cd03adcd76a"
+      },
+      {
+        "path": "gradle/publishing.gradle.kts",
+        "sizeBytes": 11889,
+        "sha256": "ffe9579c3ed414d9303028a625a4a960c8fd62d7639f345e202bcd49b88d7e1e"
+      },
+      {
+        "path": "apple-bindings/build.gradle.kts",
+        "sizeBytes": 2861,
+        "sha256": "282451256f65279c4ca06308aa09cc82645e464b3ec5375b4a56bcddcf24e9b3"
+      }
+    ],
+    "noticeResourceBindings": [
+      {
+        "path": "validation/notices/documentation/manifest.json",
+        "sizeBytes": 78411,
+        "sha256": "908970b40122dbe55718551447b652d51708239b674336f3a1646deb272491fd"
+      },
+      {
+        "path": "validation/notices/documentation/index.md",
+        "sizeBytes": 12358,
+        "sha256": "aa014efaa130c7b5abedb9f55d0938037e373e023a92ea2c39bf1818a9b8dff6"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/fonts/inter/fontsource-5.2.5-LICENSE.txt",
+        "sizeBytes": 4314,
+        "sha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/fonts/inter/google-fonts-OFL.txt",
+        "sizeBytes": 4377,
+        "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/fonts/inter/project-4.001-LICENSE.txt",
+        "sizeBytes": 4380,
+        "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/fonts/jetbrains-mono/fontsource-5.2.5-LICENSE.txt",
+        "sizeBytes": 4314,
+        "sha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/fonts/jetbrains-mono/project-2.211-OFL.txt",
+        "sizeBytes": 4399,
+        "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/array-buffer-byte-length/1.0.2/LICENSE",
+        "sizeBytes": 1067,
+        "sha256": "499507afc8a14166950bd5e445a8206d0b38fab61ea54e436b8bf2fa073cd59a"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/available-typed-arrays/1.0.7/LICENSE",
+        "sizeBytes": 1067,
+        "sha256": "6d0917530cf3b3dca12c1ab7798e4d38ad0a6798ecc1bd27849a3048ba91d265"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/babel-runtime/7.27.1/LICENSE",
+        "sizeBytes": 1106,
+        "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/call-bind-apply-helpers/1.0.2/LICENSE",
+        "sizeBytes": 1071,
+        "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/call-bind/1.0.8/LICENSE",
+        "sizeBytes": 1071,
+        "sha256": "39c5ec504cf6bd5cd782a7c695828e09189df79f5d94840e4f08feb97b9fd416"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/call-bound/1.0.4/LICENSE",
+        "sizeBytes": 1071,
+        "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/classnames/2.5.1/LICENSE",
+        "sizeBytes": 1077,
+        "sha256": "0c1c24dcc129cb0c02ee9803cfa7a50061c236a3b59b36a714c27f3ade66d7be"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/clsx/1.2.1/license",
+        "sizeBytes": 1104,
+        "sha256": "9a9edad7baae52622bddf3c15b2ef8a33d2c89f2d25408ad13e8a7481c6b0c97"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/column-resizer-core/1.4.0/LICENSE",
+        "sizeBytes": 1063,
+        "sha256": "77482a2b637fe99c6b53068e6ca9d5ea01e2d6c1bd6b8edbd7efdca185ed5e11"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/combokeys/3.0.1/COPYRIGHT",
+        "sizeBytes": 551,
+        "sha256": "98d82acbd0fd54a281580640b8a72cb835d68e61796d980d85d1651211d52478"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/combokeys/3.0.1/LICENSE.txt",
+        "sizeBytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/core-js/3.42.0/LICENSE",
+        "sizeBytes": 1064,
+        "sha256": "83ed88fba5135357a011243ac1d518ddd3f0a2815ff0faabdd2fd7a85ba4aa98"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/csstype/3.1.3/LICENSE",
+        "sizeBytes": 1062,
+        "sha256": "11d55bd4541c75ee7879547ac49089c489163dae49551389713c3d026cab383e"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/deep-equal/2.2.3/LICENSE",
+        "sizeBytes": 1140,
+        "sha256": "4839125439c51ef70db530780f90cfa90e3a09b7e18694fc914d5daa2e463d14"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/define-data-property/1.1.4/LICENSE",
+        "sizeBytes": 1071,
+        "sha256": "b41d08bc3624d8c436fc80237d73ebb361985a67f4504bbcd703e5ca2b27254c"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/define-properties/1.2.1/LICENSE",
+        "sizeBytes": 1080,
+        "sha256": "00d402c2bbe7c67369bd01ce2c16b8ed46ccc949a1ee2d6bb8f9606afa8c7434"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/dokka/2.3.0/LICENSE.txt",
+        "sizeBytes": 11351,
+        "sha256": "e230dcbf6df796df008e9a7fc916153458c6895814fcb761648ef289cf309673"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/dokka/2.3.0/NOTICE.txt",
+        "sizeBytes": 403,
+        "sha256": "c37577ee5a40d4f73e69e54e08220871263012983707d077dc7c48e480dc20f6"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/dom-helpers/5.2.1/LICENSE",
+        "sizeBytes": 1078,
+        "sha256": "1b0a9ba95a67bc484e028b13c61b83fc5aa1ca7957d1e2d43c2b0f70d9e9dd45"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/dunder-proto/1.0.1/LICENSE",
+        "sizeBytes": 1073,
+        "sha256": "2b770a704c15de238c3f622b01b0044ddd60b49ee30608ea6991ebf19db7a7a1"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/es-define-property/1.0.1/LICENSE",
+        "sizeBytes": 1071,
+        "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/es-errors/1.3.0/LICENSE",
+        "sizeBytes": 1071,
+        "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/es-get-iterator/1.1.3/LICENSE",
+        "sizeBytes": 1071,
+        "sha256": "cfc3f455254c0af0655cc3ff46a41ed644b67599f6043346169d285bf2b3cf3b"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/es-object-atoms/1.1.1/LICENSE",
+        "sizeBytes": 1071,
+        "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/for-each/0.3.5/LICENSE",
+        "sizeBytes": 1075,
+        "sha256": "d07913d776eef217a95d7ee3ee83577fc3c365b9c870f5a3411f785b81090614"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/function-bind/1.1.2/LICENSE",
+        "sizeBytes": 1052,
+        "sha256": "773e131a7684726005a7e4688a80b4620033bc08499bc1404dd1a1eb3bca725e"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/functions-have-names/1.2.3/LICENSE",
+        "sizeBytes": 1071,
+        "sha256": "cfc3f455254c0af0655cc3ff46a41ed644b67599f6043346169d285bf2b3cf3b"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/get-intrinsic/1.3.0/LICENSE",
+        "sizeBytes": 1071,
+        "sha256": "39c5ec504cf6bd5cd782a7c695828e09189df79f5d94840e4f08feb97b9fd416"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/get-proto/1.0.1/LICENSE",
+        "sizeBytes": 1071,
+        "sha256": "be46ce1e3b0479af9ce82d22b465a6d7d2ff084fca0aaf3d54172da2b5eb5781"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/gopd/1.2.0/LICENSE",
+        "sizeBytes": 1071,
+        "sha256": "d90bf0a089da4cf43d644ed240a0b3825dcdb705e64e38371d56995a4cc9e4c5"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/has-bigints/1.1.0/LICENSE",
+        "sizeBytes": 1071,
+        "sha256": "cfc3f455254c0af0655cc3ff46a41ed644b67599f6043346169d285bf2b3cf3b"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/has-property-descriptors/1.0.2/LICENSE",
+        "sizeBytes": 1067,
+        "sha256": "0f0ca96f50793990031ebc488a38f7292ff70bce8ab6a8e5eeda674abc32ccdf"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/has-symbols/1.1.0/LICENSE",
+        "sizeBytes": 1071,
+        "sha256": "206c1adcf206dc0031b11232f5b054ec5f1662407ab1ca415247921cab2068ab"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/has-tostringtag/1.0.2/LICENSE",
+        "sizeBytes": 1067,
+        "sha256": "e2560e002e13281578c75c850061d9255c33d16d732939e8c2db64c2506642fa"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/hasown/2.0.2/LICENSE",
+        "sizeBytes": 1083,
+        "sha256": "bf9b0d665be2a689851eea667ca9f42066ea1d903b38349c51e6a44b2577680a"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/internal-slot/1.1.0/LICENSE",
+        "sizeBytes": 1071,
+        "sha256": "cfc3f455254c0af0655cc3ff46a41ed644b67599f6043346169d285bf2b3cf3b"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/is-arguments/1.2.0/LICENSE",
+        "sizeBytes": 1081,
+        "sha256": "dc0fe5a22d9336f345ee984f9bf56f11f22877a3aa5fd16a1db9a8ca0e23a5d1"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/is-array-buffer/3.0.5/LICENSE",
+        "sizeBytes": 1082,
+        "sha256": "b505862c2bf0b38f98a4629efe0d17fb87690cbd35a9f3ae95d2fd769d7cea23"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/is-bigint/1.1.0/LICENSE",
+        "sizeBytes": 1071,
+        "sha256": "971e376febf7afbcceab6857e243f2ccb3ea88f520b68c324af15a28171f5de3"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/is-boolean-object/1.2.2/LICENSE",
+        "sizeBytes": 1082,
+        "sha256": "c61652db3d2808f667b48af0a358f0d85fd07ad4a0d0b1a50882dec3b764c522"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/is-callable/1.2.7/LICENSE",
+        "sizeBytes": 1082,
+        "sha256": "c61652db3d2808f667b48af0a358f0d85fd07ad4a0d0b1a50882dec3b764c522"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/is-date-object/1.1.0/LICENSE",
+        "sizeBytes": 1082,
+        "sha256": "c61652db3d2808f667b48af0a358f0d85fd07ad4a0d0b1a50882dec3b764c522"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/is-map/2.0.3/LICENSE",
+        "sizeBytes": 1067,
+        "sha256": "5a26e47b9d7020848f061bcad66f8e73cab95f529dab5c02588b21e57c4f876c"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/is-number-object/1.1.1/LICENSE",
+        "sizeBytes": 1082,
+        "sha256": "c61652db3d2808f667b48af0a358f0d85fd07ad4a0d0b1a50882dec3b764c522"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/is-regex/1.2.1/LICENSE",
+        "sizeBytes": 1081,
+        "sha256": "dc0fe5a22d9336f345ee984f9bf56f11f22877a3aa5fd16a1db9a8ca0e23a5d1"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/is-set/2.0.3/LICENSE",
+        "sizeBytes": 1067,
+        "sha256": "5a26e47b9d7020848f061bcad66f8e73cab95f529dab5c02588b21e57c4f876c"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/is-shared-array-buffer/1.0.4/LICENSE",
+        "sizeBytes": 1067,
+        "sha256": "e2560e002e13281578c75c850061d9255c33d16d732939e8c2db64c2506642fa"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/is-string/1.1.1/LICENSE",
+        "sizeBytes": 1082,
+        "sha256": "c61652db3d2808f667b48af0a358f0d85fd07ad4a0d0b1a50882dec3b764c522"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/is-symbol/1.1.1/LICENSE",
+        "sizeBytes": 1082,
+        "sha256": "c61652db3d2808f667b48af0a358f0d85fd07ad4a0d0b1a50882dec3b764c522"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/is-weakmap/2.0.2/LICENSE",
+        "sizeBytes": 1067,
+        "sha256": "5a26e47b9d7020848f061bcad66f8e73cab95f529dab5c02588b21e57c4f876c"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/is-weakset/2.0.4/LICENSE",
+        "sizeBytes": 1067,
+        "sha256": "5a26e47b9d7020848f061bcad66f8e73cab95f529dab5c02588b21e57c4f876c"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/isarray/2.0.5/LICENSE",
+        "sizeBytes": 1096,
+        "sha256": "68f12f6e2c33688699249c01d8f9623c534da20aa71989c57b061b7bc1676d14"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/jetbrains-icons/3.24.0/LICENSE.txt",
+        "sizeBytes": 558,
+        "sha256": "32af8a0ffa5f9106ecf2901ad99a1346d46a3b07f7f9ebb9cca29f6f3bc97e42"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/jetbrains-logos/1.4.27/LICENSE.txt",
+        "sizeBytes": 1899,
+        "sha256": "d015587c0549fcddc7bff19bcfe07552206d4e8f9d5cd046eb19df0620151b9a"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/jetbrains-ring-ui/5.1.28/LICENSE.txt",
+        "sizeBytes": 11352,
+        "sha256": "8c1e966c7855fb54027bcaf6ebe7a43abe4785791e8cf9148c363761d493d097"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/js-tokens/4.0.0/LICENSE",
+        "sizeBytes": 1103,
+        "sha256": "2213d91c606205c71eb051a199478cdc2adde945893404d7f1421436dd6d5cc1"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/lodash/4.17.21/LICENSE",
+        "sizeBytes": 1952,
+        "sha256": "f71e8ed126b46346494aad5486874cd8f0aafe95092ed67d2e3cb6110f939abc"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/loose-envify/1.4.0/LICENSE",
+        "sizeBytes": 1100,
+        "sha256": "4eb7543b08d955a6d23fcc224601d43ff566e775be918805e26210d7f6eb4893"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/math-intrinsics/1.1.0/LICENSE",
+        "sizeBytes": 1073,
+        "sha256": "2b770a704c15de238c3f622b01b0044ddd60b49ee30608ea6991ebf19db7a7a1"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/memoize-one/6.0.0/LICENSE",
+        "sizeBytes": 1073,
+        "sha256": "b1c501095de70182748cb8e8d97ac5577701a4ef3b755ba30d59fd87b24bdb0f"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/object-assign/4.1.1/license",
+        "sizeBytes": 1119,
+        "sha256": "6fb9754611c20f6649f68805e8c990e83261f29316e29de9e6cedae607b8634c"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/object-inspect/1.13.4/LICENSE",
+        "sizeBytes": 1071,
+        "sha256": "bd40cc437e28a3ad7bef2ad34e6b72e757b182e67bda1acadbab4ef0476f8232"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/object-is/1.1.6/LICENSE",
+        "sizeBytes": 1081,
+        "sha256": "dc0fe5a22d9336f345ee984f9bf56f11f22877a3aa5fd16a1db9a8ca0e23a5d1"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/object-keys/1.1.1/LICENSE",
+        "sizeBytes": 1080,
+        "sha256": "5640e5cbe2e9f57f6ccfdd8dbfbeadb875495bdbcb69d2666ce3177ccd0942e4"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/object.assign/4.1.7/LICENSE",
+        "sizeBytes": 1080,
+        "sha256": "a596744eec6b05682ed972bf93937668bbc8da2caed93fbf6510389de019b5c0"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/possible-typed-array-names/1.1.0/LICENSE",
+        "sizeBytes": 1071,
+        "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/prismjs/1.29.0/LICENSE",
+        "sizeBytes": 1066,
+        "sha256": "2b947f0901a7ffcf08a89957da9783c0e9c6e72cb6ce8e959f501ab5409e4d2b"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/prop-types/15.8.1/LICENSE",
+        "sizeBytes": 1080,
+        "sha256": "f657f99d3fb9647db92628e96007aabb46e5f04f33e49999075aab8e250ca7ce"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/react-dom/17.0.2/LICENSE",
+        "sizeBytes": 1086,
+        "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/react-is/16.13.1/LICENSE",
+        "sizeBytes": 1086,
+        "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/react-lifecycles-compat/3.0.4/LICENSE.md",
+        "sizeBytes": 1079,
+        "sha256": "2a4be07005467fe561cfc967903dcf9b414ca4d768fead609e42d2db0df55cc7"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/react-virtualized/9.22.6/LICENSE",
+        "sizeBytes": 1080,
+        "sha256": "5949e37f2f4750f0e486cf8dd9db6f7bba26c0eab3596febeeb1d2317d6818da"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/react/17.0.2/LICENSE",
+        "sizeBytes": 1086,
+        "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/regexp.prototype.flags/1.5.4/LICENSE",
+        "sizeBytes": 1082,
+        "sha256": "9616325393b574ca774a0409b95b05cb0f640393513f72da00c5e3191de4a1ea"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/safe-regex-test/1.1.0/LICENSE",
+        "sizeBytes": 1071,
+        "sha256": "d90bf0a089da4cf43d644ed240a0b3825dcdb705e64e38371d56995a4cc9e4c5"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/scheduler/0.20.2/LICENSE",
+        "sizeBytes": 1086,
+        "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/set-function-length/1.2.2/LICENSE",
+        "sizeBytes": 1083,
+        "sha256": "bf9b0d665be2a689851eea667ca9f42066ea1d903b38349c51e6a44b2577680a"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/set-function-name/2.0.2/LICENSE",
+        "sizeBytes": 1083,
+        "sha256": "bf9b0d665be2a689851eea667ca9f42066ea1d903b38349c51e6a44b2577680a"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/side-channel-list/1.0.0/LICENSE",
+        "sizeBytes": 1071,
+        "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/side-channel-map/1.0.1/LICENSE",
+        "sizeBytes": 1071,
+        "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/side-channel-weakmap/1.0.2/LICENSE",
+        "sizeBytes": 1071,
+        "sha256": "cfc3f455254c0af0655cc3ff46a41ed644b67599f6043346169d285bf2b3cf3b"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/side-channel/1.1.0/LICENSE",
+        "sizeBytes": 1071,
+        "sha256": "cfc3f455254c0af0655cc3ff46a41ed644b67599f6043346169d285bf2b3cf3b"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/sniffr/1.3.2/LICENSE",
+        "sizeBytes": 1087,
+        "sha256": "df1d71bc02c84db006b10c898ce874cd0555702a51956868a72d5d3fb5816cc6"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/stop-iteration-iterator/1.1.0/LICENSE",
+        "sizeBytes": 1071,
+        "sha256": "b41d08bc3624d8c436fc80237d73ebb361985a67f4504bbcd703e5ca2b27254c"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/util-deprecate/1.0.2/LICENSE",
+        "sizeBytes": 1102,
+        "sha256": "0154425673db15cdfa80ecba2c9b1f1a867f7197a006764712849bfc3a93cbb7"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/which-boxed-primitive/1.1.1/LICENSE",
+        "sizeBytes": 1071,
+        "sha256": "cfc3f455254c0af0655cc3ff46a41ed644b67599f6043346169d285bf2b3cf3b"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/which-collection/1.0.2/LICENSE",
+        "sizeBytes": 1067,
+        "sha256": "5a26e47b9d7020848f061bcad66f8e73cab95f529dab5c02588b21e57c4f876c"
+      },
+      {
+        "path": "validation/notices/documentation/licenses/javascript/which-typed-array/1.1.19/LICENSE",
+        "sizeBytes": 1082,
+        "sha256": "c61652db3d2808f667b48af0a358f0d85fd07ad4a0d0b1a50882dec3b764c522"
+      },
+      {
+        "path": "validation/notices/documentation/provenance/fonts.json",
+        "sizeBytes": 33073,
+        "sha256": "80f2065ca62be9ea534ed5d4bf03c1b30c2e23636f00dba983289627d8a8c28b"
+      },
+      {
+        "path": "validation/notices/documentation/provenance/javascript-base.json",
+        "sizeBytes": 18883,
+        "sha256": "adba80747307ade8328e44c461640d009dd7866678aebeef80c43d2e5f1eb688"
+      },
+      {
+        "path": "validation/notices/documentation/provenance/javascript.json",
+        "sizeBytes": 45268,
+        "sha256": "b936d288ce601c04f69f2221006f417189c6d4b3a2a8ed1b5586f2b75b1f4afe"
+      },
+      {
+        "path": "validation/notices/documentation/provenance/notice-origins.json",
+        "sizeBytes": 59850,
+        "sha256": "9bdf395da58fcafa6daae0cb55cc13084013334fe861450eba78c15819025db6"
+      },
+      {
+        "path": "validation/notices/documentation/third-party-notices.html",
+        "sizeBytes": 161574,
+        "sha256": "d5b9027756f83392a4d474a9a5e2699d30caf7a4b96ea8ce2057e4914a3d54ec"
+      }
+    ],
+    "scope": "Tooling/tests, optional documentation packaging and curated notice resources changed. No runtime SDK declarations changed. Evidence ran before later local commits and receipt/docs edits."
+  },
+  "selectedCoordinates": {
+    "group": "io.github.sirkings.ondeviceai",
+    "version": "0.1.0-alpha1",
+    "publicMaintainerName": "sirKings",
+    "personalPomEmailIncluded": false
+  },
+  "executionScope": {
+    "officialUpstreamSourcePackageLicenseDownloads": true,
+    "downloadedFrontendNpmCodeExecuted": false,
+    "htmlJavaScriptOrFontsRenderedOrExecuted": false,
+    "gradleDokkaToolingExecuted": true,
+    "finalGradleAndPackagingMode": "offline",
+    "newPublisherCredentialsCreated": false,
+    "privateSigningKeysAccessedOrCreated": false,
+    "signingPerformed": false,
+    "signatureVerificationPerformed": false,
+    "uploadPerformed": false,
+    "githubLibraryPushPerformed": false,
+    "githubActionsRunsTriggered": 0,
+    "repositoryOrAccountSettingsChanged": false,
+    "modelOrCloudInference": false,
+    "physicalDeviceWork": false,
+    "newSimulatorOrRuntimeAcceptanceTests": false
+  },
+  "pythonTests": {
+    "passedTests": 649,
+    "failedSuites": 0,
+    "suiteCount": 12,
+    "report": {
+      "path": "build/documentation-notices/python-checks-04/report.json",
+      "sizeBytes": 9290,
+      "sha256": "7e349f24303738783f7e762af4cc645215001224acfd08c07859149d7f5f2c1b"
+    },
+    "suites": [
+      {
+        "suite": "validation/ci",
+        "passedTests": 33,
+        "exitCode": 0,
+        "startedAt": "2026-12-08T18:58:58.733606+00:00",
+        "finishedAt": "2026-12-08T18:59:00.918042+00:00",
+        "log": {
+          "file": "validation-ci.log",
+          "sizeBytes": 132,
+          "sha256": "7cfc2c58f11d0e9c4e2389eb787d2531ca706209a2603e957bf2465fa2c9450b"
+        }
+      },
+      {
+        "suite": "validation/embeddings",
+        "passedTests": 43,
+        "exitCode": 0,
+        "startedAt": "2026-12-08T18:59:00.918167+00:00",
+        "finishedAt": "2026-12-08T18:59:01.267194+00:00",
+        "log": {
+          "file": "validation-embeddings.log",
+          "sizeBytes": 142,
+          "sha256": "265ad8bd355db9e965cc8f7cb539fd4cd8550ec39cb6d37c34ab7f327d335efe"
+        }
+      },
+      {
+        "suite": "apple/scripts",
+        "passedTests": 96,
+        "exitCode": 0,
+        "startedAt": "2026-12-08T18:59:01.267276+00:00",
+        "finishedAt": "2026-12-08T18:59:29.696051+00:00",
+        "log": {
+          "file": "apple-scripts.log",
+          "sizeBytes": 196,
+          "sha256": "05dac0669d4af2d61a0aa2988977980ed0e15de797041e835778833260b90b5f"
+        }
+      },
+      {
+        "suite": "samples/android",
+        "passedTests": 188,
+        "exitCode": 0,
+        "startedAt": "2026-12-08T18:59:29.696179+00:00",
+        "finishedAt": "2026-12-08T18:59:31.176327+00:00",
+        "log": {
+          "file": "samples-android.log",
+          "sizeBytes": 288,
+          "sha256": "dde194ed098f5102631700d90f262577400f671e85e9b5110b1678dec935580e"
+        }
+      },
+      {
+        "suite": "validation/device",
+        "passedTests": 8,
+        "exitCode": 0,
+        "startedAt": "2026-12-08T18:59:31.176377+00:00",
+        "finishedAt": "2026-12-08T18:59:31.360599+00:00",
+        "log": {
+          "file": "validation-device.log",
+          "sizeBytes": 106,
+          "sha256": "f2ce366f054fbb6fe825ca2025a5ba4dd3fff84e9b9bf8ad371479d1f82853d3"
+        }
+      },
+      {
+        "suite": "validation/text-models",
+        "passedTests": 16,
+        "exitCode": 0,
+        "startedAt": "2026-12-08T18:59:31.360652+00:00",
+        "finishedAt": "2026-12-08T18:59:31.542908+00:00",
+        "log": {
+          "file": "validation-text-models.log",
+          "sizeBytes": 115,
+          "sha256": "68434668ac903c7c2aa54b78c0042a68e7c821c5cfb61f7d264da84edaa9aedb"
+        }
+      },
+      {
+        "suite": "validation/consumers",
+        "passedTests": 48,
+        "exitCode": 0,
+        "startedAt": "2026-12-08T18:59:31.542976+00:00",
+        "finishedAt": "2026-12-08T18:59:39.937049+00:00",
+        "log": {
+          "file": "validation-consumers.log",
+          "sizeBytes": 147,
+          "sha256": "8c3244ef2fff1dca7f3112361d83f7395c1e01c3a83d1df02966f24366516cce"
+        }
+      },
+      {
+        "suite": "validation/security",
+        "passedTests": 49,
+        "exitCode": 0,
+        "startedAt": "2026-12-08T18:59:39.937108+00:00",
+        "finishedAt": "2026-12-08T18:59:44.544073+00:00",
+        "log": {
+          "file": "validation-security.log",
+          "sizeBytes": 473,
+          "sha256": "15bd2ee7322deea2076d889963795064a2ff058802e51b37d1f8313aa8bf1e25"
+        }
+      },
+      {
+        "suite": "validation/dependencies",
+        "passedTests": 65,
+        "exitCode": 0,
+        "startedAt": "2026-12-08T18:59:44.544129+00:00",
+        "finishedAt": "2026-12-08T18:59:44.676762+00:00",
+        "log": {
+          "file": "validation-dependencies.log",
+          "sizeBytes": 510,
+          "sha256": "2477b7f69d6da1dfaf5bb15a9114f9ad702b5536dcdc3150b554b51a2026bd10"
+        }
+      },
+      {
+        "suite": "validation/notices",
+        "passedTests": 64,
+        "exitCode": 0,
+        "startedAt": "2026-12-08T18:59:44.676820+00:00",
+        "finishedAt": "2026-12-08T18:59:46.259505+00:00",
+        "log": {
+          "file": "validation-notices.log",
+          "sizeBytes": 163,
+          "sha256": "513665a0614fb2be97e07bbe6358f9f1a48dd2f1d0b099b4ae16c09d415a2683"
+        }
+      },
+      {
+        "suite": "validation/consumers/apple-swift",
+        "passedTests": 17,
+        "exitCode": 0,
+        "startedAt": "2026-12-08T18:59:46.259609+00:00",
+        "finishedAt": "2026-12-08T18:59:46.442247+00:00",
+        "log": {
+          "file": "validation-consumers-apple-swift.log",
+          "sizeBytes": 116,
+          "sha256": "7eecc9251f4a43ae8160718b661d12e52e0818eea935069980fe63697dad3a74"
+        }
+      },
+      {
+        "suite": "validation/releases",
+        "passedTests": 22,
+        "exitCode": 0,
+        "startedAt": "2026-12-08T18:59:46.442306+00:00",
+        "finishedAt": "2026-12-08T18:59:50.685491+00:00",
+        "log": {
+          "file": "validation-releases.log",
+          "sizeBytes": 121,
+          "sha256": "fff7588c4f697acfd70d7c9d74dceb9aa884ea5d128dc7b159ff4630a6272cb5"
+        }
+      }
+    ],
+    "focusedTests": {
+      "documentationNotices": 16,
+      "unsignedBundle": 22
+    },
+    "initialScopedRun": {
+      "passedTests": 645,
+      "report": {
+        "path": "build/documentation-notices/python-checks-01/report.json",
+        "sizeBytes": 9290,
+        "sha256": "b0f5cae2384de9b448b4f64e8a6e83df40a399ac37596cd5bc5454b21dfe5ce4"
+      },
+      "scope": "Precedes the three independently reviewed bundle-checker fixes; not final-code evidence."
+    }
+  },
+  "upstreamResearch": {
+    "dokkaVersion": "2.3.0",
+    "dokkaSourceCommit": "c6cd48aeb43513a45dfe81bcbc8e4a59972fd627",
+    "dokkaBaseArchiveSha256": "25f9cce85729aa04d5f906cd67cbac3cdf43e144899cd5344b31355e4700c397",
+    "researchReports": [
+      {
+        "path": "build/documentation-notices/js-01/research-manifest.json",
+        "sizeBytes": 18883,
+        "sha256": "adba80747307ade8328e44c461640d009dd7866678aebeef80c43d2e5f1eb688"
+      },
+      {
+        "path": "build/documentation-notices/js-02/research-manifest.json",
+        "sizeBytes": 45268,
+        "sha256": "b936d288ce601c04f69f2221006f417189c6d4b3a2a8ed1b5586f2b75b1f4afe"
+      },
+      {
+        "path": "build/documentation-notices/fonts-01/manifest.json",
+        "sizeBytes": 33073,
+        "sha256": "80f2065ca62be9ea534ed5d4bf03c1b30c2e23636f00dba983289627d8a8c28b"
+      }
+    ],
+    "retainedFrontendAndProjectNoticeFiles": 88,
+    "retainedFontLicenseFiles": 5,
+    "fontAssetCount": 10,
+    "scope": "Official source/tag/archive integrity and per-file correspondence were inspected without running downloaded frontend code. Fontsource package texts and author-specific font OFLs remain together, unchanged; candidate runtime package inclusion does not prove every module survives compilation.",
+    "currentUnresolved": {
+      "compiledFrontend": [
+        "Complete surviving-module/source correspondence for compiled main.js and main.css remains unproven; no JavaScript/webpack frontend build or downloaded frontend/npm code was executed.",
+        "Source-map/bundler output proof, classification of optimized-away/type-only candidates, and any applicable notices outside the recorded selected closure remain review work.",
+        "Exact original license text retention is not a determination of license compatibility, trademark permission, final recipient accessibility or legal sufficiency."
+      ],
+      "fontAttributionVariants": [
+        {
+          "classification": "attribution_header_difference",
+          "detail": "Both exact npm licenses start with Google Inc.; font name tables and official project OFLs identify the font project authors. Retain original package texts and author-specific upstream texts; the final attribution presentation requires review."
+        },
+        {
+          "classification": "inter_copyright_year_difference",
+          "detail": "The embedded Inter fonts and exact project-revision license use 2016; the retained official Google Fonts OFL uses 2020. Texts remain unchanged and no legal-equivalence decision is made."
+        },
+        {
+          "classification": "hosted_recipient_accessibility_review",
+          "detail": "Tracked notice resources and exact local archive delivery are verified. Presentation and recipient access through eventual hosted documentation remain unverified."
+        }
+      ]
+    }
+  },
+  "noticeBundle": {
+    "directory": "validation/notices/documentation",
+    "manifest": {
+      "path": "validation/notices/documentation/manifest.json",
+      "sizeBytes": 78411,
+      "sha256": "908970b40122dbe55718551447b652d51708239b674336f3a1646deb272491fd"
+    },
+    "resourceCount": 100,
+    "originalLicenseNoticeFileCount": 93,
+    "componentCandidateRecordCount": 88,
+    "pinnedStaticAssetCount": 52,
+    "generatedMetadataPaths": [
+      "scripts/pages.json",
+      "scripts/sourceset_dependencies.js"
+    ],
+    "archiveResourcePrefix": "META-INF/documentation-notices/",
+    "readablePageAtDocumentationRoot": "third-party-notices.html",
+    "readablePage": {
+      "path": "validation/notices/documentation/third-party-notices.html",
+      "sizeBytes": 161574,
+      "sha256": "d5b9027756f83392a4d474a9a5e2699d30caf7a4b96ea8ce2057e4914a3d54ec"
+    },
+    "readablePageScope": "Canonical escaped self-contained HTML containing retained texts. Byte delivery was verified; browser rendering and final hosted-recipient access were not tested.",
+    "originalBytePreservation": "All 93 licence/notice paths match source-origin size/SHA256 records. Original licence paths disable text normalization and whitespace diagnostics. Two generated mirrors have narrow whitespace-only rules preserving canonical layout and mirrored text; code and source/security scans retain their checks.",
+    "controls": {
+      "completeDependencyAttribution": false,
+      "legalClearance": false,
+      "publicationAuthorized": false,
+      "sourceMappingComplete": false
+    }
+  },
+  "gradleAndMavenDelivery": {
+    "coreProof": {
+      "startedAt": "2026-12-08T18:31:45.674186+00:00",
+      "finishedAt": "2026-12-08T18:32:05.754713+00:00",
+      "exitCode": 0,
+      "arguments": [
+        "./gradlew",
+        "--offline",
+        "--max-workers=2",
+        "--console=plain",
+        "-Prelease.documentation=true",
+        "-Prelease.group=io.github.sirkings.ondeviceai",
+        "-Prelease.version=0.1.0-alpha1",
+        ":core:dokkaJavadocJar"
+      ],
+      "log": {
+        "path": "build/documentation-notices/proof-core-01.log",
+        "sizeBytes": 2726,
+        "sha256": "57be787aa38247297ec519be8545f1ea47bb8b35388b46509d3b548da3336552"
+      },
+      "uploadsOrSigningPerformed": false
+    },
+    "finalStage": {
+      "startedAt": "2026-12-08T18:36:01.471788+00:00",
+      "finishedAt": "2026-12-08T18:36:09.763787+00:00",
+      "exitCode": 0,
+      "arguments": [
+        "./gradlew",
+        "--offline",
+        "--max-workers=2",
+        "--console=plain",
+        "-Prelease.documentation=true",
+        "-Prelease.group=io.github.sirkings.ondeviceai",
+        "-Prelease.version=0.1.0-alpha1",
+        "-Prelease.stagingDirectory=build/maven-staging-alpha-notices-02",
+        "-Prelease.projectUrl=https://github.com/sirKings/ondevice-ai",
+        "-Prelease.scmUrl=https://github.com/sirKings/ondevice-ai",
+        "-Prelease.scmConnection=scm:git:https://github.com/sirKings/ondevice-ai.git",
+        "-Prelease.developerId=sirKings",
+        "-Prelease.developerName=sirKings",
+        "-Prelease.developerUrl=https://github.com/sirKings",
+        "-Prelease.metadataApproved=true",
+        "-Prelease.namespaceConfirmed=true",
+        "stageLibraries",
+        "validateReleaseMetadata",
+        "ktlintCheck"
+      ],
+      "log": {
+        "path": "build/documentation-notices/stage-notices-02.log",
+        "sizeBytes": 167946,
+        "sha256": "301a9cc156a1e879f833fb4db7f57057bef069754616cf1aba875f0cca3e9976"
+      },
+      "signingOrUploadPerformed": false
+    },
+    "repository": "build/maven-staging-alpha-notices-02",
+    "optInOnly": true,
+    "ordinaryBuildBehavior": "Dokka/notice tasks remain gated by release.documentation=true; no default documentation job was added. Python 3.12 is required on this maintainer-only documentation path.",
+    "gate": "Every documentation Jar finalizes with always-running exact-byte notice verification, and every Maven publication artifact is builtBy that verifier. No-output verification reruns even with warm generation outputs.",
+    "stageLibraries": "passed",
+    "validateReleaseMetadata": "passed",
+    "rootKtlint": "passed",
+    "publicationCount": 88,
+    "actualAliasNoticeDeliveryEvidence": {
+      "path": "build/documentation-notices/all-publication-delivery-01.json",
+      "sizeBytes": 32791,
+      "sha256": "5ad23f630a9399459f5f0da4c04702d12cdbfc5a33ed29178750787f32f2c10c"
+    },
+    "staticAssetsPerPublication": 52,
+    "generatedMetadataFilesPerPublication": 2,
+    "noticeResourcesPerPublication": 100,
+    "originalLicenseFilesPerPublication": 93,
+    "rootReadablePageVerified": true,
+    "sdkLicenseCopiesVerified": 264,
+    "artifactAudit": {
+      "path": "build/central-unsigned-review-02/audit.json",
+      "sizeBytes": 143214,
+      "sha256": "b01f0d27aa37a0464bb5622e7e5fab1758e4cc9eeb9c89c0adf51b5fff5b712a"
+    },
+    "payloadFileCount": 581,
+    "checksumSidecarChecks": 2324,
+    "selectedFileCount": 2905,
+    "selectedBytes": 87134902,
+    "selectionManifestSha256": "15c6a100da1199a2be8c6616aad44ac3c512bf842d23bc8009dcec3599a2a853",
+    "scannedArchiveEntryBytes": 245575353,
+    "auditFindingCount": 0,
+    "scope": "SDK Apache license, documentation identity, retained notice delivery, checksums and bounded recognizers are distinct scoped checks; none establishes complete dependency/legal or security clearance."
+  },
+  "unsignedReview": {
+    "directory": "build/central-unsigned-review-02",
+    "prepare": {
+      "startedAt": "2026-12-08T18:49:23.028404+00:00",
+      "finishedAt": "2026-12-08T18:49:42.956933+00:00",
+      "exitCode": 0,
+      "arguments": [
+        "python3",
+        "validation/releases/prepare_bundle.py",
+        "prepare",
+        "--repository",
+        "build/maven-staging-alpha-notices-02",
+        "--group",
+        "io.github.sirkings.ondeviceai",
+        "--version",
+        "0.1.0-alpha1",
+        "--output",
+        "build/central-unsigned-review-02"
+      ],
+      "log": {
+        "path": "build/documentation-notices/prepare-review-02.log",
+        "sizeBytes": 192,
+        "sha256": "9e5805511b90bca0a8269f8b643afb04ddbdd2aec0d2beba1229acff74cf72b4"
+      }
+    },
+    "check": {
+      "startedAt": "2026-12-08T18:49:59.417213+00:00",
+      "finishedAt": "2026-12-08T18:50:17.108632+00:00",
+      "exitCode": 0,
+      "arguments": [
+        "python3",
+        "validation/releases/prepare_bundle.py",
+        "check",
+        "--directory",
+        "build/central-unsigned-review-02"
+      ],
+      "log": {
+        "path": "build/documentation-notices/check-review-02.log",
+        "sizeBytes": 188,
+        "sha256": "00bc46e660069fb991b43e0ce7497fe2bdcf7486807bfd8d030bd3d73183fb62"
+      }
+    },
+    "archive": {
+      "path": "build/central-unsigned-review-02/unsigned-review.zip",
+      "sizeBytes": 76932357,
+      "sha256": "193dc1ef6eab57c8e8375cb461e6f0dfe3365a487da665ff203314b80d5049ab"
+    },
+    "plan": {
+      "path": "build/central-unsigned-review-02/plan.json",
+      "sizeBytes": 983644,
+      "sha256": "5c8bc4a7c14d022999e3e1977778d2f301821aae2ba48a63e3c5fddf81a76f9a"
+    },
+    "audit": {
+      "path": "build/central-unsigned-review-02/audit.json",
+      "sizeBytes": 143214,
+      "sha256": "b01f0d27aa37a0464bb5622e7e5fab1758e4cc9eeb9c89c0adf51b5fff5b712a"
+    },
+    "zipLayout": "Maven group path at ZIP root, no wrapper directory",
+    "entryCount": 2905,
+    "uncompressedBytes": 87134902,
+    "payloadFiles": 581,
+    "checksumFiles": 2324,
+    "missingDetachedSignatures": 581,
+    "presentDetachedSignatures": 0,
+    "controls": {
+      "legalClearance": false,
+      "namespaceOwnershipVerifiedByThisTool": false,
+      "ownerApprovalEstablishedByThisTool": false,
+      "publicationAuthorized": false,
+      "publicationPerformed": false,
+      "securityClearance": false,
+      "signatureVerificationPerformed": false,
+      "signatureVerified": false,
+      "signed": false,
+      "signingPerformed": false,
+      "uploadReady": false
+    },
+    "blockers": [
+      "detached_signatures_missing",
+      "signature_verification_not_performed",
+      "publication_not_authorized",
+      "legal_clearance_not_established"
+    ],
+    "review02MatchesPrototype01": {
+      "schemaVersion": 1,
+      "allOutputsByteIdentical": true,
+      "files": [
+        {
+          "name": "unsigned-review.zip",
+          "sizeBytes": 76932357,
+          "sha256": "193dc1ef6eab57c8e8375cb461e6f0dfe3365a487da665ff203314b80d5049ab",
+          "byteIdentical": true
+        },
+        {
+          "name": "plan.json",
+          "sizeBytes": 983644,
+          "sha256": "5c8bc4a7c14d022999e3e1977778d2f301821aae2ba48a63e3c5fddf81a76f9a",
+          "byteIdentical": true
+        },
+        {
+          "name": "audit.json",
+          "sizeBytes": 143214,
+          "sha256": "b01f0d27aa37a0464bb5622e7e5fab1758e4cc9eeb9c89c0adf51b5fff5b712a",
+          "byteIdentical": true
+        }
+      ]
+    },
+    "scope": "Unsigned local consistency review only. The tool has no network, subprocess/GPG, signing/keyring or upload implementation. It neither establishes namespace/legal ownership nor turns an unsigned ZIP into an upload-ready deployment."
+  },
+  "independentReviewFixes": {
+    "initialProofs": {
+      "prepare": {
+        "startedAt": "2026-12-08T18:37:13.347044+00:00",
+        "finishedAt": "2026-12-08T18:37:33.298169+00:00",
+        "exitCode": 0,
+        "arguments": [
+          "python3",
+          "validation/releases/prepare_bundle.py",
+          "prepare",
+          "--repository",
+          "build/maven-staging-alpha-notices-02",
+          "--group",
+          "io.github.sirkings.ondeviceai",
+          "--version",
+          "0.1.0-alpha1",
+          "--output",
+          "build/central-unsigned-review-01"
+        ],
+        "log": {
+          "path": "build/documentation-notices/prepare-review-01.log",
+          "sizeBytes": 192,
+          "sha256": "9e5805511b90bca0a8269f8b643afb04ddbdd2aec0d2beba1229acff74cf72b4"
+        }
+      },
+      "check": {
+        "startedAt": "2026-12-08T18:38:27.253528+00:00",
+        "finishedAt": "2026-12-08T18:38:44.518328+00:00",
+        "exitCode": 0,
+        "arguments": [
+          "python3",
+          "validation/releases/prepare_bundle.py",
+          "check",
+          "--directory",
+          "build/central-unsigned-review-01"
+        ],
+        "log": {
+          "path": "build/documentation-notices/check-review-01.log",
+          "sizeBytes": 188,
+          "sha256": "00bc46e660069fb991b43e0ce7497fe2bdcf7486807bfd8d030bd3d73183fb62"
+        }
+      },
+      "scope": "Prototype outputs before the stricter checker; final corrected-code proof is separate."
+    },
+    "fixes": [
+      "Reject final ZIP path/type/identity/size/digest changes after temporary re-audit, including identical-byte replacement and symlink swaps.",
+      "Bound central-directory allocation by exact validated filename-byte sum before constructing ZipFile; reject forged size metadata before allocation.",
+      "Canonicalize public HTTPS hostnames and reject reported localhost/root-dot/subdomain/noncanonical numeric private-IP forms without DNS lookup."
+    ],
+    "regressions": "All 22focused bundle tests and the final 649-test aggregate pass. Independent review closed all 3 findings; real prepare/check reran on final code. ZIP, plan and audit bytes remain unchanged."
+  },
+  "earlierEvidenceScope": "The old611test/public-delivery and prior device/native consumer/ABI receipts are historical. No new runtime inference, physical hardware, hosted Swift installation or ABI test pass is claimed for this packaging-only stage.",
+  "openGates": [
+    "Complete surviving-module graph/source correspondence for compiled main.js/main.css and classification of optimized-away/type-only candidates remain open.",
+    "Final trademark/notice/legal compatibility and hosted-recipient accessibility review remain separate from retaining exact texts and archive bytes.",
+    "Other native/Maven/Kotlin corresponding-source, dependency/security and signed-app release gates remain open.",
+    "581 detached signatures and their verification are missing. No maintainer signing key, publisher token or upload configuration was created.",
+    "Public library visibility/authorship/history review, verified private security reporting, hosted SwiftPM installation and final frozen candidate approval remain separate."
+  ],
+  "controls": {
+    "legalClearance": false,
+    "sourceMappingComplete": false,
+    "completeDependencyAttribution": false,
+    "securityComplete": false,
+    "publicationAuthorized": false,
+    "uploadReady": false
+  },
+  "privacy": "Only public source/package coordinates and URLs, repository-relative paths, hashes and scoped metadata are retained. Raw archives/logs/review ZIPs remain ignored; no private keys, passphrases, tokens, personal account contact data or device identifiers are included."
+}

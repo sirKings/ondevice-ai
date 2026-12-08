@@ -46,6 +46,8 @@ Documentation generation is opt-in with `-Prelease.documentation=true`. It does
 not add a documentation job to normal GitHub Actions or load Dokka in ordinary
 builds. Build-tool dependencies need a first registry download; subsequent
 generation uses cached dependencies and Dokka's offline mode.
+The exact-notice verifier adds a Python 3.12 requirement only to this opt-in
+documentation maintainer build; normal no-Dokka behavior is unchanged.
 
 Stage into a new directory so the earlier audited candidates remain intact:
 
@@ -72,6 +74,39 @@ These commands do not sign or upload. A documentation shape check must fail
 when a required archive is missing or contains only a landing page. Inspect the
 generated API reference before release; archive checks do not establish API
 coverage, correctness, legal clearance or Central acceptance.
+
+## Verified notice delivery and unsigned review
+
+The final local notice stage, `build/maven-staging-alpha-notices-02`, passed
+`stageLibraries`, `validateReleaseMetadata` and ktlint. The
+[receipt](../../validation/releases/results/2026-12-08/documentation-notice-delivery.json)
+records actual-byte verification of all **88 staged javadoc aliases**. Each
+contains **100 notice resource files**, including **93 unchanged original
+license/notice texts** and **88 component or candidate records**, under
+`META-INF/documentation-notices`. The same self-contained
+`third-party-notices.html` is present at the documentation root. **52 static
+assets** are pinned; two generated metadata files are validated separately.
+License-path Git attributes preserve upstream whitespace and bytes. JS package,
+Dokka root/Prism and font package/project variants are retained together.
+
+The [unsigned review workflow](unsigned-review.md) prepared and checked
+`build/central-unsigned-review-02` locally with corrected code:
+**581 payloads**, **2,324 checksum
+sidecars** and **2,905 ZIP entries**, with a **76,932,357-byte ZIP**. The tool
+records **581 missing signatures and zero present**. All readiness, signing,
+upload and legal flags remain false. No credentials or keys were created and
+no signing or upload occurred.
+
+The corrected ZIP, plan and audit match prototype `review-01` byte for byte.
+ZIP SHA-256 is
+`193dc1ef6eab57c8e8375cb461e6f0dfe3365a487da665ff203314b80d5049ab`.
+The corrected source passed **649 Python tests across twelve suites**, including
+16 notice and 22 unsigned-bundle tests, with all three checker findings closed.
+The initial 645-test run and prototype receipt remain historical.
+No new model/cloud inference, device, simulator or ABI
+test ran, and the SDK public API is unchanged. This stage made no GitHub push,
+Actions run or account change; the library remains private and its namespace
+remains verified. Earlier receipts and counts retain their original scope.
 
 ## Swift root-manifest candidate
 
@@ -105,7 +140,7 @@ the public candidate is frozen and the actual hosted consumer passes.
 
 ## Final delivery gates
 
-The [8 December receipt](../../validation/releases/results/2026-12-08/public-delivery.json)
+The earlier [8 December receipt](../../validation/releases/results/2026-12-08/public-delivery.json)
 records successful staging to `build/maven-staging-alpha-docs-04`, public metadata
 validation and full ktlint. The bounded audit passed **19 libraries / 88
 publications / 581 payloads**, **2,324 checksum sidecars** and **2,905
@@ -123,10 +158,12 @@ Preserve the local candidate receipts and verify the exact final source,
 binary, POM and documentation bytes after the remaining changes. Complete
 notice/corresponding-source review, final signed-app checks, publisher credentials
 and upload configuration, public authorship review and verified private
-vulnerability reporting remain open. Generated documentation also redistributes
-Dokka's scripts, styles and fonts; the SDK license alone is not evidence of
-complete attribution for those assets. The
+vulnerability reporting remain open. Selected JS package/root/Prism and font
+package/project notices are now delivered and byte-verified, as recorded above.
+The full surviving-module graph of compiled `main.js`/`main.css` and overall
+native/Maven source and legal review remain open. The earlier
 [asset inventory](../../validation/releases/results/2026-12-08/documentation-assets.json)
-retains exact resource hashes and those review gaps. Enable remote publishing
+retains its historical exact resource hashes and review gaps; the new
+notice-delivery receipt records the later retained-text delivery. Enable remote publishing
 only for a reviewed candidate with those gates
 satisfied; do not infer approval from a successful local build or checksum.
