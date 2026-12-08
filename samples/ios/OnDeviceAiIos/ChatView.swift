@@ -78,10 +78,15 @@ struct ChatView: View {
             }
             .scrollDismissesKeyboard(.interactively)
             .navigationTitle("OnDevice AI")
-            .toolbar {
-                ToolbarItemGroup(placement: .keyboard) {
-                    Spacer()
-                    Button("Done") { promptFocused = false }.accessibilityIdentifier("keyboard-done")
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if promptFocused {
+                    HStack {
+                        Spacer()
+                        Button("Done") { promptFocused = false }.accessibilityIdentifier("keyboard-done")
+                    }
+                    .padding(.horizontal)
+                    .padding(.vertical, 8)
+                    .background(.regularMaterial)
                 }
             }
         }

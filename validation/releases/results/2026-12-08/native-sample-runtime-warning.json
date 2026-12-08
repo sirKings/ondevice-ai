@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "recordedOn": "2026-12-08",
+  "status": "passed_scoped_native_sample_warning_fix",
+  "baseRevision": "e573d129f6e20d13f779eea1808f0c8e7fe2b148",
+  "sourceBinding": {
+    "state": "uncommitted_single_file_candidate_over_named_base",
+    "sourceFile": "samples/ios/OnDeviceAiIos/ChatView.swift",
+    "originalChatViewSha256": "4d60f10b22377ad46def115dc6acf096b7078fd0c163d701f011fbbb05820f7d",
+    "candidateChatViewSha256": "ceb52381074598e6892fa067f6fc7c0499a78085df26ff1fb57e857f660e938c",
+    "exactTestedCommittedHeadClaimed": false,
+    "preparedKotlinFrameworksReused": true,
+    "productionKotlinChanges": false,
+    "globalInitializationChanged": false,
+    "testAssertionsChanged": false
+  },
+  "targetWarning": {
+    "category": "SwiftUI_runtime_warning",
+    "message": "Invalid frame dimension (negative or non-finite)."
+  },
+  "layoutChange": {
+    "original": "keyboard ToolbarItemGroup with Spacer and Done",
+    "unsuccessfulVariantA": "keyboard ToolbarItem containing the same Done button, without Spacer",
+    "selectedCandidateB": "focus-conditional bottom safeAreaInset containing the same Done action and accessibility identifier",
+    "editorInputAndDismissalRetained": true,
+    "cancellationBehaviorRetained": true,
+    "diagnosticsFilteredOrSuppressed": false
+  },
+  "toolchain": {
+    "simulatorSdk": "27.2",
+    "runtime": "27.2",
+    "deviceType": "iPhone 17",
+    "architecture": "arm64",
+    "codeSigningAllowed": false
+  },
+  "executionBoundsSeconds": {
+    "create": 60,
+    "boot": 60,
+    "readiness": 180,
+    "focusedTestCommand": 600,
+    "fullSuiteCommand": 1200,
+    "shutdown": 30,
+    "deletion": 30
+  },
+  "phases": [
+    {
+      "id": "variant_a_single_keyboard_toolbar_item",
+      "chatViewSha256": "02128cae3b1d128f9856ed8186db6c39084a6f7c45764051d437a3532c62e213",
+      "testSelection": "ChatUITests/testScriptedCompletionUsesGlobalSdkStream",
+      "result": "Passed",
+      "startedAt": "2026-12-08T14:38:06.644Z",
+      "finishedAt": "2026-12-08T14:39:54.020Z",
+      "passedTests": 1,
+      "failedTests": 0,
+      "skippedTests": 0,
+      "expectedFailures": 0,
+      "testExitCode": 0,
+      "xctestRuntimeWarningCount": 1,
+      "targetMessageLogOccurrences": 1,
+      "keyboardDoneTapsObserved": 1,
+      "debuggerAttached": false,
+      "cleanup": {
+        "ownership": "newly_created_simulator_only",
+        "shutdownExitCode": 0,
+        "deleteExitCode": 0
+      },
+      "evidence": {
+        "summary": {
+          "requestedSchemaVersion": "0.5.0",
+          "sizeBytes": 1141,
+          "sha256": "f7860aa2f3f02ffd8a62b3fa1313d38683f57b575fb56512e5d83748924899ae"
+        },
+        "executionLog": {
+          "sizeBytes": 67937,
+          "sha256": "7e87f394299d99c66d2f6f905bffa8cf76b7646d4f426e2009f83c424ae2ac30"
+        }
+      },
+      "warningOutcome": "not_fixed"
+    },
+    {
+      "id": "candidate_b_focused_case",
+      "chatViewSha256": "ceb52381074598e6892fa067f6fc7c0499a78085df26ff1fb57e857f660e938c",
+      "testSelection": "ChatUITests/testScriptedCompletionUsesGlobalSdkStream",
+      "result": "Passed",
+      "startedAt": "2026-12-08T14:41:17.700Z",
+      "finishedAt": "2026-12-08T14:43:02.375Z",
+      "passedTests": 1,
+      "failedTests": 0,
+      "skippedTests": 0,
+      "expectedFailures": 0,
+      "testExitCode": 0,
+      "xctestRuntimeWarningCount": 0,
+      "targetMessageLogOccurrences": 0,
+      "keyboardDoneTapsObserved": 1,
+      "debuggerAttached": false,
+      "cleanup": {
+        "ownership": "newly_created_simulator_only",
+        "shutdownExitCode": 0,
+        "deleteExitCode": 0
+      },
+      "evidence": {
+        "summary": {
+          "requestedSchemaVersion": "0.5.0",
+          "sizeBytes": 1020,
+          "sha256": "31ac1971c0ed2aa939b209a008527e9577c38ffe50f53fe61d62d0bd5559111d"
+        },
+        "executionLog": {
+          "sizeBytes": 65349,
+          "sha256": "afb77cfbd424c3b61aab10b17f7e7323ca871c4e3cbb08d768919a045a4e57c6"
+        }
+      }
+    },
+    {
+      "id": "clean_original_reversal",
+      "chatViewSha256": "4d60f10b22377ad46def115dc6acf096b7078fd0c163d701f011fbbb05820f7d",
+      "testSelection": "ChatUITests/testScriptedCompletionUsesGlobalSdkStream",
+      "result": "Passed",
+      "startedAt": "2026-12-08T14:44:18.118Z",
+      "finishedAt": "2026-12-08T14:46:32.429Z",
+      "passedTests": 1,
+      "failedTests": 0,
+      "skippedTests": 0,
+      "expectedFailures": 0,
+      "testExitCode": 0,
+      "xctestRuntimeWarningCount": 1,
+      "targetMessageLogOccurrences": 1,
+      "keyboardDoneTapsObserved": 1,
+      "debuggerAttached": false,
+      "cleanup": {
+        "ownership": "newly_created_simulator_only",
+        "shutdownExitCode": 0,
+        "deleteExitCode": 0
+      },
+      "evidence": {
+        "summary": {
+          "requestedSchemaVersion": "0.5.0",
+          "sizeBytes": 1142,
+          "sha256": "fd6b837abb028bd6b06f1d94834d759d45558bf33a68f5a6d0c9a3f6a331f307"
+        },
+        "executionLog": {
+          "sizeBytes": 67972,
+          "sha256": "f86fb3eb7adf75fd104d93291a3f66ad41a4c0193bcbda999e5022140e9881cf"
+        }
+      }
+    },
+    {
+      "id": "candidate_b_full_native_suite",
+      "chatViewSha256": "ceb52381074598e6892fa067f6fc7c0499a78085df26ff1fb57e857f660e938c",
+      "testSelection": "native_unit_and_ui_suites",
+      "result": "Passed",
+      "startedAt": "2026-12-08T14:47:45.387Z",
+      "finishedAt": "2026-12-08T14:50:20.137Z",
+      "passedTests": 12,
+      "failedTests": 0,
+      "skippedTests": 0,
+      "expectedFailures": 0,
+      "testExitCode": 0,
+      "xctestRuntimeWarningCount": 0,
+      "targetMessageLogOccurrences": 0,
+      "keyboardDoneTapsObserved": 4,
+      "debuggerAttached": false,
+      "cleanup": {
+        "ownership": "newly_created_simulator_only",
+        "shutdownExitCode": 0,
+        "deleteExitCode": 0
+      },
+      "evidence": {
+        "summary": {
+          "requestedSchemaVersion": "0.5.0",
+          "sizeBytes": 1025,
+          "sha256": "836a7fdcf3eb9948264b8dfb07cfda3fd3d88dca4ab5d4911a76ea0bd6a3b8cb"
+        },
+        "executionLog": {
+          "sizeBytes": 81411,
+          "sha256": "293ace24786c06f8b8fa5ae76773de1f3d066eee6c9090375d084c1b908b8d46"
+        }
+      },
+      "unitTestsPassed": 8,
+      "uiTestsPassed": 4
+    }
+  ],
+  "finalResult": {
+    "unitTestsPassed": 8,
+    "uiTestsPassed": 4,
+    "passedTests": 12,
+    "failedTests": 0,
+    "skippedTests": 0,
+    "expectedFailures": 0,
+    "testExitCode": 0,
+    "xctestRuntimeWarnings": 0,
+    "targetMessageLogOccurrences": 0,
+    "keyboardDoneTapsObserved": 4,
+    "ownedShutdownExitCode": 0,
+    "ownedDeletionExitCode": 0
+  },
+  "debuggerProbe": {
+    "usedInCleanComparisonOrFinalSuite": false,
+    "runtimeReportSymbolResolved": true,
+    "warningCallStackCaptured": false,
+    "underlyingFrameworkCauseProved": false,
+    "log": {
+      "sizeBytes": 2134,
+      "sha256": "16b56c7952e6fc7dc6d6b0ea36d0eff4e6ca9895db16ac704fbc48ad09c291cc"
+    }
+  },
+  "scope": {
+    "providers": "scripted_or_unavailable_fixtures",
+    "trainedModelInference": "NOT_RUN",
+    "liveCloudInference": "NOT_RUN",
+    "physicalDeviceAcceptance": "NOT_RUN",
+    "hostedCiRuns": "NOT_RUN",
+    "unrelatedCmpAndKmpSuites": "NOT_RERUN"
+  },
+  "limits": [
+    "The source binding identifies an uncommitted ChatView candidate over the named base and reused prepared frameworks; it is not an exact tested committed-HEAD or clean-build attestation.",
+    "Variant A did not remove the warning. Candidate B removed the reported warning in the focused case and final native suite; restoring the original view reproduced it without a debugger.",
+    "The earlier scoped debugger attach resolved the runtime-report symbol but occurred after the warning and captured no warning call stack; no underlying SwiftUI implementation cause is claimed.",
+    "Observed removal is scoped to this iPhone 17 / iOS 27.2 simulator profile and fixture tests; it does not establish every OS, device or keyboard configuration.",
+    "Zero recorded XCTest runtime warnings and zero target-message log occurrences are not a claim that all system or simulator console diagnostics are absent.",
+    "Raw logs, summary device identifiers, local absolute paths, source lines and signing identities are omitted."
+  ]
+}
