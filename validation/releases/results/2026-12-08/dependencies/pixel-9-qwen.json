@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "suite": "larger-model",
+  "abi": "arm64-v8a",
+  "recordedAt": "2026-12-08T07:19:57.913042+00:00",
+  "phases": {
+    "larger-model": {
+      "schemaVersion": 1,
+      "status": "passed",
+      "metrics": {
+        "lockSha256": "cf599114d924655a4692272b5870fdf3706cb94a48697bcdac519bfd54f0c457",
+        "modelId": "qwen2.5-1.5b-int8",
+        "modelSha256": "c4a9b7289365ab80fe599b844b77ad253eb3c53fb0e5d963d699146a6f01255e",
+        "verifiedAssetSha256": {
+          "model": "c4a9b7289365ab80fe599b844b77ad253eb3c53fb0e5d963d699146a6f01255e",
+          "conversionCard": "4522a9f4d665fe8e4b57d49fa24d04ef4b03ff54c2c253bdee3de3e5f0f09d07",
+          "upstreamCard": "2e1bcd8bd964728a820be709fa0f7b9dd54817a94fd2254c535df70c5e67fada",
+          "license": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+        },
+        "verifiedAssetCount": 4,
+        "runtimeVersion": "0.20.0",
+        "backend": "CPU",
+        "contextWindowTokens": 2048,
+        "requestedOutputTokens": 64,
+        "estimatedResidentBytes": 4294967296,
+        "resourceBudgetBytes": 4294967296,
+        "memoryPreflight": {
+          "availableBytes": 4518363136,
+          "totalBytes": 16340099072,
+          "lowMemory": false,
+          "minimumAvailableBytes": 3221225472
+        },
+        "memorySnapshots": {
+          "beforeLoad": {
+            "processPssKb": 213494,
+            "nativeHeapAllocatedBytes": 18523008,
+            "scope": "process_snapshot_not_peak"
+          },
+          "afterLoad": {
+            "processPssKb": 611749,
+            "nativeHeapAllocatedBytes": 364996256,
+            "scope": "process_snapshot_not_peak"
+          },
+          "afterGeneration": {
+            "processPssKb": 2142389,
+            "nativeHeapAllocatedBytes": 374264800,
+            "scope": "process_snapshot_not_peak"
+          },
+          "afterUnload": {
+            "processPssKb": 254200,
+            "nativeHeapAllocatedBytes": 18613424,
+            "scope": "process_snapshot_not_peak"
+          }
+        },
+        "loadMillis": 3703,
+        "idempotentLoadReservationUnchanged": true,
+        "inputTokenCount": 166,
+        "inputCountAccuracy": "ESTIMATED",
+        "completed": true,
+        "firstVisibleMillis": 609,
+        "generationMillis": 2628,
+        "outputCharacters": 139,
+        "nativeUsageKnown": false,
+        "nativeRequiredTypedObjectValidated": true,
+        "structuredCorrections": 0,
+        "structuredRepaired": false,
+        "nativeStructuredCalls": 1,
+        "activeVisibleCancellationAcknowledged": true,
+        "nativeTerminalBeforeCollectorJoin": true,
+        "nativeCancelToAcknowledgementMillis": 94.707886,
+        "realReuseCompleted": true,
+        "reloadCompleted": true,
+        "cleanupReservedBytes": 0,
+        "nativeLoadCalls": 2,
+        "lateNativeCallbacks": 0,
+        "durationMillis": 17378
+      }
+    }
+  },
+  "modelId": "qwen2.5-1.5b-int8",
+  "lockSha256": "cf599114d924655a4692272b5870fdf3706cb94a48697bcdac519bfd54f0c457",
+  "apks": {
+    "dev.ondevice.ai.sample.testhost": {
+      "sha256": "9db9feeb5a53b6b15967fe330c3a7bc24344c89ffe992a16b61907df76fea008"
+    },
+    "dev.ondevice.ai.sample.testhost.test": {
+      "sha256": "1331113cd3a6796a1a9ee3f66ec5e30d1e182844fc3a871bad582bdf76b7e85e"
+    }
+  },
+  "transfers": {
+    "model": {
+      "sizeBytes": 1597922856,
+      "sha256": "c4a9b7289365ab80fe599b844b77ad253eb3c53fb0e5d963d699146a6f01255e",
+      "transport": "adb-shell-no-pty"
+    },
+    "conversionCard": {
+      "sizeBytes": 8822,
+      "sha256": "4522a9f4d665fe8e4b57d49fa24d04ef4b03ff54c2c253bdee3de3e5f0f09d07",
+      "transport": "adb-shell-no-pty"
+    },
+    "upstreamCard": {
+      "sizeBytes": 4917,
+      "sha256": "2e1bcd8bd964728a820be709fa0f7b9dd54817a94fd2254c535df70c5e67fada",
+      "transport": "adb-shell-no-pty"
+    },
+    "license": {
+      "sizeBytes": 11343,
+      "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+      "transport": "adb-shell-no-pty"
+    }
+  },
+  "passingTests": 1,
+  "cleanup": {
+    "removedPackages": [
+      "dev.ondevice.ai.sample.testhost.test",
+      "dev.ondevice.ai.sample.testhost"
+    ],
+    "errors": []
+  },
+  "executionEnvironment": {
+    "deviceAlias": "pixel-9",
+    "model": "Pixel 9 Pro XL",
+    "androidVersion": "17",
+    "apiLevel": 37,
+    "pageSizeBytes": 4096,
+    "buildType": "automationDebug",
+    "internetPermissionPresent": false
+  },
+  "source": {
+    "relevantFilesMatchCommit": "b25b878ec3976cc8e4426fdcaa9f3439ea85f9a3",
+    "relevantFileSha256": {
+      "adapter-litert/build.gradle.kts": "dd17557808e74d632de7326bd50d3c0b03b62f88165925045e288de87dce2fef",
+      "adapter-mlkit/build.gradle.kts": "135113b2249862192444799dfa785d643b4684109dbbcca6b71512a101b6e8db",
+      "gradle/libs.versions.toml": "2e5967a1c463029fef12b2466bac12b654611d41b4e000b297de0daf7f9169d8",
+      "samples/android/app/build.gradle.kts": "af84c37d9ce8299407734cbb68bbfb7b18bd16176b57de4183967c1fb7d80c9b",
+      "samples/android/larger_model_device.py": "9f61e21065d202061fd464cc58021ecb62b737c61f62cce6f814c03ca3dec13e",
+      "samples/android/app/src/largerModelAcceptance/kotlin/dev/ondevice/ai/sample/SampleLargerModelAcceptanceTest.kt": "8e5a23977f941bea6f1b17b84d43d3b9c891a707ccecd76fafc1e0fb1e1832b0"
+    },
+    "binaryBinding": "APK hashes identify the exact artifacts executed. The final build completed before source was committed; later source matching is not a clean/reproducible build attestation."
+  },
+  "dependencyRegression": {
+    "group": "com.google.guava",
+    "name": "guava",
+    "version": "33.7.2-android",
+    "scope": "Fresh Automation Debug APKs used the resolved patched Android dependency graph. Qwen ran without cloud or ML Kit inference.",
+    "broadPerformanceQualification": false,
+    "normalSampleAppsPreserved": true,
+    "pixel8Touched": false
+  }
+}

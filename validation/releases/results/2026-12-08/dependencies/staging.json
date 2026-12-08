@@ -1,0 +1,4549 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "group": "dev.ondevice.ai",
+  "version": "0.1.0-SNAPSHOT",
+  "libraryCount": 19,
+  "selectedPublicationCount": 88,
+  "counts": {
+    "selectedFiles": 493,
+    "txtFiles": 88,
+    "sidecarChecks": 1972,
+    "sdkLicenseSidecarsVerified": 88,
+    "moduleFiles": 88,
+    "jarFiles": 158,
+    "topLevelArchives": 210,
+    "zipContainers": 228,
+    "zipEntries": 4442,
+    "scannedEntryBytes": 14930624,
+    "sdkLicenseArchiveEntriesVerified": 176,
+    "topLevelJarAarWithVerifiedSdkLicense": 176,
+    "pomFiles": 88,
+    "jsonFiles": 19,
+    "aarFiles": 18,
+    "klibFiles": 34,
+    "gradleVariantCount": 452,
+    "variantFileChecks": 245,
+    "variantDigestChecks": 980,
+    "variantRedirectChecks": 207
+  },
+  "selectionManifestSha256": "4d865fc1d723b84a6f4730fa917dfbf007e2f718e2fde4b0381372dfae1a5d42",
+  "selectedPublications": {
+    "adapter-apple": {
+      "library": "adapter-apple",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "adapter-apple-android": {
+      "library": "adapter-apple",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "adapter-apple-iosarm64": {
+      "library": "adapter-apple",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "adapter-apple-iossimulatorarm64": {
+      "library": "adapter-apple",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "adapter-apple-jvm": {
+      "library": "adapter-apple",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "adapter-gemini": {
+      "library": "adapter-gemini",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "adapter-gemini-android": {
+      "library": "adapter-gemini",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "adapter-gemini-firebase": {
+      "library": "adapter-gemini-firebase",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "adapter-gemini-firebase-android": {
+      "library": "adapter-gemini-firebase",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "adapter-gemini-iosarm64": {
+      "library": "adapter-gemini",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "adapter-gemini-iossimulatorarm64": {
+      "library": "adapter-gemini",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "adapter-gemini-jvm": {
+      "library": "adapter-gemini",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "adapter-litert": {
+      "library": "adapter-litert",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "adapter-litert-android": {
+      "library": "adapter-litert",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "adapter-litert-iosarm64": {
+      "library": "adapter-litert",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "adapter-litert-iossimulatorarm64": {
+      "library": "adapter-litert",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "adapter-litert-jvm": {
+      "library": "adapter-litert",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "adapter-mlkit": {
+      "library": "adapter-mlkit",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "adapter-mlkit-android": {
+      "library": "adapter-mlkit",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "adapter-onnx": {
+      "library": "adapter-onnx",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "adapter-onnx-android": {
+      "library": "adapter-onnx",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "adapter-onnx-iosarm64": {
+      "library": "adapter-onnx",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "adapter-onnx-iossimulatorarm64": {
+      "library": "adapter-onnx",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "adapter-onnx-jvm": {
+      "library": "adapter-onnx",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "apple-bindings": {
+      "library": "apple-bindings",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "apple-bindings-iosarm64": {
+      "library": "apple-bindings",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "apple-bindings-iossimulatorarm64": {
+      "library": "apple-bindings",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "apple-bindings-jvm": {
+      "library": "apple-bindings",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "core": {
+      "library": "core",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "core-android": {
+      "library": "core",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "core-iosarm64": {
+      "library": "core",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "core-iossimulatorarm64": {
+      "library": "core",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "core-jvm": {
+      "library": "core",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "embedding-tokenizer": {
+      "library": "embedding-tokenizer",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "embedding-tokenizer-android": {
+      "library": "embedding-tokenizer",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "embedding-tokenizer-iosarm64": {
+      "library": "embedding-tokenizer",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "embedding-tokenizer-iossimulatorarm64": {
+      "library": "embedding-tokenizer",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "embedding-tokenizer-jvm": {
+      "library": "embedding-tokenizer",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "local-resources": {
+      "library": "local-resources",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "local-resources-android": {
+      "library": "local-resources",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "local-resources-iosarm64": {
+      "library": "local-resources",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "local-resources-iossimulatorarm64": {
+      "library": "local-resources",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "local-resources-jvm": {
+      "library": "local-resources",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "model-management": {
+      "library": "model-management",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "model-management-android": {
+      "library": "model-management",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "model-management-iosarm64": {
+      "library": "model-management",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "model-management-iossimulatorarm64": {
+      "library": "model-management",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "model-management-jvm": {
+      "library": "model-management",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "retrieval": {
+      "library": "retrieval",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "retrieval-android": {
+      "library": "retrieval",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "retrieval-iosarm64": {
+      "library": "retrieval",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "retrieval-iossimulatorarm64": {
+      "library": "retrieval",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "retrieval-jvm": {
+      "library": "retrieval",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "retrieval-storage-sqldelight": {
+      "library": "retrieval-storage-sqldelight",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "retrieval-storage-sqldelight-android": {
+      "library": "retrieval-storage-sqldelight",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "retrieval-storage-sqldelight-iosarm64": {
+      "library": "retrieval-storage-sqldelight",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "retrieval-storage-sqldelight-iossimulatorarm64": {
+      "library": "retrieval-storage-sqldelight",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "retrieval-storage-sqldelight-jvm": {
+      "library": "retrieval-storage-sqldelight",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "routing": {
+      "library": "routing",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "routing-android": {
+      "library": "routing",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "routing-iosarm64": {
+      "library": "routing",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "routing-iossimulatorarm64": {
+      "library": "routing",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "routing-jvm": {
+      "library": "routing",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "runtime": {
+      "library": "runtime",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "runtime-android": {
+      "library": "runtime",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "runtime-iosarm64": {
+      "library": "runtime",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "runtime-iossimulatorarm64": {
+      "library": "runtime",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "runtime-jvm": {
+      "library": "runtime",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "session-storage-sqldelight": {
+      "library": "session-storage-sqldelight",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "session-storage-sqldelight-android": {
+      "library": "session-storage-sqldelight",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "session-storage-sqldelight-iosarm64": {
+      "library": "session-storage-sqldelight",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "session-storage-sqldelight-iossimulatorarm64": {
+      "library": "session-storage-sqldelight",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "session-storage-sqldelight-jvm": {
+      "library": "session-storage-sqldelight",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "sessions": {
+      "library": "sessions",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "sessions-android": {
+      "library": "sessions",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "sessions-iosarm64": {
+      "library": "sessions",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "sessions-iossimulatorarm64": {
+      "library": "sessions",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "sessions-jvm": {
+      "library": "sessions",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "structured-output": {
+      "library": "structured-output",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "structured-output-android": {
+      "library": "structured-output",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "structured-output-iosarm64": {
+      "library": "structured-output",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "structured-output-iossimulatorarm64": {
+      "library": "structured-output",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "structured-output-jvm": {
+      "library": "structured-output",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "testkit": {
+      "library": "testkit",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "testkit-android": {
+      "library": "testkit",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "testkit-iosarm64": {
+      "library": "testkit",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "testkit-iossimulatorarm64": {
+      "library": "testkit",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    },
+    "testkit-jvm": {
+      "library": "testkit",
+      "snapshotValues": [
+        "0.1.0-20261208.071613-4"
+      ]
+    }
+  },
+  "configuredInventory": {
+    "core": [
+      "android",
+      "iosArm64",
+      "iosSimulatorArm64",
+      "jvm",
+      "kotlinMultiplatform"
+    ],
+    "routing": [
+      "android",
+      "iosArm64",
+      "iosSimulatorArm64",
+      "jvm",
+      "kotlinMultiplatform"
+    ],
+    "runtime": [
+      "android",
+      "iosArm64",
+      "iosSimulatorArm64",
+      "jvm",
+      "kotlinMultiplatform"
+    ],
+    "testkit": [
+      "android",
+      "iosArm64",
+      "iosSimulatorArm64",
+      "jvm",
+      "kotlinMultiplatform"
+    ],
+    "adapter-apple": [
+      "android",
+      "iosArm64",
+      "iosSimulatorArm64",
+      "jvm",
+      "kotlinMultiplatform"
+    ],
+    "adapter-gemini": [
+      "android",
+      "iosArm64",
+      "iosSimulatorArm64",
+      "jvm",
+      "kotlinMultiplatform"
+    ],
+    "adapter-gemini-firebase": [
+      "android",
+      "kotlinMultiplatform"
+    ],
+    "adapter-mlkit": [
+      "android",
+      "kotlinMultiplatform"
+    ],
+    "model-management": [
+      "android",
+      "iosArm64",
+      "iosSimulatorArm64",
+      "jvm",
+      "kotlinMultiplatform"
+    ],
+    "local-resources": [
+      "android",
+      "iosArm64",
+      "iosSimulatorArm64",
+      "jvm",
+      "kotlinMultiplatform"
+    ],
+    "adapter-litert": [
+      "android",
+      "iosArm64",
+      "iosSimulatorArm64",
+      "jvm",
+      "kotlinMultiplatform"
+    ],
+    "apple-bindings": [
+      "iosArm64",
+      "iosSimulatorArm64",
+      "jvm",
+      "kotlinMultiplatform"
+    ],
+    "structured-output": [
+      "android",
+      "iosArm64",
+      "iosSimulatorArm64",
+      "jvm",
+      "kotlinMultiplatform"
+    ],
+    "sessions": [
+      "android",
+      "iosArm64",
+      "iosSimulatorArm64",
+      "jvm",
+      "kotlinMultiplatform"
+    ],
+    "session-storage-sqldelight": [
+      "android",
+      "iosArm64",
+      "iosSimulatorArm64",
+      "jvm",
+      "kotlinMultiplatform"
+    ],
+    "retrieval": [
+      "android",
+      "iosArm64",
+      "iosSimulatorArm64",
+      "jvm",
+      "kotlinMultiplatform"
+    ],
+    "retrieval-storage-sqldelight": [
+      "android",
+      "iosArm64",
+      "iosSimulatorArm64",
+      "jvm",
+      "kotlinMultiplatform"
+    ],
+    "embedding-tokenizer": [
+      "android",
+      "iosArm64",
+      "iosSimulatorArm64",
+      "jvm",
+      "kotlinMultiplatform"
+    ],
+    "adapter-onnx": [
+      "android",
+      "iosArm64",
+      "iosSimulatorArm64",
+      "jvm",
+      "kotlinMultiplatform"
+    ]
+  },
+  "sourceJars": [
+    {
+      "artifact": "adapter-apple",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "adapter-apple-android",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "adapter-apple-iosarm64",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "adapter-apple-iossimulatorarm64",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "adapter-apple-jvm",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "adapter-gemini",
+      "sourceEntries": 4,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "adapter-gemini-android",
+      "sourceEntries": 4,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "adapter-gemini-firebase",
+      "sourceEntries": 0,
+      "intentionalEmptyCommonSources": true
+    },
+    {
+      "artifact": "adapter-gemini-firebase-android",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "adapter-gemini-iosarm64",
+      "sourceEntries": 4,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "adapter-gemini-iossimulatorarm64",
+      "sourceEntries": 4,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "adapter-gemini-jvm",
+      "sourceEntries": 4,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "adapter-litert",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "adapter-litert-android",
+      "sourceEntries": 3,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "adapter-litert-iosarm64",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "adapter-litert-iossimulatorarm64",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "adapter-litert-jvm",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "adapter-mlkit",
+      "sourceEntries": 0,
+      "intentionalEmptyCommonSources": true
+    },
+    {
+      "artifact": "adapter-mlkit-android",
+      "sourceEntries": 3,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "adapter-onnx",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "adapter-onnx-android",
+      "sourceEntries": 3,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "adapter-onnx-iosarm64",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "adapter-onnx-iossimulatorarm64",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "adapter-onnx-jvm",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "apple-bindings",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "apple-bindings-iosarm64",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "apple-bindings-iossimulatorarm64",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "apple-bindings-jvm",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "core",
+      "sourceEntries": 4,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "core-android",
+      "sourceEntries": 4,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "core-iosarm64",
+      "sourceEntries": 4,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "core-iossimulatorarm64",
+      "sourceEntries": 4,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "core-jvm",
+      "sourceEntries": 4,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "embedding-tokenizer",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "embedding-tokenizer-android",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "embedding-tokenizer-iosarm64",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "embedding-tokenizer-iossimulatorarm64",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "embedding-tokenizer-jvm",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "local-resources",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "local-resources-android",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "local-resources-iosarm64",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "local-resources-iossimulatorarm64",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "local-resources-jvm",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "model-management",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "model-management-android",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "model-management-iosarm64",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "model-management-iossimulatorarm64",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "model-management-jvm",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "retrieval",
+      "sourceEntries": 10,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "retrieval-android",
+      "sourceEntries": 10,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "retrieval-iosarm64",
+      "sourceEntries": 10,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "retrieval-iossimulatorarm64",
+      "sourceEntries": 10,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "retrieval-jvm",
+      "sourceEntries": 10,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "retrieval-storage-sqldelight",
+      "sourceEntries": 14,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "retrieval-storage-sqldelight-android",
+      "sourceEntries": 14,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "retrieval-storage-sqldelight-iosarm64",
+      "sourceEntries": 14,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "retrieval-storage-sqldelight-iossimulatorarm64",
+      "sourceEntries": 14,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "retrieval-storage-sqldelight-jvm",
+      "sourceEntries": 14,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "routing",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "routing-android",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "routing-iosarm64",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "routing-iossimulatorarm64",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "routing-jvm",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "runtime",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "runtime-android",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "runtime-iosarm64",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "runtime-iossimulatorarm64",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "runtime-jvm",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "session-storage-sqldelight",
+      "sourceEntries": 13,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "session-storage-sqldelight-android",
+      "sourceEntries": 13,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "session-storage-sqldelight-iosarm64",
+      "sourceEntries": 13,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "session-storage-sqldelight-iossimulatorarm64",
+      "sourceEntries": 13,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "session-storage-sqldelight-jvm",
+      "sourceEntries": 13,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "sessions",
+      "sourceEntries": 9,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "sessions-android",
+      "sourceEntries": 9,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "sessions-iosarm64",
+      "sourceEntries": 9,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "sessions-iossimulatorarm64",
+      "sourceEntries": 9,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "sessions-jvm",
+      "sourceEntries": 9,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "structured-output",
+      "sourceEntries": 7,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "structured-output-android",
+      "sourceEntries": 7,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "structured-output-iosarm64",
+      "sourceEntries": 7,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "structured-output-iossimulatorarm64",
+      "sourceEntries": 7,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "structured-output-jvm",
+      "sourceEntries": 7,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "testkit",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "testkit-android",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "testkit-iosarm64",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "testkit-iossimulatorarm64",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    },
+    {
+      "artifact": "testkit-jvm",
+      "sourceEntries": 2,
+      "intentionalEmptyCommonSources": false
+    }
+  ],
+  "poms": [
+    {
+      "artifact": "adapter-apple",
+      "packaging": "jar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core",
+          "version": "1.10.2",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "adapter-apple-android",
+      "packaging": "aar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-android",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-jvm",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "adapter-apple-iosarm64",
+      "packaging": "klib",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-iosarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-iosarm64",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "adapter-apple-iossimulatorarm64",
+      "packaging": "klib",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-iossimulatorarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-iossimulatorarm64",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "adapter-apple-jvm",
+      "packaging": "jar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-jvm",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-jvm",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "adapter-gemini",
+      "packaging": "jar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "io.ktor",
+          "artifactId": "ktor-client-core",
+          "version": "3.6.2",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-serialization-json",
+          "version": "1.13.0",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "adapter-gemini-android",
+      "packaging": "aar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-android",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "io.ktor",
+          "artifactId": "ktor-client-core-jvm",
+          "version": "3.6.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-serialization-json-jvm",
+          "version": "1.13.0",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "adapter-gemini-firebase",
+      "packaging": "jar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core",
+          "version": "1.10.2",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "adapter-gemini-firebase-android",
+      "packaging": "aar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "com.google.firebase",
+          "artifactId": "firebase-common",
+          "version": null,
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-android",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-jvm",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "com.google.firebase",
+          "artifactId": "firebase-ai",
+          "version": null,
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "adapter-gemini-iosarm64",
+      "packaging": "klib",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-iosarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "io.ktor",
+          "artifactId": "ktor-client-core-iosarm64",
+          "version": "3.6.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-serialization-json-iosarm64",
+          "version": "1.13.0",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "adapter-gemini-iossimulatorarm64",
+      "packaging": "klib",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-iossimulatorarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "io.ktor",
+          "artifactId": "ktor-client-core-iossimulatorarm64",
+          "version": "3.6.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-serialization-json-iossimulatorarm64",
+          "version": "1.13.0",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "adapter-gemini-jvm",
+      "packaging": "jar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-jvm",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "io.ktor",
+          "artifactId": "ktor-client-core-jvm",
+          "version": "3.6.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-serialization-json-jvm",
+          "version": "1.13.0",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "adapter-litert",
+      "packaging": "jar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "local-resources",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "adapter-litert-android",
+      "packaging": "aar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-android",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "local-resources-android",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "com.google.ai.edge.litertlm",
+          "artifactId": "litertlm-android",
+          "version": "0.20.0",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "adapter-litert-iosarm64",
+      "packaging": "klib",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-iosarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "local-resources-iosarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "adapter-litert-iossimulatorarm64",
+      "packaging": "klib",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-iossimulatorarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "local-resources-iossimulatorarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "adapter-litert-jvm",
+      "packaging": "jar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-jvm",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "local-resources-jvm",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "adapter-mlkit",
+      "packaging": "jar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core",
+          "version": "1.10.2",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "adapter-mlkit-android",
+      "packaging": "aar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "com.google.mlkit",
+          "artifactId": "genai-prompt",
+          "version": "1.0.0-beta4",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-android",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-jvm",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "adapter-onnx",
+      "packaging": "jar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "retrieval",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "embedding-tokenizer",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "local-resources",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "com.squareup.okio",
+          "artifactId": "okio",
+          "version": "3.18.2",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "adapter-onnx-android",
+      "packaging": "aar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "retrieval-android",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "embedding-tokenizer-android",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "local-resources-android",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "com.microsoft.onnxruntime",
+          "artifactId": "onnxruntime-android",
+          "version": "1.24.3",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "com.squareup.okio",
+          "artifactId": "okio-jvm",
+          "version": "3.18.2",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "adapter-onnx-iosarm64",
+      "packaging": "klib",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "retrieval-iosarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "embedding-tokenizer-iosarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "local-resources-iosarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "com.squareup.okio",
+          "artifactId": "okio-iosarm64",
+          "version": "3.18.2",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "adapter-onnx-iossimulatorarm64",
+      "packaging": "klib",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "retrieval-iossimulatorarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "embedding-tokenizer-iossimulatorarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "local-resources-iossimulatorarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "com.squareup.okio",
+          "artifactId": "okio-iossimulatorarm64",
+          "version": "3.18.2",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "adapter-onnx-jvm",
+      "packaging": "jar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "retrieval-jvm",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "embedding-tokenizer-jvm",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "local-resources-jvm",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "com.squareup.okio",
+          "artifactId": "okio-jvm",
+          "version": "3.18.2",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "apple-bindings",
+      "packaging": "jar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "adapter-apple",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "local-resources",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "adapter-litert",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "routing",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "runtime",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "retrieval",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "embedding-tokenizer",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "adapter-onnx",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core",
+          "version": "1.10.2",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "apple-bindings-iosarm64",
+      "packaging": "klib",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-iosarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "adapter-apple-iosarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "local-resources-iosarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "adapter-litert-iosarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "routing-iosarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "runtime-iosarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "retrieval-iosarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "embedding-tokenizer-iosarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "adapter-onnx-iosarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-iosarm64",
+          "version": "1.10.2",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "apple-bindings-iossimulatorarm64",
+      "packaging": "klib",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-iossimulatorarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "adapter-apple-iossimulatorarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "local-resources-iossimulatorarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "adapter-litert-iossimulatorarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "routing-iossimulatorarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "runtime-iossimulatorarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "retrieval-iossimulatorarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "embedding-tokenizer-iossimulatorarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "adapter-onnx-iossimulatorarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-iossimulatorarm64",
+          "version": "1.10.2",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "apple-bindings-jvm",
+      "packaging": "jar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-jvm",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "adapter-apple-jvm",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "local-resources-jvm",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "adapter-litert-jvm",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "routing-jvm",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "runtime-jvm",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "retrieval-jvm",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "embedding-tokenizer-jvm",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "adapter-onnx-jvm",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-jvm",
+          "version": "1.10.2",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "core",
+      "packaging": "jar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core",
+          "version": "1.10.2",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-serialization-json",
+          "version": "1.13.0",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "core-android",
+      "packaging": "aar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-jvm",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-serialization-json-jvm",
+          "version": "1.13.0",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "core-iosarm64",
+      "packaging": "klib",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-iosarm64",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-serialization-json-iosarm64",
+          "version": "1.13.0",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "core-iossimulatorarm64",
+      "packaging": "klib",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-iossimulatorarm64",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-serialization-json-iossimulatorarm64",
+          "version": "1.13.0",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "core-jvm",
+      "packaging": "jar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-jvm",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-serialization-json-jvm",
+          "version": "1.13.0",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "embedding-tokenizer",
+      "packaging": "jar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "com.squareup.okio",
+          "artifactId": "okio",
+          "version": "3.18.2",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "embedding-tokenizer-android",
+      "packaging": "aar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "com.squareup.okio",
+          "artifactId": "okio-jvm",
+          "version": "3.18.2",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "embedding-tokenizer-iosarm64",
+      "packaging": "klib",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "com.squareup.okio",
+          "artifactId": "okio-iosarm64",
+          "version": "3.18.2",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "embedding-tokenizer-iossimulatorarm64",
+      "packaging": "klib",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "com.squareup.okio",
+          "artifactId": "okio-iossimulatorarm64",
+          "version": "3.18.2",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "embedding-tokenizer-jvm",
+      "packaging": "jar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "com.squareup.okio",
+          "artifactId": "okio-jvm",
+          "version": "3.18.2",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "local-resources",
+      "packaging": "jar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core",
+          "version": "1.10.2",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "local-resources-android",
+      "packaging": "aar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-jvm",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "local-resources-iosarm64",
+      "packaging": "klib",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-iosarm64",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "local-resources-iossimulatorarm64",
+      "packaging": "klib",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-iossimulatorarm64",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "local-resources-jvm",
+      "packaging": "jar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-jvm",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "model-management",
+      "packaging": "jar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core",
+          "version": "1.10.2",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "io.ktor",
+          "artifactId": "ktor-client-core",
+          "version": "3.6.2",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "com.squareup.okio",
+          "artifactId": "okio",
+          "version": "3.18.2",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-serialization-json",
+          "version": "1.13.0",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "model-management-android",
+      "packaging": "aar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-jvm",
+          "version": "1.11.0",
+          "scope": "compile"
+        },
+        {
+          "groupId": "io.ktor",
+          "artifactId": "ktor-client-core-jvm",
+          "version": "3.6.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "com.squareup.okio",
+          "artifactId": "okio-jvm",
+          "version": "3.18.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-serialization-json-jvm",
+          "version": "1.13.0",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "model-management-iosarm64",
+      "packaging": "klib",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-iosarm64",
+          "version": "1.11.0",
+          "scope": "compile"
+        },
+        {
+          "groupId": "io.ktor",
+          "artifactId": "ktor-client-core-iosarm64",
+          "version": "3.6.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "com.squareup.okio",
+          "artifactId": "okio-iosarm64",
+          "version": "3.18.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-serialization-json-iosarm64",
+          "version": "1.13.0",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "model-management-iossimulatorarm64",
+      "packaging": "klib",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-iossimulatorarm64",
+          "version": "1.11.0",
+          "scope": "compile"
+        },
+        {
+          "groupId": "io.ktor",
+          "artifactId": "ktor-client-core-iossimulatorarm64",
+          "version": "3.6.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "com.squareup.okio",
+          "artifactId": "okio-iossimulatorarm64",
+          "version": "3.18.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-serialization-json-iossimulatorarm64",
+          "version": "1.13.0",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "model-management-jvm",
+      "packaging": "jar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-jvm",
+          "version": "1.11.0",
+          "scope": "compile"
+        },
+        {
+          "groupId": "io.ktor",
+          "artifactId": "ktor-client-core-jvm",
+          "version": "3.6.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "com.squareup.okio",
+          "artifactId": "okio-jvm",
+          "version": "3.18.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-serialization-json-jvm",
+          "version": "1.13.0",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "retrieval",
+      "packaging": "jar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "routing",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core",
+          "version": "1.10.2",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "runtime",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "com.squareup.okio",
+          "artifactId": "okio",
+          "version": "3.18.2",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-serialization-json",
+          "version": "1.13.0",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "retrieval-android",
+      "packaging": "aar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-android",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "routing-android",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-jvm",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "runtime-android",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "com.squareup.okio",
+          "artifactId": "okio-jvm",
+          "version": "3.18.2",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-serialization-json-jvm",
+          "version": "1.13.0",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "retrieval-iosarm64",
+      "packaging": "klib",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-iosarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "routing-iosarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-iosarm64",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "runtime-iosarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "com.squareup.okio",
+          "artifactId": "okio-iosarm64",
+          "version": "3.18.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-serialization-json-iosarm64",
+          "version": "1.13.0",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "retrieval-iossimulatorarm64",
+      "packaging": "klib",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-iossimulatorarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "routing-iossimulatorarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-iossimulatorarm64",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "runtime-iossimulatorarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "com.squareup.okio",
+          "artifactId": "okio-iossimulatorarm64",
+          "version": "3.18.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-serialization-json-iossimulatorarm64",
+          "version": "1.13.0",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "retrieval-jvm",
+      "packaging": "jar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-jvm",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "routing-jvm",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-jvm",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "runtime-jvm",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "com.squareup.okio",
+          "artifactId": "okio-jvm",
+          "version": "3.18.2",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-serialization-json-jvm",
+          "version": "1.13.0",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "retrieval-storage-sqldelight",
+      "packaging": "jar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "retrieval",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "app.cash.sqldelight",
+          "artifactId": "runtime",
+          "version": "2.4.1",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core",
+          "version": "1.10.2",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "app.cash.sqldelight",
+          "artifactId": "native-driver",
+          "version": "2.4.1",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "retrieval-storage-sqldelight-android",
+      "packaging": "aar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "retrieval-android",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "app.cash.sqldelight",
+          "artifactId": "runtime-jvm",
+          "version": "2.4.1",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-jvm",
+          "version": "1.10.2",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "retrieval-storage-sqldelight-iosarm64",
+      "packaging": "klib",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "retrieval-iosarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "app.cash.sqldelight",
+          "artifactId": "runtime-iosarm64",
+          "version": "2.4.1",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "app.cash.sqldelight",
+          "artifactId": "native-driver-iosarm64",
+          "version": "2.4.1",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-iosarm64",
+          "version": "1.10.2",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "retrieval-storage-sqldelight-iossimulatorarm64",
+      "packaging": "klib",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "retrieval-iossimulatorarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "app.cash.sqldelight",
+          "artifactId": "runtime-iossimulatorarm64",
+          "version": "2.4.1",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "app.cash.sqldelight",
+          "artifactId": "native-driver-iossimulatorarm64",
+          "version": "2.4.1",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-iossimulatorarm64",
+          "version": "1.10.2",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "retrieval-storage-sqldelight-jvm",
+      "packaging": "jar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "retrieval-jvm",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "app.cash.sqldelight",
+          "artifactId": "runtime-jvm",
+          "version": "2.4.1",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-jvm",
+          "version": "1.10.2",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "routing",
+      "packaging": "jar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core",
+          "version": "1.10.2",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "routing-android",
+      "packaging": "aar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-jvm",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-android",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "routing-iosarm64",
+      "packaging": "klib",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-iosarm64",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-iosarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "routing-iossimulatorarm64",
+      "packaging": "klib",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-iossimulatorarm64",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-iossimulatorarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "routing-jvm",
+      "packaging": "jar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-jvm",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-jvm",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "runtime",
+      "packaging": "jar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core",
+          "version": "1.10.2",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "routing",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "runtime-android",
+      "packaging": "aar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-jvm",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-android",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "routing-android",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "runtime-iosarm64",
+      "packaging": "klib",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-iosarm64",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-iosarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "routing-iosarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "runtime-iossimulatorarm64",
+      "packaging": "klib",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-iossimulatorarm64",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-iossimulatorarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "routing-iossimulatorarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "runtime-jvm",
+      "packaging": "jar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-jvm",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-jvm",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "routing-jvm",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "session-storage-sqldelight",
+      "packaging": "jar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "sessions",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "app.cash.sqldelight",
+          "artifactId": "runtime",
+          "version": "2.4.1",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core",
+          "version": "1.10.2",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "app.cash.sqldelight",
+          "artifactId": "native-driver",
+          "version": "2.4.1",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "session-storage-sqldelight-android",
+      "packaging": "aar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "sessions-android",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "app.cash.sqldelight",
+          "artifactId": "runtime-jvm",
+          "version": "2.4.1",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-jvm",
+          "version": "1.10.2",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "session-storage-sqldelight-iosarm64",
+      "packaging": "klib",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "sessions-iosarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "app.cash.sqldelight",
+          "artifactId": "runtime-iosarm64",
+          "version": "2.4.1",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "app.cash.sqldelight",
+          "artifactId": "native-driver-iosarm64",
+          "version": "2.4.1",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-iosarm64",
+          "version": "1.10.2",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "session-storage-sqldelight-iossimulatorarm64",
+      "packaging": "klib",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "sessions-iossimulatorarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "app.cash.sqldelight",
+          "artifactId": "runtime-iossimulatorarm64",
+          "version": "2.4.1",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "app.cash.sqldelight",
+          "artifactId": "native-driver-iossimulatorarm64",
+          "version": "2.4.1",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-iossimulatorarm64",
+          "version": "1.10.2",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "session-storage-sqldelight-jvm",
+      "packaging": "jar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "sessions-jvm",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "app.cash.sqldelight",
+          "artifactId": "runtime-jvm",
+          "version": "2.4.1",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-jvm",
+          "version": "1.10.2",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "sessions",
+      "packaging": "jar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "routing",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core",
+          "version": "1.10.2",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "runtime",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "com.squareup.okio",
+          "artifactId": "okio",
+          "version": "3.18.2",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-serialization-json",
+          "version": "1.13.0",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "sessions-android",
+      "packaging": "aar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-android",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "routing-android",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-jvm",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "runtime-android",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "com.squareup.okio",
+          "artifactId": "okio-jvm",
+          "version": "3.18.2",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-serialization-json-jvm",
+          "version": "1.13.0",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "sessions-iosarm64",
+      "packaging": "klib",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-iosarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "routing-iosarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-iosarm64",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "runtime-iosarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "com.squareup.okio",
+          "artifactId": "okio-iosarm64",
+          "version": "3.18.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-serialization-json-iosarm64",
+          "version": "1.13.0",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "sessions-iossimulatorarm64",
+      "packaging": "klib",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-iossimulatorarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "routing-iossimulatorarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-iossimulatorarm64",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "runtime-iossimulatorarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "com.squareup.okio",
+          "artifactId": "okio-iossimulatorarm64",
+          "version": "3.18.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-serialization-json-iossimulatorarm64",
+          "version": "1.13.0",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "sessions-jvm",
+      "packaging": "jar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-jvm",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "routing-jvm",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-jvm",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "runtime-jvm",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "com.squareup.okio",
+          "artifactId": "okio-jvm",
+          "version": "3.18.2",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-serialization-json-jvm",
+          "version": "1.13.0",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "structured-output",
+      "packaging": "jar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "routing",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core",
+          "version": "1.10.2",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-serialization-json",
+          "version": "1.13.0",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "runtime",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "structured-output-android",
+      "packaging": "aar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-android",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "routing-android",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-jvm",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-serialization-json-jvm",
+          "version": "1.13.0",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "runtime-android",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "structured-output-iosarm64",
+      "packaging": "klib",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-iosarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "routing-iosarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-iosarm64",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-serialization-json-iosarm64",
+          "version": "1.13.0",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "runtime-iosarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "structured-output-iossimulatorarm64",
+      "packaging": "klib",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-iossimulatorarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "routing-iossimulatorarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-iossimulatorarm64",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-serialization-json-iossimulatorarm64",
+          "version": "1.13.0",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "runtime-iossimulatorarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "structured-output-jvm",
+      "packaging": "jar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-jvm",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "routing-jvm",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-jvm",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-serialization-json-jvm",
+          "version": "1.13.0",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "runtime-jvm",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "testkit",
+      "packaging": "jar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core",
+          "version": "1.10.2",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "runtime"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "runtime"
+        }
+      ]
+    },
+    {
+      "artifact": "testkit-android",
+      "packaging": "aar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-jvm",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-android",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "testkit-iosarm64",
+      "packaging": "klib",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-iosarm64",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-iosarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "testkit-iossimulatorarm64",
+      "packaging": "klib",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-iossimulatorarm64",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-iossimulatorarm64",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        }
+      ]
+    },
+    {
+      "artifact": "testkit-jvm",
+      "packaging": "jar",
+      "sourceLicenseNames": [
+        "The Apache License, Version 2.0"
+      ],
+      "projectUrlPresent": false,
+      "scmPresent": false,
+      "developersPresent": false,
+      "dependencies": [
+        {
+          "groupId": "org.jetbrains.kotlinx",
+          "artifactId": "kotlinx-coroutines-core-jvm",
+          "version": "1.10.2",
+          "scope": "compile"
+        },
+        {
+          "groupId": "dev.ondevice.ai",
+          "artifactId": "core-jvm",
+          "version": "0.1.0-SNAPSHOT",
+          "scope": "compile"
+        },
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.4.21",
+          "scope": "compile"
+        }
+      ]
+    }
+  ],
+  "topLevelArchivesWithLicenseNotice": 158,
+  "findingCounts": {},
+  "findings": [],
+  "limitations": [
+    "Bounded recognizers do not establish complete credential or private-content absence.",
+    "No dependency resolution, vulnerability database, SBOM or legal clearance is performed.",
+    "Only metadata-selected files for this version are inspected; older snapshot files are excluded."
+  ]
+}

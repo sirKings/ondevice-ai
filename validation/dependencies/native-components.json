@@ -1,0 +1,2786 @@
+{
+  "schemaVersion": 1,
+  "reviewStage": "local release preparation",
+  "sourceBaselineCommit": "6ad431d993632417423ddcd2479ab82a016a7036",
+  "scope": "Apple companion package, official cached native artifacts, and three optional model profiles; not a complete repository SBOM or legal clearance",
+  "sourceInputs": [
+    {
+      "path": "LICENSE",
+      "sizeBytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "gitBlobSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "gitBlobSizeBytes": 11358,
+      "gitNewlineNormalization": "none"
+    },
+    {
+      "path": "apple/Package.swift",
+      "sizeBytes": 2173,
+      "sha256": "5469061f1eab45c297a2aa40e1d7fc5c13c1511e36c598a456b8f668942a40f0",
+      "gitBlobSha256": "5469061f1eab45c297a2aa40e1d7fc5c13c1511e36c598a456b8f668942a40f0",
+      "gitBlobSizeBytes": 2173,
+      "gitNewlineNormalization": "none"
+    },
+    {
+      "path": "apple/README.md",
+      "sizeBytes": 6449,
+      "sha256": "5717b13b70835bb4df9b7f173483dc59a6fe9ac63fa9bb0752672892912fd91a",
+      "gitBlobSha256": "5717b13b70835bb4df9b7f173483dc59a6fe9ac63fa9bb0752672892912fd91a",
+      "gitBlobSizeBytes": 6449,
+      "gitNewlineNormalization": "none"
+    },
+    {
+      "path": "apple/scripts/prepare-onnx.py",
+      "sizeBytes": 3858,
+      "sha256": "729a1dd61180e447454b388be75965fa9fde4524fe08b92d962c766014da1850",
+      "gitBlobSha256": "729a1dd61180e447454b388be75965fa9fde4524fe08b92d962c766014da1850",
+      "gitBlobSizeBytes": 3858,
+      "gitNewlineNormalization": "none"
+    },
+    {
+      "path": "apple-bindings/build.gradle.kts",
+      "sizeBytes": 2309,
+      "sha256": "0100f6822613d23767630cde7c1a1878232b233890c6054df83875bdf3a602b0",
+      "gitBlobSha256": "0100f6822613d23767630cde7c1a1878232b233890c6054df83875bdf3a602b0",
+      "gitBlobSizeBytes": 2309,
+      "gitNewlineNormalization": "none"
+    },
+    {
+      "path": "apple/Sources/OnDeviceAIApple/FoundationModelsBackend.swift",
+      "sizeBytes": 16822,
+      "sha256": "1dd6f8532c9fa0485d562413cb5585b2c98cee028a59b0f6271ea0c185376f23",
+      "gitBlobSha256": "1dd6f8532c9fa0485d562413cb5585b2c98cee028a59b0f6271ea0c185376f23",
+      "gitBlobSizeBytes": 16822,
+      "gitNewlineNormalization": "none"
+    },
+    {
+      "path": "apple/Sources/OnDeviceAIOnnx/Resources/LICENSE",
+      "sizeBytes": 1094,
+      "sha256": "c250d6278f0b47a6439fb7592b08b58a55eb9f535aa49a1db63211c3f982b674",
+      "gitBlobSha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+      "gitBlobSizeBytes": 1073,
+      "gitNewlineNormalization": "CRLF_workspace_to_LF_Git_blob_only"
+    },
+    {
+      "path": "apple/Sources/OnDeviceAIOnnx/Resources/ThirdPartyNotices.txt",
+      "sizeBytes": 331175,
+      "sha256": "fb0af774b4d7cffc5b9d046f2aaeade2f37df2f80abf8033c95dfffcc77a8866",
+      "gitBlobSha256": "0e07b95f3a8d6230037707c5c4a2b554d12c4cb67369669ac255635528ffcee2",
+      "gitBlobSizeBytes": 325054,
+      "gitNewlineNormalization": "CRLF_workspace_to_LF_Git_blob_only"
+    },
+    {
+      "path": "samples/android/app/src/main/assets/model-catalog.json",
+      "sizeBytes": 2114,
+      "sha256": "dd08b7db6b93769932411b884c6c17fa8adea1739360313918a02d7e99f64186",
+      "gitBlobSha256": "dd08b7db6b93769932411b884c6c17fa8adea1739360313918a02d7e99f64186",
+      "gitBlobSizeBytes": 2114,
+      "gitNewlineNormalization": "none"
+    },
+    {
+      "path": "samples/android/prepare_demo_pack.py",
+      "sizeBytes": 11023,
+      "sha256": "bab768f6505c58f5bd84190a754c744df8e23f4d9e7320c4fa1bd62a1f93b2b1",
+      "gitBlobSha256": "bab768f6505c58f5bd84190a754c744df8e23f4d9e7320c4fa1bd62a1f93b2b1",
+      "gitBlobSizeBytes": 11023,
+      "gitNewlineNormalization": "none"
+    },
+    {
+      "path": "validation/embeddings/assets.lock.json",
+      "sizeBytes": 1587,
+      "sha256": "95f6c566ae7310e5f02a18d9f175c6da899c0d7e32dd5bb315d2dfba5f4209db",
+      "gitBlobSha256": "95f6c566ae7310e5f02a18d9f175c6da899c0d7e32dd5bb315d2dfba5f4209db",
+      "gitBlobSizeBytes": 1587,
+      "gitNewlineNormalization": "none"
+    },
+    {
+      "path": "validation/embeddings/prepare.py",
+      "sizeBytes": 8646,
+      "sha256": "0daa1e1a3607d795aadae39d34d6516c142f2d5a9d6edff95e6bf027b6aa8b5b",
+      "gitBlobSha256": "0daa1e1a3607d795aadae39d34d6516c142f2d5a9d6edff95e6bf027b6aa8b5b",
+      "gitBlobSizeBytes": 8646,
+      "gitNewlineNormalization": "none"
+    },
+    {
+      "path": "validation/text-models/qwen2.5-1.5b-int8.lock.json",
+      "sizeBytes": 1881,
+      "sha256": "cf599114d924655a4692272b5870fdf3706cb94a48697bcdac519bfd54f0c457",
+      "gitBlobSha256": "cf599114d924655a4692272b5870fdf3706cb94a48697bcdac519bfd54f0c457",
+      "gitBlobSizeBytes": 1881,
+      "gitNewlineNormalization": "none"
+    },
+    {
+      "path": "validation/text-models/prepare.py",
+      "sizeBytes": 9552,
+      "sha256": "8c0ebcb29f7a33ec76f2bba31c4a97a67d0e7d00c3c4c2c6b1ce54dd801b5413",
+      "gitBlobSha256": "8c0ebcb29f7a33ec76f2bba31c4a97a67d0e7d00c3c4c2c6b1ce54dd801b5413",
+      "gitBlobSizeBytes": 9552,
+      "gitNewlineNormalization": "none"
+    }
+  ],
+  "components": [
+    {
+      "id": "first-party-kotlin-aggregate",
+      "classification": "first_party_sdk_binary",
+      "name": "OnDeviceAI",
+      "distribution": "locally generated static XCFramework, not a hosted standalone Swift release",
+      "sourceRecord": "apple-bindings/build.gradle.kts",
+      "licenseSource": "LICENSE",
+      "exportedModules": [
+        "core",
+        "adapter-apple",
+        "local-resources",
+        "adapter-litert",
+        "routing",
+        "runtime",
+        "retrieval",
+        "embedding-tokenizer",
+        "adapter-onnx"
+      ],
+      "reviewStatus": "GENERATED_BINARY_TRANSITIVE_RUNTIME_INVENTORY_OPEN"
+    },
+    {
+      "id": "litert-lm-apple",
+      "classification": "optional_native_sdk_redistribution",
+      "version": "0.20.0",
+      "topLevelDeclaredLicense": "Apache-2.0",
+      "licenseConclusionScope": "top-level project declaration; embedded license texts contain additional third-party terms",
+      "product": "OnDeviceAILiteRT",
+      "url": "https://github.com/google-ai-edge/LiteRT-LM/releases/download/v0.20.0/CLiteRTLM.xcframework.zip",
+      "archiveSha256Pin": "ae6b2b2ea3e46964152110ad5bd64b754f39273add2eb4cc417bbbbd72c5e6e7",
+      "officialManifestCorroborationUrl": "https://github.com/google-ai-edge/LiteRT-LM/blob/v0.20.0/Package.swift",
+      "compressedArchiveRehashedThisReview": false,
+      "inspectionSource": "existing extracted SwiftPM artifact cache",
+      "slices": [
+        {
+          "id": "ios-arm64",
+          "binary": {
+            "path": "validation/device/build/weight-free-ci/SourcePackages/artifacts/apple/CLiteRTLM/CLiteRTLM.xcframework/ios-arm64/CLiteRTLM.framework/CLiteRTLM",
+            "sizeBytes": 47634024,
+            "sha256": "1542a03853568a15d85b52108f82870b09c8e702ab9cc58a41d8b363a3127998"
+          },
+          "license": {
+            "path": "validation/device/build/weight-free-ci/SourcePackages/artifacts/apple/CLiteRTLM/CLiteRTLM.xcframework/ios-arm64/CLiteRTLM.framework/LICENSE",
+            "sizeBytes": 16086,
+            "sha256": "ec40a2da15ab0e8b44a9f787ab210203d3cad32572f5f99744a88eb90ff9ba4e"
+          },
+          "noticesArchive": {
+            "path": "validation/device/build/weight-free-ci/SourcePackages/artifacts/apple/CLiteRTLM/CLiteRTLM.xcframework/ios-arm64/CLiteRTLM.framework/third_party_licenses.bundle/oss_licenses.zip",
+            "sizeBytes": 712858,
+            "sha256": "d5be26a384ca447c61e95e2437a71ab3e8fe2945dd9d6466ea541fa6cf5d8d7f"
+          },
+          "entryCount": 178,
+          "uniqueEntryNameCount": 167,
+          "noticeEntries": [
+            {
+              "name": "Abseil.html",
+              "occurrence": 1,
+              "sizeBytes": 11709,
+              "sha256": "08b7658da72cf2ce450a1e14998031fdf0e9c3d6aef36135427ad4029448a7a9"
+            },
+            {
+              "name": "ahash.html",
+              "occurrence": 1,
+              "sizeBytes": 12276,
+              "sha256": "b4069e94c29c1efeadfc8a6a90e985a92fa562b1b344ac07a747f0cb27bb6b01"
+            },
+            {
+              "name": "aho-corasick.html",
+              "occurrence": 1,
+              "sizeBytes": 2514,
+              "sha256": "b18714b0f4fe93c6f74508d4d95d47278a3e7dd23065a3b457ed6f0512b71bce"
+            },
+            {
+              "name": "allocator-api2.html",
+              "occurrence": 1,
+              "sizeBytes": 11281,
+              "sha256": "da3a250991402e0dbcff11c349e0cf9f77ecfd57ce6930e177a54476eec9981e"
+            },
+            {
+              "name": "antlr4rust.html",
+              "occurrence": 1,
+              "sizeBytes": 1704,
+              "sha256": "6b8d28ae2d5c821ac6fe9044aba4cf3726a2478170de5df57e8f32fce6cf4ea3"
+            },
+            {
+              "name": "anyhow.html",
+              "occurrence": 1,
+              "sizeBytes": 11082,
+              "sha256": "2f86a2ad0a6525e820c01b29b9a43a3df55fa7067b085fea1b4c8c587ee0d2e8"
+            },
+            {
+              "name": "apple_support.html",
+              "occurrence": 1,
+              "sizeBytes": 11706,
+              "sha256": "4ad3c1d76cc60cb3fa98ecebe31bf42f6b44db448d3f5a40613f1a4d3185cbe6"
+            },
+            {
+              "name": "arbitrary.html",
+              "occurrence": 1,
+              "sizeBytes": 12293,
+              "sha256": "41285bdd122e545722f1ea0066991802b2868017f1d190880d1a100d2f4d16ad"
+            },
+            {
+              "name": "atomic.html",
+              "occurrence": 1,
+              "sizeBytes": 12290,
+              "sha256": "bb0e6b79507def2539302b6f4678faa173b92bfda36586226dfd3231e0495ec4"
+            },
+            {
+              "name": "base64.html",
+              "occurrence": 1,
+              "sizeBytes": 12295,
+              "sha256": "fbcc82d219aaeb0d22993fc1639c56ed4df3e36e9426a3c9bf89a4716541936f"
+            },
+            {
+              "name": "better_any.html",
+              "occurrence": 1,
+              "sizeBytes": 11195,
+              "sha256": "4ce854553d2fc628785ad00417f55060ae6f331fe3828ebf641a2d0a9d042cdd"
+            },
+            {
+              "name": "bit-set.html",
+              "occurrence": 1,
+              "sizeBytes": 12293,
+              "sha256": "396ab53fb5bceb02d2c6646c1f00a7c64f87c34074bd97bc453553fd76c52fed"
+            },
+            {
+              "name": "bit-vec.html",
+              "occurrence": 1,
+              "sizeBytes": 12293,
+              "sha256": "396ab53fb5bceb02d2c6646c1f00a7c64f87c34074bd97bc453553fd76c52fed"
+            },
+            {
+              "name": "blobby.html",
+              "occurrence": 1,
+              "sizeBytes": 12303,
+              "sha256": "874bf518b8d7298a4221ecc39807a13441824e7182829b393d77d7aa179bb228"
+            },
+            {
+              "name": "blobby.html",
+              "occurrence": 2,
+              "sizeBytes": 12303,
+              "sha256": "fd11bc04241b4a6419075125d95fdf31c60499ddd93fb61672c5a44bdd89e924"
+            },
+            {
+              "name": "block-buffer.html",
+              "occurrence": 1,
+              "sizeBytes": 12303,
+              "sha256": "874bf518b8d7298a4221ecc39807a13441824e7182829b393d77d7aa179bb228"
+            },
+            {
+              "name": "block-buffer.html",
+              "occurrence": 2,
+              "sizeBytes": 12303,
+              "sha256": "fd11bc04241b4a6419075125d95fdf31c60499ddd93fb61672c5a44bdd89e924"
+            },
+            {
+              "name": "block-padding.html",
+              "occurrence": 1,
+              "sizeBytes": 12303,
+              "sha256": "fd11bc04241b4a6419075125d95fdf31c60499ddd93fb61672c5a44bdd89e924"
+            },
+            {
+              "name": "BoringSSL.html",
+              "occurrence": 1,
+              "sizeBytes": 13471,
+              "sha256": "1b65068fbb7e96433f9cb6033791dc65d86cc2dd335b88e2bb1a91def8b25e44"
+            },
+            {
+              "name": "bytemuck.html",
+              "occurrence": 1,
+              "sizeBytes": 12840,
+              "sha256": "1f5fa47e7facbb7c442cf6d710d54ab609a69797ca2ac9594abbc7d929728968"
+            },
+            {
+              "name": "bytemuck_derive.html",
+              "occurrence": 1,
+              "sizeBytes": 12763,
+              "sha256": "a117bdbd6862299ef2535c9ba154abaf0f5f0b138619d3b781c048c0c920f98f"
+            },
+            {
+              "name": "byteorder.html",
+              "occurrence": 1,
+              "sizeBytes": 2514,
+              "sha256": "b18714b0f4fe93c6f74508d4d95d47278a3e7dd23065a3b457ed6f0512b71bce"
+            },
+            {
+              "name": "castaway.html",
+              "occurrence": 1,
+              "sizeBytes": 1275,
+              "sha256": "3eb5187211c39007492cd838c22083f3a7c201d4302feb123f4cd96fb3b553a2"
+            },
+            {
+              "name": "cfg-if.html",
+              "occurrence": 1,
+              "sizeBytes": 12276,
+              "sha256": "080f1e0842af2b6e45b6b98bdfe1285246d2a574f6a80869a832ebe0cad42790"
+            },
+            {
+              "name": "chacha20.html",
+              "occurrence": 1,
+              "sizeBytes": 12303,
+              "sha256": "eba326c6f851cedfbbe08f09df8b965bfadbaae8fb0051910cc540a66df49ac4"
+            },
+            {
+              "name": "chrono.html",
+              "occurrence": 1,
+              "sizeBytes": 12687,
+              "sha256": "e03640a9bc8d2b0428d6db8dbeb854b6381b34c3b30c1074640e35ad24e03bcb"
+            },
+            {
+              "name": "cipher.html",
+              "occurrence": 1,
+              "sizeBytes": 12291,
+              "sha256": "6bcaf6130b236cd17acaae8f83f29f524f454c44ed1135eb6dd7e7eb320e148c"
+            },
+            {
+              "name": "cmov.html",
+              "occurrence": 1,
+              "sizeBytes": 12812,
+              "sha256": "d1fdecfd830ff065aa0b8268f26be66d3ee6ab3c1ac8b227a30fde6d5c59662f"
+            },
+            {
+              "name": "compact_str.html",
+              "occurrence": 1,
+              "sizeBytes": 1273,
+              "sha256": "190c3c0522efa81acf73e2f57ccd9f7120680b063e2d22ee43b1a5b8c6e54bb0"
+            },
+            {
+              "name": "const-oid.html",
+              "occurrence": 1,
+              "sizeBytes": 12303,
+              "sha256": "e8268758bad0c40e5451152cc8ebb8ad4bee531ac698ed262bd174adc7f6fe7d"
+            },
+            {
+              "name": "const-oid.html",
+              "occurrence": 2,
+              "sizeBytes": 12303,
+              "sha256": "3b7776b0da14d8bbd6ad4bc759ce99721f2188d461b7c2b81221ab0050a0d057"
+            },
+            {
+              "name": "core-foundation-sys.html",
+              "occurrence": 1,
+              "sizeBytes": 12286,
+              "sha256": "645ae7c4fb66d698fd20c027c0052d67178dcdfbc6e479ce51e10b8ad2b17b24"
+            },
+            {
+              "name": "cpufeatures.html",
+              "occurrence": 1,
+              "sizeBytes": 12303,
+              "sha256": "e8268758bad0c40e5451152cc8ebb8ad4bee531ac698ed262bd174adc7f6fe7d"
+            },
+            {
+              "name": "cpuinfo.html",
+              "occurrence": 1,
+              "sizeBytes": 1616,
+              "sha256": "ddc3e423e30434eda61f700fe82fdd0b345c3142691c78925615e6a163107047"
+            },
+            {
+              "name": "crossbeam-deque.html",
+              "occurrence": 1,
+              "sizeBytes": 12318,
+              "sha256": "823abfc7a0a9afe7fea7436eb206f26fd14795e421917e0f979b1cd49cbea85b"
+            },
+            {
+              "name": "crossbeam-epoch.html",
+              "occurrence": 1,
+              "sizeBytes": 12318,
+              "sha256": "823abfc7a0a9afe7fea7436eb206f26fd14795e421917e0f979b1cd49cbea85b"
+            },
+            {
+              "name": "crossbeam-utils.html",
+              "occurrence": 1,
+              "sizeBytes": 12318,
+              "sha256": "823abfc7a0a9afe7fea7436eb206f26fd14795e421917e0f979b1cd49cbea85b"
+            },
+            {
+              "name": "crubit.html",
+              "occurrence": 1,
+              "sizeBytes": 16511,
+              "sha256": "ece2e19aae076017254a24762fa5945b12427c2a53f2f5bbbafaf38286aa700d"
+            },
+            {
+              "name": "crypto-common.html",
+              "occurrence": 1,
+              "sizeBytes": 12286,
+              "sha256": "86b947b94759005e4364868092d94cdc565c9289ef9dcdced978f53be9d9d8c6"
+            },
+            {
+              "name": "crypto-common.html",
+              "occurrence": 2,
+              "sizeBytes": 12291,
+              "sha256": "27271f62a6c400affef60312c1bfdd37ff6fd19bcaa3dafe0ed38a91db3add7f"
+            },
+            {
+              "name": "ctutils.html",
+              "occurrence": 1,
+              "sizeBytes": 12812,
+              "sha256": "7b59d9d3456c81ba7adc2e16081ad0d21abe3505680955eade3411e43c99a41a"
+            },
+            {
+              "name": "cxx.html",
+              "occurrence": 1,
+              "sizeBytes": 11082,
+              "sha256": "2f86a2ad0a6525e820c01b29b9a43a3df55fa7067b085fea1b4c8c587ee0d2e8"
+            },
+            {
+              "name": "cxxbridge-macro.html",
+              "occurrence": 1,
+              "sizeBytes": 11082,
+              "sha256": "2f86a2ad0a6525e820c01b29b9a43a3df55fa7067b085fea1b4c8c587ee0d2e8"
+            },
+            {
+              "name": "daachorse.html",
+              "occurrence": 1,
+              "sizeBytes": 11082,
+              "sha256": "2f86a2ad0a6525e820c01b29b9a43a3df55fa7067b085fea1b4c8c587ee0d2e8"
+            },
+            {
+              "name": "Darts-clone.html",
+              "occurrence": 1,
+              "sizeBytes": 1512,
+              "sha256": "244942f154cc12ec9f37d417b2329c61a1a70262f1a4ba8d67453905ad4b4d55"
+            },
+            {
+              "name": "dary_heap.html",
+              "occurrence": 1,
+              "sizeBytes": 11082,
+              "sha256": "2f86a2ad0a6525e820c01b29b9a43a3df55fa7067b085fea1b4c8c587ee0d2e8"
+            },
+            {
+              "name": "derive_arbitrary.html",
+              "occurrence": 1,
+              "sizeBytes": 12293,
+              "sha256": "41285bdd122e545722f1ea0066991802b2868017f1d190880d1a100d2f4d16ad"
+            },
+            {
+              "name": "derive_builder.html",
+              "occurrence": 1,
+              "sizeBytes": 12829,
+              "sha256": "a0c2eef47b933533aaaea191b22321ade02a22bd6797f82ee3a6c99f0960c11f"
+            },
+            {
+              "name": "derive_builder_macro.html",
+              "occurrence": 1,
+              "sizeBytes": 12829,
+              "sha256": "a0c2eef47b933533aaaea191b22321ade02a22bd6797f82ee3a6c99f0960c11f"
+            },
+            {
+              "name": "derivre.html",
+              "occurrence": 1,
+              "sizeBytes": 1341,
+              "sha256": "65ef37647c269c2c1bc239a95c49061ff23c2856d774a24c13463c8f9156addc"
+            },
+            {
+              "name": "digest.html",
+              "occurrence": 1,
+              "sizeBytes": 12278,
+              "sha256": "70bb5c328241c46de63a6de893bb278ee79b1f3c8dd9f8912641c0e242f15f6b"
+            },
+            {
+              "name": "digest.html",
+              "occurrence": 2,
+              "sizeBytes": 12324,
+              "sha256": "8f5b6d5fa71a45cee8abc9a8c2a9bd434c45cf912d3efccd792935c238f0d921"
+            },
+            {
+              "name": "Eigen3.html",
+              "occurrence": 1,
+              "sizeBytes": 68242,
+              "sha256": "4cf08be5428d45843b6dd0d02b209a22fe316be6b00398bc51d8214af9e52b64"
+            },
+            {
+              "name": "either.html",
+              "occurrence": 1,
+              "sizeBytes": 12262,
+              "sha256": "68396970bf07aa6dd2bd1400b1816e7ebf40bc965290b10be68b35a0918e3af6"
+            },
+            {
+              "name": "equivalent.html",
+              "occurrence": 1,
+              "sizeBytes": 12268,
+              "sha256": "28447c1308cb492571db46cba9c4820c91c1bc269288429580edb96030a5a4e3"
+            },
+            {
+              "name": "esaxx-rs.html",
+              "occurrence": 1,
+              "sizeBytes": 13977,
+              "sha256": "bd19a1de994274e0c58cef3a1040d69543d9b215771501cdaff17c04f19021cc"
+            },
+            {
+              "name": "fancy-regex.html",
+              "occurrence": 1,
+              "sizeBytes": 1281,
+              "sha256": "ce7f9bf6478cb21958ad1e59fd11dec688b1dc3919caa6438ae3f9efeabe2478"
+            },
+            {
+              "name": "FlatBuffers.html",
+              "occurrence": 1,
+              "sizeBytes": 11706,
+              "sha256": "4ad3c1d76cc60cb3fa98ecebe31bf42f6b44db448d3f5a40613f1a4d3185cbe6"
+            },
+            {
+              "name": "foldhash.html",
+              "occurrence": 1,
+              "sizeBytes": 1048,
+              "sha256": "b603d4a33faf3383f8460cf8bce1573bd906c870dd4366a41d8250b95972ad52"
+            },
+            {
+              "name": "FP16.html",
+              "occurrence": 1,
+              "sizeBytes": 1357,
+              "sha256": "0a42be2e0ba61e6f723687bd128022a95399bebd217580165073da23d373de67"
+            },
+            {
+              "name": "FXdiv.html",
+              "occurrence": 1,
+              "sizeBytes": 1317,
+              "sha256": "54c10a1bd0d8b0d27fd6c8388668baee1fd2a7945735a993df62cfb6e56e7dda"
+            },
+            {
+              "name": "gemmlowp.html",
+              "occurrence": 1,
+              "sizeBytes": 11706,
+              "sha256": "4ad3c1d76cc60cb3fa98ecebe31bf42f6b44db448d3f5a40613f1a4d3185cbe6"
+            },
+            {
+              "name": "generic-array.html",
+              "occurrence": 1,
+              "sizeBytes": 1307,
+              "sha256": "8b401b6e65cc317e324b283e44fd947bcee79686eb9402f2afbbd8c9eb5d8a75"
+            },
+            {
+              "name": "getrandom.html",
+              "occurrence": 1,
+              "sizeBytes": 12351,
+              "sha256": "2ea668a0410c6eb0e3e890bdc062e4baaf23843bf066b85cfc080c53be22cf5f"
+            },
+            {
+              "name": "getrandom.html",
+              "occurrence": 2,
+              "sizeBytes": 12351,
+              "sha256": "40ef077e9f8472c7f8d3fa408604341ce4c4557087345da17c1c9370c5131945"
+            },
+            {
+              "name": "getrandom.html",
+              "occurrence": 3,
+              "sizeBytes": 12351,
+              "sha256": "5dabcebd437b4e0310da60b281823a77290ecdd6c4c6974c346e7f77e2032bdc"
+            },
+            {
+              "name": "gloop.html",
+              "occurrence": 1,
+              "sizeBytes": 11705,
+              "sha256": "f3938cbfcf18a2468217eeff3e70c92d724327f3a3d9d2adb6ca90cd230a1aba"
+            },
+            {
+              "name": "hashbrown.html",
+              "occurrence": 1,
+              "sizeBytes": 12283,
+              "sha256": "acc85732c9248219c52b3314cc0044f1480ecce8445b7e52f0a73dcb8fb743d3"
+            },
+            {
+              "name": "hashbrown.html",
+              "occurrence": 2,
+              "sizeBytes": 12283,
+              "sha256": "acc85732c9248219c52b3314cc0044f1480ecce8445b7e52f0a73dcb8fb743d3"
+            },
+            {
+              "name": "highway.html",
+              "occurrence": 1,
+              "sizeBytes": 13799,
+              "sha256": "aa959a405bd84396005c58c9b51ba8ff1118de07087d83d96d9bf1bac01d8469"
+            },
+            {
+              "name": "HighwayHash.html",
+              "occurrence": 1,
+              "sizeBytes": 11707,
+              "sha256": "328433bb4725913b08110bdd890dedd1bb02463640958299fc31f54df7e2a4e3"
+            },
+            {
+              "name": "hybrid-array.html",
+              "occurrence": 1,
+              "sizeBytes": 12303,
+              "sha256": "879840517c121150295743cd17d72d32ad4d424dfa7681695fc9a294fc286dfd"
+            },
+            {
+              "name": "iana-time-zone.html",
+              "occurrence": 1,
+              "sizeBytes": 12263,
+              "sha256": "39dbb85f581bd385288754ad35f7423a490a6d8620463e9983e39a109dee7c74"
+            },
+            {
+              "name": "ICU4C.html",
+              "occurrence": 1,
+              "sizeBytes": 35341,
+              "sha256": "c81e4bcf636f97e648e75c2c810371a151ab5d0bfdaccde7872f3156275d0264"
+            },
+            {
+              "name": "indexmap.html",
+              "occurrence": 1,
+              "sizeBytes": 12268,
+              "sha256": "945b9b275a98a75470c51979fb239b79a3af739264ff6db2e7c8735281764a95"
+            },
+            {
+              "name": "inout.html",
+              "occurrence": 1,
+              "sizeBytes": 12336,
+              "sha256": "bf5b0c40fd3f07e2b9fc9d43e7f2b391329a3fd582d1f8fd1e5b65507cd37c4c"
+            },
+            {
+              "name": "itertools.html",
+              "occurrence": 1,
+              "sizeBytes": 12262,
+              "sha256": "68396970bf07aa6dd2bd1400b1816e7ebf40bc965290b10be68b35a0918e3af6"
+            },
+            {
+              "name": "itoa.html",
+              "occurrence": 1,
+              "sizeBytes": 11082,
+              "sha256": "2f86a2ad0a6525e820c01b29b9a43a3df55fa7067b085fea1b4c8c587ee0d2e8"
+            },
+            {
+              "name": "json.html",
+              "occurrence": 1,
+              "sizeBytes": 1275,
+              "sha256": "2d139bb842c5244cf04c7017f04eb80c4e1d1c98ae8f0fd9f38d59c13d6b1bcc"
+            },
+            {
+              "name": "KhronosOpenGLheaders.html",
+              "occurrence": 1,
+              "sizeBytes": 13544,
+              "sha256": "8c4a1d14a4010795bf10f4e5206054dff58d49f176786a2d0f9fee4630bebab9"
+            },
+            {
+              "name": "KissFFT.html",
+              "occurrence": 1,
+              "sizeBytes": 3714,
+              "sha256": "96f7fd6979a934281c8b20aae10c1fc55a1bf5dded29b176414853c48db2930c"
+            },
+            {
+              "name": "KleidiAI.html",
+              "occurrence": 1,
+              "sizeBytes": 12254,
+              "sha256": "24b104653b1df448b378a12bda15403f4ab389286f455c8775537b6a0646d44f"
+            },
+            {
+              "name": "lazy_static.html",
+              "occurrence": 1,
+              "sizeBytes": 12290,
+              "sha256": "31e94d264eb7e25a412d4aca5bd018b76c6877c13a972da8f1540ffa3e95ce56"
+            },
+            {
+              "name": "libc.html",
+              "occurrence": 1,
+              "sizeBytes": 11125,
+              "sha256": "dcb4a52896554578e3a7c6db9deab385711b4c525c64ce52319a33317e254741"
+            },
+            {
+              "name": "libm.html",
+              "occurrence": 1,
+              "sizeBytes": 13850,
+              "sha256": "57220eb277b72476756de78952e9b3f4b4ed3936b9f439b6f2c1c04289a58ce4"
+            },
+            {
+              "name": "llguidance.html",
+              "occurrence": 1,
+              "sizeBytes": 1341,
+              "sha256": "65ef37647c269c2c1bc239a95c49061ff23c2856d774a24c13463c8f9156addc"
+            },
+            {
+              "name": "lock_api.html",
+              "occurrence": 1,
+              "sizeBytes": 12290,
+              "sha256": "bb0e6b79507def2539302b6f4678faa173b92bfda36586226dfd3231e0495ec4"
+            },
+            {
+              "name": "log.html",
+              "occurrence": 1,
+              "sizeBytes": 12290,
+              "sha256": "6396dd4f44c952af138ce82e0807842f4408f93619fbf77920478a37913449ba"
+            },
+            {
+              "name": "macro_rules_attribute.html",
+              "occurrence": 1,
+              "sizeBytes": 13802,
+              "sha256": "12c724f61a2e50bac0b36ea3e89f91f991d7159bda7380f913b023093b774281"
+            },
+            {
+              "name": "macro_rules_attribute-proc_macro.html",
+              "occurrence": 1,
+              "sizeBytes": 13802,
+              "sha256": "12c724f61a2e50bac0b36ea3e89f91f991d7159bda7380f913b023093b774281"
+            },
+            {
+              "name": "md-5.html",
+              "occurrence": 1,
+              "sizeBytes": 12359,
+              "sha256": "75d29a8f68132238db0de38f862b5379414d0564b005fccd96c24ecf717b73dc"
+            },
+            {
+              "name": "MediaPipe.html",
+              "occurrence": 1,
+              "sizeBytes": 12687,
+              "sha256": "4445baf247ceb69da042d16d7c28c9e91ef1be46cf6a7f794149f47d2054af54"
+            },
+            {
+              "name": "minijinja.html",
+              "occurrence": 1,
+              "sizeBytes": 11195,
+              "sha256": "4ce854553d2fc628785ad00417f55060ae6f331fe3828ebf641a2d0a9d042cdd"
+            },
+            {
+              "name": "minimal-lexical.html",
+              "occurrence": 1,
+              "sizeBytes": 14655,
+              "sha256": "5314c1f6226726ae4206575c05ff279a01f2450418aa0a192494dc10d3f6e61b"
+            },
+            {
+              "name": "minizip.html",
+              "occurrence": 1,
+              "sizeBytes": 4918,
+              "sha256": "e955e3d01f10499ce8d27b8fe01bc719a44000e5218f0727e2336bf5285e8055"
+            },
+            {
+              "name": "ml_drift.html",
+              "occurrence": 1,
+              "sizeBytes": 11705,
+              "sha256": "91fc1eb03e46f1a16afa2aaf799dca7db57a6329a863c7895c0e86c9a514a404"
+            },
+            {
+              "name": "monostate.html",
+              "occurrence": 1,
+              "sizeBytes": 11082,
+              "sha256": "2f86a2ad0a6525e820c01b29b9a43a3df55fa7067b085fea1b4c8c587ee0d2e8"
+            },
+            {
+              "name": "monostate-impl.html",
+              "occurrence": 1,
+              "sizeBytes": 11082,
+              "sha256": "2f86a2ad0a6525e820c01b29b9a43a3df55fa7067b085fea1b4c8c587ee0d2e8"
+            },
+            {
+              "name": "murmur3.html",
+              "occurrence": 1,
+              "sizeBytes": 12784,
+              "sha256": "c6ab212414a9c5bce605dcd901b81cfbade1a1a1f17233763d57ff92c0d8b745"
+            },
+            {
+              "name": "nom.html",
+              "occurrence": 1,
+              "sizeBytes": 1265,
+              "sha256": "cb2448dda826427fa5ed48dd761e5922e03a52e964228df138eac4735d2182d7"
+            },
+            {
+              "name": "num-traits.html",
+              "occurrence": 1,
+              "sizeBytes": 12290,
+              "sha256": "6396dd4f44c952af138ce82e0807842f4408f93619fbf77920478a37913449ba"
+            },
+            {
+              "name": "odml.html",
+              "occurrence": 1,
+              "sizeBytes": 16490,
+              "sha256": "1bfb620cc72a675b3c92d73b279c864309514b8767691741892de02b346b4aac"
+            },
+            {
+              "name": "once_cell.html",
+              "occurrence": 1,
+              "sizeBytes": 12242,
+              "sha256": "66b18bfced47c873b06be82c6d622472a8995b885cbc611afcb14dd55f278f33"
+            },
+            {
+              "name": "OouraFFT.html",
+              "occurrence": 1,
+              "sizeBytes": 368,
+              "sha256": "379c82d1a3a947f8cd004b1f6ca8f486809f93530db13bd6b53511335112c13f"
+            },
+            {
+              "name": "opencl_headers.html",
+              "occurrence": 1,
+              "sizeBytes": 11706,
+              "sha256": "4ad3c1d76cc60cb3fa98ecebe31bf42f6b44db448d3f5a40613f1a4d3185cbe6"
+            },
+            {
+              "name": "openfst.html",
+              "occurrence": 1,
+              "sizeBytes": 12256,
+              "sha256": "73f6693a9dc1d154c94216a723d242c11c6363fc2caf7347e9c80b1085913141"
+            },
+            {
+              "name": "parking_lot.html",
+              "occurrence": 1,
+              "sizeBytes": 12290,
+              "sha256": "bb0e6b79507def2539302b6f4678faa173b92bfda36586226dfd3231e0495ec4"
+            },
+            {
+              "name": "parking_lot_core.html",
+              "occurrence": 1,
+              "sizeBytes": 12290,
+              "sha256": "bb0e6b79507def2539302b6f4678faa173b92bfda36586226dfd3231e0495ec4"
+            },
+            {
+              "name": "paste.html",
+              "occurrence": 1,
+              "sizeBytes": 11082,
+              "sha256": "2f86a2ad0a6525e820c01b29b9a43a3df55fa7067b085fea1b4c8c587ee0d2e8"
+            },
+            {
+              "name": "pastey.html",
+              "occurrence": 1,
+              "sizeBytes": 11082,
+              "sha256": "2f86a2ad0a6525e820c01b29b9a43a3df55fa7067b085fea1b4c8c587ee0d2e8"
+            },
+            {
+              "name": "perfetto.html",
+              "occurrence": 1,
+              "sizeBytes": 15344,
+              "sha256": "def232b1059f508dea483f51e3a8bd537aa5c632c6ac1a5151f1d01ced15e973"
+            },
+            {
+              "name": "ppv-lite86.html",
+              "occurrence": 1,
+              "sizeBytes": 12302,
+              "sha256": "20579e1d57025614d67a684a1c1d6d66cb82a0c83381571a5c56567169ba815e"
+            },
+            {
+              "name": "program_image_remapper.html",
+              "occurrence": 1,
+              "sizeBytes": 11706,
+              "sha256": "4ad3c1d76cc60cb3fa98ecebe31bf42f6b44db448d3f5a40613f1a4d3185cbe6"
+            },
+            {
+              "name": "ProtocolBuffers.html",
+              "occurrence": 1,
+              "sizeBytes": 1924,
+              "sha256": "4c9a571db988f0f8f7e258d62b102eb590747461e704aeb331d090709e01a1c7"
+            },
+            {
+              "name": "pthreadpool.html",
+              "occurrence": 1,
+              "sizeBytes": 1570,
+              "sha256": "ad2a034f3daf9b44c95828db7ee7aa1218ae79a03516c8c387f952e1fec8c085"
+            },
+            {
+              "name": "rand.html",
+              "occurrence": 1,
+              "sizeBytes": 11177,
+              "sha256": "72e5e70f7559f6b359b371124c9c2e03180c606958994517143422ce9160c4fc"
+            },
+            {
+              "name": "rand.html",
+              "occurrence": 2,
+              "sizeBytes": 11177,
+              "sha256": "72e5e70f7559f6b359b371124c9c2e03180c606958994517143422ce9160c4fc"
+            },
+            {
+              "name": "rand_chacha.html",
+              "occurrence": 1,
+              "sizeBytes": 11177,
+              "sha256": "72e5e70f7559f6b359b371124c9c2e03180c606958994517143422ce9160c4fc"
+            },
+            {
+              "name": "rand_core.html",
+              "occurrence": 1,
+              "sizeBytes": 11714,
+              "sha256": "36d6a98f1670cf4600d4359efc949334ace27a092fbf0a42c7230c44fde2e356"
+            },
+            {
+              "name": "rand_core.html",
+              "occurrence": 2,
+              "sizeBytes": 11755,
+              "sha256": "5b22c390619e1ad63781b15d0b6c2eeca3ac51fa55b6956801dce943b50e91c5"
+            },
+            {
+              "name": "rand_core.html",
+              "occurrence": 3,
+              "sizeBytes": 11755,
+              "sha256": "5b22c390619e1ad63781b15d0b6c2eeca3ac51fa55b6956801dce943b50e91c5"
+            },
+            {
+              "name": "rayon.html",
+              "occurrence": 1,
+              "sizeBytes": 12290,
+              "sha256": "31e94d264eb7e25a412d4aca5bd018b76c6877c13a972da8f1540ffa3e95ce56"
+            },
+            {
+              "name": "rayon-cond.html",
+              "occurrence": 1,
+              "sizeBytes": 12273,
+              "sha256": "b3d50cb7865ce03a844a180606c8bcac55ba03956cecc27adb8c8c8081c5b829"
+            },
+            {
+              "name": "rayon-core.html",
+              "occurrence": 1,
+              "sizeBytes": 12290,
+              "sha256": "31e94d264eb7e25a412d4aca5bd018b76c6877c13a972da8f1540ffa3e95ce56"
+            },
+            {
+              "name": "RE2.html",
+              "occurrence": 1,
+              "sizeBytes": 1750,
+              "sha256": "5ff0ed89a94134273ead6a763224a701326e741e22505e0d7a8f61952d7b87e8"
+            },
+            {
+              "name": "regex.html",
+              "occurrence": 1,
+              "sizeBytes": 13494,
+              "sha256": "8266e2b1873bc8917a994bc983f9757e4f95f37b959083b948c2d6c745b23d67"
+            },
+            {
+              "name": "regex-automata.html",
+              "occurrence": 1,
+              "sizeBytes": 12290,
+              "sha256": "6396dd4f44c952af138ce82e0807842f4408f93619fbf77920478a37913449ba"
+            },
+            {
+              "name": "regex-syntax.html",
+              "occurrence": 1,
+              "sizeBytes": 15188,
+              "sha256": "79d7f53cfa2661b2873f720e511c8823b6012834da5889778d258624d8f64d33"
+            },
+            {
+              "name": "rules_cc.html",
+              "occurrence": 1,
+              "sizeBytes": 11705,
+              "sha256": "f3938cbfcf18a2468217eeff3e70c92d724327f3a3d9d2adb6ca90cd230a1aba"
+            },
+            {
+              "name": "rules_rust.html",
+              "occurrence": 1,
+              "sizeBytes": 11706,
+              "sha256": "4ad3c1d76cc60cb3fa98ecebe31bf42f6b44db448d3f5a40613f1a4d3185cbe6"
+            },
+            {
+              "name": "rules_swift.html",
+              "occurrence": 1,
+              "sizeBytes": 11706,
+              "sha256": "4ad3c1d76cc60cb3fa98ecebe31bf42f6b44db448d3f5a40613f1a4d3185cbe6"
+            },
+            {
+              "name": "RustlibzbindingsGooglepatch.html",
+              "occurrence": 1,
+              "sizeBytes": 2706,
+              "sha256": "7ce7a6126b252366d4cc74e2f157c003291e868aec77684209f083061e8333aa"
+            },
+            {
+              "name": "rustversion.html",
+              "occurrence": 1,
+              "sizeBytes": 11082,
+              "sha256": "2f86a2ad0a6525e820c01b29b9a43a3df55fa7067b085fea1b4c8c587ee0d2e8"
+            },
+            {
+              "name": "ruy.html",
+              "occurrence": 1,
+              "sizeBytes": 11706,
+              "sha256": "4ad3c1d76cc60cb3fa98ecebe31bf42f6b44db448d3f5a40613f1a4d3185cbe6"
+            },
+            {
+              "name": "ryu.html",
+              "occurrence": 1,
+              "sizeBytes": 11397,
+              "sha256": "24f80af74bf0caffcbf41252b9d8f459b5ff32995435735ed14cf0dadd218e5f"
+            },
+            {
+              "name": "SafeInt.html",
+              "occurrence": 1,
+              "sizeBytes": 4274,
+              "sha256": "07ac1c55d38c8dcf088feb0327d5670bebfe036ffc9656113364b3c9f186fab2"
+            },
+            {
+              "name": "scopeguard.html",
+              "occurrence": 1,
+              "sizeBytes": 12324,
+              "sha256": "237176a4296874769e31191db877ef09e5dadf32a4195018a7b4fa21677d771c"
+            },
+            {
+              "name": "SentencePiece.html",
+              "occurrence": 1,
+              "sizeBytes": 16316,
+              "sha256": "0ffb6842d52c9806ca29f5f96d21ffccffdfb26d6eae33dfad27c77589664dab"
+            },
+            {
+              "name": "serde.html",
+              "occurrence": 1,
+              "sizeBytes": 11082,
+              "sha256": "2f86a2ad0a6525e820c01b29b9a43a3df55fa7067b085fea1b4c8c587ee0d2e8"
+            },
+            {
+              "name": "serde_core.html",
+              "occurrence": 1,
+              "sizeBytes": 11082,
+              "sha256": "2f86a2ad0a6525e820c01b29b9a43a3df55fa7067b085fea1b4c8c587ee0d2e8"
+            },
+            {
+              "name": "serde_derive.html",
+              "occurrence": 1,
+              "sizeBytes": 11082,
+              "sha256": "2f86a2ad0a6525e820c01b29b9a43a3df55fa7067b085fea1b4c8c587ee0d2e8"
+            },
+            {
+              "name": "serde_json.html",
+              "occurrence": 1,
+              "sizeBytes": 11082,
+              "sha256": "2f86a2ad0a6525e820c01b29b9a43a3df55fa7067b085fea1b4c8c587ee0d2e8"
+            },
+            {
+              "name": "sha1.html",
+              "occurrence": 1,
+              "sizeBytes": 12417,
+              "sha256": "f542f1db886cfd91e1d28457b3c95dada5eea8b591585b08fc5b4e1ab6c12060"
+            },
+            {
+              "name": "smallvec.html",
+              "occurrence": 1,
+              "sizeBytes": 12291,
+              "sha256": "8e95a166bfea736b7d406b17280f74e6c6f6593105317440f8dc3cdbdbee3d72"
+            },
+            {
+              "name": "spm_precompiled.html",
+              "occurrence": 1,
+              "sizeBytes": 11705,
+              "sha256": "91fc1eb03e46f1a16afa2aaf799dca7db57a6329a863c7895c0e86c9a514a404"
+            },
+            {
+              "name": "src.html",
+              "occurrence": 1,
+              "sizeBytes": 16316,
+              "sha256": "0ffb6842d52c9806ca29f5f96d21ffccffdfb26d6eae33dfad27c77589664dab"
+            },
+            {
+              "name": "static_assertions.html",
+              "occurrence": 1,
+              "sizeBytes": 11706,
+              "sha256": "4ad3c1d76cc60cb3fa98ecebe31bf42f6b44db448d3f5a40613f1a4d3185cbe6"
+            },
+            {
+              "name": "stb.html",
+              "occurrence": 1,
+              "sizeBytes": 2718,
+              "sha256": "2f6a1e9a165d3de01e68f542a667a30e0d7e078e98397e093acab1cf9d533eb0"
+            },
+            {
+              "name": "strum.html",
+              "occurrence": 1,
+              "sizeBytes": 1272,
+              "sha256": "6e2db1a2a900510965edb9f28d0613a6d4c9fc9539134b720f14998405c0f5e8"
+            },
+            {
+              "name": "strum_macros.html",
+              "occurrence": 1,
+              "sizeBytes": 1272,
+              "sha256": "6e2db1a2a900510965edb9f28d0613a6d4c9fc9539134b720f14998405c0f5e8"
+            },
+            {
+              "name": "subtle.html",
+              "occurrence": 1,
+              "sizeBytes": 1773,
+              "sha256": "ea83d424f6b7428107de0b52fb51b17b5b368816cd60966e4273e05482868212"
+            },
+            {
+              "name": "TCMalloc.html",
+              "occurrence": 1,
+              "sizeBytes": 11708,
+              "sha256": "db2f99892e557b269d382c1f4fed598198ad67a06b4e3b3d92d82ee36ba0665f"
+            },
+            {
+              "name": "TensorFlow.html",
+              "occurrence": 1,
+              "sizeBytes": 13935,
+              "sha256": "5a27f3a6f86903a704b64d211eb52f0f904c44ffa65fef1c6f8f2c529be3a674"
+            },
+            {
+              "name": "thiserror.html",
+              "occurrence": 1,
+              "sizeBytes": 11082,
+              "sha256": "2f86a2ad0a6525e820c01b29b9a43a3df55fa7067b085fea1b4c8c587ee0d2e8"
+            },
+            {
+              "name": "thiserror-impl.html",
+              "occurrence": 1,
+              "sizeBytes": 11082,
+              "sha256": "2f86a2ad0a6525e820c01b29b9a43a3df55fa7067b085fea1b4c8c587ee0d2e8"
+            },
+            {
+              "name": "tinyvec.html",
+              "occurrence": 1,
+              "sizeBytes": 13628,
+              "sha256": "4751da475df2df7e8768a416c3d57410f9ffcc355ada50e90d785e2317adce13"
+            },
+            {
+              "name": "tinyvec_macros.html",
+              "occurrence": 1,
+              "sizeBytes": 13680,
+              "sha256": "b61612307893d51d8687db75c4a1aaed156c05912015c035342f36d3721421ae"
+            },
+            {
+              "name": "tokenizers.html",
+              "occurrence": 1,
+              "sizeBytes": 12875,
+              "sha256": "7bc8588f9847ceab446d1d3aaaf7880118a563053fc4c9fa6c6f528a1b90ac8b"
+            },
+            {
+              "name": "tokenizers_cpp.html",
+              "occurrence": 1,
+              "sizeBytes": 11705,
+              "sha256": "91fc1eb03e46f1a16afa2aaf799dca7db57a6329a863c7895c0e86c9a514a404"
+            },
+            {
+              "name": "toktrie.html",
+              "occurrence": 1,
+              "sizeBytes": 1341,
+              "sha256": "65ef37647c269c2c1bc239a95c49061ff23c2856d774a24c13463c8f9156addc"
+            },
+            {
+              "name": "typed-arena.html",
+              "occurrence": 1,
+              "sizeBytes": 1283,
+              "sha256": "d9210d0bf2bcb3b78455ae205c1104ec631a7e0cb8fcbaf8b13ab122b2469b0b"
+            },
+            {
+              "name": "typenum.html",
+              "occurrence": 1,
+              "sizeBytes": 12290,
+              "sha256": "e35e5bb194429122a81f5cf1cf691db1aba478504fef40e64b414ce1e5d52b4e"
+            },
+            {
+              "name": "tzdatabase.html",
+              "occurrence": 1,
+              "sizeBytes": 2017,
+              "sha256": "613d5e9ed7ab44f3ccbde4dc1c9ca8b8153730b18fad9b024bb3daa6de57d70f"
+            },
+            {
+              "name": "unicode-normalization.html",
+              "occurrence": 1,
+              "sizeBytes": 14317,
+              "sha256": "8fc2094c66006fc659369204d7f816092fa2a370eec71725b2ba7120af5ab3f7"
+            },
+            {
+              "name": "unicode-segmentation.html",
+              "occurrence": 1,
+              "sizeBytes": 12290,
+              "sha256": "913a998f00abc5136137fd11e4bc539655d3ca8aaa8037a945ae8aaf595ddce3"
+            },
+            {
+              "name": "unicode_categories.html",
+              "occurrence": 1,
+              "sizeBytes": 12807,
+              "sha256": "7a96759003c52db4f0e141d9583298932b5d24787963f1c47ec687f023639335"
+            },
+            {
+              "name": "UTF.html",
+              "occurrence": 1,
+              "sizeBytes": 948,
+              "sha256": "184580e54bd44f5c1f4cd0731f6e8d29895cda6e57af3bc7fc43b727fd23af70"
+            },
+            {
+              "name": "utf8_range.html",
+              "occurrence": 1,
+              "sizeBytes": 1291,
+              "sha256": "52a4ea1cc36daddc8bce05b89d04633788a9ed91c983202c368dabfd45430e36"
+            },
+            {
+              "name": "uuid.html",
+              "occurrence": 1,
+              "sizeBytes": 12376,
+              "sha256": "58c4b8e372c410831fa3f116ee08150254bcdf7bfab3b4036fe2b55ff8700dc6"
+            },
+            {
+              "name": "XNNPACK.html",
+              "occurrence": 1,
+              "sizeBytes": 1752,
+              "sha256": "2b5d0706fb45f6753c80665db3e35503625cf04ae37b36db4c9f2bd41d2b9e69"
+            },
+            {
+              "name": "zerocopy.html",
+              "occurrence": 1,
+              "sizeBytes": 14073,
+              "sha256": "9f73827e4040ab58b2582e56a36243a582519300a0b8b8e59057a697b966b6d5"
+            },
+            {
+              "name": "zerocopy-derive.html",
+              "occurrence": 1,
+              "sizeBytes": 14073,
+              "sha256": "9f73827e4040ab58b2582e56a36243a582519300a0b8b8e59057a697b966b6d5"
+            },
+            {
+              "name": "zeroize.html",
+              "occurrence": 1,
+              "sizeBytes": 12812,
+              "sha256": "21fbed33a4b3a0e3c6fa43785c0e032b6344490dbd42e22a01d022a5d37f28ee"
+            },
+            {
+              "name": "zeroize_derive.html",
+              "occurrence": 1,
+              "sizeBytes": 12825,
+              "sha256": "5cbef221f691da3d26ac42f07e2e3a562b6ced851fd86233fdb79edfa50dceef"
+            },
+            {
+              "name": "zlib.html",
+              "occurrence": 1,
+              "sizeBytes": 2706,
+              "sha256": "7ce7a6126b252366d4cc74e2f157c003291e868aec77684209f083061e8333aa"
+            },
+            {
+              "name": "zmij.html",
+              "occurrence": 1,
+              "sizeBytes": 1223,
+              "sha256": "fd474f05a80d62d7a06f3bc6edade299b78502feb1596910bf78e7d313e66fed"
+            },
+            {
+              "name": "Zstandard.html",
+              "occurrence": 1,
+              "sizeBytes": 4095,
+              "sha256": "39ac3a6335b4c3e509f60dfa9f5a5dfa90df274327358c11a133c692d493250e"
+            },
+            {
+              "name": "oss_licenses_index.txt",
+              "occurrence": 1,
+              "sizeBytes": 4604,
+              "sha256": "b25288b31fbe9469576158d0dcbaa38648bcf985bc8f1035faf70de126ef61fc"
+            }
+          ]
+        },
+        {
+          "id": "ios-arm64-simulator",
+          "binary": {
+            "path": "validation/device/build/weight-free-ci/SourcePackages/artifacts/apple/CLiteRTLM/CLiteRTLM.xcframework/ios-arm64-simulator/CLiteRTLM.framework/CLiteRTLM",
+            "sizeBytes": 44997296,
+            "sha256": "74988c256207abd99681e570713d031869dd0f57c5af4ab58e8a189e04a746c1"
+          },
+          "license": {
+            "path": "validation/device/build/weight-free-ci/SourcePackages/artifacts/apple/CLiteRTLM/CLiteRTLM.xcframework/ios-arm64-simulator/CLiteRTLM.framework/LICENSE",
+            "sizeBytes": 16086,
+            "sha256": "ec40a2da15ab0e8b44a9f787ab210203d3cad32572f5f99744a88eb90ff9ba4e"
+          },
+          "noticesArchive": {
+            "path": "validation/device/build/weight-free-ci/SourcePackages/artifacts/apple/CLiteRTLM/CLiteRTLM.xcframework/ios-arm64-simulator/CLiteRTLM.framework/third_party_licenses.bundle/oss_licenses.zip",
+            "sizeBytes": 708587,
+            "sha256": "13146a630879c6b3527474c819b57d7d0dcf37ddde4ce7c824744d80cea1a58e"
+          },
+          "entryCount": 177,
+          "uniqueEntryNameCount": 166,
+          "noticeEntries": [
+            {
+              "name": "Abseil.html",
+              "occurrence": 1,
+              "sizeBytes": 11709,
+              "sha256": "08b7658da72cf2ce450a1e14998031fdf0e9c3d6aef36135427ad4029448a7a9"
+            },
+            {
+              "name": "ahash.html",
+              "occurrence": 1,
+              "sizeBytes": 12276,
+              "sha256": "b4069e94c29c1efeadfc8a6a90e985a92fa562b1b344ac07a747f0cb27bb6b01"
+            },
+            {
+              "name": "aho-corasick.html",
+              "occurrence": 1,
+              "sizeBytes": 2514,
+              "sha256": "b18714b0f4fe93c6f74508d4d95d47278a3e7dd23065a3b457ed6f0512b71bce"
+            },
+            {
+              "name": "allocator-api2.html",
+              "occurrence": 1,
+              "sizeBytes": 11281,
+              "sha256": "da3a250991402e0dbcff11c349e0cf9f77ecfd57ce6930e177a54476eec9981e"
+            },
+            {
+              "name": "antlr4rust.html",
+              "occurrence": 1,
+              "sizeBytes": 1704,
+              "sha256": "6b8d28ae2d5c821ac6fe9044aba4cf3726a2478170de5df57e8f32fce6cf4ea3"
+            },
+            {
+              "name": "anyhow.html",
+              "occurrence": 1,
+              "sizeBytes": 11082,
+              "sha256": "2f86a2ad0a6525e820c01b29b9a43a3df55fa7067b085fea1b4c8c587ee0d2e8"
+            },
+            {
+              "name": "apple_support.html",
+              "occurrence": 1,
+              "sizeBytes": 11706,
+              "sha256": "4ad3c1d76cc60cb3fa98ecebe31bf42f6b44db448d3f5a40613f1a4d3185cbe6"
+            },
+            {
+              "name": "arbitrary.html",
+              "occurrence": 1,
+              "sizeBytes": 12293,
+              "sha256": "41285bdd122e545722f1ea0066991802b2868017f1d190880d1a100d2f4d16ad"
+            },
+            {
+              "name": "atomic.html",
+              "occurrence": 1,
+              "sizeBytes": 12290,
+              "sha256": "bb0e6b79507def2539302b6f4678faa173b92bfda36586226dfd3231e0495ec4"
+            },
+            {
+              "name": "base64.html",
+              "occurrence": 1,
+              "sizeBytes": 12295,
+              "sha256": "fbcc82d219aaeb0d22993fc1639c56ed4df3e36e9426a3c9bf89a4716541936f"
+            },
+            {
+              "name": "better_any.html",
+              "occurrence": 1,
+              "sizeBytes": 11195,
+              "sha256": "4ce854553d2fc628785ad00417f55060ae6f331fe3828ebf641a2d0a9d042cdd"
+            },
+            {
+              "name": "bit-set.html",
+              "occurrence": 1,
+              "sizeBytes": 12293,
+              "sha256": "396ab53fb5bceb02d2c6646c1f00a7c64f87c34074bd97bc453553fd76c52fed"
+            },
+            {
+              "name": "bit-vec.html",
+              "occurrence": 1,
+              "sizeBytes": 12293,
+              "sha256": "396ab53fb5bceb02d2c6646c1f00a7c64f87c34074bd97bc453553fd76c52fed"
+            },
+            {
+              "name": "blobby.html",
+              "occurrence": 1,
+              "sizeBytes": 12303,
+              "sha256": "874bf518b8d7298a4221ecc39807a13441824e7182829b393d77d7aa179bb228"
+            },
+            {
+              "name": "blobby.html",
+              "occurrence": 2,
+              "sizeBytes": 12303,
+              "sha256": "fd11bc04241b4a6419075125d95fdf31c60499ddd93fb61672c5a44bdd89e924"
+            },
+            {
+              "name": "block-buffer.html",
+              "occurrence": 1,
+              "sizeBytes": 12303,
+              "sha256": "874bf518b8d7298a4221ecc39807a13441824e7182829b393d77d7aa179bb228"
+            },
+            {
+              "name": "block-buffer.html",
+              "occurrence": 2,
+              "sizeBytes": 12303,
+              "sha256": "fd11bc04241b4a6419075125d95fdf31c60499ddd93fb61672c5a44bdd89e924"
+            },
+            {
+              "name": "block-padding.html",
+              "occurrence": 1,
+              "sizeBytes": 12303,
+              "sha256": "fd11bc04241b4a6419075125d95fdf31c60499ddd93fb61672c5a44bdd89e924"
+            },
+            {
+              "name": "BoringSSL.html",
+              "occurrence": 1,
+              "sizeBytes": 13471,
+              "sha256": "1b65068fbb7e96433f9cb6033791dc65d86cc2dd335b88e2bb1a91def8b25e44"
+            },
+            {
+              "name": "bytemuck.html",
+              "occurrence": 1,
+              "sizeBytes": 12840,
+              "sha256": "1f5fa47e7facbb7c442cf6d710d54ab609a69797ca2ac9594abbc7d929728968"
+            },
+            {
+              "name": "bytemuck_derive.html",
+              "occurrence": 1,
+              "sizeBytes": 12763,
+              "sha256": "a117bdbd6862299ef2535c9ba154abaf0f5f0b138619d3b781c048c0c920f98f"
+            },
+            {
+              "name": "byteorder.html",
+              "occurrence": 1,
+              "sizeBytes": 2514,
+              "sha256": "b18714b0f4fe93c6f74508d4d95d47278a3e7dd23065a3b457ed6f0512b71bce"
+            },
+            {
+              "name": "castaway.html",
+              "occurrence": 1,
+              "sizeBytes": 1275,
+              "sha256": "3eb5187211c39007492cd838c22083f3a7c201d4302feb123f4cd96fb3b553a2"
+            },
+            {
+              "name": "cfg-if.html",
+              "occurrence": 1,
+              "sizeBytes": 12276,
+              "sha256": "080f1e0842af2b6e45b6b98bdfe1285246d2a574f6a80869a832ebe0cad42790"
+            },
+            {
+              "name": "chacha20.html",
+              "occurrence": 1,
+              "sizeBytes": 12303,
+              "sha256": "eba326c6f851cedfbbe08f09df8b965bfadbaae8fb0051910cc540a66df49ac4"
+            },
+            {
+              "name": "chrono.html",
+              "occurrence": 1,
+              "sizeBytes": 12687,
+              "sha256": "e03640a9bc8d2b0428d6db8dbeb854b6381b34c3b30c1074640e35ad24e03bcb"
+            },
+            {
+              "name": "cipher.html",
+              "occurrence": 1,
+              "sizeBytes": 12291,
+              "sha256": "6bcaf6130b236cd17acaae8f83f29f524f454c44ed1135eb6dd7e7eb320e148c"
+            },
+            {
+              "name": "cmov.html",
+              "occurrence": 1,
+              "sizeBytes": 12812,
+              "sha256": "d1fdecfd830ff065aa0b8268f26be66d3ee6ab3c1ac8b227a30fde6d5c59662f"
+            },
+            {
+              "name": "compact_str.html",
+              "occurrence": 1,
+              "sizeBytes": 1273,
+              "sha256": "190c3c0522efa81acf73e2f57ccd9f7120680b063e2d22ee43b1a5b8c6e54bb0"
+            },
+            {
+              "name": "const-oid.html",
+              "occurrence": 1,
+              "sizeBytes": 12303,
+              "sha256": "e8268758bad0c40e5451152cc8ebb8ad4bee531ac698ed262bd174adc7f6fe7d"
+            },
+            {
+              "name": "const-oid.html",
+              "occurrence": 2,
+              "sizeBytes": 12303,
+              "sha256": "3b7776b0da14d8bbd6ad4bc759ce99721f2188d461b7c2b81221ab0050a0d057"
+            },
+            {
+              "name": "core-foundation-sys.html",
+              "occurrence": 1,
+              "sizeBytes": 12286,
+              "sha256": "645ae7c4fb66d698fd20c027c0052d67178dcdfbc6e479ce51e10b8ad2b17b24"
+            },
+            {
+              "name": "cpufeatures.html",
+              "occurrence": 1,
+              "sizeBytes": 12303,
+              "sha256": "e8268758bad0c40e5451152cc8ebb8ad4bee531ac698ed262bd174adc7f6fe7d"
+            },
+            {
+              "name": "cpuinfo.html",
+              "occurrence": 1,
+              "sizeBytes": 1616,
+              "sha256": "ddc3e423e30434eda61f700fe82fdd0b345c3142691c78925615e6a163107047"
+            },
+            {
+              "name": "crossbeam-deque.html",
+              "occurrence": 1,
+              "sizeBytes": 12318,
+              "sha256": "823abfc7a0a9afe7fea7436eb206f26fd14795e421917e0f979b1cd49cbea85b"
+            },
+            {
+              "name": "crossbeam-epoch.html",
+              "occurrence": 1,
+              "sizeBytes": 12318,
+              "sha256": "823abfc7a0a9afe7fea7436eb206f26fd14795e421917e0f979b1cd49cbea85b"
+            },
+            {
+              "name": "crossbeam-utils.html",
+              "occurrence": 1,
+              "sizeBytes": 12318,
+              "sha256": "823abfc7a0a9afe7fea7436eb206f26fd14795e421917e0f979b1cd49cbea85b"
+            },
+            {
+              "name": "crubit.html",
+              "occurrence": 1,
+              "sizeBytes": 16511,
+              "sha256": "ece2e19aae076017254a24762fa5945b12427c2a53f2f5bbbafaf38286aa700d"
+            },
+            {
+              "name": "crypto-common.html",
+              "occurrence": 1,
+              "sizeBytes": 12286,
+              "sha256": "86b947b94759005e4364868092d94cdc565c9289ef9dcdced978f53be9d9d8c6"
+            },
+            {
+              "name": "crypto-common.html",
+              "occurrence": 2,
+              "sizeBytes": 12291,
+              "sha256": "27271f62a6c400affef60312c1bfdd37ff6fd19bcaa3dafe0ed38a91db3add7f"
+            },
+            {
+              "name": "ctutils.html",
+              "occurrence": 1,
+              "sizeBytes": 12812,
+              "sha256": "7b59d9d3456c81ba7adc2e16081ad0d21abe3505680955eade3411e43c99a41a"
+            },
+            {
+              "name": "cxx.html",
+              "occurrence": 1,
+              "sizeBytes": 11082,
+              "sha256": "2f86a2ad0a6525e820c01b29b9a43a3df55fa7067b085fea1b4c8c587ee0d2e8"
+            },
+            {
+              "name": "cxxbridge-macro.html",
+              "occurrence": 1,
+              "sizeBytes": 11082,
+              "sha256": "2f86a2ad0a6525e820c01b29b9a43a3df55fa7067b085fea1b4c8c587ee0d2e8"
+            },
+            {
+              "name": "daachorse.html",
+              "occurrence": 1,
+              "sizeBytes": 11082,
+              "sha256": "2f86a2ad0a6525e820c01b29b9a43a3df55fa7067b085fea1b4c8c587ee0d2e8"
+            },
+            {
+              "name": "Darts-clone.html",
+              "occurrence": 1,
+              "sizeBytes": 1512,
+              "sha256": "244942f154cc12ec9f37d417b2329c61a1a70262f1a4ba8d67453905ad4b4d55"
+            },
+            {
+              "name": "dary_heap.html",
+              "occurrence": 1,
+              "sizeBytes": 11082,
+              "sha256": "2f86a2ad0a6525e820c01b29b9a43a3df55fa7067b085fea1b4c8c587ee0d2e8"
+            },
+            {
+              "name": "derive_arbitrary.html",
+              "occurrence": 1,
+              "sizeBytes": 12293,
+              "sha256": "41285bdd122e545722f1ea0066991802b2868017f1d190880d1a100d2f4d16ad"
+            },
+            {
+              "name": "derive_builder.html",
+              "occurrence": 1,
+              "sizeBytes": 12829,
+              "sha256": "a0c2eef47b933533aaaea191b22321ade02a22bd6797f82ee3a6c99f0960c11f"
+            },
+            {
+              "name": "derive_builder_macro.html",
+              "occurrence": 1,
+              "sizeBytes": 12829,
+              "sha256": "a0c2eef47b933533aaaea191b22321ade02a22bd6797f82ee3a6c99f0960c11f"
+            },
+            {
+              "name": "derivre.html",
+              "occurrence": 1,
+              "sizeBytes": 1341,
+              "sha256": "65ef37647c269c2c1bc239a95c49061ff23c2856d774a24c13463c8f9156addc"
+            },
+            {
+              "name": "digest.html",
+              "occurrence": 1,
+              "sizeBytes": 12278,
+              "sha256": "70bb5c328241c46de63a6de893bb278ee79b1f3c8dd9f8912641c0e242f15f6b"
+            },
+            {
+              "name": "digest.html",
+              "occurrence": 2,
+              "sizeBytes": 12324,
+              "sha256": "8f5b6d5fa71a45cee8abc9a8c2a9bd434c45cf912d3efccd792935c238f0d921"
+            },
+            {
+              "name": "Eigen3.html",
+              "occurrence": 1,
+              "sizeBytes": 68242,
+              "sha256": "4cf08be5428d45843b6dd0d02b209a22fe316be6b00398bc51d8214af9e52b64"
+            },
+            {
+              "name": "either.html",
+              "occurrence": 1,
+              "sizeBytes": 12262,
+              "sha256": "68396970bf07aa6dd2bd1400b1816e7ebf40bc965290b10be68b35a0918e3af6"
+            },
+            {
+              "name": "equivalent.html",
+              "occurrence": 1,
+              "sizeBytes": 12268,
+              "sha256": "28447c1308cb492571db46cba9c4820c91c1bc269288429580edb96030a5a4e3"
+            },
+            {
+              "name": "esaxx-rs.html",
+              "occurrence": 1,
+              "sizeBytes": 13977,
+              "sha256": "bd19a1de994274e0c58cef3a1040d69543d9b215771501cdaff17c04f19021cc"
+            },
+            {
+              "name": "fancy-regex.html",
+              "occurrence": 1,
+              "sizeBytes": 1281,
+              "sha256": "ce7f9bf6478cb21958ad1e59fd11dec688b1dc3919caa6438ae3f9efeabe2478"
+            },
+            {
+              "name": "FlatBuffers.html",
+              "occurrence": 1,
+              "sizeBytes": 11706,
+              "sha256": "4ad3c1d76cc60cb3fa98ecebe31bf42f6b44db448d3f5a40613f1a4d3185cbe6"
+            },
+            {
+              "name": "foldhash.html",
+              "occurrence": 1,
+              "sizeBytes": 1048,
+              "sha256": "b603d4a33faf3383f8460cf8bce1573bd906c870dd4366a41d8250b95972ad52"
+            },
+            {
+              "name": "FP16.html",
+              "occurrence": 1,
+              "sizeBytes": 1357,
+              "sha256": "0a42be2e0ba61e6f723687bd128022a95399bebd217580165073da23d373de67"
+            },
+            {
+              "name": "FXdiv.html",
+              "occurrence": 1,
+              "sizeBytes": 1317,
+              "sha256": "54c10a1bd0d8b0d27fd6c8388668baee1fd2a7945735a993df62cfb6e56e7dda"
+            },
+            {
+              "name": "gemmlowp.html",
+              "occurrence": 1,
+              "sizeBytes": 11706,
+              "sha256": "4ad3c1d76cc60cb3fa98ecebe31bf42f6b44db448d3f5a40613f1a4d3185cbe6"
+            },
+            {
+              "name": "generic-array.html",
+              "occurrence": 1,
+              "sizeBytes": 1307,
+              "sha256": "8b401b6e65cc317e324b283e44fd947bcee79686eb9402f2afbbd8c9eb5d8a75"
+            },
+            {
+              "name": "getrandom.html",
+              "occurrence": 1,
+              "sizeBytes": 12351,
+              "sha256": "2ea668a0410c6eb0e3e890bdc062e4baaf23843bf066b85cfc080c53be22cf5f"
+            },
+            {
+              "name": "getrandom.html",
+              "occurrence": 2,
+              "sizeBytes": 12351,
+              "sha256": "40ef077e9f8472c7f8d3fa408604341ce4c4557087345da17c1c9370c5131945"
+            },
+            {
+              "name": "getrandom.html",
+              "occurrence": 3,
+              "sizeBytes": 12351,
+              "sha256": "5dabcebd437b4e0310da60b281823a77290ecdd6c4c6974c346e7f77e2032bdc"
+            },
+            {
+              "name": "gloop.html",
+              "occurrence": 1,
+              "sizeBytes": 11705,
+              "sha256": "f3938cbfcf18a2468217eeff3e70c92d724327f3a3d9d2adb6ca90cd230a1aba"
+            },
+            {
+              "name": "hashbrown.html",
+              "occurrence": 1,
+              "sizeBytes": 12283,
+              "sha256": "acc85732c9248219c52b3314cc0044f1480ecce8445b7e52f0a73dcb8fb743d3"
+            },
+            {
+              "name": "hashbrown.html",
+              "occurrence": 2,
+              "sizeBytes": 12283,
+              "sha256": "acc85732c9248219c52b3314cc0044f1480ecce8445b7e52f0a73dcb8fb743d3"
+            },
+            {
+              "name": "highway.html",
+              "occurrence": 1,
+              "sizeBytes": 13799,
+              "sha256": "aa959a405bd84396005c58c9b51ba8ff1118de07087d83d96d9bf1bac01d8469"
+            },
+            {
+              "name": "HighwayHash.html",
+              "occurrence": 1,
+              "sizeBytes": 11707,
+              "sha256": "328433bb4725913b08110bdd890dedd1bb02463640958299fc31f54df7e2a4e3"
+            },
+            {
+              "name": "hybrid-array.html",
+              "occurrence": 1,
+              "sizeBytes": 12303,
+              "sha256": "879840517c121150295743cd17d72d32ad4d424dfa7681695fc9a294fc286dfd"
+            },
+            {
+              "name": "iana-time-zone.html",
+              "occurrence": 1,
+              "sizeBytes": 12263,
+              "sha256": "39dbb85f581bd385288754ad35f7423a490a6d8620463e9983e39a109dee7c74"
+            },
+            {
+              "name": "ICU4C.html",
+              "occurrence": 1,
+              "sizeBytes": 35341,
+              "sha256": "c81e4bcf636f97e648e75c2c810371a151ab5d0bfdaccde7872f3156275d0264"
+            },
+            {
+              "name": "indexmap.html",
+              "occurrence": 1,
+              "sizeBytes": 12268,
+              "sha256": "945b9b275a98a75470c51979fb239b79a3af739264ff6db2e7c8735281764a95"
+            },
+            {
+              "name": "inout.html",
+              "occurrence": 1,
+              "sizeBytes": 12336,
+              "sha256": "bf5b0c40fd3f07e2b9fc9d43e7f2b391329a3fd582d1f8fd1e5b65507cd37c4c"
+            },
+            {
+              "name": "itertools.html",
+              "occurrence": 1,
+              "sizeBytes": 12262,
+              "sha256": "68396970bf07aa6dd2bd1400b1816e7ebf40bc965290b10be68b35a0918e3af6"
+            },
+            {
+              "name": "itoa.html",
+              "occurrence": 1,
+              "sizeBytes": 11082,
+              "sha256": "2f86a2ad0a6525e820c01b29b9a43a3df55fa7067b085fea1b4c8c587ee0d2e8"
+            },
+            {
+              "name": "json.html",
+              "occurrence": 1,
+              "sizeBytes": 1275,
+              "sha256": "2d139bb842c5244cf04c7017f04eb80c4e1d1c98ae8f0fd9f38d59c13d6b1bcc"
+            },
+            {
+              "name": "KhronosOpenGLheaders.html",
+              "occurrence": 1,
+              "sizeBytes": 13544,
+              "sha256": "8c4a1d14a4010795bf10f4e5206054dff58d49f176786a2d0f9fee4630bebab9"
+            },
+            {
+              "name": "KissFFT.html",
+              "occurrence": 1,
+              "sizeBytes": 3714,
+              "sha256": "96f7fd6979a934281c8b20aae10c1fc55a1bf5dded29b176414853c48db2930c"
+            },
+            {
+              "name": "KleidiAI.html",
+              "occurrence": 1,
+              "sizeBytes": 12254,
+              "sha256": "24b104653b1df448b378a12bda15403f4ab389286f455c8775537b6a0646d44f"
+            },
+            {
+              "name": "lazy_static.html",
+              "occurrence": 1,
+              "sizeBytes": 12290,
+              "sha256": "31e94d264eb7e25a412d4aca5bd018b76c6877c13a972da8f1540ffa3e95ce56"
+            },
+            {
+              "name": "libc.html",
+              "occurrence": 1,
+              "sizeBytes": 11125,
+              "sha256": "dcb4a52896554578e3a7c6db9deab385711b4c525c64ce52319a33317e254741"
+            },
+            {
+              "name": "libm.html",
+              "occurrence": 1,
+              "sizeBytes": 13850,
+              "sha256": "57220eb277b72476756de78952e9b3f4b4ed3936b9f439b6f2c1c04289a58ce4"
+            },
+            {
+              "name": "llguidance.html",
+              "occurrence": 1,
+              "sizeBytes": 1341,
+              "sha256": "65ef37647c269c2c1bc239a95c49061ff23c2856d774a24c13463c8f9156addc"
+            },
+            {
+              "name": "lock_api.html",
+              "occurrence": 1,
+              "sizeBytes": 12290,
+              "sha256": "bb0e6b79507def2539302b6f4678faa173b92bfda36586226dfd3231e0495ec4"
+            },
+            {
+              "name": "log.html",
+              "occurrence": 1,
+              "sizeBytes": 12290,
+              "sha256": "6396dd4f44c952af138ce82e0807842f4408f93619fbf77920478a37913449ba"
+            },
+            {
+              "name": "macro_rules_attribute.html",
+              "occurrence": 1,
+              "sizeBytes": 13802,
+              "sha256": "12c724f61a2e50bac0b36ea3e89f91f991d7159bda7380f913b023093b774281"
+            },
+            {
+              "name": "macro_rules_attribute-proc_macro.html",
+              "occurrence": 1,
+              "sizeBytes": 13802,
+              "sha256": "12c724f61a2e50bac0b36ea3e89f91f991d7159bda7380f913b023093b774281"
+            },
+            {
+              "name": "md-5.html",
+              "occurrence": 1,
+              "sizeBytes": 12359,
+              "sha256": "75d29a8f68132238db0de38f862b5379414d0564b005fccd96c24ecf717b73dc"
+            },
+            {
+              "name": "MediaPipe.html",
+              "occurrence": 1,
+              "sizeBytes": 12687,
+              "sha256": "4445baf247ceb69da042d16d7c28c9e91ef1be46cf6a7f794149f47d2054af54"
+            },
+            {
+              "name": "minijinja.html",
+              "occurrence": 1,
+              "sizeBytes": 11195,
+              "sha256": "4ce854553d2fc628785ad00417f55060ae6f331fe3828ebf641a2d0a9d042cdd"
+            },
+            {
+              "name": "minimal-lexical.html",
+              "occurrence": 1,
+              "sizeBytes": 14655,
+              "sha256": "5314c1f6226726ae4206575c05ff279a01f2450418aa0a192494dc10d3f6e61b"
+            },
+            {
+              "name": "minizip.html",
+              "occurrence": 1,
+              "sizeBytes": 4918,
+              "sha256": "e955e3d01f10499ce8d27b8fe01bc719a44000e5218f0727e2336bf5285e8055"
+            },
+            {
+              "name": "ml_drift.html",
+              "occurrence": 1,
+              "sizeBytes": 11705,
+              "sha256": "91fc1eb03e46f1a16afa2aaf799dca7db57a6329a863c7895c0e86c9a514a404"
+            },
+            {
+              "name": "monostate.html",
+              "occurrence": 1,
+              "sizeBytes": 11082,
+              "sha256": "2f86a2ad0a6525e820c01b29b9a43a3df55fa7067b085fea1b4c8c587ee0d2e8"
+            },
+            {
+              "name": "monostate-impl.html",
+              "occurrence": 1,
+              "sizeBytes": 11082,
+              "sha256": "2f86a2ad0a6525e820c01b29b9a43a3df55fa7067b085fea1b4c8c587ee0d2e8"
+            },
+            {
+              "name": "murmur3.html",
+              "occurrence": 1,
+              "sizeBytes": 12784,
+              "sha256": "c6ab212414a9c5bce605dcd901b81cfbade1a1a1f17233763d57ff92c0d8b745"
+            },
+            {
+              "name": "nom.html",
+              "occurrence": 1,
+              "sizeBytes": 1265,
+              "sha256": "cb2448dda826427fa5ed48dd761e5922e03a52e964228df138eac4735d2182d7"
+            },
+            {
+              "name": "num-traits.html",
+              "occurrence": 1,
+              "sizeBytes": 12290,
+              "sha256": "6396dd4f44c952af138ce82e0807842f4408f93619fbf77920478a37913449ba"
+            },
+            {
+              "name": "odml.html",
+              "occurrence": 1,
+              "sizeBytes": 16490,
+              "sha256": "1bfb620cc72a675b3c92d73b279c864309514b8767691741892de02b346b4aac"
+            },
+            {
+              "name": "once_cell.html",
+              "occurrence": 1,
+              "sizeBytes": 12242,
+              "sha256": "66b18bfced47c873b06be82c6d622472a8995b885cbc611afcb14dd55f278f33"
+            },
+            {
+              "name": "OouraFFT.html",
+              "occurrence": 1,
+              "sizeBytes": 368,
+              "sha256": "379c82d1a3a947f8cd004b1f6ca8f486809f93530db13bd6b53511335112c13f"
+            },
+            {
+              "name": "opencl_headers.html",
+              "occurrence": 1,
+              "sizeBytes": 11706,
+              "sha256": "4ad3c1d76cc60cb3fa98ecebe31bf42f6b44db448d3f5a40613f1a4d3185cbe6"
+            },
+            {
+              "name": "openfst.html",
+              "occurrence": 1,
+              "sizeBytes": 12256,
+              "sha256": "73f6693a9dc1d154c94216a723d242c11c6363fc2caf7347e9c80b1085913141"
+            },
+            {
+              "name": "parking_lot.html",
+              "occurrence": 1,
+              "sizeBytes": 12290,
+              "sha256": "bb0e6b79507def2539302b6f4678faa173b92bfda36586226dfd3231e0495ec4"
+            },
+            {
+              "name": "parking_lot_core.html",
+              "occurrence": 1,
+              "sizeBytes": 12290,
+              "sha256": "bb0e6b79507def2539302b6f4678faa173b92bfda36586226dfd3231e0495ec4"
+            },
+            {
+              "name": "paste.html",
+              "occurrence": 1,
+              "sizeBytes": 11082,
+              "sha256": "2f86a2ad0a6525e820c01b29b9a43a3df55fa7067b085fea1b4c8c587ee0d2e8"
+            },
+            {
+              "name": "pastey.html",
+              "occurrence": 1,
+              "sizeBytes": 11082,
+              "sha256": "2f86a2ad0a6525e820c01b29b9a43a3df55fa7067b085fea1b4c8c587ee0d2e8"
+            },
+            {
+              "name": "perfetto.html",
+              "occurrence": 1,
+              "sizeBytes": 15344,
+              "sha256": "def232b1059f508dea483f51e3a8bd537aa5c632c6ac1a5151f1d01ced15e973"
+            },
+            {
+              "name": "ppv-lite86.html",
+              "occurrence": 1,
+              "sizeBytes": 12302,
+              "sha256": "20579e1d57025614d67a684a1c1d6d66cb82a0c83381571a5c56567169ba815e"
+            },
+            {
+              "name": "program_image_remapper.html",
+              "occurrence": 1,
+              "sizeBytes": 11706,
+              "sha256": "4ad3c1d76cc60cb3fa98ecebe31bf42f6b44db448d3f5a40613f1a4d3185cbe6"
+            },
+            {
+              "name": "ProtocolBuffers.html",
+              "occurrence": 1,
+              "sizeBytes": 1924,
+              "sha256": "4c9a571db988f0f8f7e258d62b102eb590747461e704aeb331d090709e01a1c7"
+            },
+            {
+              "name": "pthreadpool.html",
+              "occurrence": 1,
+              "sizeBytes": 1570,
+              "sha256": "ad2a034f3daf9b44c95828db7ee7aa1218ae79a03516c8c387f952e1fec8c085"
+            },
+            {
+              "name": "rand.html",
+              "occurrence": 1,
+              "sizeBytes": 11177,
+              "sha256": "72e5e70f7559f6b359b371124c9c2e03180c606958994517143422ce9160c4fc"
+            },
+            {
+              "name": "rand.html",
+              "occurrence": 2,
+              "sizeBytes": 11177,
+              "sha256": "72e5e70f7559f6b359b371124c9c2e03180c606958994517143422ce9160c4fc"
+            },
+            {
+              "name": "rand_chacha.html",
+              "occurrence": 1,
+              "sizeBytes": 11177,
+              "sha256": "72e5e70f7559f6b359b371124c9c2e03180c606958994517143422ce9160c4fc"
+            },
+            {
+              "name": "rand_core.html",
+              "occurrence": 1,
+              "sizeBytes": 11714,
+              "sha256": "36d6a98f1670cf4600d4359efc949334ace27a092fbf0a42c7230c44fde2e356"
+            },
+            {
+              "name": "rand_core.html",
+              "occurrence": 2,
+              "sizeBytes": 11755,
+              "sha256": "5b22c390619e1ad63781b15d0b6c2eeca3ac51fa55b6956801dce943b50e91c5"
+            },
+            {
+              "name": "rand_core.html",
+              "occurrence": 3,
+              "sizeBytes": 11755,
+              "sha256": "5b22c390619e1ad63781b15d0b6c2eeca3ac51fa55b6956801dce943b50e91c5"
+            },
+            {
+              "name": "rayon.html",
+              "occurrence": 1,
+              "sizeBytes": 12290,
+              "sha256": "31e94d264eb7e25a412d4aca5bd018b76c6877c13a972da8f1540ffa3e95ce56"
+            },
+            {
+              "name": "rayon-cond.html",
+              "occurrence": 1,
+              "sizeBytes": 12273,
+              "sha256": "b3d50cb7865ce03a844a180606c8bcac55ba03956cecc27adb8c8c8081c5b829"
+            },
+            {
+              "name": "rayon-core.html",
+              "occurrence": 1,
+              "sizeBytes": 12290,
+              "sha256": "31e94d264eb7e25a412d4aca5bd018b76c6877c13a972da8f1540ffa3e95ce56"
+            },
+            {
+              "name": "RE2.html",
+              "occurrence": 1,
+              "sizeBytes": 1750,
+              "sha256": "5ff0ed89a94134273ead6a763224a701326e741e22505e0d7a8f61952d7b87e8"
+            },
+            {
+              "name": "regex.html",
+              "occurrence": 1,
+              "sizeBytes": 13494,
+              "sha256": "8266e2b1873bc8917a994bc983f9757e4f95f37b959083b948c2d6c745b23d67"
+            },
+            {
+              "name": "regex-automata.html",
+              "occurrence": 1,
+              "sizeBytes": 12290,
+              "sha256": "6396dd4f44c952af138ce82e0807842f4408f93619fbf77920478a37913449ba"
+            },
+            {
+              "name": "regex-syntax.html",
+              "occurrence": 1,
+              "sizeBytes": 15188,
+              "sha256": "79d7f53cfa2661b2873f720e511c8823b6012834da5889778d258624d8f64d33"
+            },
+            {
+              "name": "rules_cc.html",
+              "occurrence": 1,
+              "sizeBytes": 11705,
+              "sha256": "f3938cbfcf18a2468217eeff3e70c92d724327f3a3d9d2adb6ca90cd230a1aba"
+            },
+            {
+              "name": "rules_rust.html",
+              "occurrence": 1,
+              "sizeBytes": 11706,
+              "sha256": "4ad3c1d76cc60cb3fa98ecebe31bf42f6b44db448d3f5a40613f1a4d3185cbe6"
+            },
+            {
+              "name": "RustlibzbindingsGooglepatch.html",
+              "occurrence": 1,
+              "sizeBytes": 2706,
+              "sha256": "7ce7a6126b252366d4cc74e2f157c003291e868aec77684209f083061e8333aa"
+            },
+            {
+              "name": "rustversion.html",
+              "occurrence": 1,
+              "sizeBytes": 11082,
+              "sha256": "2f86a2ad0a6525e820c01b29b9a43a3df55fa7067b085fea1b4c8c587ee0d2e8"
+            },
+            {
+              "name": "ruy.html",
+              "occurrence": 1,
+              "sizeBytes": 11706,
+              "sha256": "4ad3c1d76cc60cb3fa98ecebe31bf42f6b44db448d3f5a40613f1a4d3185cbe6"
+            },
+            {
+              "name": "ryu.html",
+              "occurrence": 1,
+              "sizeBytes": 11397,
+              "sha256": "24f80af74bf0caffcbf41252b9d8f459b5ff32995435735ed14cf0dadd218e5f"
+            },
+            {
+              "name": "SafeInt.html",
+              "occurrence": 1,
+              "sizeBytes": 4274,
+              "sha256": "07ac1c55d38c8dcf088feb0327d5670bebfe036ffc9656113364b3c9f186fab2"
+            },
+            {
+              "name": "scopeguard.html",
+              "occurrence": 1,
+              "sizeBytes": 12324,
+              "sha256": "237176a4296874769e31191db877ef09e5dadf32a4195018a7b4fa21677d771c"
+            },
+            {
+              "name": "SentencePiece.html",
+              "occurrence": 1,
+              "sizeBytes": 16316,
+              "sha256": "0ffb6842d52c9806ca29f5f96d21ffccffdfb26d6eae33dfad27c77589664dab"
+            },
+            {
+              "name": "serde.html",
+              "occurrence": 1,
+              "sizeBytes": 11082,
+              "sha256": "2f86a2ad0a6525e820c01b29b9a43a3df55fa7067b085fea1b4c8c587ee0d2e8"
+            },
+            {
+              "name": "serde_core.html",
+              "occurrence": 1,
+              "sizeBytes": 11082,
+              "sha256": "2f86a2ad0a6525e820c01b29b9a43a3df55fa7067b085fea1b4c8c587ee0d2e8"
+            },
+            {
+              "name": "serde_derive.html",
+              "occurrence": 1,
+              "sizeBytes": 11082,
+              "sha256": "2f86a2ad0a6525e820c01b29b9a43a3df55fa7067b085fea1b4c8c587ee0d2e8"
+            },
+            {
+              "name": "serde_json.html",
+              "occurrence": 1,
+              "sizeBytes": 11082,
+              "sha256": "2f86a2ad0a6525e820c01b29b9a43a3df55fa7067b085fea1b4c8c587ee0d2e8"
+            },
+            {
+              "name": "sha1.html",
+              "occurrence": 1,
+              "sizeBytes": 12417,
+              "sha256": "f542f1db886cfd91e1d28457b3c95dada5eea8b591585b08fc5b4e1ab6c12060"
+            },
+            {
+              "name": "smallvec.html",
+              "occurrence": 1,
+              "sizeBytes": 12291,
+              "sha256": "8e95a166bfea736b7d406b17280f74e6c6f6593105317440f8dc3cdbdbee3d72"
+            },
+            {
+              "name": "spm_precompiled.html",
+              "occurrence": 1,
+              "sizeBytes": 11705,
+              "sha256": "91fc1eb03e46f1a16afa2aaf799dca7db57a6329a863c7895c0e86c9a514a404"
+            },
+            {
+              "name": "src.html",
+              "occurrence": 1,
+              "sizeBytes": 16316,
+              "sha256": "0ffb6842d52c9806ca29f5f96d21ffccffdfb26d6eae33dfad27c77589664dab"
+            },
+            {
+              "name": "static_assertions.html",
+              "occurrence": 1,
+              "sizeBytes": 11706,
+              "sha256": "4ad3c1d76cc60cb3fa98ecebe31bf42f6b44db448d3f5a40613f1a4d3185cbe6"
+            },
+            {
+              "name": "stb.html",
+              "occurrence": 1,
+              "sizeBytes": 2718,
+              "sha256": "2f6a1e9a165d3de01e68f542a667a30e0d7e078e98397e093acab1cf9d533eb0"
+            },
+            {
+              "name": "strum.html",
+              "occurrence": 1,
+              "sizeBytes": 1272,
+              "sha256": "6e2db1a2a900510965edb9f28d0613a6d4c9fc9539134b720f14998405c0f5e8"
+            },
+            {
+              "name": "strum_macros.html",
+              "occurrence": 1,
+              "sizeBytes": 1272,
+              "sha256": "6e2db1a2a900510965edb9f28d0613a6d4c9fc9539134b720f14998405c0f5e8"
+            },
+            {
+              "name": "subtle.html",
+              "occurrence": 1,
+              "sizeBytes": 1773,
+              "sha256": "ea83d424f6b7428107de0b52fb51b17b5b368816cd60966e4273e05482868212"
+            },
+            {
+              "name": "TCMalloc.html",
+              "occurrence": 1,
+              "sizeBytes": 11708,
+              "sha256": "db2f99892e557b269d382c1f4fed598198ad67a06b4e3b3d92d82ee36ba0665f"
+            },
+            {
+              "name": "TensorFlow.html",
+              "occurrence": 1,
+              "sizeBytes": 13935,
+              "sha256": "5a27f3a6f86903a704b64d211eb52f0f904c44ffa65fef1c6f8f2c529be3a674"
+            },
+            {
+              "name": "thiserror.html",
+              "occurrence": 1,
+              "sizeBytes": 11082,
+              "sha256": "2f86a2ad0a6525e820c01b29b9a43a3df55fa7067b085fea1b4c8c587ee0d2e8"
+            },
+            {
+              "name": "thiserror-impl.html",
+              "occurrence": 1,
+              "sizeBytes": 11082,
+              "sha256": "2f86a2ad0a6525e820c01b29b9a43a3df55fa7067b085fea1b4c8c587ee0d2e8"
+            },
+            {
+              "name": "tinyvec.html",
+              "occurrence": 1,
+              "sizeBytes": 13628,
+              "sha256": "4751da475df2df7e8768a416c3d57410f9ffcc355ada50e90d785e2317adce13"
+            },
+            {
+              "name": "tinyvec_macros.html",
+              "occurrence": 1,
+              "sizeBytes": 13680,
+              "sha256": "b61612307893d51d8687db75c4a1aaed156c05912015c035342f36d3721421ae"
+            },
+            {
+              "name": "tokenizers.html",
+              "occurrence": 1,
+              "sizeBytes": 12875,
+              "sha256": "7bc8588f9847ceab446d1d3aaaf7880118a563053fc4c9fa6c6f528a1b90ac8b"
+            },
+            {
+              "name": "tokenizers_cpp.html",
+              "occurrence": 1,
+              "sizeBytes": 11705,
+              "sha256": "91fc1eb03e46f1a16afa2aaf799dca7db57a6329a863c7895c0e86c9a514a404"
+            },
+            {
+              "name": "toktrie.html",
+              "occurrence": 1,
+              "sizeBytes": 1341,
+              "sha256": "65ef37647c269c2c1bc239a95c49061ff23c2856d774a24c13463c8f9156addc"
+            },
+            {
+              "name": "typed-arena.html",
+              "occurrence": 1,
+              "sizeBytes": 1283,
+              "sha256": "d9210d0bf2bcb3b78455ae205c1104ec631a7e0cb8fcbaf8b13ab122b2469b0b"
+            },
+            {
+              "name": "typenum.html",
+              "occurrence": 1,
+              "sizeBytes": 12290,
+              "sha256": "e35e5bb194429122a81f5cf1cf691db1aba478504fef40e64b414ce1e5d52b4e"
+            },
+            {
+              "name": "tzdatabase.html",
+              "occurrence": 1,
+              "sizeBytes": 2017,
+              "sha256": "613d5e9ed7ab44f3ccbde4dc1c9ca8b8153730b18fad9b024bb3daa6de57d70f"
+            },
+            {
+              "name": "unicode-normalization.html",
+              "occurrence": 1,
+              "sizeBytes": 14317,
+              "sha256": "8fc2094c66006fc659369204d7f816092fa2a370eec71725b2ba7120af5ab3f7"
+            },
+            {
+              "name": "unicode-segmentation.html",
+              "occurrence": 1,
+              "sizeBytes": 12290,
+              "sha256": "913a998f00abc5136137fd11e4bc539655d3ca8aaa8037a945ae8aaf595ddce3"
+            },
+            {
+              "name": "unicode_categories.html",
+              "occurrence": 1,
+              "sizeBytes": 12807,
+              "sha256": "7a96759003c52db4f0e141d9583298932b5d24787963f1c47ec687f023639335"
+            },
+            {
+              "name": "UTF.html",
+              "occurrence": 1,
+              "sizeBytes": 948,
+              "sha256": "184580e54bd44f5c1f4cd0731f6e8d29895cda6e57af3bc7fc43b727fd23af70"
+            },
+            {
+              "name": "utf8_range.html",
+              "occurrence": 1,
+              "sizeBytes": 1291,
+              "sha256": "52a4ea1cc36daddc8bce05b89d04633788a9ed91c983202c368dabfd45430e36"
+            },
+            {
+              "name": "uuid.html",
+              "occurrence": 1,
+              "sizeBytes": 12376,
+              "sha256": "58c4b8e372c410831fa3f116ee08150254bcdf7bfab3b4036fe2b55ff8700dc6"
+            },
+            {
+              "name": "XNNPACK.html",
+              "occurrence": 1,
+              "sizeBytes": 1752,
+              "sha256": "2b5d0706fb45f6753c80665db3e35503625cf04ae37b36db4c9f2bd41d2b9e69"
+            },
+            {
+              "name": "zerocopy.html",
+              "occurrence": 1,
+              "sizeBytes": 14073,
+              "sha256": "9f73827e4040ab58b2582e56a36243a582519300a0b8b8e59057a697b966b6d5"
+            },
+            {
+              "name": "zerocopy-derive.html",
+              "occurrence": 1,
+              "sizeBytes": 14073,
+              "sha256": "9f73827e4040ab58b2582e56a36243a582519300a0b8b8e59057a697b966b6d5"
+            },
+            {
+              "name": "zeroize.html",
+              "occurrence": 1,
+              "sizeBytes": 12812,
+              "sha256": "21fbed33a4b3a0e3c6fa43785c0e032b6344490dbd42e22a01d022a5d37f28ee"
+            },
+            {
+              "name": "zeroize_derive.html",
+              "occurrence": 1,
+              "sizeBytes": 12825,
+              "sha256": "5cbef221f691da3d26ac42f07e2e3a562b6ced851fd86233fdb79edfa50dceef"
+            },
+            {
+              "name": "zlib.html",
+              "occurrence": 1,
+              "sizeBytes": 2706,
+              "sha256": "7ce7a6126b252366d4cc74e2f157c003291e868aec77684209f083061e8333aa"
+            },
+            {
+              "name": "zmij.html",
+              "occurrence": 1,
+              "sizeBytes": 1223,
+              "sha256": "fd474f05a80d62d7a06f3bc6edade299b78502feb1596910bf78e7d313e66fed"
+            },
+            {
+              "name": "Zstandard.html",
+              "occurrence": 1,
+              "sizeBytes": 4095,
+              "sha256": "39ac3a6335b4c3e509f60dfa9f5a5dfa90df274327358c11a133c692d493250e"
+            },
+            {
+              "name": "oss_licenses_index.txt",
+              "occurrence": 1,
+              "sizeBytes": 4575,
+              "sha256": "6014e12e1449ea31733b7d67818797f4ca3dacad748f83441305bee41c9e7f72"
+            }
+          ]
+        }
+      ],
+      "noticeInventoryScope": "actual embedded notice entries, preserving duplicate names; this is not proof that every noticed component is linked or a source/version-complete SBOM",
+      "reviewStatus": "EMBEDDED_NOTICE_INVENTORY_PRESENT; COMPONENT_SOURCE_MAPPING_OPEN",
+      "binaryFormatObserved": "arm64 dynamically linked Mach-O framework",
+      "dynamicLinkInspectionScope": "device-slice load commands list Apple/system libraries and self; this does not inventory third-party code statically incorporated in the framework",
+      "embeddedNoticeExamples": [
+        {
+          "entry": "Abseil.html",
+          "observedTerms": [
+            "Apache-2.0"
+          ],
+          "exactComponentRevisionEstablished": false
+        },
+        {
+          "entry": "BoringSSL.html",
+          "observedTerms": [
+            "Apache-2.0 text"
+          ],
+          "exactComponentRevisionEstablished": false
+        },
+        {
+          "entry": "Eigen3.html",
+          "versionLabelInNotice": "3.3.90",
+          "observedTerms": [
+            "MPL-2.0",
+            "BSD and additional license/file-list material"
+          ],
+          "sourceLocationInNotice": "https://eigen.googlesource.com/mirror/",
+          "exactComponentRevisionEstablished": false,
+          "reviewAction": "resolve included source files/build flags and corresponding source availability; do not infer GPL inclusion merely from bundled license text"
+        },
+        {
+          "entry": "KleidiAI.html",
+          "observedTerms": [
+            "Apache-2.0",
+            "BSD-3-Clause material"
+          ],
+          "exactComponentRevisionEstablished": false
+        },
+        {
+          "entry": "llguidance.html",
+          "observedTerms": [
+            "MIT"
+          ],
+          "exactComponentRevisionEstablished": false
+        },
+        {
+          "entry": "SentencePiece.html",
+          "observedTerms": [
+            "Apache-2.0 text"
+          ],
+          "exactComponentRevisionEstablished": false
+        },
+        {
+          "entry": "tokenizers.html",
+          "observedTerms": [
+            "Apache-2.0 text"
+          ],
+          "exactComponentRevisionEstablished": false
+        },
+        {
+          "entry": "XNNPACK.html",
+          "observedTerms": [
+            "BSD-3-Clause text"
+          ],
+          "exactComponentRevisionEstablished": false
+        }
+      ]
+    },
+    {
+      "id": "onnxruntime-apple",
+      "classification": "optional_native_sdk_redistribution",
+      "version": "1.24.3",
+      "topLevelDeclaredLicense": "MIT",
+      "product": "OnDeviceAIOnnx",
+      "url": "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/1.24.3/microsoft.ml.onnxruntime.1.24.3.nupkg",
+      "outerArchive": {
+        "sizeBytes": 125168387,
+        "sha256": "e4ab3b236c1b803e1e7167fe9a75caa1b82a2fd4ae82abbd130937c07517bcdb",
+        "verifiedThisReview": true
+      },
+      "innerArchive": {
+        "member": "runtimes/ios/native/onnxruntime.xcframework.zip",
+        "sizeBytes": 50209008,
+        "sha256": "c0be787ef509d06261f0e5232a381de577f38a5ea60d7d9810ed014c99e90142",
+        "verifiedThisReview": true,
+        "licenseOrNoticeMemberCount": 0
+      },
+      "retainedNotices": [
+        {
+          "outerArchiveMember": "LICENSE",
+          "sizeBytes": 1094,
+          "sha256": "c250d6278f0b47a6439fb7592b08b58a55eb9f535aa49a1db63211c3f982b674",
+          "retainedPath": "apple/Sources/OnDeviceAIOnnx/Resources/LICENSE",
+          "retainedBytesMatch": true
+        },
+        {
+          "outerArchiveMember": "ThirdPartyNotices.txt",
+          "sizeBytes": 331175,
+          "sha256": "fb0af774b4d7cffc5b9d046f2aaeade2f37df2f80abf8033c95dfffcc77a8866",
+          "retainedPath": "apple/Sources/OnDeviceAIOnnx/Resources/ThirdPartyNotices.txt",
+          "retainedBytesMatch": true
+        }
+      ],
+      "deviceBinary": {
+        "path": "apple/Frameworks/onnxruntime.xcframework/ios-arm64/onnxruntime.framework/onnxruntime",
+        "sizeBytes": 40910704,
+        "sha256": "6e369e48d5c12efc0f9622fa308010c7be7fb31b1b84fd8f23a72df2a380630e",
+        "matchesVerifiedInnerArchive": true
+      },
+      "supportedArchiveSlices": [
+        "ios-arm64",
+        "ios-arm64_x86_64-simulator",
+        "ios-arm64_x86_64-maccatalyst"
+      ],
+      "noticeInventoryScope": "upstream multi-platform NuGet ThirdPartyNotices, not an iOS-slice linkage proof",
+      "reviewStatus": "EXACT_NOTICE_RETENTION_VERIFIED; SLICE_COMPONENT_MAPPING_OPEN",
+      "binaryFormatObserved": "arm64 static ar archive inside a universal framework binary"
+    },
+    {
+      "id": "apple-system-frameworks",
+      "classification": "platform_sdk_and_os_runtime",
+      "sourceRecords": [
+        "apple/Package.swift",
+        "apple/Sources/OnDeviceAIApple/FoundationModelsBackend.swift"
+      ],
+      "frameworks": [
+        "FoundationModels",
+        "Foundation",
+        "CoreML",
+        "Accelerate"
+      ],
+      "systemModelDistribution": "OS-managed; no Apple model-weight archive pinned or shipped by this repository",
+      "licenseConclusion": "not relicensed by repository Apache-2.0; Apple platform agreements and permitted use require owner review",
+      "reviewStatus": "SEPARATE_PLATFORM_TERMS_REVIEW_OPEN"
+    },
+    {
+      "id": "apple-private-cloud-compute",
+      "classification": "optional_remote_os_service",
+      "minimumOsGuardInImplementation": "iOS 27.0 / macOS 27.0",
+      "requiresManagedEntitlementAndEligibility": true,
+      "noBundledModelWeights": true,
+      "sourceRecord": "apple/Sources/OnDeviceAIApple/FoundationModelsBackend.swift",
+      "reviewStatus": "SEPARATE_SERVICE_AND_ENTITLEMENT_GATE_OPEN"
+    }
+  ],
+  "optionalModels": [
+    {
+      "id": "smollm2-135m-instruct-litert",
+      "classification": "optional_downloaded_model",
+      "declaredLicense": "Apache-2.0",
+      "defaultSdkRedistribution": false,
+      "upstreamBaseModel": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "upstreamBaseRevisionPinned": false,
+      "sourceRecord": "samples/android/app/src/main/assets/model-catalog.json",
+      "assets": [
+        {
+          "entry": "text/model.litertlm",
+          "sizeBytes": 142819328,
+          "sha256": "ccdc5c85735743f081b7d44ca309cab569f76c0f2f0e8e163449a63721969c37",
+          "repository": "litert-community/SmolLM2-135M-Instruct",
+          "revision": "f7e76881373410af03873a1d92e939495ba98f7b",
+          "sourcePath": "SmolLM2_135M_Instruct.litertlm",
+          "url": "https://huggingface.co/litert-community/SmolLM2-135M-Instruct/resolve/f7e76881373410af03873a1d92e939495ba98f7b/SmolLM2_135M_Instruct.litertlm",
+          "cachedMetadataVerified": false
+        },
+        {
+          "entry": "text/MODEL_CARD.md",
+          "sizeBytes": 1095,
+          "sha256": "d6ea9850215b2af2856c65050c5bb37dba69d98f21f4a64e6e66c1586345d35c",
+          "repository": "litert-community/SmolLM2-135M-Instruct",
+          "revision": "f7e76881373410af03873a1d92e939495ba98f7b",
+          "sourcePath": "README.md",
+          "url": "https://huggingface.co/litert-community/SmolLM2-135M-Instruct/resolve/f7e76881373410af03873a1d92e939495ba98f7b/README.md",
+          "cachedMetadataVerified": true
+        }
+      ],
+      "retainedStandaloneLicense": false,
+      "reviewStatus": "MODEL_LICENSE_RETENTION_GAP"
+    },
+    {
+      "id": "all-minilm-l6-v2-onnx",
+      "classification": "optional_downloaded_model",
+      "declaredLicense": "Apache-2.0",
+      "defaultSdkRedistribution": false,
+      "sourceRecord": "validation/embeddings/assets.lock.json",
+      "repository": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "assets": [
+        {
+          "path": "README.md",
+          "sizeBytes": 10502,
+          "sha256": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0",
+          "repository": "sentence-transformers/all-MiniLM-L6-v2",
+          "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+          "sourcePath": "README.md",
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/README.md",
+          "cachedMetadataVerified": true
+        },
+        {
+          "path": "config.json",
+          "sizeBytes": 612,
+          "sha256": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+          "repository": "sentence-transformers/all-MiniLM-L6-v2",
+          "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+          "sourcePath": "config.json",
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config.json",
+          "cachedMetadataVerified": false
+        },
+        {
+          "path": "sentence_bert_config.json",
+          "sizeBytes": 53,
+          "sha256": "fc1993fde0a95c24ec6c022539d41cf6e2f7c9721e5415d6fb6897472a9cd4b7",
+          "repository": "sentence-transformers/all-MiniLM-L6-v2",
+          "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+          "sourcePath": "sentence_bert_config.json",
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/sentence_bert_config.json",
+          "cachedMetadataVerified": false
+        },
+        {
+          "path": "1_Pooling/config.json",
+          "sizeBytes": 190,
+          "sha256": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23",
+          "repository": "sentence-transformers/all-MiniLM-L6-v2",
+          "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+          "sourcePath": "1_Pooling/config.json",
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/1_Pooling/config.json",
+          "cachedMetadataVerified": false
+        },
+        {
+          "path": "tokenizer_config.json",
+          "sizeBytes": 350,
+          "sha256": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b",
+          "repository": "sentence-transformers/all-MiniLM-L6-v2",
+          "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+          "sourcePath": "tokenizer_config.json",
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer_config.json",
+          "cachedMetadataVerified": false
+        },
+        {
+          "path": "special_tokens_map.json",
+          "sizeBytes": 112,
+          "sha256": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "repository": "sentence-transformers/all-MiniLM-L6-v2",
+          "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+          "sourcePath": "special_tokens_map.json",
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/special_tokens_map.json",
+          "cachedMetadataVerified": false
+        },
+        {
+          "path": "vocab.txt",
+          "sizeBytes": 231508,
+          "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "repository": "sentence-transformers/all-MiniLM-L6-v2",
+          "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+          "sourcePath": "vocab.txt",
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/vocab.txt",
+          "cachedMetadataVerified": true
+        },
+        {
+          "path": "tokenizer.json",
+          "sizeBytes": 466247,
+          "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+          "repository": "sentence-transformers/all-MiniLM-L6-v2",
+          "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+          "sourcePath": "tokenizer.json",
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer.json",
+          "cachedMetadataVerified": false
+        },
+        {
+          "path": "onnx/model.onnx",
+          "sizeBytes": 90405214,
+          "sha256": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+          "repository": "sentence-transformers/all-MiniLM-L6-v2",
+          "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+          "sourcePath": "onnx/model.onnx",
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/onnx/model.onnx",
+          "cachedMetadataVerified": false
+        }
+      ],
+      "retainedStandaloneLicense": false,
+      "reviewStatus": "MODEL_LICENSE_RETENTION_GAP"
+    },
+    {
+      "id": "qwen2.5-1.5b-int8",
+      "classification": "optional_downloaded_model",
+      "declaredLicense": "Apache-2.0",
+      "defaultSdkRedistribution": false,
+      "sourceRecord": "validation/text-models/qwen2.5-1.5b-int8.lock.json",
+      "assets": [
+        {
+          "path": "model.litertlm",
+          "role": "model",
+          "repository": "litert-community/Qwen2.5-1.5B-Instruct",
+          "revision": "60257f9f1d00ca1f24cc5ce3b829b4139be1ca2b",
+          "sourcePath": "Qwen2.5-1.5B-Instruct_multi-prefill-seq_q8_ekv4096.litertlm",
+          "sizeBytes": 1597922856,
+          "sha256": "c4a9b7289365ab80fe599b844b77ad253eb3c53fb0e5d963d699146a6f01255e",
+          "url": "https://huggingface.co/litert-community/Qwen2.5-1.5B-Instruct/resolve/60257f9f1d00ca1f24cc5ce3b829b4139be1ca2b/Qwen2.5-1.5B-Instruct_multi-prefill-seq_q8_ekv4096.litertlm",
+          "cachedMetadataVerified": false
+        },
+        {
+          "path": "conversion-card.md",
+          "role": "conversion_model_card",
+          "repository": "litert-community/Qwen2.5-1.5B-Instruct",
+          "revision": "60257f9f1d00ca1f24cc5ce3b829b4139be1ca2b",
+          "sourcePath": "README.md",
+          "sizeBytes": 8822,
+          "sha256": "4522a9f4d665fe8e4b57d49fa24d04ef4b03ff54c2c253bdee3de3e5f0f09d07",
+          "url": "https://huggingface.co/litert-community/Qwen2.5-1.5B-Instruct/resolve/60257f9f1d00ca1f24cc5ce3b829b4139be1ca2b/README.md",
+          "cachedMetadataVerified": true
+        },
+        {
+          "path": "upstream-card.md",
+          "role": "upstream_model_card",
+          "repository": "Qwen/Qwen2.5-1.5B-Instruct",
+          "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "sourcePath": "README.md",
+          "sizeBytes": 4917,
+          "sha256": "2e1bcd8bd964728a820be709fa0f7b9dd54817a94fd2254c535df70c5e67fada",
+          "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/README.md",
+          "cachedMetadataVerified": true
+        },
+        {
+          "path": "LICENSE",
+          "role": "license",
+          "repository": "Qwen/Qwen2.5-1.5B-Instruct",
+          "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "sourcePath": "LICENSE",
+          "sizeBytes": 11343,
+          "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+          "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/LICENSE",
+          "cachedMetadataVerified": true
+        }
+      ],
+      "retainedStandaloneLicense": true,
+      "reviewStatus": "PINNED_UPSTREAM_LICENSE_AND_CARDS; COMPLETE_TERMS_REVIEW_OPEN"
+    }
+  ],
+  "observedBuildNoticeRetention": [
+    {
+      "path": "validation/device/build/weight-free-ci/Build/Products/Debug-iphonesimulator/OnDeviceAIApple_OnDeviceAIOnnx.bundle/Resources/LICENSE",
+      "sizeBytes": 1094,
+      "sha256": "c250d6278f0b47a6439fb7592b08b58a55eb9f535aa49a1db63211c3f982b674"
+    },
+    {
+      "path": "validation/device/build/weight-free-ci/Build/Products/Debug-iphonesimulator/OnDeviceAIApple_OnDeviceAIOnnx.bundle/Resources/ThirdPartyNotices.txt",
+      "sizeBytes": 331175,
+      "sha256": "fb0af774b4d7cffc5b9d046f2aaeade2f37df2f80abf8033c95dfffcc77a8866"
+    },
+    {
+      "path": "validation/device/build/weight-free-ci/Build/Products/Debug-iphonesimulator/CLiteRTLM.framework/LICENSE",
+      "sizeBytes": 16086,
+      "sha256": "ec40a2da15ab0e8b44a9f787ab210203d3cad32572f5f99744a88eb90ff9ba4e"
+    },
+    {
+      "path": "validation/device/build/weight-free-ci/Build/Products/Debug-iphonesimulator/CLiteRTLM.framework/third_party_licenses.bundle/oss_licenses.zip",
+      "sizeBytes": 708587,
+      "sha256": "13146a630879c6b3527474c819b57d7d0dcf37ddde4ce7c824744d80cea1a58e"
+    },
+    {
+      "path": "validation/device/build/iphone-host/Build/Products/Debug-iphoneos/OnDeviceAIApple_OnDeviceAIOnnx.bundle/Resources/LICENSE",
+      "sizeBytes": 1094,
+      "sha256": "c250d6278f0b47a6439fb7592b08b58a55eb9f535aa49a1db63211c3f982b674"
+    },
+    {
+      "path": "validation/device/build/iphone-host/Build/Products/Debug-iphoneos/OnDeviceAIApple_OnDeviceAIOnnx.bundle/Resources/ThirdPartyNotices.txt",
+      "sizeBytes": 331175,
+      "sha256": "fb0af774b4d7cffc5b9d046f2aaeade2f37df2f80abf8033c95dfffcc77a8866"
+    },
+    {
+      "path": "validation/device/build/iphone-host/Build/Products/Debug-iphoneos/CLiteRTLM.framework/LICENSE",
+      "sizeBytes": 16086,
+      "sha256": "ec40a2da15ab0e8b44a9f787ab210203d3cad32572f5f99744a88eb90ff9ba4e"
+    },
+    {
+      "path": "validation/device/build/iphone-host/Build/Products/Debug-iphoneos/CLiteRTLM.framework/third_party_licenses.bundle/oss_licenses.zip",
+      "sizeBytes": 712858,
+      "sha256": "d5be26a384ca447c61e95e2437a71ab3e8fe2945dd9d6466ea541fa6cf5d8d7f"
+    }
+  ],
+  "observedBuildNoticeRetentionScope": "cached debug device/simulator product files; does not attest final signed consumer app/archive packaging or notice accessibility",
+  "primaryReferences": [
+    {
+      "id": "litert-license",
+      "url": "https://raw.githubusercontent.com/google-ai-edge/LiteRT-LM/v0.20.0/LICENSE",
+      "purpose": "top-level Apache-2.0 declaration"
+    },
+    {
+      "id": "onnx-license",
+      "url": "https://raw.githubusercontent.com/microsoft/onnxruntime/v1.24.3/LICENSE",
+      "purpose": "top-level MIT declaration"
+    },
+    {
+      "id": "apache-terms",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "purpose": "engineering retention checklist, especially section 4"
+    },
+    {
+      "id": "mpl-faq",
+      "url": "https://www.mozilla.org/en-US/MPL/2.0/FAQ/",
+      "purpose": "file-level/source-availability review guidance; not a substitute for license terms"
+    },
+    {
+      "id": "apple-foundation-models",
+      "url": "https://developer.apple.com/documentation/foundationmodels",
+      "purpose": "platform API classification"
+    },
+    {
+      "id": "minilm-pinned-tree",
+      "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "purpose": "pinned upstream license metadata and file inventory"
+    },
+    {
+      "id": "qwen-pinned-license",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/blob/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/LICENSE",
+      "purpose": "pinned upstream Apache-2.0 license"
+    }
+  ],
+  "openActions": [
+    {
+      "id": "NATIVE-01",
+      "status": "OPEN",
+      "action": "Retain exact upstream ONNX resource files and CLiteRT framework license/bundle resources; verify them in the actual final consumer app/archive and expose readable notices."
+    },
+    {
+      "id": "NATIVE-02",
+      "status": "OPEN",
+      "action": "Obtain exact native component revisions/build configuration and map included code to terms/source locations, prioritizing Eigen MPL-related material. Omnibus GPL/LGPL/Intel text alone does not establish inclusion."
+    },
+    {
+      "id": "NATIVE-03",
+      "status": "OPEN",
+      "action": "Before distributing optional SmolLM2/MiniLM packs, pin and retain the full applicable license text and attribution/provenance; SmolLM2 additionally needs a pinned upstream base-model revision/card."
+    },
+    {
+      "id": "NATIVE-04",
+      "status": "OPEN",
+      "action": "Reconcile the generated static Kotlin aggregate and native runtime with the candidate dependency inventory/SBOM and its required notices."
+    },
+    {
+      "id": "NATIVE-05",
+      "status": "OPEN",
+      "action": "Record owner review of Apple platform/service terms and PCC entitlement eligibility separately; repository source license grants neither."
+    },
+    {
+      "id": "NATIVE-06",
+      "status": "OPEN",
+      "action": "Bind this inventory to the final candidate artifacts, verify compressed CLiteRT archive checksum during preparation, and repeat final package retention checks."
+    }
+  ],
+  "limitations": [
+    "No builds, device operations, new model downloads, cloud inference or release publishing performed.",
+    "Local source/artifact digests bind inspected bytes; sourceBaselineCommit is not a clean-build attestation.",
+    "No new legal clearance, exhaustive model training-data provenance review, vulnerability scan, symbol-level SBOM or export-control assessment is claimed.",
+    "Model weight hashes are preserved from closed source locks; this audit rehashed only cached metadata below 2 MiB, not multi-gigabyte weights."
+  ],
+  "sourceDigestScope": "sha256/sizeBytes record inspected workspace bytes after preparation. gitBlobSha256/gitBlobSizeBytes bind the baseline commit separately; Git newline normalization is recorded explicitly."
+}

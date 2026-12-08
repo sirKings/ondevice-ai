@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "recordedOn": "2026-12-08",
+  "status": "passed_scoped_dependency_preparation",
+  "securityComplete": false,
+  "relevantSourceSha256": {
+    "build.gradle.kts": "7aa6acb18a44413cd5402e1b51ea7622089eda1fc11aace98051866b5c3e296b",
+    "gradle/dependency-inventory.gradle.kts": "2acc66fbe50e9219743f8099819fccda1d707655b048ec6b307884e08da30f6d",
+    "gradle/publishing.gradle.kts": "626092262f0a5c086c60e64c3283ff2309f15fad0d2807b3a2cf58cc01971f29",
+    "gradle/libs.versions.toml": "2e5967a1c463029fef12b2466bac12b654611d41b4e000b297de0daf7f9169d8",
+    "adapter-litert/build.gradle.kts": "dd17557808e74d632de7326bd50d3c0b03b62f88165925045e288de87dce2fef",
+    "adapter-mlkit/build.gradle.kts": "135113b2249862192444799dfa785d643b4684109dbbcca6b71512a101b6e8db",
+    "validation/consumers/android/build.gradle.kts": "ccdf2b5db6f586959f629b122d154159dacaa635a4f015aeff5549557a9f2a5a",
+    "validation/dependencies/sbom.py": "040ee2068ae0a5740abfd48c38a4969193c9b267a64c63743d53e935a09a948e",
+    "validation/dependencies/advisory.py": "806aab4be427909fd6dee065974cd9cddd0486e592baf62aab36ef98e6b27e1f",
+    "validation/dependencies/validate_sbom.py": "c1df2b271f1a9026619cb5f09a2a23d48747be9aba960771db4ae992ada309bb"
+  },
+  "inventoryFileSha256": "2ade14f0e31bcf306d277825110e7307e962f560ee1e80d3587cbffb05b4f998",
+  "inventoryCanonicalSha256": "dde920d0b4249c5fc341aa6e748ee8bb65f5452d154566d6215475f196326541",
+  "coverage": {
+    "libraryModules": 19,
+    "configurationGraphs": 123,
+    "mavenCoordinates": 305,
+    "componentGraphInstances": 2164,
+    "artifactGraphInstances": 1132,
+    "allPomsRetrieved": true
+  },
+  "standardBom": {
+    "format": "CycloneDX",
+    "version": "1.6",
+    "file": "bom.cdx.json",
+    "fileSha256": "70b8623c043efbb68622092eb143fb17985b0c7b20d38a99ac1fd3e1ce86d96c",
+    "officialSchemaValidation": "schema-validation.json",
+    "aggregateCompleteness": "incomplete"
+  },
+  "advisoryReview": {
+    "historicalRecordCount": 3,
+    "historicalCoordinates": 310,
+    "currentCoordinates": 305,
+    "currentResult": "complete_no_known_advisories",
+    "currentQueryFileSha256": "315210856571100821be0e2f837c86a66e43e87b8bf4c09020a9417495f8ac11",
+    "currentCaptureSha256": "0535cd55e61ec53dc51ce46fa3e90ace4cb95e6816944624f8d3bdcb661e5d31",
+    "initialCaptureSha256": "90dededdd7f3b4424cef7bb0230b785c5ec01a8ec5bfedc09761a64b74cb3adc",
+    "initialAndCurrentOfflineReplayExactlyMatched": true,
+    "snapshotOnly": true,
+    "metadataSent": "public_Maven_package_names_and_versions_only",
+    "sourceUploaded": false
+  },
+  "directPomLicenseCounts": {
+    "declared": 298,
+    "noDirectDeclaration": 7,
+    "ancestorEvidenceReviewed": true,
+    "legalCompatibilityAndNoticesComplete": false
+  },
+  "publicationConstraintProofs": [
+    {
+      "artifact": "adapter-litert-android",
+      "variant": "androidApiElements-published",
+      "constraint": {
+        "group": "com.google.guava",
+        "module": "guava",
+        "version": {
+          "requires": "33.7.2-android"
+        },
+        "reason": "Require patched transitive Android Guava for CVE-2026-102554"
+      },
+      "moduleSha256": "368ae503ee95d9965b061700a5d60b4a30ecae26358973c8b2f4ebe4030271bf"
+    },
+    {
+      "artifact": "adapter-litert-android",
+      "variant": "androidRuntimeElements-published",
+      "constraint": {
+        "group": "com.google.guava",
+        "module": "guava",
+        "version": {
+          "requires": "33.7.2-android"
+        },
+        "reason": "Require patched transitive Android Guava for CVE-2026-102554"
+      },
+      "moduleSha256": "368ae503ee95d9965b061700a5d60b4a30ecae26358973c8b2f4ebe4030271bf"
+    },
+    {
+      "artifact": "adapter-mlkit-android",
+      "variant": "androidApiElements-published",
+      "constraint": {
+        "group": "com.google.guava",
+        "module": "guava",
+        "version": {
+          "requires": "33.7.2-android"
+        },
+        "reason": "Upgrade transitive Android Guava for CVE-2020-8908, CVE-2023-2976 and CVE-2026-102554"
+      },
+      "moduleSha256": "9b142c2c298c4115f7b21800fbefae088646f8ae135a2b8a81e929a1c549badb"
+    },
+    {
+      "artifact": "adapter-mlkit-android",
+      "variant": "androidRuntimeElements-published",
+      "constraint": {
+        "group": "com.google.guava",
+        "module": "guava",
+        "version": {
+          "requires": "33.7.2-android"
+        },
+        "reason": "Upgrade transitive Android Guava for CVE-2020-8908, CVE-2023-2976 and CVE-2026-102554"
+      },
+      "moduleSha256": "9b142c2c298c4115f7b21800fbefae088646f8ae135a2b8a81e929a1c549badb"
+    }
+  ],
+  "consumerChecks": {
+    "jvm": {
+      "status": "passed",
+      "durationSeconds": 11,
+      "reportedTasks": 2,
+      "logSha256": "e79873c30a121ab46891e3e0ed1a1cedbc0e9df8bcb9f7bf9dc597b52a69aacb"
+    },
+    "android": {
+      "status": "passed",
+      "durationSeconds": 35,
+      "reportedTasks": 37,
+      "logSha256": "6f21a88f3195fd36bf27bd236877467995000c04f828b63e4566e4c729474f30"
+    },
+    "kmp": {
+      "status": "passed",
+      "durationSeconds": 10,
+      "reportedTasks": 7,
+      "logSha256": "3e753ca1114b143f26e1ade1acf814c24a1237b4359d182f1da584e01970d35b"
+    }
+  },
+  "consumerGuavaSelections": {
+    "litertApi": "absent",
+    "litertRuntime": "33.7.2-android",
+    "mlkitApi": "33.7.2-android",
+    "mlkitRuntime": "33.7.2-android"
+  },
+  "gradleChecks": {
+    "shared": {
+      "status": "passed",
+      "durationSeconds": 87,
+      "reportedTasks": 828,
+      "logSha256": "c45943250e4936d2db5a35a072560102acc0ed0fac30fce046c1e6a5553bb3db"
+    },
+    "nativeAndInitialStaging": {
+      "status": "passed",
+      "durationSeconds": 51,
+      "reportedTasks": 1428,
+      "logSha256": "90bd1266bb376f7306eae1526a881a2dc2c6cf8c645e92332b18a748038a596e"
+    },
+    "finalPublicationAndAffectedAdapterChecks": {
+      "status": "passed",
+      "durationSeconds": 8,
+      "reportedTasks": 1238,
+      "logSha256": "3c2223af923376720c709a00ee8f678448515b90fcf414331e5918e602595423"
+    },
+    "deviceApkBuild": {
+      "status": "passed",
+      "durationSeconds": 3,
+      "reportedTasks": 229,
+      "logSha256": "c78f0fa82732fd85bb374f2433465f11650b18c341bc1da8c8c1f701e4dcbfe5"
+    }
+  },
+  "platformXmlTestExecutions": {
+    "jvmTest": {
+      "tests": 720,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "testAndroidHostTest": {
+      "tests": 783,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "iosSimulatorArm64Test": {
+      "tests": 698,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "testQwenDebugUnitTest": {
+      "tests": 55,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "testAutomationDebugUnitTest": {
+      "tests": 50,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "platformTestExecutionTotal": 2306,
+  "commonTestsRepeatAcrossPlatforms": true,
+  "pythonChecks": [
+    {
+      "suite": "validation/embeddings",
+      "tests": 43,
+      "exitCode": 0
+    },
+    {
+      "suite": "apple/scripts",
+      "tests": 14,
+      "exitCode": 0
+    },
+    {
+      "suite": "samples/android",
+      "tests": 188,
+      "exitCode": 0
+    },
+    {
+      "suite": "validation/device",
+      "tests": 8,
+      "exitCode": 0
+    },
+    {
+      "suite": "validation/text-models",
+      "tests": 16,
+      "exitCode": 0
+    },
+    {
+      "suite": "validation/consumers",
+      "tests": 24,
+      "exitCode": 0
+    },
+    {
+      "suite": "validation/security",
+      "tests": 8,
+      "exitCode": 0
+    },
+    {
+      "suite": "validation/dependencies",
+      "tests": 65,
+      "exitCode": 0
+    }
+  ],
+  "pythonTestTotal": 366,
+  "staging": {
+    "receipt": "staging.json",
+    "selectionManifestSha256": "4d865fc1d723b84a6f4730fa917dfbf007e2f718e2fde4b0381372dfae1a5d42",
+    "libraryCount": 19,
+    "selectedPublicationCount": 88,
+    "selectedFiles": 493,
+    "findings": 0
+  },
+  "physicalRegression": {
+    "receipt": "pixel-9-qwen.json",
+    "status": "passed",
+    "tests": 1,
+    "trainedModel": "Qwen2.5-1.5B INT8",
+    "runtime": "LiteRT-LM 0.20.0 CPU",
+    "cloudOrMlkitInferencePerformed": false,
+    "sustainedPerformanceRerun": false,
+    "pixel8Touched": false
+  },
+  "limits": {
+    "hostedCiRun": false,
+    "remotePublication": false,
+    "namespaceAndVersionApproved": false,
+    "privateSecurityReportingVerified": false,
+    "globalDependencyVerificationEnabled": false,
+    "dependencyLocksEnabled": false,
+    "nativeComponentsInsideMavenArtifactsFullyMapped": false,
+    "completeLegalReview": false,
+    "signedReleaseProvenance": false,
+    "reproducibleBuildAttested": false
+  },
+  "evidenceFileSha256": {
+    "bom.cdx.json": "70b8623c043efbb68622092eb143fb17985b0c7b20d38a99ac1fd3e1ce86d96c",
+    "summary.json": "ec5f0ee5d57613f6d6d236134fac0c04fc33fffb049e63bf8edd751612c2b750",
+    "maven-components.json": "315210856571100821be0e2f837c86a66e43e87b8bf4c09020a9417495f8ac11",
+    "schema-validation.json": "d5dee8c64a8a9537810a34da395f429567c619b0b70de3279df0590d35baa1da",
+    "advisories.json": "9533447cad48f1383999aab590c46982eb542afb98687c57ecbae1e334588711",
+    "advisories-before-fix.json": "4421286b0a28e2eccb0a82e7a9e01c46ae0966853b3063de1f5ce85b7c00a754",
+    "staging.json": "782ecc4c44e12dd204c498e74b94b0308adbf53bd01cccfb204b2cfe09d6d846",
+    "pixel-9-qwen.json": "0d42f64986396054825a877af1e907e3c4b489bbd3727721ee360d2df512ca1a"
+  },
+  "relevantSourcesMatchCodeCommit": "b25b878ec3976cc8e4426fdcaa9f3439ea85f9a3",
+  "verificationTiming": "Full shared/native checks ran with the patched runtime version before the API constraint refinement. The final refinement passed affected-adapter tests, ABI/style, restaging, four isolated published consumer checks and a fresh real-Qwen regression.",
+  "testApkRuntimeSelection": {
+    "configuration": "automationDebugRuntimeClasspath",
+    "group": "com.google.guava",
+    "name": "guava",
+    "version": "33.7.2-android",
+    "dependencyInsightLogSha256": "a9f50a9e2e67cdd59691773193627ec4567b0514614e16dea4908bb27831d3d1"
+  }
+}

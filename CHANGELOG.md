@@ -26,6 +26,49 @@ metadata require maintainer confirmation.
   inspectable local artifacts and does not enable a public repository, signing
   or release upload.
 
+### Dependency preparation — 8 December 2026
+
+- Added owner-resolved production dependency inventory for 123 configuration
+  contexts across 19 libraries, recording graph edges, variants, artifact hashes
+  and POM evidence. The initial 310-coordinate snapshot retrieved all POMs;
+  301 had direct license declarations and nine had ancestor evidence documented
+  in the [Maven review](docs/releases/maven-license-review.md).
+- Generated CycloneDX 1.6 and validated it offline against the pinned official
+  schema. The patched snapshot contains 305 Maven coordinates, 2,164 component
+  graph instances and 1,132 artifact instances, with 298 direct declarations
+  and seven direct absences. Ancestor declarations were verified for all seven,
+  including the exact new Guava parent; direct-only SBOM statuses are preserved.
+  Third-party notices, non-Maven/native contents and legal clearance remain open.
+- Added scoped Android Guava `33.7.2-android` constraints after the initial
+  exact-version OSV query returned three advisory records affecting Guava
+  `31.0.1-jre` through ML Kit and `33.5.0-android` through LiteRT. The patched
+  305-coordinate query returned `complete_no_known_advisories`, with an exact
+  offline capture replay. This is a database/capture result, not a claim that
+  the project is vulnerability-free or its full native contents are assessed.
+- Shared verification passed in 87 seconds / 828 tasks; the native/local-staging
+  batch passed in 51 seconds / 1,428 tasks. Eight offline Python suites passed
+  366 tests, including 65 new dependency-tool tests.
+  The initial constraint fix is `ca7cce8`; subsequent outgoing-constraint
+  verification and restaging passed in 8 seconds / 1,238 tasks. Actual module
+  metadata and independent consumer graphs verified LiteRT runtime and ML Kit
+  API/runtime select `33.7.2-android`, with Guava correctly absent from LiteRT
+  API. Fresh JVM, Android and KMP consumers passed, and the new staging audit
+  reported zero findings for 19 libraries / 88 publications / 493 selected files.
+- One [actual Guava-updated Qwen regression](validation/releases/results/2026-12-08/dependencies/pixel-9-qwen.json)
+  passed on Pixel 9 Pro XL. Its phase took 17,378 ms, with first visible output
+  at 609 ms and measured generation at 2,628 ms; native JSON, cancellation
+  acknowledgement (about 94.7 ms observed),
+  reuse, reload and reservation cleanup passed. Owned test packages were removed
+  without errors, normal apps were preserved and Pixel 8 was untouched. Source
+  hashes match `b25b878`; the APKs were built before the commit and matched
+  afterward, without a clean/reproducible-build claim. This is one debug
+  functional case, not refreshed benchmark, ML Kit or cloud acceptance.
+- The [scoped evidence bundle](validation/releases/results/2026-12-08/dependencies)
+  retains the final SBOM, summary, offline schema validation with 3,297 component
+  references, exact-version advisory results, staging audit and Qwen receipt.
+  Global Gradle verification and locking, final source/candidate scanning, hosted CI,
+  service-term/product eligibility and publication gates remain open.
+
 ### Local preparation evidence — 7 December 2026
 
 - Four real Qwen/MiniLM workflow methods passed on Pixel 9 Pro XL. Scoped
@@ -75,8 +118,11 @@ declared. Local source snapshot `e18bb629` and reachable history were scanned:
 four matches at two prose locations were independently reviewed as non-secret.
 No zero-match or complete security claim is made; subsequent evidence/docs
 commits and the eventual public-release candidate need their own binding.
-Dependency legal/vulnerability review, SBOM, verified security disclosure,
-namespace, version and source-publication decisions remain open. Source has not
+The scoped Maven SBOM and advisory progress above do not complete dependency
+legal/notice or security review. In particular, public ML Kit GenAI terms include
+18+ use/client-audience and Preview/Experimental production conditions; optional
+adapter inclusion does not establish product eligibility. Verified security
+disclosure, namespace, version and source-publication decisions remain open. Source has not
 been uploaded, and no GitHub push, repository creation, tag or publication is
 authorized by this preparation work. Fresh post-freeze candidate checks remain
 separate from the local passes above.

@@ -131,7 +131,7 @@ jobs:
       - name: Run the isolated JVM artifact smoke fixture
         run: ./gradlew -p validation/consumers/jvm run --console=plain
       - name: Compile the isolated Android artifact consumer
-        run: ./gradlew -p validation/consumers/android assembleDebug --console=plain
+        run: ./gradlew -p validation/consumers/android assembleDebug verifyPatchedGuava --console=plain
       - name: Compile the isolated common, JVM, and iOS artifact consumer
         run: >-
           ./gradlew -p validation/consumers/kmp compileCommonMainKotlinMetadata

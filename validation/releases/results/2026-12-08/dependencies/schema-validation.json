@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "standard": "CycloneDX",
+  "specVersion": "1.6",
+  "officialSchemaSha256": "3e92dddbc30cf7f6a02b80f0942b1a4cfd4fb1c26f1dfc4310afa9d613cafb93",
+  "validatorVersion": "4.26.0",
+  "schemaErrorCount": 0,
+  "semanticErrors": [],
+  "componentReferenceCount": 3297,
+  "networkUsed": false,
+  "scope": "Official Draft-7 schema plus unique component and closed dependency references; available format checkers only.",
+  "sbomFileSha256": "70b8623c043efbb68622092eb143fb17985b0c7b20d38a99ac1fd3e1ce86d96c"
+}

@@ -1,15 +1,19 @@
 # Experimental alpha readiness
 
-Assessment and progress date: **7 December 2026**. Initial audited source baseline:
+Assessment and progress date: **8 December 2026**. Initial audited source baseline:
 `644be8cd11e9e3ba90817a642ad6b9636351cf2c`. This is a local preparation
 assessment, not publication approval or a complete security/license audit.
 The baseline scan below is historical; later staging and test evidence is recorded
 separately. The final candidate commit and source archive are not yet attested.
 
-Local Maven staging, its bounded artifact audit and independent consumer builds
-now pass. Physical workflows and a five-minute Pixel 9 benchmark add scoped
-evidence. The final source-security scan, dependency review and public-release
-identity still have open gates. An alpha must state its tested providers,
+The 7 December local Maven staging, bounded artifact audit and independent
+consumer builds passed. Physical workflows and a five-minute Pixel 9 benchmark
+add historical scoped evidence. On 8 December, resolved Maven graphs, an offline
+schema-validated SBOM and exact-version advisory checks added dependency evidence;
+a Guava update now has bound SBOM, staging/consumer and one physical Qwen
+regression result. These are scoped preparation results, not public-release approval.
+The final source-security scan, dependency review and public-release identity
+still have open gates. An alpha must state its tested providers,
 artifacts and hardware; it must not present the full production checklist as cleared.
 
 `PASS` below means the named evidence exists within its stated scope.
@@ -20,6 +24,12 @@ or implementation. The
 for device criteria and is independent of this publication checklist.
 
 ## Proposed provider scope
+
+The broader physical receipts below are from 7 December. A separate
+[8 December Pixel 9 Qwen regression](../../validation/releases/results/2026-12-08/dependencies/pixel-9-qwen.json)
+passed with newly built Guava-updated APKs. It refreshes that functional case
+only; it does not rerun the workflow suite, sustained benchmark, ML Kit or cloud
+acceptance. Pixel 8 was not used for this regression.
 
 - **Android downloaded text and retrieval: experimental physical evidence.**
   LiteRT-LM 0.20.0 CPU with pinned SmolLM2-135M, plus MiniLM FP32 / ONNX Runtime
@@ -139,21 +149,49 @@ public Maven and standalone Swift distribution still require their own gates.
   pin revisions, sizes and digests. Their declared model license is Apache-2.0;
   Qwen preparation includes both model cards and the upstream license file.
   This is provenance evidence, not a complete redistribution clearance.
-- [ ] **NOT_RUN — complete per-target dependency/license inventory and SBOM.**
-  No repository-wide inventory or generated SBOM is tracked. Sampled locally
-  cached POMs declare Apache-2.0 for Kotlinx, Ktor, Okio, SQLDelight, LiteRT-LM
-  0.20.0 and Firebase AI 18.2.0; ONNX Runtime 1.24.3 declares MIT. This does not
-  cover every resolved transitive/native component or build tool. Derive the
-  inventory from each candidate artifact and retain applicable upstream texts
-  and notices. A root `NOTICE` is currently absent; decide its contents from
-  actual attribution requirements, rather than assuming its absence alone
-  invalidates the project's Apache license.
-- [ ] **NOT_RUN — optional service/runtime terms review.** The exact cached
-  POM for `com.google.mlkit:genai-prompt:1.0.0-beta4` declares **ML Kit Terms of
-  Service**, rather than Apache-2.0. Keep this dependency optional and document
-  its distinct terms. Likewise distinguish Apple frameworks/entitlements and
-  Google cloud service terms from the SDK's source license. This assessment
-  does not determine legal compatibility or grant redistribution rights.
+- [x] **PASS within scope — resolved production Maven inventory and SBOM.**
+  The [dependency workflow](../../validation/dependencies/README.md) resolves
+  **123 configuration contexts across 19 library projects**, including main
+  JVM/Android compile and runtime configurations and common/iOS compile
+  fallbacks. The initial inventory had **310 Maven coordinates**, all 310 POMs
+  retrieved, with **301 direct license declarations and nine direct absences**.
+  The [Maven license review](maven-license-review.md) found explicit ancestor
+  declarations for those nine; it preserves the direct-only findings.
+  The final scoped snapshot has **305 coordinates, 2,164
+  component graph instances and 1,132 artifact instances**, with **298 direct
+  declarations and seven direct absences**; all 305 POMs are available.
+  The updated Maven review verified ancestor declarations for all seven,
+  including the exact new Guava parent. Direct-only statuses remain unchanged;
+  this is metadata evidence, not legal clearance. **CycloneDX 1.6** was generated
+  and [validated offline](../../validation/releases/results/2026-12-08/dependencies/schema-validation.json)
+  against the pinned official schema, including **3,297** closed component references.
+  Schema validation is a format/structure check, not proof of inventory or
+  license completeness. The [8 December evidence bundle](../../validation/releases/results/2026-12-08/dependencies)
+  retains the final summary, SBOM, schema result and advisory/staging/device reports.
+  Raw inventory SHA-256 is
+  `2ade14f0e31bcf306d277825110e7307e962f560ee1e80d3587cbffb05b4f998`;
+  [SBOM file](../../validation/releases/results/2026-12-08/dependencies/bom.cdx.json) SHA-256 is
+  `70b8623c043efbb68622092eb143fb17985b0c7b20d38a99ac1fd3e1ce86d96c`.
+- [ ] **PENDING — complete license, notices and non-Maven inventory review.**
+  The selected Maven contexts do not assess every native component inside
+  Maven archives, separately acquired Apple binaries, platform/build tooling,
+  downloaded models or remote services. Follow the
+  [Native review](native-dependency-review.md) and retain applicable upstream
+  texts and notices. The SDK's own packaged Apache license does not cover its
+  dependencies. A root `NOTICE` is currently absent; derive any notice bundle
+  from actual redistribution/attribution requirements. External SBOM license
+  entries retain declared names/URLs, without invented SPDX IDs or dual-license
+  choices. `licenseReviewComplete` remains false.
+- [ ] **PENDING — optional service/runtime terms and product eligibility.**
+  Initial POM evidence identifies nine coordinates declaring Android SDK terms,
+  three Play Core terms and three ML Kit terms, across distinct optional
+  Android adapter graphs. The [license review](maven-license-review.md) records
+  those exact initial coordinates and hashes. The public ML Kit GenAI additional
+  terms include 18+ use/client-audience requirements and Preview/Experimental
+  production restrictions; product eligibility and distribution need review.
+  This is a service condition, independent of the SDK source's Apache license.
+  Likewise distinguish Apple frameworks/entitlements and Google cloud terms.
+  No compatibility or redistribution clearance is established here.
 
 ## Publication prerequisites
 
@@ -169,7 +207,7 @@ public Maven and standalone Swift distribution still require their own gates.
   contact and configured private reporting before first public release.
   Neither a working contact nor a hosted configuration is established here.
   Configure and verify these without publishing private reports or tokens.
-- [x] **PASS — local Maven staging and bounded artifact inspection.** The
+- [x] **PASS — 7 December local Maven staging and bounded artifact inspection.** The
   [publication convention](local-publishing.md) staged **19 libraries / 88
   publications**. The [artifact audit](staged-artifact-review.md) passed for
   **493 metadata-selected files**, 1,972 checksum sidecars and 228 ZIP containers.
@@ -180,13 +218,39 @@ public Maven and standalone Swift distribution still require their own gates.
   Samples, validation apps, trained weights and recognized credential candidates
   were absent from the inspected selection. Initial path/license findings and
   their resolution remain in the audit history.
-- [x] **PASS — isolated staged consumers.** The standalone JVM smoke, Android
+- [x] **PASS — 7 December isolated staged consumers.** The standalone JVM smoke, Android
   assembly and KMP common/JVM/iOS ARM64/iOS simulator compilations passed; the
   JVM consumer was refreshed after final staging. These
   [consumer builds](../../validation/consumers/README.md) resolve SDK coordinates
   from local staging without project substitution or Maven Local. They establish
   artifact consumption and compilation, not native device inference or Swift
   package distribution.
+- [x] **PASS within scope — Guava-updated staging, audit and isolated consumers.**
+  The initial Android constraint change is committed as `ca7cce8`; the subsequent
+  outgoing-constraint refinement passed targeted verification and restaging in
+  **8 seconds / 1,238 tasks**. Actual staged Gradle module metadata and four
+  independent consumer graphs confirm that LiteRT API has no Guava dependency,
+  LiteRT runtime selects `33.7.2-android`, and ML Kit API/runtime both select
+  `33.7.2-android`. Fresh JVM, Android and KMP consumers passed, including
+  Android assembly in **35 seconds** and KMP compilation in **10 seconds**.
+  The [final staging audit](../../validation/releases/results/2026-12-08/dependencies/staging.json)
+  passed with zero findings for **19 libraries / 88 publications / 493 selected
+  files**. The new selection manifest SHA-256 is
+  `4d865fc1d723b84a6f4730fa917dfbf007e2f718e2fde4b0381372dfae1a5d42`;
+  the 7 December manifest remains historical, not the new selection.
+- [x] **PASS within scope — updated physical Qwen dependency regression.**
+  [One actual Qwen CPU test](../../validation/releases/results/2026-12-08/dependencies/pixel-9-qwen.json)
+  passed on Pixel 9 Pro XL / Android 17 / API 37 / ARM64 / 4 KiB pages with
+  Guava-updated debug APKs. The phase took **17,378 ms**, with **609 ms** to
+  first visible output and **2,628 ms** for the measured generation. Native JSON,
+  active cancellation acknowledgement (about **94.7 ms** observed), reuse, reload and zero retained
+  reservations passed, with no cleanup errors. Both owned test packages were
+  removed; normal/manual apps were preserved and Pixel 8 was untouched.
+  The relevant source hashes match `b25b878`, which includes the final API
+  constraint and consumer checks. The APK build completed before that commit;
+  later source matching is not a clean or reproducible-build attestation.
+  This functional run does not refresh sustained performance, ML Kit, remote
+  providers or the broader hardware matrix.
 - [ ] **BLOCKED for public Maven binaries — approved release metadata.**
   Project/SCM/developer fields remain omitted, namespace/version remain
   provisional, and the explicit metadata gate intentionally fails. No remote
@@ -222,15 +286,24 @@ public Maven and standalone Swift distribution still require their own gates.
   compilation, ABI and SQLDelight migration checks, and the 90% JVM coverage
   gate. The Gradle distribution is pinned by URL and SHA-256. Opt-in model
   harness compilation is separate from weight download and device execution.
-- [x] **PASS — current local verification.** Shared JVM/Android-host, ABI,
+- [x] **PASS — 7 December local verification.** Shared JVM/Android-host, ABI,
   style, migration and 90% JVM Kover gates passed in **39 seconds / 808 tasks**.
   The native simulator/device-compilation and ABI check passed in **49 seconds /
   426 tasks**. XML reports total **2,306 platform test executions**: 720 JVM,
   783 Android host, 698 iOS simulator, 55 Qwen sample and 50 lab sample, with
   zero failures, errors or skips. Common tests repeat across targets; these are
   not 2,306 unique cases. Seven offline Python suites also passed **301 tests**.
-  These are local runs of the current preparation sources, not attestation of a
+  Those were local runs of the then-current preparation sources, not attestation of a
   frozen release candidate or proof of device-model behavior.
+- [x] **PASS within scope — 8 December local dependency-stage verification.**
+  The shared batch passed in **87 seconds / 828 tasks**; the native/local-staging
+  batch passed in **51 seconds / 1,428 tasks**. Eight offline Python suites
+  passed **366 tests**, including **65 new dependency-tool tests**.
+  Targeted constraint/staging and fresh consumers subsequently passed
+  as recorded above. These results apply to the source inputs tested in those
+  runs; the separate actual Qwen regression has its own APK/source binding.
+  These scoped local passes are not signed public-release provenance or a full
+  post-freeze candidate attestation.
 - [ ] **NOT_RUN — post-freeze candidate verification and remote CI.** Run all
   applicable shared, Android host, iOS simulator, ABI, style, migration and
   coverage gates after source freeze; record the commit and artifacts. The
@@ -239,11 +312,24 @@ public Maven and standalone Swift distribution still require their own gates.
   Verify that the Apple job's `xcode-27` runner label resolves to an available
   runner with the declared SDK/toolchains. This local audit did not inspect
   hosted settings or establish runner availability.
-- [ ] **NOT_RUN — dependency integrity and vulnerability checks.** Direct
-  versions are pinned, but Gradle dependency verification metadata and a
-  resolved dependency lock inventory are not tracked. Review checksums/locks,
-  the final dependency graph and relevant vulnerability advisories for the
-  candidate. No vulnerability database scan was performed by this assessment.
+- [x] **PASS within scope — exact-version Maven advisory query and replay.**
+  The initial completed OSV query returned **three advisory records** affecting
+  Guava `31.0.1-jre` in the ML Kit Android graph and `33.5.0-android` in the
+  LiteRT Android graph. Scoped Android constraints select `33.7.2-android`.
+  The [subsequent query](../../validation/releases/results/2026-12-08/dependencies/advisories.json)
+  covered all **305** patched Maven coordinates and
+  returned `complete_no_known_advisories`; replay of the captured exchanges
+  reproduced the result offline. This reports what that database returned for
+  those exact versions and capture. It does not establish absence of unknown
+  vulnerabilities, independent exploitability/range analysis, native-binary
+  coverage or global security completion. `securityComplete` remains false.
+- [ ] **PENDING — release dependency integrity and complete security review.**
+  Artifact sizes/SHA-256 and POM hashes are recorded, but global Gradle dependency
+  verification metadata and dependency locking remain disabled. The workflow
+  deliberately avoids turning them on indiscriminately for samples, tests and
+  build plugins. Review a scoped enforcement/lock policy, refresh the advisory
+  capture for the eventual candidate, and complete the excluded native/tooling
+  scopes. Local hashes and a zero-known-match query do not replace those gates.
 - [ ] **BLOCKED for broad production claims — remaining device criteria.**
   Keep remaining structured/RAG edges, remote authorization, eligible Apple
   hardware, durable-write faults, reboot recovery, lifecycle, energy and broader
@@ -256,10 +342,12 @@ public Maven and standalone Swift distribution still require their own gates.
 1. Confirm release ownership/namespace, alpha version and security-reporting
    details, then populate reviewed public metadata and verify private reporting.
    No host, contact or identity should be invented by a build script.
-2. Add a per-target dependency/model inventory, applicable notice bundle, SBOM
-   and vulnerability review; bind the eventual release source to a fresh scan
-   and add a reviewed secret-scanning CI gate. Keep service terms and sample-only
-   dependencies distinguishable from redistributable SDK code.
+2. Finish the applicable third-party notice/legal review and excluded
+   native/tooling/model scopes. Retain the scoped Guava artifact/consumer/SBOM,
+   ancestor and Qwen evidence, and keep initial/patched advisory histories separate.
+   Bind the eventual release source to a fresh scan and add a reviewed secret-scanning
+   CI gate. Keep service terms and sample-only dependencies distinguishable from
+   redistributable SDK code.
 3. Decide whether the first Apple alpha is explicitly source-only or includes
    a separately verified binary distribution. Retain local staging/audit/consumer
    bindings and rerun them whenever the selected artifacts change.
