@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline public-certificate inspection and one-payload detached signature verification."""
+"""Offline public-certificate inspection and frozen-payload signature verification."""
 
 import argparse
 import base64
@@ -27,6 +27,7 @@ MAX_PACKET_BYTES = 128 * 1024
 MAX_PACKETS = 256
 MAX_MACHINE_BYTES = 1024 * 1024
 PROCESS_SECONDS = 10
+MAX_BATCH_SECONDS = 600
 HASH_ALGORITHMS = {8: "SHA256", 9: "SHA384", 10: "SHA512"}
 BAD_VALIDITY = {"r", "e", "i", "d", "n"}
 BAD_STATUS = {"BADSIG", "ERRSIG", "EXPSIG", "EXPKEYSIG", "REVKEYSIG", "KEYREVOKED", "NO_PUBKEY",
@@ -292,13 +293,20 @@ def load_certificate(binary, home, raw, expected, now):
     code, output = _run(binary, home, ["--dearmor", "--output", str(home / "public-keyring.gpg"), str(certificate)])
     statuses, rows = machine(output)
     require(code == 0 and not statuses and not rows, "public_keyring_preparation_failed")
+    metadata, subkeys = check_loaded_certificate(binary, home, expected, now)
+    return {**metadata, "gpgVersion": version}, subkeys
+
+
+def check_loaded_certificate(binary, home, expected, now, *, include_records=False):
+    """Recheck current key/self-certification policy without importing or reloading."""
+    listing = ["--with-colons", "--fixed-list-mode", "--with-fingerprint", "--with-subkey-fingerprint"]
     code, output = _run(binary, home, keyring_options(home) + listing + ["--no-sig-cache", "--list-options", "show-unusable-uids,show-unusable-subkeys,show-sig-expire",
                                                "--check-signatures", expected])
     _, rows = machine(output)
     require(code == 0, "certificate_self_signature_check_failed")
     metadata, subkeys = key_records(rows, expected, now)
     validate_self_signature(rows, expected, now)
-    return {**metadata, "gpgVersion": version}, subkeys
+    return (metadata, subkeys, rows) if include_records else (metadata, subkeys)
 
 
 def keyring_options(home):
@@ -403,20 +411,133 @@ def verify_workspace(directory, payload_name, public_key, expected_primary_finge
             "workspacePayloadPath": payload_name, "workspaceSnapshotSha256": hashlib.sha256(bundle.json_bytes(before)).hexdigest()}
 
 
+def complete_signature_plan(snapshot):
+    """Require an exact, bounded detached-signature inventory before any crypto."""
+    payloads, signatures = snapshot.get("payloads"), snapshot.get("unverifiedSignatures")
+    require(isinstance(payloads, list) and 0 < len(payloads) <= bundle.MAX_FILES
+            and isinstance(signatures, list) and len(signatures) == len(payloads), "all_expected_signatures_required")
+    for key, value in (("requiredSignatureCount", len(payloads)), ("presentUnverifiedSignatureCount", len(payloads)),
+                       ("missingSignatureCount", 0)):
+        require(type(snapshot.get(key)) is int and snapshot[key] == value, "all_expected_signatures_required")
+    names, paths, total = set(), set(), 0
+    for row in payloads:
+        require(isinstance(row, dict), "invalid_frozen_payload_plan")
+        workspace_files.components(row.get("path"))
+        require(row["path"] not in names
+                and row.get("workspacePath") == workspace_files.REPOSITORY + "/" + row["path"]
+                and row.get("signaturePath") == row["workspacePath"] + ".asc", "invalid_frozen_payload_plan")
+        require(isinstance(row.get("sha256"), str) and bool(re.fullmatch(r"[0-9a-f]{64}", row["sha256"]))
+                and type(row.get("sizeBytes")) is int and 0 < row["sizeBytes"] <= bundle.audit.MAX_ARTIFACT_BYTES,
+                "frozen_payload_binding_required")
+        names.add(row["path"])
+        paths.add(row["signaturePath"])
+        total += row["sizeBytes"]
+        require(total <= bundle.MAX_SELECTED_BYTES, "selected_payload_bound_exceeded")
+    observed, total = {}, 0
+    for row in signatures:
+        require(isinstance(row, dict) and isinstance(row.get("path"), str)
+                and row["path"] in paths and row["path"] not in observed,
+                "unexpected_or_duplicate_signature")
+        require(type(row.get("sizeBytes")) is int and 0 < row["sizeBytes"] <= MAX_SIGNATURE_BYTES
+                and isinstance(row.get("sha256"), str) and bool(re.fullmatch(r"[0-9a-f]{64}", row["sha256"])),
+                "invalid_observed_signature")
+        total += row["sizeBytes"]
+        require(total <= workspace_files.MAX_SIGNATURE_TOTAL, "signature_total_bound_exceeded")
+        observed[row["path"]] = row
+    require(set(observed) == paths, "all_expected_signatures_required")
+    return sorted(payloads, key=lambda row: row["path"]), observed
+
+
+def verify_all_workspace(directory, public_key, expected_primary_fingerprint):
+    """Verify every frozen payload, sharing one isolated public-only GPG keyring."""
+    expected = fingerprint(expected_primary_fingerprint)
+    before = workspace_files.check(directory, allow_pending_signatures=True)
+    require(before.get("expectedPrimaryFingerprint") == expected, "workspace_primary_fingerprint_mismatch")
+    payloads, observed = complete_signature_plan(before)
+    root = bundle.safe_path(directory, existing=True)
+    certificate = file_snapshot(public_key, MAX_CERT_BYTES)
+    public_certificate(certificate["raw"])
+    started, deadline = int(time.time()), time.monotonic() + MAX_BATCH_SECONDS
+    verified = []
+    binary = binary_path()
+    with tempfile.TemporaryDirectory(prefix="ondevice-public-signature-batch-") as temporary:
+        home = Path(temporary).resolve()
+        home.chmod(0o700)
+        metadata, subkeys = load_certificate(binary, home, certificate["raw"], expected, started)
+        payload_copy, signature_copy = home / "payload.bin", home / "signature.asc"
+        for row in payloads:
+            require(time.monotonic() < deadline, "signature_batch_timeout")
+            paths = []
+            for name in (row["workspacePath"], row["signaturePath"]):
+                actual = bundle.safe_path(root / name, existing=True)
+                require(actual.is_relative_to(root), "unsafe_workspace_path")
+                paths.append(actual)
+            payload_file = file_snapshot(paths[0], row["sizeBytes"])
+            require(len(payload_file["raw"]) == row["sizeBytes"] and payload_file["sha256"] == row["sha256"],
+                    "payload_digest_mismatch")
+            signature_file = file_snapshot(paths[1], MAX_SIGNATURE_BYTES)
+            record = observed[row["signaturePath"]]
+            require(len(signature_file["raw"]) == record["sizeBytes"] and signature_file["sha256"] == record["sha256"],
+                    "observed_signature_binding_mismatch")
+            detached_signature(signature_file["raw"])
+            payload_copy.write_bytes(payload_file["raw"])
+            signature_copy.write_bytes(signature_file["raw"])
+            code, output = _run(binary, home, keyring_options(home) + ["--verify", str(signature_copy), str(payload_copy)])
+            signature_metadata = validate_signature_status(output, expected, subkeys, int(time.time()))
+            require(code == 0, "detached_signature_verification_failed")
+            require(metadata["keyCreatedAt"] <= signature_metadata["signatureCreatedAt"] < metadata["keyExpiresAt"],
+                    "signature_outside_key_validity")
+            recheck(payload_file)
+            recheck(signature_file)
+            verified.append({"path": row["path"], "payloadSha256": row["sha256"],
+                             "detachedSignatureSha256": signature_file["sha256"], **signature_metadata})
+        # Keep the machine records from the final cryptographic key check. After
+        # the remaining input audits, apply their time policy at the actual
+        # completion instant without starting another GPG process afterward.
+        final_metadata, final_subkeys, final_records = check_loaded_certificate(
+            binary, home, expected, int(time.time()), include_records=True)
+        require(workspace_files.check(directory, allow_pending_signatures=True) == before,
+                "workspace_changed_during_verification")
+        recheck(certificate)
+        completed = int(time.time())
+        require(started <= completed and time.monotonic() < deadline, "signature_batch_timeout_or_clock_changed")
+        final_metadata, final_subkeys = key_records(final_records, expected, completed)
+        validate_self_signature(final_records, expected, completed)
+        require(final_metadata == {key: value for key, value in metadata.items() if key != "gpgVersion"}
+                and final_subkeys == subkeys, "certificate_metadata_changed_during_verification")
+        require(all(row["signatureCreatedAt"] <= completed
+                    and (row["signatureExpiresAt"] == 0 or row["signatureExpiresAt"] > completed) for row in verified),
+                "signature_expired_during_verification")
+        require(time.monotonic() < deadline, "signature_batch_timeout")
+    return {"status": "all-workspace-signatures-verified", "profile": "central-rsa-primary-v1", **metadata,
+            "verificationScope": "all-selected-workspace-payloads", "signatureVerified": True,
+            "allExpectedSignaturesVerified": True, "requiredSignatureCount": len(payloads),
+            "verifiedPayloadCount": len(verified), "certificateSha256": certificate["sha256"],
+            "verifiedSignaturesSha256": hashlib.sha256(bundle.json_bytes(verified)).hexdigest(),
+            "workspaceManifestSha256": before["workspaceManifestSha256"],
+            "workspaceSnapshotSha256": before["workspaceSnapshotSha256"],
+            "verifiedWorkspaceCheckSha256": hashlib.sha256(bundle.json_bytes(before)).hexdigest(),
+            "verificationStartedAt": started, "verifiedAt": completed, **controls()}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     inspection = commands.add_parser("inspect-key")
     verification = commands.add_parser("verify-one")
-    for command in (inspection, verification):
+    complete = commands.add_parser("verify-all")
+    for command in (inspection, verification, complete):
         command.add_argument("--public-key", required=True)
         command.add_argument("--expected-primary-fingerprint", required=True)
+    complete.add_argument("--workspace", required=True)
     verification.add_argument("--workspace", required=True)
     verification.add_argument("--payload", required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == "inspect-key":
             result = inspect_key(args.public_key, args.expected_primary_fingerprint)
+        elif args.command == "verify-all":
+            result = verify_all_workspace(args.workspace, args.public_key, args.expected_primary_fingerprint)
         else:
             result = verify_workspace(args.workspace, args.payload, args.public_key, args.expected_primary_fingerprint)
     except Exception as error:
