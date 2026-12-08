@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "exceptions": [
+    {
+      "ruleId": "generic-api-key",
+      "path": "docs/releases/staged-artifact-review.md",
+      "sourceLineSha256WithoutNewline": "ec8826105b2c97a72901ecf49828aad00bbc96a657a482052e53d81113e35478",
+      "classification": "reviewed_non_secret_documentation",
+      "reviewEvidence": "validation/releases/results/2026-12-07/source-security.json"
+    },
+    {
+      "ruleId": "generic-api-key",
+      "path": "validation/device/README.md",
+      "sourceLineSha256WithoutNewline": "3126702b693f783bd54c2c63fb4425dc52ec5db69ce8ae64554e1bc617447ece",
+      "classification": "reviewed_non_secret_documentation",
+      "reviewEvidence": "validation/releases/results/2026-12-07/source-security.json"
+    }
+  ]
+}
