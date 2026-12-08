@@ -1,0 +1,306 @@
+{
+  "apiJobEvidence": {
+    "path": "build/release-signing/hosted-candidate-01/completed-jobs-metadata.json",
+    "sha256": "653e3c36c79726948fe47bd4438307db17cc741055964e88250cc0cc3b71433b",
+    "sizeBytes": 15663
+  },
+  "apiRunEvidence": {
+    "path": "build/release-signing/hosted-candidate-01/completed-run-metadata.json",
+    "sha256": "4e7ccb29a9667a9966c462ba4efddb1199cb9d77467a01750d8e4093a898f9f1",
+    "sizeBytes": 411
+  },
+  "appleSteps": [
+    {
+      "completed_at": "2026-12-08T20:46:04Z",
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1,
+      "started_at": "2026-12-08T20:45:58Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-08T20:46:07Z",
+      "conclusion": "success",
+      "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "number": 2,
+      "started_at": "2026-12-08T20:46:04Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-08T20:46:08Z",
+      "conclusion": "success",
+      "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+      "number": 3,
+      "started_at": "2026-12-08T20:46:07Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-08T20:46:08Z",
+      "conclusion": "success",
+      "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+      "number": 4,
+      "started_at": "2026-12-08T20:46:08Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-08T20:46:51Z",
+      "conclusion": "success",
+      "name": "Run gradle/actions/setup-gradle@4c125117fe7c5aed11272ec4213f602f012f89f2",
+      "number": 5,
+      "started_at": "2026-12-08T20:46:08Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-08T20:47:02Z",
+      "conclusion": "success",
+      "name": "Report configured toolchain versions",
+      "number": 6,
+      "started_at": "2026-12-08T20:46:51Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-08T20:47:05Z",
+      "conclusion": "success",
+      "name": "Install Android SDKs used by the root project",
+      "number": 7,
+      "started_at": "2026-12-08T20:47:02Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-08T20:47:06Z",
+      "conclusion": "success",
+      "name": "Derive Kotlin/Native cache key",
+      "number": 8,
+      "started_at": "2026-12-08T20:47:05Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-08T20:47:48Z",
+      "conclusion": "success",
+      "name": "Restore Kotlin/Native compiler cache",
+      "number": 9,
+      "started_at": "2026-12-08T20:47:06Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-08T20:47:48Z",
+      "conclusion": "success",
+      "name": "Report Kotlin/Native cache state",
+      "number": 10,
+      "started_at": "2026-12-08T20:47:48Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-08T20:50:36Z",
+      "conclusion": "success",
+      "name": "Test Apple simulator and compile device libraries",
+      "number": 11,
+      "started_at": "2026-12-08T20:47:48Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-08T20:50:36Z",
+      "conclusion": "skipped",
+      "name": "Save successful Kotlin/Native compiler cache",
+      "number": 12,
+      "started_at": "2026-12-08T20:50:36Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-08T21:02:27Z",
+      "conclusion": "success",
+      "name": "Build the Swift companions and run simulator tests",
+      "number": 13,
+      "started_at": "2026-12-08T20:50:36Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-08T21:16:15Z",
+      "conclusion": "success",
+      "name": "Test native SwiftUI and shared Compose sample applications",
+      "number": 14,
+      "started_at": "2026-12-08T21:02:27Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-08T21:16:51Z",
+      "conclusion": "success",
+      "name": "Compile opt-in Swift acceptance without trained weights",
+      "number": 15,
+      "started_at": "2026-12-08T21:16:15Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-08T21:17:21Z",
+      "conclusion": "success",
+      "name": "Compile physical acceptance host without weights or device execution",
+      "number": 16,
+      "started_at": "2026-12-08T21:16:51Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-08T21:18:48Z",
+      "conclusion": "success",
+      "name": "Stage library publications locally and audit selected artifacts",
+      "number": 17,
+      "started_at": "2026-12-08T21:17:21Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-08T21:19:13Z",
+      "conclusion": "success",
+      "name": "Run the isolated JVM artifact smoke fixture",
+      "number": 18,
+      "started_at": "2026-12-08T21:18:48Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-08T21:19:44Z",
+      "conclusion": "success",
+      "name": "Compile the isolated Android artifact consumer",
+      "number": 19,
+      "started_at": "2026-12-08T21:19:13Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-08T21:20:04Z",
+      "conclusion": "success",
+      "name": "Compile the isolated common, JVM, and iOS artifact consumer",
+      "number": 20,
+      "started_at": "2026-12-08T21:19:44Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-08T21:20:05Z",
+      "conclusion": "failure",
+      "name": "Prepare the documented unsigned alpha candidate",
+      "number": 21,
+      "started_at": "2026-12-08T21:20:04Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-08T21:20:05Z",
+      "conclusion": "skipped",
+      "name": "Show the candidate plan digest for review",
+      "number": 22,
+      "started_at": "2026-12-08T21:20:05Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-08T21:20:05Z",
+      "conclusion": "skipped",
+      "name": "Retain the unsigned candidate for explicit review",
+      "number": 23,
+      "started_at": "2026-12-08T21:20:05Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-08T21:21:02Z",
+      "conclusion": "success",
+      "name": "Post Run gradle/actions/setup-gradle@4c125117fe7c5aed11272ec4213f602f012f89f2",
+      "number": 43,
+      "started_at": "2026-12-08T21:20:05Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-08T21:21:02Z",
+      "conclusion": "success",
+      "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+      "number": 44,
+      "started_at": "2026-12-08T21:21:02Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-08T21:21:02Z",
+      "conclusion": "skipped",
+      "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+      "number": 45,
+      "started_at": "2026-12-08T21:21:02Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-08T21:21:03Z",
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "number": 46,
+      "started_at": "2026-12-08T21:21:02Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-08T21:21:10Z",
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 47,
+      "started_at": "2026-12-08T21:21:03Z",
+      "status": "completed"
+    }
+  ],
+  "checkoutLogConfirmedInitialSourceSha": "e53b8897948f30f3e77da6f6942fa4d6a0982dd8",
+  "controls": {
+    "privateKeyAccessed": false,
+    "publicVisibilityChanged": false,
+    "publicationPerformed": false,
+    "realSigningRunStarted": false,
+    "secretValuesRead": false,
+    "unsignedCandidateUploaded": false,
+    "uploadReady": false
+  },
+  "failedCandidateStep": {
+    "completed_at": "2026-12-08T21:20:05Z",
+    "conclusion": "failure",
+    "name": "Prepare the documented unsigned alpha candidate",
+    "number": 21,
+    "started_at": "2026-12-08T21:20:04Z",
+    "status": "completed"
+  },
+  "failureClassification": "Combined exact-HEAD/clean-worktree condition failed before alpha staging; original message does not identify which condition.",
+  "fix": {
+    "candidateSource": "Separate fresh pinned checkout at build/release-source after test execution",
+    "exactSourceAndCleanChecksRetained": true,
+    "focusedLocalTestsPassed": 51,
+    "sourceResetOrBroadIgnoreAdded": false,
+    "testCheckoutCommitStabilityAndTrackedCleanlinessRequired": true,
+    "testCheckoutStatePreservedAsSafeDiagnostic": true,
+    "wholeProducerSuccessRequirementRetained": true
+  },
+  "jobConclusions": [
+    {
+      "conclusion": "success",
+      "name": "validation"
+    },
+    {
+      "conclusion": "success",
+      "name": "shared-tests"
+    },
+    {
+      "conclusion": "failure",
+      "name": "apple-tests"
+    }
+  ],
+  "localProjectDiscoveryReproducedFailure": false,
+  "log": {
+    "path": "build/release-signing/hosted-candidate-01/apple-job.log",
+    "sha256": "51b2992c96e0280ecb5656fa1a844aa5aa9ff99116797b5dc110871b478e1d6b",
+    "sizeBytes": 2254695
+  },
+  "nextStep": "Validate full documented staging from a local fresh checkout, then run one corrected full producer on the new immutable commit; do not reuse old failed-run approval.",
+  "recordedOn": "2026-12-08",
+  "repository": "sirKings/ondevice-ai",
+  "repositoryPrivate": true,
+  "run": {
+    "conclusion": "failure",
+    "created_at": "2026-12-08T20:44:37Z",
+    "event": "workflow_dispatch",
+    "head_branch": "main",
+    "head_sha": "e53b8897948f30f3e77da6f6942fa4d6a0982dd8",
+    "html_url": "https://github.com/sirKings/ondevice-ai/actions/runs/48157232095",
+    "id": 48157232095,
+    "path": ".github/workflows/ci.yml",
+    "run_attempt": 1,
+    "status": "completed",
+    "updated_at": "2026-12-08T21:21:14Z"
+  },
+  "schemaVersion": 1,
+  "specificDirtyPathsIdentified": false,
+  "status": "hosted_tests_passed_candidate_source_gate_rejected"
+}

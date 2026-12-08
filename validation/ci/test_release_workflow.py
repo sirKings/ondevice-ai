@@ -38,7 +38,27 @@ class ReleaseWorkflowTests(unittest.TestCase):
         self.assertIn('"$GITHUB_RUN_ATTEMPT"', prepare["run"])
         self.assertNotIn("${{", prepare["run"])
         self.assertNotIn("secrets.", json.dumps(self.producer))
-        self.assertEqual(2, prepare["run"].count('"--untracked-files=all"'))
+        self.assertEqual("build/release-source", prepare["working-directory"])
+        self.assertEqual(2, prepare["run"].count('source_state.py --expected-sha "$GITHUB_SHA"'))
+
+    def test_candidate_uses_a_separate_exact_checkout_and_preserves_test_tree_diagnostics(self):
+        steps = self.producer["jobs"]["apple-tests"]["steps"]
+        checkout = next(step for step in steps if step.get("id") == "release_source")
+        prepare = next(step for step in steps if step.get("id") == "release_candidate")
+        inspect = next(step for step in steps if "source_state.check" in step.get("run", ""))
+        self.assertEqual("${{ github.sha }}", checkout["with"]["ref"])
+        self.assertEqual("build/release-source", checkout["with"]["path"])
+        self.assertEqual(1, checkout["with"]["fetch-depth"])
+        self.assertIs(False, checkout["with"]["persist-credentials"])
+        self.assertLess(steps.index(inspect), steps.index(checkout))
+        self.assertLess(steps.index(checkout), steps.index(prepare))
+        self.assertEqual(prepare["if"], checkout["if"])
+        self.assertEqual(prepare["if"], inspect["if"])
+        self.assertIn('not report["headMatches"] or not report["stable"] or report["trackedCount"] != 0', inspect["run"])
+        self.assertNotIn("continue-on-error", prepare)
+        self.assertNotRegex(prepare["run"], r"git\s+(?:reset|clean)\b|\|\|\s*true")
+        upload = next(step for step in steps if step.get("uses", "").startswith("actions/upload-artifact@"))
+        self.assertEqual("build/release-source/build/release-candidate/", upload["with"]["path"])
 
     def test_signing_has_no_automatic_trigger_and_only_read_permissions(self):
         events = self.signing.get("on", self.signing.get("true"))
