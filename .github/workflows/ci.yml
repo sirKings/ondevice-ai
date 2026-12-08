@@ -90,6 +90,8 @@ jobs:
   apple-tests:
     runs-on: xcode-27
     timeout-minutes: 90
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -157,12 +159,15 @@ jobs:
         run: |
           python3 apple/scripts/prepare-onnx.py
           ./gradlew :adapter-apple:syncAppleFramework --console=plain
+          ./gradlew --stop
           apple/scripts/test.sh
       - name: Test native SwiftUI and shared Compose sample applications
         run: |
           ./gradlew :sample-cmp-shared:linkDebugFrameworkIosSimulatorArm64 --console=plain
+          ./gradlew --stop
           samples/scripts/test-apple-samples.sh
       - name: Compile opt-in Swift acceptance without trained weights
+        if: ${{ !cancelled() && steps.native_checks.outcome == 'success' }}
         run: |
           validation_assets=validation/embeddings/swift/Tests/TrainedEmbeddingAcceptanceTests/build/Assets
           mkdir -p "$validation_assets"
@@ -174,6 +179,7 @@ jobs:
             -derivedDataPath "$RUNNER_TEMP/embedding-acceptance-build" \
             ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO build-for-testing
       - name: Compile physical acceptance host without weights or device execution
+        if: ${{ !cancelled() && steps.native_checks.outcome == 'success' }}
         run: |
           device_assets=validation/device/swift/Tests/OnDeviceAIDeviceAcceptanceTests/build/Assets
           mkdir -p "$device_assets"
@@ -187,14 +193,19 @@ jobs:
       # Native publications require this macOS toolchain. This stages to a file
       # repository only; ordinary toolchain/transitive dependencies may download.
       - name: Stage library publications locally and audit selected artifacts
+        id: staged_libraries
+        if: ${{ !cancelled() && steps.native_checks.outcome == 'success' }}
         run: |
           ./gradlew stageLibraries --console=plain
           python3 validation/consumers/audit_staging.py --repository build/maven-staging
       - name: Run the isolated JVM artifact smoke fixture
+        if: ${{ !cancelled() && steps.staged_libraries.outcome == 'success' }}
         run: ./gradlew -p validation/consumers/jvm run --console=plain
       - name: Compile the isolated Android artifact consumer
+        if: ${{ !cancelled() && steps.staged_libraries.outcome == 'success' }}
         run: ./gradlew -p validation/consumers/android assembleDebug verifyPatchedGuava --console=plain
       - name: Compile the isolated common, JVM, and iOS artifact consumer
+        if: ${{ !cancelled() && steps.staged_libraries.outcome == 'success' }}
         run: >-
           ./gradlew -p validation/consumers/kmp compileCommonMainKotlinMetadata
           compileKotlinJvm compileKotlinIosArm64 compileKotlinIosSimulatorArm64 --console=plain
