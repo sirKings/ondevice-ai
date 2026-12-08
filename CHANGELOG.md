@@ -27,6 +27,23 @@ remain open. See the [publication record](docs/releases/publication-proposal.md)
   inspectable local artifacts and does not enable a public repository, signing
   or release upload.
 
+### Manual CI signing preparation — 8 December 2026
+
+- Added optional unsigned-candidate preparation to manual CI and a separate
+  manual-only signing workflow. Normal push/PR jobs receive no signing secrets.
+  Producer/source/run-attempt/policy and reviewed plan digests are checked before
+  the isolated core Gradle signer loads credentials into memory. No application
+  build runs with signing secrets, and only fully verified output is retained.
+- Added complete public-only batch verification, current-at-completion expiry
+  checks, safe subprocess/cache/dump boundaries and a committed public key policy.
+  The [pipeline receipt](validation/releases/results/2026-12-08/ci-signing.json)
+  records 744 passing Python tests with one explicit opt-in integration skip in
+  the cheap run. Separate full acceptance signed and verified copies of all
+  581 payloads using a disposable encrypted TEST-ONLY key.
+- No real maintainer private key was accessed/exported, no CI secrets/environment
+  configured, no hosted Actions run started, and no source push, tag or package
+  publication performed. Real-key and hosted integration remain pending.
+
 ### Local signing preparation — 8 December 2026
 
 - After maintainer-run key creation, verified the actual public `sirKings`

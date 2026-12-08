@@ -163,6 +163,24 @@ confirmed the library repository remains private. No source push, hosted-CI run,
 publisher token, GPG/Apple signing, artifact upload, tag, model/cloud inference or
 physical-device operation occurred in this stage.
 
+## Manual release-signing pipeline — 8 December 2026
+
+The [CI signing guide](ci-signing.md) describes the prepared two-stage flow:
+explicitly opt into unsigned candidate preparation in the existing CI, review
+its plan/source/digests, then manually dispatch the separate signing workflow on
+the same commit. PR/push behavior stays credential-free. Only the isolated core
+Gradle signing step receives environment secrets; a full public-only batch check
+must pass before a three-day signed artifact can be retained. No remote Maven
+upload or release/tag action is enabled.
+
+The [pipeline receipt](../../validation/releases/results/2026-12-08/ci-signing.json)
+records 744 passing Python tests and one explicit opt-in integration skip in the
+cheap run. A separate full acceptance used a disposable encrypted TEST-ONLY key
+to sign and verify copies of all 581 frozen payloads through the actual runner,
+standalone Gradle build and batch verifier. No real maintainer key was read or
+exported, no environment/secrets were configured, and no Actions run or source
+push occurred. Hosted integration and real-key possession remain unverified.
+
 ## Local release signing preparation — 8 December 2026
 
 The maintainer subsequently created the key locally. Its actual public

@@ -391,6 +391,17 @@ historical `e18bb629` review above and does not establish complete security.
   all 30 prior tooling source bindings still match committed bytes. Release CI,
   protected secrets, public-certificate distribution and complete signed-artifact
   checks remain pending.
+- [x] **PASS within local scope — manual CI signing components.**
+  The [pipeline receipt](../../validation/releases/results/2026-12-08/ci-signing.json)
+  records 744 passing Python tests, one explicit opt-in integration skip in the
+  cheap run, and separate acceptance signing/verifying all 581 copied payloads
+  using an encrypted TEST-ONLY key. The [workflow](ci-signing.md) separates the
+  secret-free producer from the manual signer, binds run/attempt/commit/policy
+  and reviewed plan SHA-256, and verifies complete output before retention.
+  No real-key operation, CI secret/environment setup, hosted run, push or
+  publication occurred. Real signatures remain missing; key backup/recovery,
+  hosted protections, real-key signing, certificate distribution and final
+  source/notice/candidate gates remain open.
 - [ ] **BLOCKED for public Maven binaries — publisher and final artifact gates.**
   The earlier alpha staging command supplied group/version/staging-directory overrides
   only; optional project/SCM/developer POM fields were omitted in that selection. A separate

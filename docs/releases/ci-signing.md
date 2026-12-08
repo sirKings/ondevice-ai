@@ -1,0 +1,129 @@
+# Manual library release signing in CI
+
+The pipeline has two explicit stages. Ordinary push/PR builds do not prepare a
+release candidate or receive signing secrets. Signing retains a verified local
+candidate as a short-lived Actions artifact; it does not upload to Maven Central,
+create a GitHub release/tag, change repository visibility or grant legal clearance.
+
+## Prepare and review an unsigned candidate
+
+After the reviewed source is committed and available on `main`, run **CI** using
+`workflow_dispatch`, with `force_full=true` and `prepare_release_candidate=true`.
+The new option defaults to false. This reuses the existing macOS verification
+job rather than introducing another automatic native build. It requires clean
+committed source before and after the documented alpha staging step.
+
+After all producer checks succeed, download the artifact named
+`ondevice-ai-unsigned-RUN_ID-RUN_ATTEMPT`. It contains exactly:
+
+```text
+candidate.json
+review/unsigned-review.zip
+review/plan.json
+review/audit.json
+```
+
+Review the plan, coordinates, payloads, source revision and remaining release
+gates. The run summary reports the plan SHA-256; independently compare it with
+the downloaded `review/plan.json`. The digest is an integrity identifier, not an
+automatic release approval. Candidate metadata binds the source SHA, run ID,
+attempt, policy and all three review files. Retention is three days and upload
+compression is disabled for the already compressed ZIP.
+
+The expected first-alpha identity and public certificate are committed in
+[signing-policy.json](../../validation/releases/signing-policy.json) and
+[keys/sirkings.asc](../../validation/releases/keys/sirkings.asc). Only the
+public certificate belongs in Git. The full primary fingerprint is
+`0D8D02AEC66DDFAE6FC4555AA6D356AE5677F8F8`.
+
+## Configure the protected signing environment
+
+Create a GitHub Actions environment named `release-signing`, restricted to the
+selected branch `main`. Add required reviewers where the repository plan permits
+them. GitHub limits environment secrets and review protections for private
+repositories by plan; check the actual account capabilities before connecting
+credentials. Do not replace this boundary with PR-visible secrets. See
+[GitHub environment protection and availability](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments).
+
+The environment needs only two signing secrets:
+
+- `MAVEN_SIGNING_KEY`: the ASCII-armored, passphrase-protected private release key.
+- `MAVEN_SIGNING_PASSWORD`: its nonempty passphrase.
+
+Set these yourself in the GitHub UI or a local Terminal. Never paste either into
+chat, source files, build properties or command arguments. Protect and check your
+offline backup and revocation certificate before relying on this key for releases.
+
+With the GitHub CLI authenticated locally and the environment already configured,
+these commands transfer the encrypted private export directly to its secret:
+
+```sh
+set -o pipefail
+gpg --no-options --homedir "$HOME/.ondevice-ai-release-signing" \
+  --armor --export-secret-keys 0D8D02AEC66DDFAE6FC4555AA6D356AE5677F8F8 \
+  | gh secret set MAVEN_SIGNING_KEY --repo sirKings/ondevice-ai --env release-signing
+
+gh secret set MAVEN_SIGNING_PASSWORD --repo sirKings/ondevice-ai --env release-signing
+```
+
+GnuPG handles its local passphrase prompt; the second command prompts for the
+secret value locally. These are maintainer actions, not commands the preparer has
+run. They require no temporary private-key file in the repository. A Sonatype
+publisher token is separate and is not used by this signing-only workflow.
+[GitHub secret input documentation](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets)
+describes environment-scoped secret storage.
+
+## Run signing only after candidate review
+
+Run **Release signing (manual)** on the same `main` commit as the producer. Supply
+the producer run ID, its run attempt and the complete lowercase plan SHA-256 you
+reviewed. If `main` has advanced, prepare/review a candidate for the new commit;
+the signer rejects a candidate from another revision.
+
+Before signing, the workflow checks the successful same-repository manual CI
+producer, branch, commit, run attempt, artifact ID, expiry and metadata before and
+after download. It downloads one immutable artifact ID. The pinned download
+action explicitly fails on a transport digest mismatch; the candidate checker
+also validates the actual envelope against the reviewed plan and frozen bytes.
+The offline metadata checker itself does not claim to hash the outer transport
+archive. No content from the downloaded candidate is executed as a script.
+
+The signing step runs only the isolated core Gradle signing project in
+[signer](../../validation/releases/signer), using in-memory keys. It prewarms
+without secrets, has no application build scripts/dependencies/repositories,
+uses private external caches, disables build/configuration caches and dump files,
+and discards child output. The runner removes inherited JVM options and provider
+tokens. Only this step receives the signing credentials. Successful signing
+alone is insufficient: the public-only batch verifier must validate every exact
+expected payload signature, full primary fingerprint and current key/signature
+lifetimes against unchanged inputs.
+
+Only then is `ondevice-ai-signed-RUN_ID-RUN_ATTEMPT` retained for three days. It
+contains the workspace, public certificate, candidate metadata and verification
+receipt. No private key, passphrase, Gradle cache or raw API response is included.
+The recorded `uploadReady` and publication-authorization controls stay false.
+
+## Local verification scope
+
+Cheap validation parses both workflows and tests the producer/approval/secret
+boundaries. Real standalone Gradle signing has an explicit opt-in fixture:
+
+```sh
+ONDEVICE_TEST_GRADLE_SIGNER=1 python3 -m unittest discover \
+  -s validation/releases -p 'test_gradle_signer.py'
+```
+
+This requires the cached pinned Gradle distribution, a compatible JDK and GnuPG.
+It uses disposable encrypted TEST-ONLY keys. Ordinary cheap CI explicitly skips
+that build-tool integration to avoid repeated wrapper downloads/build startup;
+it still runs the policy, API, candidate, runner and public-verifier tests.
+The full local acceptance signs/verifies copies of all 581 frozen payloads with
+a TEST-ONLY key. It verifies local components and bytes, not live hosted Actions,
+real-key possession, environment configuration or Maven Central acceptance.
+
+The [8 December receipt](../../validation/releases/results/2026-12-08/ci-signing.json)
+binds the tested source, workflow/action pins and local acceptance results. It
+records 744 passing tests and one explicitly skipped integration case in the
+cheap aggregate, plus the separate 581-payload encrypted TEST-ONLY acceptance.
+No real private-key export, remote secret setup, hosted run or publication was
+performed while preparing this workflow.

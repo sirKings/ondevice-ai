@@ -79,8 +79,11 @@ keyring into a temporary isolated home; no private-key files or passphrase were
 read, and the source public keyring was unchanged.
 
 Backup/recovery, passphrase protection and private-key possession have not been
-verified by these public checks. Current CI still runs validation/builds only.
-A release-only signing workflow and protected CI secrets are the next stage;
+verified by these public checks. At this public-key check, CI still ran
+validation/builds only. The subsequent [manual CI signing workflow](ci-signing.md)
+is now prepared locally with candidate/provenance checks, an isolated in-memory
+signer and complete public signature verification. Protected CI secrets and a
+hosted real-key run remain unconfigured;
 the signing key/passphrase and the Sonatype publisher token have separate roles.
 In CI, the signing job will receive credentials through the protected secret
 mechanism. Local creation continues to use Pinentry. No CI secrets, private-key
@@ -143,6 +146,12 @@ The certificate and fingerprint names above are placeholders. `verify-one`
 checks one planned payload against the workspace before and after verification;
 it does not declare that every artifact is signed. GnuPG 2.4 or newer with the
 required isolation/status features is needed; the local tested version is 2.5.20.
+
+For a complete signed workspace use `verify-all` instead of `verify-one`, omitting
+`--payload`. It requires the exact complete signature inventory, uses one public
+keyring, and checks the whole workspace before and after verification. Certificate
+and signature lifetimes must still be valid at completion. A complete signature
+pass keeps publication and upload-readiness controls false.
 
 The first supported path accepts signatures made by the RSA primary key with
 SHA-256, SHA-384 or SHA-512. It checks current key expiry, revocation information

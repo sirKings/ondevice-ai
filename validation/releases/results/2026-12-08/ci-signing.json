@@ -1,0 +1,537 @@
+{
+  "actionPins": {
+    "downloadArtifact": {
+      "commit": "9000827ccba6bdab643e8b6fd33ac0654aef8333",
+      "source": "https://github.com/actions/download-artifact/commit/9000827ccba6bdab643e8b6fd33ac0654aef8333",
+      "version": "8.0.2"
+    },
+    "uploadArtifact": {
+      "commit": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+      "source": "https://github.com/actions/upload-artifact/commit/cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+      "version": "7.0.2"
+    }
+  },
+  "controls": {
+    "ciEnvironmentCreated": false,
+    "ciSecretsCreated": false,
+    "gitPushPerformed": false,
+    "hostedActionsStarted": false,
+    "keyserverPublicationPerformed": false,
+    "legalClearance": false,
+    "liveModelOrCloudInference": false,
+    "physicalDeviceWork": false,
+    "productionKeyExported": false,
+    "productionKeyFilesRead": false,
+    "productionPassphraseRead": false,
+    "productionPayloadSignaturesCreated": false,
+    "productionPayloadsVerified": 0,
+    "publicationAuthorized": false,
+    "publicationPerformed": false,
+    "publisherTokenCreated": false,
+    "securityClearance": false,
+    "testOnlyPrivateKeyExportedInMemory": true,
+    "testOnlyPrivateKeyGeneratedInDisposableHome": true,
+    "uploadReady": false
+  },
+  "fullPayloadAcceptance": {
+    "completeHostedPipelineVerified": false,
+    "elapsedSeconds": 115.567,
+    "encryptedDisposableTestKey": true,
+    "originalUnsignedReviewUnchanged": true,
+    "productionKeyUsed": false,
+    "report": {
+      "path": "build/release-signing/ci-test-only-01/report.json",
+      "sha256": "2db47906df7526e7f722816d6ced30c1ca0bf3fdf2962b44994bb8d71b92f64d",
+      "sizeBytes": 4824
+    },
+    "signingResult": {
+      "childLogsForwarded": false,
+      "privateKeyFileWrittenByWrapper": false,
+      "publicationAuthorized": false,
+      "publicationPerformed": false,
+      "signaturesVerified": false,
+      "status": "isolated-signing-command-completed",
+      "uploadReady": false
+    },
+    "sourceBindings": [
+      {
+        "path": "validation/releases/signer/settings.gradle.kts",
+        "sha256": "28a593a6a98e9b7aee4eae4c8bd2c8413855f577942bdd88738d0b83f19b4bd5",
+        "sizeBytes": 129
+      },
+      {
+        "path": "validation/releases/signer/build.gradle.kts",
+        "sha256": "37d3348abcb03b0833b9011dbcaed6859e763c8b902f4fe5291f25e61f328152",
+        "sizeBytes": 9569
+      },
+      {
+        "path": "validation/releases/signer/gradle.properties",
+        "sha256": "c16d18145be2af3e999925f253c0ea75920d6bb594ef4da5b2d3578a69565af1",
+        "sizeBytes": 248
+      },
+      {
+        "path": "validation/releases/test_gradle_signer.py",
+        "sha256": "fab6ac5fd89fd61f575e34c9a32e30b9240f554e1167630b3ca00a2348366f0b",
+        "sizeBytes": 11924
+      },
+      {
+        "path": "validation/releases/run_signer.py",
+        "sha256": "cfd7ecbf06633e9e14c0530129bcec928ed92f37dabb7ec6d22705d1f93fe5ba",
+        "sizeBytes": 7100
+      },
+      {
+        "path": "validation/releases/test_run_signer.py",
+        "sha256": "2fa2db24caf9af4ad58f5daaa15ed4042bc3b484b1c312bda502eef58fa0885e",
+        "sizeBytes": 8769
+      },
+      {
+        "path": "validation/releases/verify_signatures.py",
+        "sha256": "fd635446b80098cd28ae25740b334e228a2d45ab4bd6fecd523d4b75545e5dc2",
+        "sizeBytes": 30511
+      },
+      {
+        "path": "validation/releases/test_verify_batch.py",
+        "sha256": "9f806b1fb0b7d602183fe22ebc8122373d9e43a19d54470df64ea80ddae18b3d",
+        "sizeBytes": 16118
+      },
+      {
+        "path": "validation/releases/signing_workspace.py",
+        "sha256": "fc091d7398d80b45300c2e27705b98834e9c86bb6301b192a8fd203151f54ec9",
+        "sizeBytes": 20769
+      },
+      {
+        "path": "validation/releases/prepare_bundle.py",
+        "sha256": "c02ff4cde5d08bc6d3e6e67cf5aba4b41505466e3540c57c869c117ef2f4e491",
+        "sizeBytes": 27537
+      }
+    ],
+    "status": "passed_test_only_full_payload_signing_and_verification",
+    "testIdentityOverridesProductionPolicyForFixtureOnly": true,
+    "testOnlyPayloadsSignedAndVerified": 581,
+    "verificationResult": {
+      "allExpectedSignaturesVerified": true,
+      "certificateFreshnessVerified": false,
+      "certificateSha256": "b056c8a2a813e3ca621edbbba5b6b35730fae473f3ab439cad2d13ae398bc542",
+      "gpgVersion": "2.5.20",
+      "keyBits": 3072,
+      "keyCreatedAt": 1796760988,
+      "keyExpiresAt": 1796933788,
+      "networkAccess": false,
+      "primaryFingerprint": "4CA608B5A032F56602312BC03188794E8DDE1B3F",
+      "profile": "central-rsa-primary-v1",
+      "publicKeyAlgorithm": "RSA",
+      "publicSubkeyCount": 0,
+      "publicationAuthorized": false,
+      "publicationPerformed": false,
+      "requiredSignatureCount": 581,
+      "revocationScope": "supplied-public-certificate-only",
+      "signatureVerified": true,
+      "signingPerformed": false,
+      "status": "all-workspace-signatures-verified",
+      "uploadReady": false,
+      "userKeyringAccess": false,
+      "verificationScope": "all-selected-workspace-payloads",
+      "verificationStartedAt": 1796761076,
+      "verifiedAt": 1796761103,
+      "verifiedPayloadCount": 581,
+      "verifiedSignaturesSha256": "9f33771081ba209b370321e8e08ecc2515b97b9afd69757437eb1164a0da6d1b",
+      "verifiedWorkspaceCheckSha256": "dba4ee065a6579d65bc63ad818186a115df6945da2be8b9a2b52d13a6bea54b8",
+      "workspaceManifestSha256": "b2342f021843b3eaf583685c56c3f2aa6e98e694f245b53259d1aa43ff7ccff9",
+      "workspaceSnapshotSha256": "5038b63c5eb78cf24eed972bd84e4757cef78cfd194957574ee5ba5515bd178a"
+    }
+  },
+  "limitations": [
+    "Existing581payloads are copied historical unsigned review inputs, not a fresh hosted build of this tool commit.",
+    "Local encrypted TEST-ONLY signing verifies components and bytes; no hosted runner, environment protections, artifact service or real maintainer private-key operation was exercised.",
+    "Offline API fixtures validate metadata rules but do not authenticate live GitHub responses. The live workflow relies on authenticated GitHub API plus pinned action transport checks.",
+    "Offline public verification sees revocation information only in the supplied certificate; freshness is unverified.",
+    "Apple app signing remains separate and unchanged at LENCE LTD."
+  ],
+  "publicSigningPolicy": {
+    "certificate": {
+      "path": "validation/releases/keys/sirkings.asc",
+      "sha256": "de5dab68fcd25e9d81456e3e50f7cd120a5270c9b0041e5e0e98e0c5197aa2f3",
+      "sizeBytes": 1314
+    },
+    "identity": {
+      "allowedBranch": "main",
+      "group": "io.github.sirkings.ondeviceai",
+      "primaryFingerprint": "0D8D02AEC66DDFAE6FC4555AA6D356AE5677F8F8",
+      "producerWorkflow": ".github/workflows/ci.yml",
+      "publicCertificate": "validation/releases/keys/sirkings.asc",
+      "publicCertificateSha256": "de5dab68fcd25e9d81456e3e50f7cd120a5270c9b0041e5e0e98e0c5197aa2f3",
+      "repository": "sirKings/ondevice-ai",
+      "schemaVersion": 1,
+      "version": "0.1.0-alpha1"
+    },
+    "policy": {
+      "path": "validation/releases/signing-policy.json",
+      "sha256": "4b05c2944b36720f2cf74e91609c31a4428e25cedd3cb79ce0856ece19acd637",
+      "sizeBytes": 444
+    }
+  },
+  "recordedOn": "2026-12-08",
+  "regressions": {
+    "passedTests": 744,
+    "pythonVersion": "3.12.5",
+    "ranTests": 745,
+    "report": {
+      "path": "build/release-signing/pipeline-python-checks-01/report.json",
+      "sha256": "f19efb2262b779a97c79523749d05a3417a2312616b852968a3c8902cea06f4a",
+      "sizeBytes": 13364
+    },
+    "skipReason": "Opt-in Gradle/GPG build integration is explicitly skipped in cheap discovery; actual standalone runner/Gradle/batch path is covered by the separate581payload encrypted test-only acceptance.",
+    "skippedTests": 1,
+    "suiteCount": 12,
+    "suites": [
+      {
+        "passedTests": 41,
+        "ranTests": 41,
+        "skippedTests": 0,
+        "suite": "validation/ci"
+      },
+      {
+        "passedTests": 43,
+        "ranTests": 43,
+        "skippedTests": 0,
+        "suite": "validation/embeddings"
+      },
+      {
+        "passedTests": 96,
+        "ranTests": 96,
+        "skippedTests": 0,
+        "suite": "apple/scripts"
+      },
+      {
+        "passedTests": 188,
+        "ranTests": 188,
+        "skippedTests": 0,
+        "suite": "samples/android"
+      },
+      {
+        "passedTests": 8,
+        "ranTests": 8,
+        "skippedTests": 0,
+        "suite": "validation/device"
+      },
+      {
+        "passedTests": 16,
+        "ranTests": 16,
+        "skippedTests": 0,
+        "suite": "validation/text-models"
+      },
+      {
+        "passedTests": 48,
+        "ranTests": 48,
+        "skippedTests": 0,
+        "suite": "validation/consumers"
+      },
+      {
+        "passedTests": 49,
+        "ranTests": 49,
+        "skippedTests": 0,
+        "suite": "validation/security"
+      },
+      {
+        "passedTests": 65,
+        "ranTests": 65,
+        "skippedTests": 0,
+        "suite": "validation/dependencies"
+      },
+      {
+        "passedTests": 64,
+        "ranTests": 64,
+        "skippedTests": 0,
+        "suite": "validation/notices"
+      },
+      {
+        "passedTests": 17,
+        "ranTests": 17,
+        "skippedTests": 0,
+        "suite": "validation/consumers/apple-swift"
+      },
+      {
+        "passedTests": 109,
+        "ranTests": 110,
+        "skippedTests": 1,
+        "suite": "validation/releases"
+      }
+    ]
+  },
+  "remainingSteps": [
+    "Review/push the prepared source before workflows are available remotely; this stage made no push or Actions dispatch.",
+    "Check actual GitHub plan/environment capabilities, restrict release-signing to main, and set signing secrets locally without sharing them in chat.",
+    "Validate protected hosted execution and real-key possession/signatures; backup/recovery and passphrase protection remain maintainer responsibilities.",
+    "Complete public-certificate distribution/retrieval, final source/notice/provenance and public-exposure gates; configure a separate publisher token/transport only after review."
+  ],
+  "review": {
+    "closedFindings": [
+      "Evaluate complete key/signature validity at actual completion after final GPG and input audits.",
+      "Require clean committed producer source before and after documented staging.",
+      "Reject unsafe external cache ancestors and unexpected standalone signer/buildSrc/init configuration.",
+      "Disable heap/core dumps, route JVM error logs outside source/output, kill timed-out process group, and suppress credential-bearing child logs."
+    ],
+    "remainingMaterialFindings": 0,
+    "scope": "Focused internal source review; not independent security certification."
+  },
+  "schemaVersion": 1,
+  "scope": "Local workflow/component validation and encrypted TEST-ONLY full-payload acceptance; no hosted/real-key signing.",
+  "sourceGuard": {
+    "report": {
+      "path": "build/security-guard/ci-signing-tools-01/report.json",
+      "sha256": "ad8efb24ae2c499a19908624e3f0834314043401ff1354fd10d331e39c2504c8",
+      "sizeBytes": 3848
+    },
+    "reviewedFindingCount": 4,
+    "scope": "Committed tool/workflow stages and locally reachable history before this receipt/documentation commit.",
+    "securityComplete": false,
+    "status": "passed",
+    "unreviewedFindingCount": 0
+  },
+  "sourceState": {
+    "baseRevision": "a4191934c7b521e040c5f7bfef88e48c32e4f082",
+    "exactCleanHeadTestClaimed": false,
+    "sourceBindings": [
+      {
+        "path": "validation/releases/candidate.py",
+        "sha256": "3605386fa2ac2717c70bacb466d850a2b9290435b45fe4152816754791c5d811",
+        "sizeBytes": 17317
+      },
+      {
+        "path": "validation/releases/test_candidate.py",
+        "sha256": "7412b1ee0f3212c323764c74679c9be6b6fe7660f2c90cb6d4a9e4dc12f1a3d6",
+        "sizeBytes": 16280
+      },
+      {
+        "path": "validation/releases/test_verify_batch.py",
+        "sha256": "9f806b1fb0b7d602183fe22ebc8122373d9e43a19d54470df64ea80ddae18b3d",
+        "sizeBytes": 16118
+      },
+      {
+        "path": "validation/releases/run_signer.py",
+        "sha256": "cfd7ecbf06633e9e14c0530129bcec928ed92f37dabb7ec6d22705d1f93fe5ba",
+        "sizeBytes": 7100
+      },
+      {
+        "path": "validation/releases/test_run_signer.py",
+        "sha256": "2fa2db24caf9af4ad58f5daaa15ed4042bc3b484b1c312bda502eef58fa0885e",
+        "sizeBytes": 8769
+      },
+      {
+        "path": "validation/releases/signer/settings.gradle.kts",
+        "sha256": "28a593a6a98e9b7aee4eae4c8bd2c8413855f577942bdd88738d0b83f19b4bd5",
+        "sizeBytes": 129
+      },
+      {
+        "path": "validation/releases/signer/build.gradle.kts",
+        "sha256": "37d3348abcb03b0833b9011dbcaed6859e763c8b902f4fe5291f25e61f328152",
+        "sizeBytes": 9569
+      },
+      {
+        "path": "validation/releases/signer/gradle.properties",
+        "sha256": "c16d18145be2af3e999925f253c0ea75920d6bb594ef4da5b2d3578a69565af1",
+        "sizeBytes": 248
+      },
+      {
+        "path": "validation/releases/test_gradle_signer.py",
+        "sha256": "fab6ac5fd89fd61f575e34c9a32e30b9240f554e1167630b3ca00a2348366f0b",
+        "sizeBytes": 11924
+      },
+      {
+        "path": ".github/workflows/release-signing.yml",
+        "sha256": "82a0c3c9da91e8e91cfb4af5fcb77d783c8cc94f394aa684c01e3f76c35aca91",
+        "sizeBytes": 8742
+      },
+      {
+        "path": "validation/ci/test_release_workflow.py",
+        "sha256": "27781c03905e24fbec091e03d6c721f51a857bc5131249135e75a9edf9d57c53",
+        "sizeBytes": 8023
+      },
+      {
+        "path": "validation/releases/signing-policy.json",
+        "sha256": "4b05c2944b36720f2cf74e91609c31a4428e25cedd3cb79ce0856ece19acd637",
+        "sizeBytes": 444
+      },
+      {
+        "path": "validation/releases/keys/sirkings.asc",
+        "sha256": "de5dab68fcd25e9d81456e3e50f7cd120a5270c9b0041e5e0e98e0c5197aa2f3",
+        "sizeBytes": 1314
+      },
+      {
+        "path": "validation/releases/create_key.py",
+        "sha256": "bbb4d8c8ee11f424dde0aadb55c54765332fac93f65f706a462d49e4bbc1ad3e",
+        "sizeBytes": 4940
+      },
+      {
+        "path": "validation/releases/test_create_key.py",
+        "sha256": "0448d86629911da06a9d6e59b0efe3b56d48bb6f73ed91118baebc2548cfa449",
+        "sizeBytes": 8093
+      },
+      {
+        "path": "validation/releases/signing_workspace.py",
+        "sha256": "fc091d7398d80b45300c2e27705b98834e9c86bb6301b192a8fd203151f54ec9",
+        "sizeBytes": 20769
+      },
+      {
+        "path": "validation/releases/test_signing_workspace.py",
+        "sha256": "29c155b0de03ceeb18210758a5d632e051058edb25993640cd2efa610a411acd",
+        "sizeBytes": 16746
+      },
+      {
+        "path": "validation/releases/verify_signatures.py",
+        "sha256": "fd635446b80098cd28ae25740b334e228a2d45ab4bd6fecd523d4b75545e5dc2",
+        "sizeBytes": 30511
+      },
+      {
+        "path": "validation/releases/test_verify_signatures.py",
+        "sha256": "abe889cc5f0065a43f6c267500661c2e0c91771e04de70304b786fbd8723e62d",
+        "sizeBytes": 18089
+      },
+      {
+        "path": ".gitattributes",
+        "sha256": "64b352ed95856ba30b3549f8a4dcbf07ae2fcf90c3c1aebfeade5238ed068d5d",
+        "sizeBytes": 551
+      },
+      {
+        "path": "validation/notices/dokka.py",
+        "sha256": "f6a0e80cc5d4d3a22e64d1b78e1a921bdc393f823efa526475e4f5572a150d01",
+        "sizeBytes": 14321
+      },
+      {
+        "path": "validation/notices/test_dokka.py",
+        "sha256": "bb5f23a8badb2d7203b2dca11015e6ca67fe8a9350be185cfffe02171be6b3b1",
+        "sizeBytes": 11122
+      },
+      {
+        "path": "validation/releases/prepare_bundle.py",
+        "sha256": "c02ff4cde5d08bc6d3e6e67cf5aba4b41505466e3540c57c869c117ef2f4e491",
+        "sizeBytes": 27537
+      },
+      {
+        "path": "validation/releases/test_prepare_bundle.py",
+        "sha256": "40158fba6acc8d56294f47ffb24d3f29913a9e4eb8ad140000d876b9a8c20add",
+        "sizeBytes": 23939
+      },
+      {
+        "path": "validation/notices/documentation/manifest.json",
+        "sha256": "908970b40122dbe55718551447b652d51708239b674336f3a1646deb272491fd",
+        "sizeBytes": 78411
+      },
+      {
+        "path": "apple/scripts/prepare_swift_feed.py",
+        "sha256": "c543db8b5827dbb83a9a51421ac124d80c5cd035ffc6ce167433fac64ca7e862",
+        "sizeBytes": 15572
+      },
+      {
+        "path": "apple/scripts/test_prepare_swift_feed.py",
+        "sha256": "c511055ca15805abbd2c1c05d55df0b4d86a7a6d416e28626f6bb49bc324e21c",
+        "sizeBytes": 18360
+      },
+      {
+        "path": "gradle/documentation.gradle",
+        "sha256": "a4e3c517d3e9bb85cca203d18b0c42aa1b69e3dd4560b95cad9e5f62b6a218d4",
+        "sizeBytes": 6107
+      },
+      {
+        "path": "apple/scripts/build_distribution_framework.py",
+        "sha256": "add5f6b417e56abac55a2752802a56fe66a8a7f9183df75331d3682713f3b56a",
+        "sizeBytes": 8877
+      },
+      {
+        "path": "apple/scripts/package_distribution.py",
+        "sha256": "83bf9bca0bd9110fff148a761e8399f46f3aff4cc45e6af8141db63fb40fa7bd",
+        "sizeBytes": 31758
+      },
+      {
+        "path": "apple/scripts/test_build_distribution_framework.py",
+        "sha256": "369cad9718a8eec19574dbd9a21960829caaf2f5fd18f1961b099ff995ac46d1",
+        "sizeBytes": 17010
+      },
+      {
+        "path": "apple/scripts/test_package_distribution.py",
+        "sha256": "3b354e022446a059ba8ee0cb1728d9a7202be833d7e3d82c1826e7bd347b9f8d",
+        "sizeBytes": 22252
+      },
+      {
+        "path": "validation/consumers/apple-swift/prepare.py",
+        "sha256": "64c9642fae1095e25a57e06bb30c5b16f7070713191ec70ec65f251b80cbe978",
+        "sizeBytes": 11039
+      },
+      {
+        "path": "validation/consumers/apple-swift/test_prepare.py",
+        "sha256": "e4ad6c01608cc5dae177f4366a1102287b59cdc4e45c1030eab4109445d95714",
+        "sizeBytes": 11510
+      },
+      {
+        "path": "validation/consumers/audit_staging.py",
+        "sha256": "17de0d141274c0577c15a14bf9876960d625c99ff4aa4027d37a0ebfed64c1ce",
+        "sizeBytes": 44842
+      },
+      {
+        "path": "validation/consumers/test_audit_staging.py",
+        "sha256": "b311c5b5b518569b7c5cc00d9ee80da5cec8f4066cbbf4b8bcb19f0db4c1bbe2",
+        "sizeBytes": 43028
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "sha256": "45511238fba2b38712760530ced5a8f264a74e7217ec46cbcb911e42bcc04716",
+        "sizeBytes": 17405
+      },
+      {
+        "path": "validation/ci/scope.py",
+        "sha256": "0573c42f96cce3805e59e25465e4907f59ffb2325ca23b46c09e21f2db91923d",
+        "sizeBytes": 8326
+      },
+      {
+        "path": "validation/ci/test_scope.py",
+        "sha256": "abd7e98560d68964488fb12567aee9df309cd1112f6b4772a2929c3603e7fde9",
+        "sizeBytes": 10960
+      },
+      {
+        "path": "validation/ci/test_workflow.py",
+        "sha256": "da13f77c9592323ad13b93c01b604b37fef6350dbb0da3014f27ac41382fe96b",
+        "sizeBytes": 11460
+      },
+      {
+        "path": "build.gradle.kts",
+        "sha256": "78820d6b1af98aaf05ca694f024a7c765572d6637e05299886146cd03adcd76a",
+        "sizeBytes": 4973
+      },
+      {
+        "path": "gradle/publishing.gradle.kts",
+        "sha256": "ffe9579c3ed414d9303028a625a4a960c8fd62d7639f345e202bcd49b88d7e1e",
+        "sizeBytes": 11889
+      },
+      {
+        "path": "apple-bindings/build.gradle.kts",
+        "sha256": "282451256f65279c4ca06308aa09cc82645e464b3ec5375b4a56bcddcf24e9b3",
+        "sizeBytes": 2861
+      }
+    ],
+    "testSourceBindingsMatchCommittedBytes": true,
+    "toolingRevision": "a74f4a902e69720b14b4ba265814d942a5ef3c7b"
+  },
+  "status": "passed_local_manual_ci_signing_preparation",
+  "workflows": {
+    "approvals": "Explicit candidate run ID/attempt and reviewed full plan SHA-256; same repository/workflow/manual producer/main/commit/completed-success required; metadata rechecked around immutable artifact-ID download",
+    "candidateRetentionDays": 3,
+    "downloadDigestMismatchBehavior": "error",
+    "environmentConfiguredByThisStage": false,
+    "noApplicationBuildWithSecrets": true,
+    "noAutomaticSigning": true,
+    "noCentralPublishing": true,
+    "offlineApiCheckerHashesTransportArchive": false,
+    "permissions": {
+      "actions": "read",
+      "contents": "read"
+    },
+    "producer": ".github/workflows/ci.yml",
+    "producerOptIn": "prepare_release_candidate=false by default; manual main only; existing full CI then documented alpha staging",
+    "protectedEnvironment": "release-signing",
+    "secretScope": "MAVEN_SIGNING_KEY and MAVEN_SIGNING_PASSWORD referenced only by isolated signer step; not producer/tests/PRs",
+    "signedRetentionDays": 3,
+    "signer": ".github/workflows/release-signing.yml",
+    "signingTrigger": "workflow_dispatch only on main in sirKings/ondevice-ai",
+    "sourceBeforeAfter": "Tracked/index/nonignored-untracked clean source and exact GITHUB_SHA required before/after candidate staging"
+  }
+}
