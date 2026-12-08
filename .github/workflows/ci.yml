@@ -54,6 +54,7 @@ jobs:
           python3 -m unittest discover -s validation/consumers -p 'test_*.py'
           python3 -m unittest discover -s validation/security -p 'test_*.py'
           python3 -m unittest discover -s validation/dependencies -p 'test_*.py'
+          python3 -m unittest discover -s validation/notices -p 'test_*.py'
   shared-tests:
     needs: validation
     if: ${{ needs.validation.outputs.run-heavy == 'true' }}

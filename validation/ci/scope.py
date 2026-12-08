@@ -28,7 +28,7 @@ DOCUMENTS = {
         "structured-output", "native-test-fixtures/onnx", "samples", "samples/android", "samples/cmp", "samples/ios",
         "validation/ci", "validation/consumers", "validation/dependencies", "validation/device", "validation/device/ios",
         "validation/device/swift", "validation/embeddings", "validation/embeddings/android", "validation/performance",
-        "validation/security", "validation/text-models",
+        "validation/security", "validation/text-models", "validation/notices",
     )},
 }
 RESULT = re.compile(

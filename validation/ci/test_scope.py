@@ -26,7 +26,8 @@ class ClassificationTests(unittest.TestCase):
         return scope.classify(changes, lambda _: raw)
 
     def test_known_documentation_changes_use_the_fast_path(self):
-        for path in ["README.md", "CHANGELOG.md", "docs/releases/alpha-readiness.md", "samples/android/README.md"]:
+        for path in ["README.md", "CHANGELOG.md", "docs/releases/alpha-readiness.md", "samples/android/README.md",
+                     "validation/notices/README.md"]:
             for status in ["A", "M", "D"]:
                 with self.subTest(path=path, status=status):
                     self.assertFalse(self.classify([change(path, status)])["runHeavy"])
@@ -52,7 +53,8 @@ class ClassificationTests(unittest.TestCase):
         for path in ["core/src/commonMain/kotlin/Api.kt", "gradle/libs.versions.toml", "LICENSE", "NOTICE",
                      ".github/workflows/ci.yml", ".github/dependabot.yml", ".gitignore", "settings.gradle.kts",
                      "validation/security/guard.py", "validation/security/reviewed-findings.json",
-                     "validation/ci/scope.py", "docs/run.sh", "new-module/README.md"]:
+                     "validation/ci/scope.py", "validation/notices/maven.py", "validation/notices/native.py",
+                     "docs/run.sh", "new-module/README.md"]:
             with self.subTest(path=path):
                 self.assertTrue(self.classify([change(path)])["runHeavy"])
 
