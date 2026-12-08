@@ -47,8 +47,8 @@ kotlin {
 
 dependencies {
     constraints {
-        add(kotlin.sourceSets.getByName("androidMain").implementationConfigurationName, libs.guava.android.get()) {
-            because("Guava 33.7.2-android fixes CVE-2026-102554 in the Android runtime dependency graph")
+        add(kotlin.sourceSets.getByName("androidMain").apiConfigurationName, libs.guava.android.get()) {
+            because("Require patched transitive Android Guava for CVE-2026-102554")
         }
     }
 }
