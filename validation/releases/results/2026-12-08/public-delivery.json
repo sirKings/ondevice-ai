@@ -1,0 +1,985 @@
+{
+  "schemaVersion": 1,
+  "recordedOn": "2026-12-08",
+  "status": "passed_scoped_public_delivery_preparation",
+  "sourceBinding": {
+    "baseRevision": "62605520d9383ea134b85e3f9dbeec071c3be972",
+    "state": "worktree_candidate_over_named_base",
+    "exactTestedCommittedHeadClaimed": false,
+    "toolingAndBuildSourceBindings": [
+      {
+        "path": "apple/scripts/prepare_swift_feed.py",
+        "sizeBytes": 15572,
+        "sha256": "c543db8b5827dbb83a9a51421ac124d80c5cd035ffc6ce167433fac64ca7e862"
+      },
+      {
+        "path": "apple/scripts/test_prepare_swift_feed.py",
+        "sizeBytes": 18360,
+        "sha256": "c511055ca15805abbd2c1c05d55df0b4d86a7a6d416e28626f6bb49bc324e21c"
+      },
+      {
+        "path": "gradle/documentation.gradle",
+        "sizeBytes": 4824,
+        "sha256": "30e1583a03bf9043336b488f386a72959a78325a3e5c7c680361938f45e81792"
+      },
+      {
+        "path": "apple/scripts/build_distribution_framework.py",
+        "sizeBytes": 8877,
+        "sha256": "add5f6b417e56abac55a2752802a56fe66a8a7f9183df75331d3682713f3b56a"
+      },
+      {
+        "path": "apple/scripts/package_distribution.py",
+        "sizeBytes": 31758,
+        "sha256": "83bf9bca0bd9110fff148a761e8399f46f3aff4cc45e6af8141db63fb40fa7bd"
+      },
+      {
+        "path": "apple/scripts/test_build_distribution_framework.py",
+        "sizeBytes": 17010,
+        "sha256": "369cad9718a8eec19574dbd9a21960829caaf2f5fd18f1961b099ff995ac46d1"
+      },
+      {
+        "path": "apple/scripts/test_package_distribution.py",
+        "sizeBytes": 22252,
+        "sha256": "3b354e022446a059ba8ee0cb1728d9a7202be833d7e3d82c1826e7bd347b9f8d"
+      },
+      {
+        "path": "validation/consumers/apple-swift/prepare.py",
+        "sizeBytes": 11039,
+        "sha256": "64c9642fae1095e25a57e06bb30c5b16f7070713191ec70ec65f251b80cbe978"
+      },
+      {
+        "path": "validation/consumers/apple-swift/test_prepare.py",
+        "sizeBytes": 11510,
+        "sha256": "e4ad6c01608cc5dae177f4366a1102287b59cdc4e45c1030eab4109445d95714"
+      },
+      {
+        "path": "validation/consumers/audit_staging.py",
+        "sizeBytes": 44842,
+        "sha256": "17de0d141274c0577c15a14bf9876960d625c99ff4aa4027d37a0ebfed64c1ce"
+      },
+      {
+        "path": "validation/consumers/test_audit_staging.py",
+        "sizeBytes": 43028,
+        "sha256": "b311c5b5b518569b7c5cc00d9ee80da5cec8f4066cbbf4b8bcb19f0db4c1bbe2"
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "sizeBytes": 13688,
+        "sha256": "d8873ec3263eacbaaed047ba450217a037b128c0234c9041db3eef93e320530a"
+      },
+      {
+        "path": "validation/ci/scope.py",
+        "sizeBytes": 8326,
+        "sha256": "0573c42f96cce3805e59e25465e4907f59ffb2325ca23b46c09e21f2db91923d"
+      },
+      {
+        "path": "validation/ci/test_scope.py",
+        "sizeBytes": 10960,
+        "sha256": "abd7e98560d68964488fb12567aee9df309cd1112f6b4772a2929c3603e7fde9"
+      },
+      {
+        "path": "validation/ci/test_workflow.py",
+        "sizeBytes": 11437,
+        "sha256": "f252d6f617615b99f3e6b97f251a07abe3a146c8a10e4595f6dad716fe7b1e1d"
+      },
+      {
+        "path": "build.gradle.kts",
+        "sizeBytes": 4973,
+        "sha256": "78820d6b1af98aaf05ca694f024a7c765572d6637e05299886146cd03adcd76a"
+      },
+      {
+        "path": "gradle/publishing.gradle.kts",
+        "sizeBytes": 11889,
+        "sha256": "ffe9579c3ed414d9303028a625a4a960c8fd62d7639f345e202bcd49b88d7e1e"
+      },
+      {
+        "path": "apple-bindings/build.gradle.kts",
+        "sizeBytes": 2861,
+        "sha256": "282451256f65279c4ca06308aa09cc82645e464b3ec5375b4a56bcddcf24e9b3"
+      }
+    ],
+    "documentationCommentSourceBindings": [
+      {
+        "path": "adapter-gemini-firebase/src/androidMain/kotlin/dev/ondevice/ai/gemini/firebase/FirebaseGeminiProvider.kt",
+        "sizeBytes": 11501,
+        "sha256": "f7a7ee9b34bcad0c6303b9b7e8ebe26564737975e52e1093b731bbccb4482cf3"
+      },
+      {
+        "path": "adapter-litert/src/commonMain/kotlin/dev/ondevice/ai/litert/LiteRtBackend.kt",
+        "sizeBytes": 4000,
+        "sha256": "bf48a8dbfa8bd8d1fafa598a392df469d170d45e3c744bc5fc96c5d5b69c7a47"
+      }
+    ],
+    "scope": "Tests/builds ran before subsequent staged commits and receipt/docs edits. No runtime declarations changed; two dangling KDoc links were corrected. Prior runtime/device/Swift installation receipts retain their original scopes."
+  },
+  "selectedIdentity": {
+    "group": "io.github.sirkings.ondeviceai",
+    "version": "0.1.0-alpha1",
+    "maintainerDisplayName": "sirKings",
+    "personalPomEmailIncluded": false,
+    "defaultCoordinates": "dev.ondevice.ai:...:0.1.0-SNAPSHOT",
+    "swiftFeedRepository": "https://github.com/sirKings/ondevice-ai"
+  },
+  "namespaceVerification": {
+    "status": "verified",
+    "namespace": "io.github.sirkings",
+    "selectedProjectSubgroup": "io.github.sirkings.ondeviceai",
+    "evidenceKind": "signed_in_Central_Portal_UI_observation",
+    "portal": "https://central.sonatype.com/publishing/namespaces",
+    "observedStatusText": "Org: Sirkings Verified",
+    "sequence": [
+      "Maintainer completed sign-in.",
+      "Registered io.github.sirkings; initial status Unverified.",
+      "Maintainer explicitly approved creating the temporary empty public GitHub ownership repository and submitting verification.",
+      "Authenticated GitHub CLI user was sirKings; requested repository was absent before creation.",
+      "Created sirKings/tr6aljflvu as public, without initialization, files, commits or project upload; GitHub API returned size 0.",
+      "Submitted the portal ownership check; status became Verification Pending, then Verified on refresh."
+    ],
+    "verificationRepository": "https://github.com/sirKings/tr6aljflvu",
+    "verificationRepositoryRetained": true,
+    "libraryRepositoryVisibilityConfirmedByGithubApi": "private",
+    "libraryGitRemoteChanged": false,
+    "publisherTokenCreated": false,
+    "agentAcceptedTerms": false,
+    "packagePublished": false,
+    "scope": "Verified namespace access in the current publisher account, not package acceptance, signatures, upload configuration or release approval. Personal account identifiers are omitted."
+  },
+  "executionScope": {
+    "buildDependencyPreparation": "Pinned Dokka2.3.0 and necessary public registry dependencies were prepared; generation and final build use offline mode.",
+    "hostedCiForThisCandidate": "NOT_RUN",
+    "librarySourcePushes": 0,
+    "libraryRepositoryPublic": false,
+    "externalChangesPerformed": [
+      "Central namespace registration and user-approved ownership verification",
+      "user-approved empty public verification repository creation"
+    ],
+    "sdkArtifactUpload": false,
+    "releaseTagCreated": false,
+    "gpgOrAppleSigningPerformed": false,
+    "trainedModelInference": false,
+    "cloudInference": false,
+    "physicalDeviceWork": false,
+    "newSimulatorTests": 0
+  },
+  "pythonTests": {
+    "passedTests": 611,
+    "failedSuites": 0,
+    "suiteCount": 11,
+    "report": {
+      "path": "build/public-delivery/python-checks-01/report.json",
+      "sizeBytes": 7863,
+      "sha256": "3c06c1453ef9a14e393dc88072b7168477eafafa9f1a930c00bf85f690237d0a"
+    },
+    "suites": [
+      {
+        "suite": "validation/ci",
+        "passedTests": 33,
+        "exitCode": 0,
+        "startedAt": "2026-12-08T17:51:18.925974+00:00",
+        "finishedAt": "2026-12-08T17:51:21.773331+00:00",
+        "log": {
+          "file": "validation-ci.log",
+          "sizeBytes": 132,
+          "sha256": "c895252e9df0367c6535b8edc5b082cd9575475e79dc4fa50446569d7b54400c"
+        }
+      },
+      {
+        "suite": "validation/embeddings",
+        "passedTests": 43,
+        "exitCode": 0,
+        "startedAt": "2026-12-08T17:51:21.773454+00:00",
+        "finishedAt": "2026-12-08T17:51:22.548022+00:00",
+        "log": {
+          "file": "validation-embeddings.log",
+          "sizeBytes": 142,
+          "sha256": "cc9fd228597466913ab10a9f9c549a880f01632d1ad84b01a297fe21905f9058"
+        }
+      },
+      {
+        "suite": "apple/scripts",
+        "passedTests": 96,
+        "exitCode": 0,
+        "startedAt": "2026-12-08T17:51:22.548094+00:00",
+        "finishedAt": "2026-12-08T17:51:51.505331+00:00",
+        "log": {
+          "file": "apple-scripts.log",
+          "sizeBytes": 196,
+          "sha256": "3abceebf53e6b7d0aa78d21b200c22f45fdacecaf2b444cb0e495196786b2a56"
+        }
+      },
+      {
+        "suite": "samples/android",
+        "passedTests": 188,
+        "exitCode": 0,
+        "startedAt": "2026-12-08T17:51:51.505470+00:00",
+        "finishedAt": "2026-12-08T17:51:52.997020+00:00",
+        "log": {
+          "file": "samples-android.log",
+          "sizeBytes": 288,
+          "sha256": "4957ffad3bef56c06b497116e821615926682ca8e5058212ce012c26ec2fb429"
+        }
+      },
+      {
+        "suite": "validation/device",
+        "passedTests": 8,
+        "exitCode": 0,
+        "startedAt": "2026-12-08T17:51:52.997076+00:00",
+        "finishedAt": "2026-12-08T17:51:53.238429+00:00",
+        "log": {
+          "file": "validation-device.log",
+          "sizeBytes": 106,
+          "sha256": "b0791340df4ec819b65008b60efff0649994e452b53cbc006545cc188e0208bf"
+        }
+      },
+      {
+        "suite": "validation/text-models",
+        "passedTests": 16,
+        "exitCode": 0,
+        "startedAt": "2026-12-08T17:51:53.238491+00:00",
+        "finishedAt": "2026-12-08T17:51:53.371362+00:00",
+        "log": {
+          "file": "validation-text-models.log",
+          "sizeBytes": 115,
+          "sha256": "aba24d1b23207c3c26c36f71b7d94f5c61345f281a93b71724b84cd0cb9b3f1e"
+        }
+      },
+      {
+        "suite": "validation/consumers",
+        "passedTests": 48,
+        "exitCode": 0,
+        "startedAt": "2026-12-08T17:51:53.371404+00:00",
+        "finishedAt": "2026-12-08T17:52:01.757588+00:00",
+        "log": {
+          "file": "validation-consumers.log",
+          "sizeBytes": 147,
+          "sha256": "1fdab2ead2ddf247ca7f75de8789d04c5c4c43482f928ddba37b7255d3bf0558"
+        }
+      },
+      {
+        "suite": "validation/security",
+        "passedTests": 49,
+        "exitCode": 0,
+        "startedAt": "2026-12-08T17:52:01.757657+00:00",
+        "finishedAt": "2026-12-08T17:52:06.470050+00:00",
+        "log": {
+          "file": "validation-security.log",
+          "sizeBytes": 473,
+          "sha256": "ae4886feb92ef5b3b3d98b512abec48b70a57593b8f9e4300642d99016da5e33"
+        }
+      },
+      {
+        "suite": "validation/dependencies",
+        "passedTests": 65,
+        "exitCode": 0,
+        "startedAt": "2026-12-08T17:52:06.470147+00:00",
+        "finishedAt": "2026-12-08T17:52:06.603254+00:00",
+        "log": {
+          "file": "validation-dependencies.log",
+          "sizeBytes": 510,
+          "sha256": "04a59c7e515eeb848c6488912e36872c612aa10e8ab52a0252c0946a0560ae1a"
+        }
+      },
+      {
+        "suite": "validation/notices",
+        "passedTests": 48,
+        "exitCode": 0,
+        "startedAt": "2026-12-08T17:52:06.603294+00:00",
+        "finishedAt": "2026-12-08T17:52:08.001303+00:00",
+        "log": {
+          "file": "validation-notices.log",
+          "sizeBytes": 147,
+          "sha256": "2a062e812951118fc79685521ab2848ceadd612b8d07e15f87a6804ffd3c8c31"
+        }
+      },
+      {
+        "suite": "validation/consumers/apple-swift",
+        "passedTests": 17,
+        "exitCode": 0,
+        "startedAt": "2026-12-08T17:52:08.001351+00:00",
+        "finishedAt": "2026-12-08T17:52:08.186451+00:00",
+        "log": {
+          "file": "validation-consumers-apple-swift.log",
+          "sizeBytes": 116,
+          "sha256": "49ee8e7845fa1a088fc3c5cd9e804cbf0aa1ffa18097af984d719c739b9f78ae"
+        }
+      }
+    ],
+    "newFocusedCounts": {
+      "swiftFeedPreparation": 22,
+      "stagingAuditorTotal": 48
+    },
+    "scope": "Offline tooling tests. Prior native inference/device/consumer tests are not claimed as rerun."
+  },
+  "documentationBuild": {
+    "tool": "org.jetbrains.dokka:dokka-gradle-plugin:2.3.0",
+    "enabledBy": "-Prelease.documentation=true",
+    "normalBuildProof": {
+      "pluginCount": 0,
+      "documentationTaskCount": 0,
+      "toolClassVisible": false,
+      "execution": {
+        "startUtc": "2026-12-08T17:48:21.983099+00:00",
+        "finishUtc": "2026-12-08T17:48:26.746626+00:00",
+        "exitCode": 0,
+        "logSha256": "3e2450d851cb2d140b0174e872d9d502834d7fe51b6755a64094d39bc76439ac",
+        "logSizeBytes": 1157
+      }
+    },
+    "forcedOfflineCoreProof": {
+      "startUtc": "2026-12-08T17:48:26.747437+00:00",
+      "finishUtc": "2026-12-08T17:48:39.203054+00:00",
+      "exitCode": 0,
+      "logSha256": "786909b986aaf9bfde51dd46b44bd5db877616ed8a9573ebd7ba364399f92d88",
+      "logSizeBytes": 1892
+    },
+    "focusedProof": {
+      "path": "build/api-documentation/core-proof-final.json",
+      "sizeBytes": 2859,
+      "sha256": "c894d9fe750f0a4233a299d4a0470d332c8e345fb6fc25ac5735e64f7637e0e6"
+    },
+    "allModulesGeneration": {
+      "startUtc": "2026-12-08T17:53:46.536800+00:00",
+      "finishUtc": "2026-12-08T17:54:50.901274+00:00",
+      "exitCode": 0,
+      "requestedDocumentationTaskCount": 19,
+      "logSha256": "54aa60625b25970e59b988d85ccaeb576d7f7f2321e8a495dc90b744ca213371",
+      "logSizeBytes": 38034
+    },
+    "moduleJarManifest": {
+      "path": "build/api-documentation/all-modules-proof-01/jar-manifest.json",
+      "sizeBytes": 7938,
+      "sha256": "f9c1a4bbc51ef09e32a8658a18cc86b3f1755e5863341828b2c8df3e758279a2"
+    },
+    "moduleCount": 19,
+    "moduleJars": [
+      {
+        "module": "core",
+        "path": "core/build/libs/core-0.1.0-alpha1-javadoc.jar",
+        "sha256": "b036a597055222ea0c478a25f49c2d72238f1076deb302856347123dd7d6e1b7",
+        "compressedBytes": 1108981,
+        "uncompressedBytes": 3646813,
+        "archiveFileCount": 283,
+        "htmlPageCount": 226,
+        "expectedPublicationCount": 5
+      },
+      {
+        "module": "routing",
+        "path": "routing/build/libs/routing-0.1.0-alpha1-javadoc.jar",
+        "sha256": "7e86c3b27da22c0f061bc2e7b038ee694fd5f0ebd5747c74703dccd10b41feff",
+        "compressedBytes": 560682,
+        "uncompressedBytes": 1401086,
+        "archiveFileCount": 82,
+        "htmlPageCount": 25,
+        "expectedPublicationCount": 5
+      },
+      {
+        "module": "runtime",
+        "path": "runtime/build/libs/runtime-0.1.0-alpha1-javadoc.jar",
+        "sha256": "3e00610672bfa005ffb3e8c59175d645c07c94ac586307be23968237737a332a",
+        "compressedBytes": 541310,
+        "uncompressedBytes": 1331231,
+        "archiveFileCount": 74,
+        "htmlPageCount": 17,
+        "expectedPublicationCount": 5
+      },
+      {
+        "module": "testkit",
+        "path": "testkit/build/libs/testkit-0.1.0-alpha1-javadoc.jar",
+        "sha256": "739e45dd62adcf271d82a37afdadbe89e220415f5ed3e268acc1c7db2cea6d1a",
+        "compressedBytes": 614295,
+        "uncompressedBytes": 1630026,
+        "archiveFileCount": 101,
+        "htmlPageCount": 44,
+        "expectedPublicationCount": 5
+      },
+      {
+        "module": "adapter-apple",
+        "path": "adapter-apple/build/libs/adapter-apple-0.1.0-alpha1-javadoc.jar",
+        "sha256": "f6991feaceabbce377bf7d382025e1c9cd555c524b7e8ba24ab07c5c7f6a9965",
+        "compressedBytes": 636153,
+        "uncompressedBytes": 1714384,
+        "archiveFileCount": 108,
+        "htmlPageCount": 51,
+        "expectedPublicationCount": 5
+      },
+      {
+        "module": "adapter-gemini",
+        "path": "adapter-gemini/build/libs/adapter-gemini-0.1.0-alpha1-javadoc.jar",
+        "sha256": "ad64ffcd3064fe40aeb08d3d378496076d808059d836d6e121680b87ea3e36f3",
+        "compressedBytes": 544715,
+        "uncompressedBytes": 1343662,
+        "archiveFileCount": 76,
+        "htmlPageCount": 19,
+        "expectedPublicationCount": 5
+      },
+      {
+        "module": "adapter-gemini-firebase",
+        "path": "adapter-gemini-firebase/build/libs/adapter-gemini-firebase-0.1.0-alpha1-javadoc.jar",
+        "sha256": "bc11fa2955355a48a1c578339fc07c49c373916615d8bd7526f303bd60aa7714",
+        "compressedBytes": 524169,
+        "uncompressedBytes": 1251524,
+        "archiveFileCount": 68,
+        "htmlPageCount": 11,
+        "expectedPublicationCount": 2
+      },
+      {
+        "module": "adapter-mlkit",
+        "path": "adapter-mlkit/build/libs/adapter-mlkit-0.1.0-alpha1-javadoc.jar",
+        "sha256": "be5f99e0ec077b920acc9c50365ddcbf2960883308637da1b6ad06023fff8c3c",
+        "compressedBytes": 558551,
+        "uncompressedBytes": 1385564,
+        "archiveFileCount": 81,
+        "htmlPageCount": 24,
+        "expectedPublicationCount": 2
+      },
+      {
+        "module": "model-management",
+        "path": "model-management/build/libs/model-management-0.1.0-alpha1-javadoc.jar",
+        "sha256": "05ac84f4bef82acd44217311f5941f60b147957b6862ce25058947a9c72eb981",
+        "compressedBytes": 646638,
+        "uncompressedBytes": 1752886,
+        "archiveFileCount": 113,
+        "htmlPageCount": 56,
+        "expectedPublicationCount": 5
+      },
+      {
+        "module": "local-resources",
+        "path": "local-resources/build/libs/local-resources-0.1.0-alpha1-javadoc.jar",
+        "sha256": "a6944de2fcfaa7849ac12f1bc05cd6fb120274eb1d7f335ed80e6d0c1969cd0b",
+        "compressedBytes": 526829,
+        "uncompressedBytes": 1258869,
+        "archiveFileCount": 69,
+        "htmlPageCount": 12,
+        "expectedPublicationCount": 5
+      },
+      {
+        "module": "adapter-litert",
+        "path": "adapter-litert/build/libs/adapter-litert-0.1.0-alpha1-javadoc.jar",
+        "sha256": "d1ebea61404c1e7a8f5c1bf290071877f9a986e345106920e22e04cbc3e7dc3d",
+        "compressedBytes": 649963,
+        "uncompressedBytes": 1780138,
+        "archiveFileCount": 114,
+        "htmlPageCount": 57,
+        "expectedPublicationCount": 5
+      },
+      {
+        "module": "apple-bindings",
+        "path": "apple-bindings/build/libs/apple-bindings-0.1.0-alpha1-javadoc.jar",
+        "sha256": "73fbc0dee6afa7f838332c5f2d81b8d43c36ff715f05f9e2dc1b235ad00af5da",
+        "compressedBytes": 549792,
+        "uncompressedBytes": 1353209,
+        "archiveFileCount": 77,
+        "htmlPageCount": 20,
+        "expectedPublicationCount": 4
+      },
+      {
+        "module": "structured-output",
+        "path": "structured-output/build/libs/structured-output-0.1.0-alpha1-javadoc.jar",
+        "sha256": "430b509fc007bdc6a8d50a255a2c3ce9384e9de8b7334d543a192d773764a392",
+        "compressedBytes": 798496,
+        "uncompressedBytes": 2397302,
+        "archiveFileCount": 165,
+        "htmlPageCount": 108,
+        "expectedPublicationCount": 5
+      },
+      {
+        "module": "sessions",
+        "path": "sessions/build/libs/sessions-0.1.0-alpha1-javadoc.jar",
+        "sha256": "eae6e7272ba92055c94f2ca73bdc69fa1103265542cf5a6b8640322eefe0c0e2",
+        "compressedBytes": 966427,
+        "uncompressedBytes": 3073659,
+        "archiveFileCount": 238,
+        "htmlPageCount": 181,
+        "expectedPublicationCount": 5
+      },
+      {
+        "module": "session-storage-sqldelight",
+        "path": "session-storage-sqldelight/build/libs/session-storage-sqldelight-0.1.0-alpha1-javadoc.jar",
+        "sha256": "bce4171934f6dc7758ed7f16655b314f6fc64e80d8d6e5d9f69662f4e7fc3c72",
+        "compressedBytes": 529670,
+        "uncompressedBytes": 1277611,
+        "archiveFileCount": 70,
+        "htmlPageCount": 13,
+        "expectedPublicationCount": 5
+      },
+      {
+        "module": "retrieval",
+        "path": "retrieval/build/libs/retrieval-0.1.0-alpha1-javadoc.jar",
+        "sha256": "8eb9c73e0653f18af0cec564dd33d43cd80b0c28425cfe84ed00d0ddeed58f8a",
+        "compressedBytes": 1231573,
+        "uncompressedBytes": 4146047,
+        "archiveFileCount": 340,
+        "htmlPageCount": 283,
+        "expectedPublicationCount": 5
+      },
+      {
+        "module": "retrieval-storage-sqldelight",
+        "path": "retrieval-storage-sqldelight/build/libs/retrieval-storage-sqldelight-0.1.0-alpha1-javadoc.jar",
+        "sha256": "ad44d5992258c4c3bfd15bcdbb3fe15427a0435603789d6bf2e6623730df10d6",
+        "compressedBytes": 535107,
+        "uncompressedBytes": 1302751,
+        "archiveFileCount": 72,
+        "htmlPageCount": 15,
+        "expectedPublicationCount": 5
+      },
+      {
+        "module": "embedding-tokenizer",
+        "path": "embedding-tokenizer/build/libs/embedding-tokenizer-0.1.0-alpha1-javadoc.jar",
+        "sha256": "12bcdf6dbf4cfb19544b1564124f2906cbf67b19d8ee52937f25e3d275aea60b",
+        "compressedBytes": 565893,
+        "uncompressedBytes": 1422246,
+        "archiveFileCount": 83,
+        "htmlPageCount": 26,
+        "expectedPublicationCount": 5
+      },
+      {
+        "module": "adapter-onnx",
+        "path": "adapter-onnx/build/libs/adapter-onnx-0.1.0-alpha1-javadoc.jar",
+        "sha256": "b2d880448866abb76bf591cf06abb340531dd6e74034c06cc5649b966875ed18",
+        "compressedBytes": 670599,
+        "uncompressedBytes": 1864084,
+        "archiveFileCount": 124,
+        "htmlPageCount": 67,
+        "expectedPublicationCount": 5
+      }
+    ],
+    "policy": {
+      "publicProductionSourcesOnly": true,
+      "testsAndInternalPackagesSuppressed": true,
+      "generatedSourcesSuppressed": true,
+      "externalDocumentationResolutionDisabled": true,
+      "sourceLinksDisabled": true,
+      "failOnWarning": true,
+      "nonemptyDeclarationSignatureGuard": true,
+      "reproducibleJarEntryOrderAndTimestamps": true
+    },
+    "scope": "Useful Kotlin HTML is packaged with classifier javadoc for each selected publication. This is not Java-format Javadoc, exhaustive KDoc coverage, legal clearance or an independently reproducible-source attestation."
+  },
+  "documentedAlphaStage": {
+    "repository": "build/maven-staging-alpha-docs-04",
+    "build": {
+      "startedAt": "2026-12-08T17:57:55.717985+00:00",
+      "finishedAt": "2026-12-08T17:58:02.642297+00:00",
+      "exitCode": 0,
+      "arguments": [
+        "./gradlew",
+        "--offline",
+        "--max-workers=2",
+        "--console=plain",
+        "-Prelease.documentation=true",
+        "-Prelease.group=io.github.sirkings.ondeviceai",
+        "-Prelease.version=0.1.0-alpha1",
+        "-Prelease.stagingDirectory=build/maven-staging-alpha-docs-04",
+        "-Prelease.projectUrl=https://github.com/sirKings/ondevice-ai",
+        "-Prelease.scmUrl=https://github.com/sirKings/ondevice-ai",
+        "-Prelease.scmConnection=scm:git:https://github.com/sirKings/ondevice-ai.git",
+        "-Prelease.developerId=sirKings",
+        "-Prelease.developerName=sirKings",
+        "-Prelease.developerUrl=https://github.com/sirKings",
+        "-Prelease.metadataApproved=true",
+        "-Prelease.namespaceConfirmed=true",
+        "stageLibraries",
+        "validateReleaseMetadata",
+        "ktlintCheck"
+      ],
+      "namespaceEvidence": "signed-in Central Portal showed io.github.sirkings Verified; no package uploaded",
+      "log": {
+        "path": "build/public-delivery/stage-docs-04.log",
+        "sizeBytes": 155583,
+        "sha256": "5bd659de03333aefa7b30019bf86cb308cbc557a8c07522e30b20f61780ec22b"
+      },
+      "remotePublishingPerformed": false,
+      "signingPerformed": false
+    },
+    "audit": {
+      "path": "build/public-delivery/documented-alpha-audit-01.json",
+      "sizeBytes": 143214,
+      "sha256": "c826991851269af6c3b00c7082440f9dd5a2ff2a8079a4bdbf1361ae0dd57b26"
+    },
+    "libraryCount": 19,
+    "publicationCount": 88,
+    "payloadFileCount": 581,
+    "checksumSidecarChecks": 2324,
+    "selectionManifestSha256": "aae4ef0cc815526c6cc331661d1929729a634ff6ff392fba139a0ef0b8347bca",
+    "selectionManifestFileCount": 2905,
+    "selectionManifestBytes": 67650294,
+    "scannedArchiveEntryBytes": 182355273,
+    "sdkLicenseSidecarsVerified": 88,
+    "embeddedSdkLicenseCopiesVerified": 264,
+    "findingCount": 0,
+    "documentationValidation": {
+      "required": true,
+      "requiredPublicationCount": 88,
+      "archivesInspected": 88,
+      "identityVerifiedArchiveCount": 88,
+      "declarationHtmlPages": 1397,
+      "publicAnchorPages": 98,
+      "scope": "Bounded Dokka HTML index and known public declaration identity checks; anchors require review when public APIs are renamed.",
+      "limitations": "Does not establish complete API documentation, rendering/link quality, legal clearance or publication readiness."
+    },
+    "documentationCountScope": "Declaration HTML and anchor counts repeat across platform publications; they are not unique public API counts.",
+    "selectedPomMetadata": {
+      "status": "passed",
+      "publicationCount": 88,
+      "projectScmDeveloperFieldsMatch": true,
+      "personalEmailIncluded": false,
+      "evidence": {
+        "path": "build/public-delivery/pom-metadata-01.json",
+        "sizeBytes": 16661,
+        "sha256": "46c398e6fe332e2ae35506bb62838b1630cbef4a6604370550e5eedd85261671"
+      }
+    },
+    "metadataGate": "validateReleaseMetadata passed with selected public fields, metadataApproved=true and namespaceConfirmed=true after observed verification.",
+    "rootKtlint": "passed",
+    "centralUploadOrSignatures": "NOT_PERFORMED"
+  },
+  "abi": {
+    "summary": {
+      "schemaVersion": 1,
+      "status": "passed",
+      "alphaDump": {
+        "startUtc": "2026-12-08T18:00:12.968865+00:00",
+        "finishUtc": "2026-12-08T18:00:30.996287+00:00",
+        "exitCode": 0,
+        "requestedDumpTaskCount": 19,
+        "logSha256": "1eb2fe8de48bce1b0741f2fe91b0a13aa242a63a3143d8b4b361496babe5db9b",
+        "logSizeBytes": 21193
+      },
+      "alphaComparison": {
+        "moduleCount": 19,
+        "fileCount": 52,
+        "normalizationCount": 17,
+        "referenceManifestSha256": "38fd396b2e3bc137002eb522bd3ac2b5f801fa6829c502b672c562eedc6d8909",
+        "comparisonManifestSha256": "6a49678934ab9cce3dfee22c356327b6b3de3e9370f9e034a2656e9a1b005b4a",
+        "reportSha256": "7a2e694fbab18602157b603e3684bac99694609bd17decfad71e5f83b6b3a61b",
+        "findings": []
+      },
+      "defaultCheck": {
+        "startUtc": "2026-12-08T18:01:57.816241+00:00",
+        "finishUtc": "2026-12-08T18:02:06.378870+00:00",
+        "exitCode": 0,
+        "requestedCheckTaskCount": 19,
+        "coordinates": "default dev.ondevice.ai / 0.1.0-SNAPSHOT",
+        "logSha256": "117b1b8acd83f4836c47f5800e0ac20dca5dbfa8d0b66e8b0ad9bbae4e068072",
+        "logSizeBytes": 22420
+      },
+      "defaultSuccessfulTaskCount": 19,
+      "referencesUnchanged": true,
+      "sourceConfigOrReferenceEdits": false
+    },
+    "summaryEvidence": {
+      "path": "build/abi-coordinate-proof-01/summary.json",
+      "sizeBytes": 1212,
+      "sha256": "42544c7640dfe4d8af22fcddcf1ea6968f436237d6e0fce484dff8776a91862c"
+    },
+    "alphaComparisonEvidence": {
+      "path": "build/abi-coordinate-proof-01/alpha-comparison.json",
+      "sizeBytes": 47502,
+      "sha256": "7a2e694fbab18602157b603e3684bac99694609bd17decfad71e5f83b6b3a61b"
+    },
+    "alphaNormalizationScope": "Only the exact module-specific native unique-library-name header may change from dev.ondevice.ai to io.github.sirkings.ondeviceai. All 52 generated/reference ABI files were present; 17 such headers normalized; all remaining declaration/target/other bytes matched exactly.",
+    "trackedReferenceFilesEdited": false,
+    "phaseOrderEvidence": {
+      "path": "build/abi-coordinate-proof-01/phase-order-note.json",
+      "sizeBytes": 696,
+      "sha256": "55cb594cbe395e7764d766b1c08e8ddef9b40c72e721c4ca30db65ec686afbd1"
+    },
+    "postDefaultHashEvidence": {
+      "path": "build/abi-coordinate-proof-01/post-default-files.json",
+      "sizeBytes": 13537,
+      "sha256": "766f5d45d542628320035c824e6a639df99e8f8f21fe27cf368fc73ffc2265f3"
+    },
+    "phaseOrderScope": "Alpha raw/normalized hashes were captured before the separate default check. That later check replaced mutable native dump files with default-coordinate headers; all 52 live files then matched the unchanged references. No extra Gradle run was used."
+  },
+  "swiftFeedOverlay": {
+    "layout": "monorepo",
+    "testedOverlay": "build/swift-feed/monorepo-01",
+    "refreshedOverlay": "build/swift-feed/monorepo-02",
+    "payloadFileCount": 144,
+    "sourceBindingCount": 9,
+    "manifestAndAllPayloadBytesIdenticalAfterContainmentFix": true,
+    "deliveryPlan": {
+      "path": "build/swift-feed/monorepo-02/delivery-plan.json",
+      "sizeBytes": 50833,
+      "sha256": "d2a0d1b0e3d45db79b315f543ae3195d8cd795b037b2addbf4b93175a540a915"
+    },
+    "manifest": {
+      "path": "build/swift-feed/monorepo-02/Package.swift",
+      "sizeBytes": 2225,
+      "sha256": "3da8f4118c105d01fbad1597417c2c68b9246f57e135214d2de3c37e58561f86"
+    },
+    "inputDistributionSha256": "520a0c8fe5666f50f632c7403a86f0772d063a46d4a93e34a281e4b11b9eba3c",
+    "manifestValidation": {
+      "binaryTargets": [
+        {
+          "checksum": "14f97dad07504e32692130bccc4ef3c06c9f311f9991400819ca8011aa5ae900",
+          "name": "OnDeviceAI",
+          "url": "https://github.com/sirKings/ondevice-ai/releases/download/0.1.0-alpha1/OnDeviceAI.xcframework.zip"
+        },
+        {
+          "checksum": "c0be787ef509d06261f0e5232a381de577f38a5ea60d7d9810ed014c99e90142",
+          "name": "onnxruntime",
+          "url": "https://github.com/sirKings/ondevice-ai/releases/download/0.1.0-alpha1/onnxruntime.xcframework.zip"
+        },
+        {
+          "checksum": "ae6b2b2ea3e46964152110ad5bd64b754f39273add2eb4cc417bbbbd72c5e6e7",
+          "name": "CLiteRTLM",
+          "url": "https://github.com/sirKings/ondevice-ai/releases/download/0.1.0-alpha1/CLiteRTLM.xcframework.zip"
+        }
+      ],
+      "candidateDistributionSha256": "520a0c8fe5666f50f632c7403a86f0772d063a46d4a93e34a281e4b11b9eba3c",
+      "classification": "local_swiftpm_feed_manifest_validation",
+      "deliveryPlanSha256": "d2a0d1b0e3d45db79b315f543ae3195d8cd795b037b2addbf4b93175a540a915",
+      "dependencyCount": 0,
+      "execution": {
+        "assetUrlsChecked": false,
+        "binaryAssetDownloadPerformed": false,
+        "command": "swift package dump-package",
+        "dependencyResolutionPerformed": false,
+        "exitCode": 0,
+        "overlayApplied": false,
+        "workingGeneratedNoticeResourcesWritten": false,
+        "workingRootManifestWritten": false
+      },
+      "layout": "monorepo",
+      "manifestSha256": "3da8f4118c105d01fbad1597417c2c68b9246f57e135214d2de3c37e58561f86",
+      "noticeArchives": [
+        {
+          "distinctNameCount": 166,
+          "duplicateNameOccurrenceCount": 11,
+          "entryCount": 177,
+          "path": "13146a630879c6b3527474c819b57d7d0dcf37ddde4ce7c824744d80cea1a58e.zip",
+          "scope": "upstream notice text archive; every occurrence inspected and bytes retained unchanged"
+        },
+        {
+          "distinctNameCount": 167,
+          "duplicateNameOccurrenceCount": 11,
+          "entryCount": 178,
+          "path": "d5be26a384ca447c61e95e2437a71ab3e8fe2945dd9d6466ea541fa6cf5d8d7f.zip",
+          "scope": "upstream notice text archive; every occurrence inspected and bytes retained unchanged"
+        }
+      ],
+      "packageName": "OnDeviceAIApple",
+      "preparedFileCount": 144,
+      "rawDumpSha256": "9b618af5f9f4732cb1799d1b75aa995face1d510bdb37cfe6c3b0f5ff1165d23",
+      "repositorySourceBindingCount": 9,
+      "schemaVersion": 1,
+      "sourceTargets": [
+        {
+          "name": "OnDeviceAINotices",
+          "path": "apple/Sources/OnDeviceAINotices",
+          "resources": [
+            {
+              "path": "Resources/NoticeEvidence",
+              "rule": {
+                "copy": {}
+              }
+            }
+          ]
+        },
+        {
+          "name": "OnDeviceAIConstraints",
+          "path": "apple/Sources/OnDeviceAIConstraints",
+          "resources": []
+        },
+        {
+          "name": "OnDeviceAIApple",
+          "path": "apple/Sources/OnDeviceAIApple",
+          "resources": []
+        },
+        {
+          "name": "OnDeviceAILiteRT",
+          "path": "apple/Sources/OnDeviceAILiteRT",
+          "resources": []
+        },
+        {
+          "name": "COnnxBridge",
+          "path": "apple/Sources/COnnxBridge",
+          "resources": []
+        },
+        {
+          "name": "OnDeviceAIOnnx",
+          "path": "apple/Sources/OnDeviceAIOnnx",
+          "resources": [
+            {
+              "path": "Resources",
+              "rule": {
+                "copy": {}
+              }
+            }
+          ]
+        }
+      ],
+      "status": "passed",
+      "urlAvailability": "not_verified"
+    },
+    "assets": [
+      {
+        "availabilityVerified": false,
+        "fileName": "OnDeviceAI.xcframework.zip",
+        "module": "OnDeviceAI",
+        "path": "Artifacts/OnDeviceAI.xcframework.zip",
+        "sha256": "14f97dad07504e32692130bccc4ef3c06c9f311f9991400819ca8011aa5ae900",
+        "sizeBytes": 6996478,
+        "uploaded": false,
+        "url": "https://github.com/sirKings/ondevice-ai/releases/download/0.1.0-alpha1/OnDeviceAI.xcframework.zip"
+      },
+      {
+        "availabilityVerified": false,
+        "fileName": "onnxruntime.xcframework.zip",
+        "module": "onnxruntime",
+        "path": "Artifacts/onnxruntime.xcframework.zip",
+        "sha256": "c0be787ef509d06261f0e5232a381de577f38a5ea60d7d9810ed014c99e90142",
+        "sizeBytes": 50209008,
+        "uploaded": false,
+        "url": "https://github.com/sirKings/ondevice-ai/releases/download/0.1.0-alpha1/onnxruntime.xcframework.zip"
+      },
+      {
+        "availabilityVerified": false,
+        "fileName": "CLiteRTLM.xcframework.zip",
+        "module": "CLiteRTLM",
+        "path": "Artifacts/CLiteRTLM.xcframework.zip",
+        "sha256": "ae6b2b2ea3e46964152110ad5bd64b754f39273add2eb4cc417bbbbd72c5e6e7",
+        "sizeBytes": 94534683,
+        "uploaded": false,
+        "url": "https://github.com/sirKings/ondevice-ai/releases/download/0.1.0-alpha1/CLiteRTLM.xcframework.zip"
+      }
+    ],
+    "noticeArchives": [
+      {
+        "distinctNameCount": 166,
+        "duplicateNameOccurrenceCount": 11,
+        "entryCount": 177,
+        "path": "13146a630879c6b3527474c819b57d7d0dcf37ddde4ce7c824744d80cea1a58e.zip",
+        "scope": "upstream notice text archive; every occurrence inspected and bytes retained unchanged"
+      },
+      {
+        "distinctNameCount": 167,
+        "duplicateNameOccurrenceCount": 11,
+        "entryCount": 178,
+        "path": "d5be26a384ca447c61e95e2437a71ab3e8fe2945dd9d6466ea541fa6cf5d8d7f.zip",
+        "scope": "upstream notice text archive; every occurrence inspected and bytes retained unchanged"
+      }
+    ],
+    "approvals": {
+      "finalSignedAppVerified": false,
+      "legalClearance": false,
+      "publicVisibility": false,
+      "releaseUpload": false,
+      "remotePublication": false,
+      "securityComplete": false,
+      "sourceOverlayApplication": false,
+      "tagCreation": false
+    },
+    "actions": {
+      "assetUrlsChecked": false,
+      "assetsUploaded": false,
+      "branchCreated": false,
+      "commitCreated": false,
+      "downloadsPerformed": false,
+      "inferencePerformed": false,
+      "overlayApplied": false,
+      "physicalDeviceUsed": false,
+      "pushPerformed": false,
+      "repositoryCreated": false,
+      "signingPerformed": false,
+      "tagCreated": false
+    },
+    "workingRootManifestApplied": false,
+    "workingGeneratedNoticeResourcesApplied": false,
+    "sdkBinaryCopiesInSourceOverlay": 0,
+    "urlAvailability": "not_verified",
+    "scope": "Existing repository selected by maintainer. Overlay is reviewable under ignored build/ only; dump-package parses it without resolving/downloading binaries. It is not a hosted installation pass."
+  },
+  "documentationAssets": {
+    "evidence": {
+      "path": "validation/releases/results/2026-12-08/documentation-assets.json",
+      "sizeBytes": 16018,
+      "sha256": "1afeea49ce80cb96515e360a38ed989170484cb1a5fb25f597626577378a406c"
+    },
+    "counts": {
+      "embeddedLicenseOrCopyrightMarkerOccurrences": 24,
+      "exactCachedBaseMatches": 16,
+      "fontAssets": 10,
+      "javascriptAssets": 7,
+      "retainedLicenseOrCopyrightCommentBlocks": 9,
+      "totalAssets": 17
+    },
+    "cachedResourceArchive": {
+      "coordinate": "org.jetbrains.dokka:dokka-base:2.3.0",
+      "sha256": "25f9cce85729aa04d5f906cd67cbac3cdf43e144899cd5344b31355e4700c397",
+      "sizeBytes": 1848960
+    },
+    "cachedPomLicenseDeclaration": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "controls": {
+      "documentationAssetAttributionComplete": false,
+      "legalClearance": false,
+      "publicationAuthorized": false,
+      "sourceMappingComplete": false
+    },
+    "openActions": [
+      "Identify exact bundled JavaScript components/versions and obtain corresponding full notices from verified matching sources before distribution clearance.",
+      "Resolve Inter and JetBrains Mono font versions/source correspondence and full applicable license/notice delivery; embedded URL metadata alone is insufficient evidence of delivered terms.",
+      "Review how recipients receive readable documentation asset notices alongside each distributed javadoc archive.",
+      "Keep documentation HTML identity/presence validation distinct from third-party attribution review."
+    ],
+    "scope": "Scripts/fonts are redistributed inside documentation archives. Module/HTML validation and the SDK Apache license do not establish complete attribution for these assets."
+  },
+  "preliminaryFailuresAndCorrections": [
+    {
+      "stage": "Dokka loading",
+      "result": "Applied-script-only classloader produced index/assets without SDK declarations; the nonempty guard rejected it. Typed applied-script imports also failed. Conditional shared root tool loading and a dynamic opt-in convention produced real API pages; default builds still load no Dokka."
+    },
+    {
+      "stage": "full staging01/02",
+      "result": "failOnWarning detected dangling firebaseApp and schemaJson KDoc links. Only those comments were corrected; all 19 offline docs tasks then succeeded without weakening warnings or content checks.",
+      "evidence": [
+        {
+          "path": "build/public-delivery/stage-docs-01-result.json",
+          "sizeBytes": 1269,
+          "sha256": "86ebeb615962e94f34a1eab985f854efce61e1051de2314117031a7ccbf94b63"
+        },
+        {
+          "path": "build/public-delivery/stage-docs-02-result.json",
+          "sizeBytes": 1272,
+          "sha256": "d4ae67e44b64cc2d1dfea381e4efa87ae9c0907545c5224548577cad93e2b6ef"
+        }
+      ]
+    },
+    {
+      "stage": "combined stage03/ABI",
+      "result": "Selected-alpha staging/metadata/style work was followed by the default-reference ABI checker, which rejected expected native unique-library-name headers after the group override. References were not rewritten. Fresh stage04 passed, then all 52 alpha API dumps matched with only 17 exact header substitutions and all 19 default ABI checks passed separately.",
+      "evidence": {
+        "path": "build/public-delivery/stage-docs-03-result.json",
+        "sizeBytes": 1295,
+        "sha256": "ed50d0e301d972f01b9cc73b9469de92988e2d123006f1a4eea56cbb7c879cfd"
+      }
+    },
+    {
+      "stage": "Swift overlay containment",
+      "result": "Root review found lexical parent traversal could escape ignored build/. Canonical containment plus explicit parent-traversal rejection and negative tests fixed it; all 144 source/resource/manifest payload files remain byte-identical to the parsed overlay."
+    }
+  ],
+  "openGates": [
+    "No publisher token, GPG signing or remote publication transport is configured. Central has accepted no deployment.",
+    "Complete dependency/native/Kotlin corresponding-source and notices review remains open, including newly redistributed Dokka scripts and fonts.",
+    "Swift overlay is unapplied and its asset URLs are not uploaded or availability-verified; actual hosted SwiftPM installation needs a frozen public candidate.",
+    "Library repository remains private. Public authorship/history review, public visibility and verified private vulnerability reporting remain separate launch work.",
+    "Final signed application embedding, final frozen source/binary provenance, declared runtime/device checks and broader platform qualification remain separate gates.",
+    "Local tests, bounded recognizers and namespace ownership do not establish complete security, legal clearance or production readiness."
+  ],
+  "controls": {
+    "publicationAuthorized": false,
+    "libraryPublicVisibilityAuthorized": false,
+    "legalClearance": false,
+    "securityComplete": false,
+    "sourceMappingComplete": false,
+    "finalSignedAppVerified": false
+  },
+  "privacy": "Only public coordinates, repository URLs, relative artifact/source paths, metadata and hashes are retained. Raw logs, generated archives/overlays, personal account identifiers, authentication material and simulator/device identifiers remain uncommitted."
+}

@@ -5,7 +5,7 @@
 No version has been published. The maintainer selected `0.1.0-alpha1`, group
 `io.github.sirkings.ondeviceai` and public display name `sirKings`, without a
 personal POM email. The build remains `0.1.0-SNAPSHOT` with provisional group
-`dev.ondevice.ai`; Central access, frozen public artifacts and public-release gates
+`dev.ondevice.ai`; Central delivery setup, frozen public artifacts and public-release gates
 remain open. See the [publication record](docs/releases/publication-proposal.md).
 
 ### Added
@@ -26,6 +26,50 @@ remain open. See the [publication record](docs/releases/publication-proposal.md)
   publications, source JARs and verified SDK license packaging. This prepares
   inspectable local artifacts and does not enable a public repository, signing
   or release upload.
+
+### Public delivery preparation — 8 December 2026
+
+- The maintainer approved creation of the empty public
+  [`sirKings/tr6aljflvu`](https://github.com/sirKings/tr6aljflvu) ownership
+  repository and submission of the Central namespace verification. The
+  signed-in portal showed **`io.github.sirkings` — Verified**. The GitHub API
+  confirmed the library repository remains private; no source or artifact was
+  put in the challenge repository. The [delivery guide](docs/releases/public-delivery.md)
+  and [receipt](validation/releases/results/2026-12-08/public-delivery.json)
+  distinguish this authorized external change from local preparation.
+- Selected the existing library repository root for the native Swift feed.
+  The unapplied overlay has **144 bound files**, six source targets under
+  `apple/Sources`, three remote binary/checksum references and zero package
+  dependencies. `monorepo-02` is byte-identical to the `dump-package`-tested
+  `monorepo-01`. The three SDK binaries are absent from the source overlay;
+  exact upstream notice text ZIP resources are retained. URLs were neither
+  checked nor uploaded, and no dependency or binary asset was downloaded by
+  the manifest parse.
+- Added optional Dokka **2.3.0** documentation wiring. Normal builds avoid its
+  resolution/generation; explicit mode has a successful offline core proof.
+  Full documented-alpha staging in `build/maven-staging-alpha-docs-04` and its
+  audit passed for **19 libraries / 88 publications / 581 payloads**, **2,324
+  checksum sidecars** and **2,905 manifest-bound files**, with zero findings.
+  All **88 documentation archives** have verified module identity; **1,397
+  declaration HTML pages / 98 anchor occurrences** count repeated publication
+  contents rather than unique APIs. All 88 POMs match the selected public
+  project/SCM/developer fields, with personal email absent. `stageLibraries`,
+  `validateReleaseMetadata` and full ktlint passed with the verified namespace.
+  Manifest SHA-256 is
+  `aae4ef0cc815526c6cc331661d1929729a634ff6ff392fba139a0ef0b8347bca`.
+- All **611 Python tests across eleven suites** passed, including **22 feed
+  tests** after the output-containment fix.
+  Earlier 21-test feed and other tooling totals remain historical.
+- Documentation script/font attribution remains open; the core archive has
+  seven JavaScript files and ten fonts. Documentation shape/content passes are
+  separate from that review and from the default/alpha ABI proof. No new ABI
+  pass is claimed in this delivery-stage result.
+- Namespace evidence permits explicit `release.namespaceConfirmed=true`;
+  defaults remain unset. The earlier namespace-negative check is preserved as
+  historical evidence. Publisher credentials, approved transport, signatures,
+  final source/artifact checks, complete notices and signed-app gates remain
+  open. This stage made no source push, hosted-CI run, publisher token,
+  GPG/Apple signing, artifact upload, tag, cloud/model inference or device call.
 
 ### Local Apple distribution preparation — 8 December 2026
 
@@ -52,15 +96,17 @@ remain open. See the [publication record](docs/releases/publication-proposal.md)
   `dev.ondevice.ai:…:0.1.0-SNAPSHOT` coordinates remain unchanged. The stage
   supplied no optional project/SCM/developer POM fields; a separate negative
   check supplied the selected metadata and `metadataApproved=true` but retained
-  `namespaceConfirmed=false`, correctly rejecting only namespace approval.
+  `namespaceConfirmed=false`, correctly rejecting only namespace approval
+  before the later portal verification.
 - All **578 Python tests across eleven suites**, full root ktlint and ABI
   checks passed locally. Producer/input/tree hashes, package inventory and
   consumer results are scoped candidate evidence, not an independently attested
   or signed public release. Earlier test totals and receipts remain historical.
-- A public SwiftPM feed/root manifest and approved hosted binaries remain
-  unconfigured. Complete notices/source mapping, final app embedding/signing,
-  namespace access, disclosure delivery and final public-candidate checks remain
-  open. No publication, push, tag, signing or hosted-CI change was performed.
+- At this local Apple stage, the public SwiftPM feed/root manifest and approved
+  hosted binaries were unconfigured. The subsequent overlay/namespace work is
+  recorded above. Complete notices/source mapping, final app embedding/signing,
+  disclosure delivery and final public-candidate checks remain open. This earlier
+  stage made no publication, push, tag, signing or hosted-CI change.
 
 ### Release notice preparation — 8 December 2026
 
@@ -262,10 +308,12 @@ The scoped Maven SBOM and advisory progress above do not complete dependency
 legal/notice or security review. In particular, public ML Kit GenAI terms include
 18+ use/client-audience and Preview/Experimental production conditions; optional
 adapter inclusion does not establish product eligibility. Verified security
-disclosure, namespace approval, public delivery and public-source decisions
+disclosure, publisher setup, public delivery and public-source decisions
 remain open. The earlier
 local preparation phases uploaded no source; later private repository creation,
 reviewed-history push and hosted CI were explicitly authorized as recorded above.
-That private stage does not authorize public visibility, tags, signing or package
-publication. Fresh post-freeze public-candidate checks remain separate from the
+The later empty public ownership repository and portal verification had separate
+approval. The library's private-hosting stage does not authorize its public
+visibility, tags, signing or package publication. Fresh post-freeze
+public-candidate checks remain separate from the
 local and scoped hosted passes above; public-release gates remain independent.

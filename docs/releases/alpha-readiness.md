@@ -22,6 +22,12 @@ standalone Swift and app-owned KMP consumer checks for the selected alpha. Its
 adds local package, staging and compiler evidence without changing the earlier
 source, hosted-CI or physical-device receipt scopes.
 
+The subsequent [delivery-preparation stage](public-delivery.md) verified the
+Central namespace and prepared an unapplied root SwiftPM overlay for the existing
+repository. Its [receipt](../../validation/releases/results/2026-12-08/public-delivery.json)
+binds those results and the passing documented alpha stage separately from
+package publication.
+
 The later [private-hosting phase](private-hosting.md) was explicitly authorized
 on 8 December. Reviewed source history is now hosted privately on GitHub; this
 does not approve public visibility, package publication or release metadata.
@@ -245,19 +251,19 @@ historical `e18bb629` review above and does not establish complete security.
   confirmed credential within that scope; no zero-match or complete security
   claim is made. [Private-hosting evidence](private-hosting.md) distinguishes
   this later authorization from the earlier local-only phases and scan receipts.
-- [ ] **BLOCKED — public namespace and publication configuration.** The initial local
-  baseline had no configured Git remote or tag; private hosting is now verified.
-  [build.gradle.kts](../../build.gradle.kts)
-  declares provisional group `dev.ondevice.ai` and version `0.1.0-SNAPSHOT`;
-  no package release is published. Explicit local overrides can stage the selected
-  alpha without changing those defaults or proving namespace ownership.
-  Account-lookup contact information is not approved public POM
-  metadata, and future public visibility requires an authorship/privacy decision.
-  The maintainer selected group `io.github.sirkings.ondeviceai`, version
-  `0.1.0-alpha1` and public display name `sirKings`, without a personal POM email.
-  The [publication record](publication-proposal.md) keeps those choices separate
-  from registry ownership and public delivery. No Central namespace access is
-  verified; default coordinates and tags remain unchanged.
+- [x] **PASS within scope — registered and verified Central namespace.**
+  After the maintainer approved an empty public `sirKings/tr6aljflvu` ownership
+  repository and verification submission, the signed-in Central Portal showed
+  **`io.github.sirkings` — Verified**. The library's `ondeviceai` subgroup and
+  selected alpha identity remain as recorded in the
+  [publication record](publication-proposal.md). The GitHub API confirmed the
+  library repository remains private; no source or artifact was uploaded to the
+  challenge repository. The [delivery receipt](../../validation/releases/results/2026-12-08/public-delivery.json)
+  records this authorized external change. Explicit candidates may now declare
+  `release.namespaceConfirmed=true`; default snapshot coordinates and tags are
+  unchanged. Publisher credentials, transport, signatures and package acceptance
+  are not established by namespace verification. Public authorship/privacy and
+  disclosure decisions remain separate.
 - [ ] **BLOCKED — verified private security reporting.**
   [SECURITY.md](../../SECURITY.md) explicitly requires a verified disclosure
   contact and configured private reporting before first public release.
@@ -332,18 +338,36 @@ historical `e18bb629` review above and does not establish complete security.
   Notice resources were accessible. Complete attribution/source mapping,
   final signed-app embedding and broader platform/device qualification remain
   open. This stage used no trained model, cloud inference or physical device.
-- [ ] **BLOCKED for public Maven binaries — approved release metadata.**
-  The alpha staging command supplied group/version/staging-directory overrides
-  only; optional project/SCM/developer POM fields remain omitted. A separate
+- [x] **PASS within local scope — documented alpha staging and audit.**
+  `build/maven-staging-alpha-docs-04` passed for **19 libraries / 88 publications /
+  581 payloads**, **2,324 checksum sidecars** and **2,905 manifest-bound files**,
+  with zero findings. All **88 required documentation archives** have verified
+  module identity. The audit counted **1,397 declaration HTML pages / 98 anchor
+  occurrences**, repeated across publications rather than unique APIs. All
+  88 POMs match the selected public project/SCM/developer fields; personal email
+  is absent. `stageLibraries`, `validateReleaseMetadata` and full ktlint passed
+  using the verified namespace. Selection manifest SHA-256 is
+  `aae4ef0cc815526c6cc331661d1929729a634ff6ff392fba139a0ef0b8347bca`.
+  The [delivery receipt](../../validation/releases/results/2026-12-08/public-delivery.json)
+  retains this new selection without replacing the earlier 493-payload alpha.
+  Generated-asset attribution remains open: the core documentation contains
+  seven JavaScript files and ten fonts. The shape pass is not legal clearance,
+  publication approval or a new ABI result; default/alpha ABI proof is separate.
+- [ ] **BLOCKED for public Maven binaries — publisher and final artifact gates.**
+  The earlier alpha staging command supplied group/version/staging-directory overrides
+  only; optional project/SCM/developer POM fields were omitted in that selection. A separate
   negative invocation supplied the selected metadata and approval flag, with
   `release.namespaceConfirmed=false`, and failed only for namespace approval as
-  expected. This is not a publication pass. No remote publication repository or
-  signing/upload flow is enabled; registry documentation requirements remain open.
+  expected before portal verification. Preserve that historical negative result.
+  Publisher credentials, approved transport, signatures and complete candidate
+  checks remain open. No remote publication repository or signing/upload flow
+  is enabled.
 - [ ] **BLOCKED for public SwiftPM delivery — hosting and final app checks.**
   The prepared standalone directory now has local package and consumer proof.
   The source-checkout [apple/Package.swift](../../apple/Package.swift) remains a
-  separate integration path. No public SwiftPM feed/root manifest, approved
-  hosted binaries or version/tag delivery policy is configured. Complete notice
+  separate integration path. The user selected the existing repository root;
+  its overlay has local manifest proof but remains unapplied. Asset URLs were
+  neither checked nor uploaded, and no release tag exists. Complete notice
   review and final app embedding/signing need separate evidence before a public
   installation URL is advertised.
 - [ ] **NOT_RUN — final public-source/binary provenance.** Define frozen candidate
@@ -363,6 +387,16 @@ historical `e18bb629` review above and does not establish complete security.
 
 ## Candidate verification
 
+- [x] **PASS within local scope — feed and documentation preparation checks.**
+  The [delivery receipt](../../validation/releases/results/2026-12-08/public-delivery.json)
+  records **611 Python tests across eleven suites**, including **22 feed tests**.
+  The 144-file root overlay has six source targets, three remote binary/checksum
+  references and zero package dependencies. `monorepo-02` matches the
+  `dump-package`-tested `monorepo-01` byte for byte. No dependency or binary asset
+  was downloaded by that parse. Normal builds avoid Dokka resolution/generation;
+  the explicit documentation mode has an offline core proof. The full documented
+  staging pass is recorded separately above; actual hosted-asset consumption
+  remains open.
 - [x] **PASS within local scope — Apple distribution tooling and source checks.**
   The [local distribution receipt](../../validation/releases/results/2026-12-08/apple-distribution.json)
   records **578 Python tests across eleven suites**, plus full root ktlint and
@@ -508,12 +542,13 @@ longer describe the current hosted result.
 
 ## Next source changes
 
-1. Verify Central access for the selected group and preserve the selected alpha
-   version/display identity in the [publication record](publication-proposal.md).
-   Decide public exposure of historical authorship metadata, then prepare the
-   reviewed POM values and selected GitHub private-reporting transition. The
-   current private GitHub owner is already verified; no contact or ownership
-   proof should be invented by a build script.
+1. Preserve the verified Central namespace and selected alpha identity in the
+   [publication record](publication-proposal.md). Preserve the documented-stage
+   audit, complete its generated-asset attribution review and configure reviewed
+   publisher credentials, transport and
+   signatures. Decide public exposure of historical authorship metadata and the
+   selected GitHub private-reporting transition. No contact or ownership proof
+   should be invented by a build script.
 2. Finish the applicable third-party notice/legal review and excluded
    native/tooling/model scopes. Retain the scoped Guava artifact/consumer/SBOM,
    ancestor and Qwen evidence, and keep initial/patched advisory histories separate.
@@ -534,5 +569,7 @@ account changes or network uploads. Later local results came from separate test
 and staging runs. Those earlier local-only phases did not authorize source upload;
 the later private repository creation, reviewed-history push and hosted CI were
 explicitly authorized as recorded above. This documentation update performed no
-builds, device operations or uploads. Public visibility, tags, package signing
-and public publication remain outside that private-hosting authorization.
+device operations or source/artifact uploads. The later empty public namespace
+challenge repository and portal submission had their own explicit approval.
+The library repository remains private; tags, package signing and public package
+publication require their own delivery gates.

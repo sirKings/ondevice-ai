@@ -119,9 +119,49 @@ physical device was used.
 The aggregate exports eleven SDK modules, including sessions and structured
 output. This does not automatically create Swift Codable/async façades. The
 local package is usable from its prepared directory; a public SwiftPM feed/root
-manifest, approved binary hosting and tag/version delivery remain unconfigured.
+manifest was still unprepared at this local Apple stage. Its later overlay proof
+is recorded below; approved hosted assets and tag delivery remain open.
 Complete notices/source mapping, final signed-app embedding and final public
 candidate verification remain separate gates.
+
+## Delivery preparation — 8 December 2026
+
+The maintainer selected the existing library repository root for the native Swift
+feed. A local overlay now contains 144 bound files, six `apple/Sources` targets,
+three remote binary/checksum references and zero package dependencies.
+`monorepo-02` is byte-identical to `monorepo-01`, which passed local
+`swift package dump-package`. The overlay remains unapplied; URLs were not
+checked or uploaded, and the parse downloaded no dependency or binary asset.
+The [delivery guide](public-delivery.md) and
+[receipt](../../validation/releases/results/2026-12-08/public-delivery.json)
+record **611 Python tests across eleven suites**, including **22 feed tests**.
+
+The optional Dokka 2.3.0 convention attaches real Kotlin HTML API documentation
+as the `javadoc` classifier for each library publication. Enable it explicitly
+with `-Prelease.documentation=true`; ordinary builds and CI avoid Dokka
+resolution and generation. The default/offline core proofs passed. The full
+documented alpha in `build/maven-staging-alpha-docs-04` also passed:
+**19 libraries / 88 publications / 581 payloads**, **2,324 checksum sidecars**,
+**2,905 manifest-bound files** and zero findings. All **88 required documentation
+archives** have verified module identity. The audit counted **1,397 declaration
+HTML pages / 98 anchor occurrences**, repeated across publications rather than
+unique APIs. Selection manifest SHA-256 is
+`aae4ef0cc815526c6cc331661d1929729a634ff6ff392fba139a0ef0b8347bca`.
+
+All 88 POMs match the selected public project/SCM/developer fields, without a
+personal email. `stageLibraries`, `validateReleaseMetadata` and full ktlint
+passed with the verified namespace. This new selection leaves the earlier
+493-payload alpha and historical snapshot receipts intact. Generated-asset
+attribution remains open: core documentation contains seven JavaScript files
+and ten fonts. Shape/content checks do not establish their clearance or a new
+ABI result; default/alpha ABI verification is separate.
+
+This stage also made an authorized external change: creation of the empty public
+`sirKings/tr6aljflvu` ownership repository and submission of Central verification.
+The signed-in portal showed `io.github.sirkings` as **Verified**. The GitHub API
+confirmed the library repository remains private. No source push, hosted-CI run,
+publisher token, GPG/Apple signing, artifact upload, tag, model/cloud inference or
+physical-device operation occurred in this stage.
 
 ## Local results — 7 December 2026
 
@@ -243,7 +283,9 @@ The personal GitHub identity `sirKings` and private `sirKings/ondevice-ai`
 repository are verified. The maintainer selected `io.github.sirkings.ondeviceai`,
 version `0.1.0-alpha1` and public display name `sirKings`, omitting a personal POM
 email. The [publication record](publication-proposal.md) separates these approved
-values from unverified Central namespace/subgroup access and release artifacts.
+values from publisher setup and final release artifacts. Central now verifies
+the parent namespace `io.github.sirkings`; explicit candidates may declare
+`release.namespaceConfirmed=true`, while defaults remain unset.
 Private repository creation does not populate POM defaults or approve a public
 project URL, maintainer identity or contact. Account-lookup contact information
 is not publication metadata; do not copy it into POMs. Before any public-visibility
@@ -270,13 +312,15 @@ not signing keys, repository passwords or deployment tokens.
 ./gradlew validateReleaseMetadata
 ```
 
-The default snapshot invocation intentionally fails that gate. A separate local
+The default snapshot invocation intentionally fails that gate. An earlier local
 negative check supplied the selected alpha group/version and public metadata,
 `release.metadataApproved=true` and `release.namespaceConfirmed=false`. It
-rejected only the missing namespace approval, as expected. That check does not
-populate the optional POM fields in the alpha stage above or establish publisher
-access. Local staging remains available while the gate is incomplete, allowing
-review of concrete outputs first.
+rejected only the missing namespace approval, as expected before the portal
+verification. That historical check did not populate the optional POM fields
+in the earlier undocumented alpha selection or establish publisher credentials
+or transport. The documented selection above now verifies those POM fields. Local
+staging remains available before publication, allowing review of concrete outputs
+first.
 The task checks structure and explicit approval flags; it does not verify domain
 ownership, contact delivery, hosted settings or dependency license compatibility.
 
@@ -287,9 +331,10 @@ metadata gate, authenticated/signing setup and candidate checks after review.
 
 ## Separate public-release requirements
 
-Local staging is not release approval. Before publication, confirm repository
-identity/namespace, configure and test an approved private disclosure route, settle
-documentation artifacts/distribution requirements for the selected registry,
+Local staging is not release approval. Before publication, retain the verified
+namespace evidence, configure publisher credentials/transport/signatures and an
+approved private disclosure route, settle documentation artifacts/distribution
+requirements for the selected registry,
 complete dependency/license/SBOM and credential scans, and run fresh applicable
 tests, migrations, ABI, coverage and consumer checks against the frozen candidate.
 GitHub private vulnerability reporting is the selected public-launch route, but
@@ -307,9 +352,10 @@ The [alpha assessment](alpha-readiness.md), [changelog](../../CHANGELOG.md),
 [security policy](../../SECURITY.md) and live
 [device checklist](../../validation/device/checklist.json) retain the remaining
 release limits. Complete dependency/legal/notice review and SBOM scope remain open,
-as do namespace approval, disclosure setup and public-source decisions. The alpha
+as do publisher setup, disclosure setup and public-source decisions. The alpha
 identity is selected; public delivery and a release tag are still unconfigured.
-The local preparation stage itself authorized no remote change; the later private
+The 7 December local preparation authorized no remote change; the later private
 repository creation, reviewed-history push and hosted CI have their own explicit
-authorization above. Public visibility, tags, remote Maven publication and release
-uploads remain separate decisions.
+authorization above. The later empty public ownership repository and portal
+submission had separate approval as recorded above. The library remains private;
+tags, remote Maven publication and release uploads remain separate decisions.

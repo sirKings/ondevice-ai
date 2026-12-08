@@ -1,0 +1,415 @@
+{
+  "assets": [
+    {
+      "embeddedLicenseOrCopyrightMarkerOccurrences": 21,
+      "exactCachedBaseResourceMatches": [
+        "dokka/scripts/main.js"
+      ],
+      "kind": "javascript",
+      "licenseOrCopyrightCommentBlocks": [
+        {
+          "containsPermissionGrantPhrase": false,
+          "referencesSeparateLicenseFile": false,
+          "sha256": "6b89449ceee48503fa575e2a108ff7e0bf5dbcff3565589cb79784711a82f6b4",
+          "sizeBytes": 50
+        },
+        {
+          "containsPermissionGrantPhrase": false,
+          "referencesSeparateLicenseFile": true,
+          "sha256": "5b888277cc7bb602322667299708c5db6ae73cb538596d7b20782570486780ba",
+          "sizeBytes": 245
+        },
+        {
+          "containsPermissionGrantPhrase": false,
+          "referencesSeparateLicenseFile": true,
+          "sha256": "37915e9b591928e2b927be4110682b18d66f23a13bb0d2c82f7e28f724842512",
+          "sizeBytes": 253
+        },
+        {
+          "containsPermissionGrantPhrase": false,
+          "referencesSeparateLicenseFile": true,
+          "sha256": "0f20f767ea919b6c22dfe4776bbfaa7a6deab67358104688f16a415003cb7469",
+          "sizeBytes": 241
+        },
+        {
+          "containsPermissionGrantPhrase": false,
+          "referencesSeparateLicenseFile": true,
+          "sha256": "f671ba5d87ac857c41a2742dc5d60d3e6aaf1ec8dffb0d88305ba8bb8181b623",
+          "sizeBytes": 245
+        },
+        {
+          "containsPermissionGrantPhrase": false,
+          "referencesSeparateLicenseFile": false,
+          "sha256": "11961cb68d95e8909ef8416638ca6e4e4e29203e49282bf7df55ab8c33f96720",
+          "sizeBytes": 120
+        }
+      ],
+      "path": "scripts/main.js",
+      "sha256": "f67b38f8e9805d566f137a37a95e2622aa7eb018ae24ddafdf3c7e05f9eed84e",
+      "sizeBytes": 692091
+    },
+    {
+      "embeddedLicenseOrCopyrightMarkerOccurrences": 1,
+      "exactCachedBaseResourceMatches": [
+        "dokka/scripts/navigation-loader.js"
+      ],
+      "kind": "javascript",
+      "licenseOrCopyrightCommentBlocks": [
+        {
+          "containsPermissionGrantPhrase": false,
+          "referencesSeparateLicenseFile": false,
+          "sha256": "433518594c507693ec08a51e78d0383bece2f8e36e901332d5e10789e3cff920",
+          "sizeBytes": 109
+        }
+      ],
+      "path": "scripts/navigation-loader.js",
+      "sha256": "9811629d892da1d3185acc621fbec4af6cee3513f9c207548d763d5d0c4c9d95",
+      "sizeBytes": 7833
+    },
+    {
+      "embeddedLicenseOrCopyrightMarkerOccurrences": 1,
+      "exactCachedBaseResourceMatches": [
+        "dokka/scripts/platform-content-handler.js"
+      ],
+      "kind": "javascript",
+      "licenseOrCopyrightCommentBlocks": [
+        {
+          "containsPermissionGrantPhrase": false,
+          "referencesSeparateLicenseFile": false,
+          "sha256": "c764b47ffae05b7d0bded3cb819563ac67c7e4e585d6ff32a457e0e4b6e38c5e",
+          "sizeBytes": 109
+        }
+      ],
+      "path": "scripts/platform-content-handler.js",
+      "sha256": "62da13cd4807ecc5ff9b18cb9f5dbb7cb3c0f7f8681cf1651ff0a96b135cb987",
+      "sizeBytes": 11204
+    },
+    {
+      "embeddedLicenseOrCopyrightMarkerOccurrences": 0,
+      "exactCachedBaseResourceMatches": [
+        "dokka/scripts/prism.js"
+      ],
+      "kind": "javascript",
+      "licenseOrCopyrightCommentBlocks": [],
+      "path": "scripts/prism.js",
+      "sha256": "73995d49b765f3938d508a956eba6f74fead5133b78c2a351f6da226c8b93290",
+      "sizeBytes": 25995
+    },
+    {
+      "embeddedLicenseOrCopyrightMarkerOccurrences": 1,
+      "exactCachedBaseResourceMatches": [
+        "dokka/scripts/safe-local-storage_blocking.js"
+      ],
+      "kind": "javascript",
+      "licenseOrCopyrightCommentBlocks": [
+        {
+          "containsPermissionGrantPhrase": false,
+          "referencesSeparateLicenseFile": false,
+          "sha256": "433518594c507693ec08a51e78d0383bece2f8e36e901332d5e10789e3cff920",
+          "sizeBytes": 109
+        }
+      ],
+      "path": "scripts/safe-local-storage_blocking.js",
+      "sha256": "259d21ed2a2d01a0cb5ae9fb1fcc4ec0851c8950e19994f29aeb745b03bad294",
+      "sizeBytes": 2327
+    },
+    {
+      "embeddedLicenseOrCopyrightMarkerOccurrences": 0,
+      "exactCachedBaseResourceMatches": [],
+      "kind": "javascript",
+      "licenseOrCopyrightCommentBlocks": [],
+      "path": "scripts/sourceset_dependencies.js",
+      "sha256": "314969d2032b8b85a0f5cd99eed24a948f96106fa3630ccab73043b037fe1e0e",
+      "sizeBytes": 351
+    },
+    {
+      "embeddedLicenseOrCopyrightMarkerOccurrences": 0,
+      "exactCachedBaseResourceMatches": [
+        "dokka/ui-kit/ui-kit.min.js"
+      ],
+      "kind": "javascript",
+      "licenseOrCopyrightCommentBlocks": [],
+      "path": "ui-kit/ui-kit.min.js",
+      "sha256": "850086e62c237c4137fb8cbda71662c3dabe886b4507cd862164bfe69103c914",
+      "sizeBytes": 25538
+    },
+    {
+      "embeddedLicenseOrCopyrightMarkerOccurrences": 0,
+      "exactCachedBaseResourceMatches": [
+        "dokka/ui-kit/fonts/inter-latin-400-italic.woff"
+      ],
+      "kind": "font",
+      "licenseOrCopyrightCommentBlocks": [],
+      "path": "ui-kit/fonts/inter-latin-400-italic.woff",
+      "sha256": "d888301b30fa6a5092ff7c868c22f5efde1b85aa9b4bb8a7bdd5484645d3f6c9",
+      "sizeBytes": 32944
+    },
+    {
+      "embeddedLicenseOrCopyrightMarkerOccurrences": 0,
+      "exactCachedBaseResourceMatches": [
+        "dokka/ui-kit/fonts/inter-latin-400-italic.woff2"
+      ],
+      "kind": "font",
+      "licenseOrCopyrightCommentBlocks": [],
+      "path": "ui-kit/fonts/inter-latin-400-italic.woff2",
+      "sha256": "9597029649a66e17e8c8038da497d94e4f57cccd7a4097f7a78bcb0c221a413e",
+      "sizeBytes": 25080
+    },
+    {
+      "embeddedLicenseOrCopyrightMarkerOccurrences": 0,
+      "exactCachedBaseResourceMatches": [
+        "dokka/ui-kit/fonts/inter-latin-400-normal.woff"
+      ],
+      "kind": "font",
+      "licenseOrCopyrightCommentBlocks": [],
+      "path": "ui-kit/fonts/inter-latin-400-normal.woff",
+      "sha256": "31656ddbb58d39790f910df827596106a5d91ce80dd4309a6aad91e08a90f9e4",
+      "sizeBytes": 31196
+    },
+    {
+      "embeddedLicenseOrCopyrightMarkerOccurrences": 0,
+      "exactCachedBaseResourceMatches": [
+        "dokka/ui-kit/fonts/inter-latin-400-normal.woff2"
+      ],
+      "kind": "font",
+      "licenseOrCopyrightCommentBlocks": [],
+      "path": "ui-kit/fonts/inter-latin-400-normal.woff2",
+      "sha256": "dd05e326cf8eac3b55acecf29c842ed73e6e6dd06491cf47f7e8800680ab3e33",
+      "sizeBytes": 23692
+    },
+    {
+      "embeddedLicenseOrCopyrightMarkerOccurrences": 0,
+      "exactCachedBaseResourceMatches": [
+        "dokka/ui-kit/fonts/inter-latin-600-normal.woff"
+      ],
+      "kind": "font",
+      "licenseOrCopyrightCommentBlocks": [],
+      "path": "ui-kit/fonts/inter-latin-600-normal.woff",
+      "sha256": "a96e5ee7ab248008e5e6cc92dd561eceb892d19a10a537aa1b2e64f979351add",
+      "sizeBytes": 31780
+    },
+    {
+      "embeddedLicenseOrCopyrightMarkerOccurrences": 0,
+      "exactCachedBaseResourceMatches": [
+        "dokka/ui-kit/fonts/inter-latin-600-normal.woff2"
+      ],
+      "kind": "font",
+      "licenseOrCopyrightCommentBlocks": [],
+      "path": "ui-kit/fonts/inter-latin-600-normal.woff2",
+      "sha256": "62553d159189834af73c9a6264704be5b2bee9a08da66a14768d8e5c6ffd2cdb",
+      "sizeBytes": 24304
+    },
+    {
+      "embeddedLicenseOrCopyrightMarkerOccurrences": 0,
+      "exactCachedBaseResourceMatches": [
+        "dokka/ui-kit/fonts/jetbrains-mono-latin-400-normal.woff"
+      ],
+      "kind": "font",
+      "licenseOrCopyrightCommentBlocks": [],
+      "path": "ui-kit/fonts/jetbrains-mono-latin-400-normal.woff",
+      "sha256": "1344bb9acc1eb3f3fd41088bb76d34ae9e1f78cb9e257071e95299dd2141b864",
+      "sizeBytes": 27848
+    },
+    {
+      "embeddedLicenseOrCopyrightMarkerOccurrences": 0,
+      "exactCachedBaseResourceMatches": [
+        "dokka/ui-kit/fonts/jetbrains-mono-latin-400-normal.woff2"
+      ],
+      "kind": "font",
+      "licenseOrCopyrightCommentBlocks": [],
+      "path": "ui-kit/fonts/jetbrains-mono-latin-400-normal.woff2",
+      "sha256": "14425ba9c695763c1547f48a206b7aa60350a33ae23de09f0407877f3fcd89eb",
+      "sizeBytes": 21168
+    },
+    {
+      "embeddedLicenseOrCopyrightMarkerOccurrences": 0,
+      "exactCachedBaseResourceMatches": [
+        "dokka/ui-kit/fonts/jetbrains-mono-latin-600-normal.woff"
+      ],
+      "kind": "font",
+      "licenseOrCopyrightCommentBlocks": [],
+      "path": "ui-kit/fonts/jetbrains-mono-latin-600-normal.woff",
+      "sha256": "51cf3db5220703ac0b68e2620e9eece2182666a528dd42bda7e9b06f53c4c2eb",
+      "sizeBytes": 28532
+    },
+    {
+      "embeddedLicenseOrCopyrightMarkerOccurrences": 0,
+      "exactCachedBaseResourceMatches": [
+        "dokka/ui-kit/fonts/jetbrains-mono-latin-600-normal.woff2"
+      ],
+      "kind": "font",
+      "licenseOrCopyrightCommentBlocks": [],
+      "path": "ui-kit/fonts/jetbrains-mono-latin-600-normal.woff2",
+      "sha256": "400c6bfda18d5d14acad1c15d6dcb9f8e13c015e7286317e0b9a482539bef147",
+      "sizeBytes": 21860
+    }
+  ],
+  "cachedDokka230ArchivesSearched": [
+    "org.jetbrains.dokka:analysis-kotlin-symbols:2.3.0",
+    "org.jetbrains.dokka:analysis-markdown:2.3.0",
+    "org.jetbrains.dokka:dokka-base:2.3.0",
+    "org.jetbrains.dokka:dokka-core:2.3.0",
+    "org.jetbrains.dokka:dokka-gradle-plugin:2.3.0",
+    "org.jetbrains.dokka:templating-plugin:2.3.0"
+  ],
+  "cachedDokka230SourceArchivesFound": [],
+  "cachedPom": {
+    "coordinate": "org.jetbrains.dokka:dokka-base:2.3.0",
+    "declaredLicenses": [
+      {
+        "name": "The Apache Software License, Version 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ],
+    "fileName": "dokka-base-2.3.0.pom",
+    "scope": "Top-level POM declaration does not establish every bundled script/font license or complete notices.",
+    "sha256": "e48ce5e80c5d9df08a1ce76b51e732384421c7beef6086bcc19c1972b598a055",
+    "sizeBytes": 3445
+  },
+  "cachedResourceArchive": {
+    "coordinate": "org.jetbrains.dokka:dokka-base:2.3.0",
+    "sha256": "25f9cce85729aa04d5f906cd67cbac3cdf43e144899cd5344b31355e4700c397",
+    "sizeBytes": 1848960
+  },
+  "controls": {
+    "documentationAssetAttributionComplete": false,
+    "legalClearance": false,
+    "publicationAuthorized": false,
+    "sourceMappingComplete": false
+  },
+  "coreDocumentationArchive": {
+    "path": "core/build/libs/core-0.1.0-alpha1-javadoc.jar",
+    "sha256": "b036a597055222ea0c478a25f49c2d72238f1076deb302856347123dd7d6e1b7",
+    "sizeBytes": 1108981
+  },
+  "counts": {
+    "embeddedLicenseOrCopyrightMarkerOccurrences": 24,
+    "exactCachedBaseMatches": 16,
+    "fontAssets": 10,
+    "javascriptAssets": 7,
+    "retainedLicenseOrCopyrightCommentBlocks": 9,
+    "totalAssets": 17
+  },
+  "embeddedHeaderHints": {
+    "mainJs": [
+      "object-assign",
+      "React 17.0.2: react-dom, react-jsx-runtime, react.production.min.js",
+      "scheduler.production.min.js: header version label 0.20.2",
+      "additional MIT-labelled copyright header"
+    ],
+    "prismJsVersionHeader": "PrismJS 1.29.0",
+    "scope": "Labels observed in unchanged script headers, not a complete bundled-component inventory."
+  },
+  "fontMetadataSamples": [
+    {
+      "copyrightFieldBindings": [
+        {
+          "sha256": "e249b7003816886d9907c2568b27a8dba57671989c9a8b7d84b0ab8d3bf6b745",
+          "utf8SizeBytes": 72
+        }
+      ],
+      "copyrightFieldPresent": true,
+      "licenseTextFieldNameId13Present": false,
+      "licenseUrlsFromNameId14": [
+        "https://openfontlicense.org"
+      ],
+      "nameIdsPresent": [
+        0,
+        1,
+        5,
+        14
+      ],
+      "nameTableSha256": "52fb654dec2ba6dbaec46e084753348387d13127ebe537ce86a7bb963a2cadb6",
+      "path": "ui-kit/fonts/inter-latin-400-normal.woff"
+    },
+    {
+      "copyrightFieldBindings": [
+        {
+          "sha256": "a0d52d155907e9eefe6071f3d7920ef073424d3a248ca81ef439a180ad13db6c",
+          "utf8SizeBytes": 94
+        }
+      ],
+      "copyrightFieldPresent": true,
+      "licenseTextFieldNameId13Present": false,
+      "licenseUrlsFromNameId14": [
+        "https://scripts.sil.org/OFL"
+      ],
+      "nameIdsPresent": [
+        0,
+        1,
+        5,
+        14
+      ],
+      "nameTableSha256": "655a40bb3958080aaaed41ccf3b2d7ad32c76adf19cc0c239b6fcff72007a8e2",
+      "path": "ui-kit/fonts/jetbrains-mono-latin-400-normal.woff"
+    }
+  ],
+  "fontMetadataScope": "Two representative WOFF1 files inspected out of ten font files; their URL/copyright name fields are metadata, not full license texts or complete font source mapping.",
+  "limitations": [
+    "No legal sufficiency, comprehensive asset SBOM, source mapping or release/publication approval is established.",
+    "Dokka analyzer/tool-only notice candidates are not assumed to apply to redistributed UI assets.",
+    "No generated JAR was patched, no notice was downloaded, and no font/script was executed or rendered."
+  ],
+  "namedStandaloneNotices": {
+    "cachedBaseMembers": [],
+    "coreDocumentationMembers": [
+      {
+        "path": "META-INF/LICENSE",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "sizeBytes": 11358
+      }
+    ],
+    "scope": "Recognized standalone LICENSE/LICENCE/NOTICE/COPYING/COPYRIGHT member basenames, not a claim that all notice text is absent."
+  },
+  "openActions": [
+    "Identify exact bundled JavaScript components/versions and obtain corresponding full notices from verified matching sources before distribution clearance.",
+    "Resolve Inter and JetBrains Mono font versions/source correspondence and full applicable license/notice delivery; embedded URL metadata alone is insufficient evidence of delivered terms.",
+    "Review how recipients receive readable documentation asset notices alongside each distributed javadoc archive.",
+    "Keep documentation HTML identity/presence validation distinct from third-party attribution review."
+  ],
+  "otherCachedNamedNoticeCandidates": [
+    {
+      "archive": {
+        "sha256": "8989b3b175eb06d5107273b5848b4d9f0c02fe2f4f905df22f4eb2979898a3d6",
+        "sizeBytes": 93810891
+      },
+      "coordinate": "org.jetbrains.dokka:analysis-kotlin-symbols:2.3.0",
+      "members": [
+        {
+          "path": "org/apache/log4j/NOTICE",
+          "sha256": "0bb1786271220fb5cb7c12acede871f85eb8c43ea7ba9621bd0d628f5156ecee",
+          "sizeBytes": 161
+        },
+        {
+          "path": "META-INF/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "sizeBytes": 11358
+        },
+        {
+          "path": "META-INF/jsoup/LICENSE",
+          "sha256": "f5d724c5818010c61bff2e177f5b6452434bc054807522bf241940bca8b1d6b1",
+          "sizeBytes": 1102
+        },
+        {
+          "path": "META-INF/LICENSE.txt",
+          "sha256": "e90eaa08dea089df10f2bf7f9dba63a5f6237c01562c4741e2e86773e78582d5",
+          "sizeBytes": 1126
+        },
+        {
+          "path": "META-INF/NOTICE.txt",
+          "sha256": "28a309fd415da6e802ecf85061a451f7ac4353f3610f2982f7af29e9d1529289",
+          "sizeBytes": 178
+        }
+      ],
+      "scope": "Cached build/analyzer notices; no correspondence to redistributed documentation JS/fonts established; not copied into SDK docs."
+    }
+  ],
+  "privacy": "Only repository-relative generated artifact paths, public dependency coordinates, resource member paths, metadata hashes and embedded public license URLs are retained; no absolute cache/home paths or full source/license text.",
+  "recordedOn": "2026-12-08",
+  "schemaVersion": 1,
+  "scope": "Read-only inspection of generated core API documentation and existing cached Dokka 2.3.0 resources/POMs; no network, rendering, execution, build or stage changes.",
+  "status": "scoped_local_documentation_asset_evidence",
+  "unmatchedAssetScope": {
+    "scripts/sourceset_dependencies.js": "Per-module source-set dependency metadata; no exact matching static base resource located. Not treated as a missing third-party license conclusion."
+  }
+}

@@ -8,9 +8,10 @@ The two consumer paths have different Kotlin framework owners:
 - A KMP app consumes Maven KLIBs, exports them through its own `OnDeviceAI`
   umbrella and compiles the Swift companion against that single core.
 
-These are local candidates, not public packages. Namespace access, complete
-notices/source mapping, final signed-app embedding and broader device acceptance
-remain separate gates. No artifact is uploaded, signed or tagged here.
+These are local candidates, not public packages. The parent Central namespace is
+verified, while publisher setup, complete notices/source mapping, final signed-app
+embedding and broader device acceptance remain separate gates. No artifact is
+uploaded, signed or tagged by this workflow.
 
 ## Matrix and inputs
 
@@ -110,16 +111,51 @@ resolved by the two main iOS compile configurations to its exact staged GAV file
 and SHA-256. It runs even when compilation is up to date. The local proof covers
 24 resolved inputs and a warm-cache missing-file failure with exact restoration.
 
-## Public delivery remains unconfigured
+## Root feed preparation
 
 Optional `--release-base-url` emits a draft remote manifest with final checksums;
 it uploads nothing and does not verify reachable URLs. It uses the prepared
-package's source layout, not this monorepo's root layout. A public SwiftPM
-feed/root manifest, approved hosting and version/tag policy need preparation
-before advertising an Xcode package URL.
+package's source layout, not this monorepo's root layout.
 
-POM metadata and namespace approval remain separate from staging. The metadata
-gate still rejects `release.namespaceConfirmed=false`; no remote destination or
-signing flow is enabled by coordinate overrides. See
+The maintainer selected the existing repository root for the native Swift feed.
+Prepare its separate overlay without applying files to the checkout:
+
+```sh
+python3 apple/scripts/prepare_swift_feed.py \
+  --candidate build/apple-distribution/standalone-02 \
+  --release-base-url https://github.com/sirKings/ondevice-ai/releases/download/0.1.0-alpha1 \
+  --layout monorepo --output build/swift-feed/monorepo-review-1
+
+swift package --package-path build/swift-feed/monorepo-review-1 dump-package \
+  > build/swift-feed/monorepo-review-1-dump.json
+```
+
+The real overlay contains 144 bound files, six explicit `apple/Sources` targets,
+three remote binary/checksum references and zero package dependencies.
+`monorepo-02` is byte-identical to the `monorepo-01` overlay that passed
+`dump-package`; all 22 focused feed tests pass. Ordinary sources match repository
+originals. Hash-bound upstream notice text ZIP resources remain unchanged, while
+the three SDK XCFramework ZIPs are not copied into the feed. Raw manifest dumps
+stay in ignored local output; share the sanitized
+[delivery receipt](../../validation/releases/results/2026-12-08/public-delivery.json).
+
+The root manifest and generated notice resources remain unapplied in the working
+checkout. URLs are planned, not checked or uploaded. Local manifest parsing
+performs no dependency resolution or binary download and does not establish
+public reachability. See [public delivery](public-delivery.md) for the remaining
+asset, tag, publisher and signed-app gates.
+
+POM metadata and namespace declarations remain separate from staging. The
+signed-in portal now verifies `io.github.sirkings`; the explicit candidate may
+declare `release.namespaceConfirmed=true`, while defaults remain unset. The
+earlier namespace-negative check remains historical. The later documented Maven
+selection `build/maven-staging-alpha-docs-04` passed staging, required-documentation
+audit, metadata validation and full ktlint: all 88 documentation archives have
+verified module identity, and all 88 POMs match the selected public fields with
+personal email absent. It is separate from the earlier Apple consumer selection.
+Generated documentation asset attribution remains open, including seven
+JavaScript files and ten fonts in core; the documentation shape pass is not
+clearance or a new ABI pass. No remote destination or signing flow is enabled
+by coordinate overrides. See
 [alpha readiness](alpha-readiness.md) for final source/history, notices, consumers,
 signing and device gates.

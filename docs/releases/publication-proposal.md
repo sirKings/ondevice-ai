@@ -1,8 +1,9 @@
 # First-alpha publication identity and distribution
 
 The maintainer selected the values below on 8 December 2026. Local alpha staging
-and both Apple consumer paths have passed the scoped checks below. Registry
-access and public delivery remain unverified. The default build coordinates stay
+and both Apple consumer paths have passed the scoped checks below. The parent
+Central namespace is now verified; publisher setup and public delivery remain
+pending. The default build coordinates stay
 `dev.ondevice.ai:…:0.1.0-SNAPSHOT`; explicit alpha overrides do not register a
 namespace, enable remote publishing, make the repository public or create a tag.
 
@@ -22,12 +23,16 @@ The project-specific subgroup keeps generic artifact names such as `core` and
 `runtime` separate from other projects under the same personal namespace.
 Module names and Kotlin package names are not changed by this proposal.
 
-The GitHub account and private repository are verified. Maven Central namespace
-access is **NOT_VERIFIED**. Sonatype supports GitHub-based `io.github.<username>`
-namespaces; access must be established in the actual publisher account before
-claiming ownership. A GitHub login can provision that namespace in some cases,
-but this repository's existence does not prove Central access. See
-[Sonatype's namespace registration rules](https://central.sonatype.org/register/namespace/).
+The signed-in Central Portal showed **`io.github.sirkings` — Verified** after
+the maintainer approved creation of the empty public
+[ownership-challenge repository](https://github.com/sirKings/tr6aljflvu) and
+submission of its verification. The library uses the `ondeviceai` subgroup.
+The GitHub API confirmed that `sirKings/ondevice-ai` remains private; no source
+or artifact was placed in the empty verification repository. The
+[delivery guide](public-delivery.md) and
+[receipt](../../validation/releases/results/2026-12-08/public-delivery.json)
+record this external account/repository change separately from local builds.
+Publisher credentials, transport, signatures and package acceptance remain open.
 
 ## Swift and KMP consumers
 
@@ -43,8 +48,11 @@ self-contained standalone Swift package with a Release `OnDeviceAI` XCFramework,
 the exact pinned ONNX/LiteRT archives, Swift companion sources and notice
 resources. A native Swift consumer can add the prepared local directory in Xcode
 without Gradle or an SDK source-checkout fallback. The existing source-checkout
-integration remains available. A public SwiftPM feed/root manifest and hosted
-binary delivery are not configured.
+integration remains available. The maintainer selected the existing repository's
+root as the native Swift feed. A prepared overlay parses locally with six
+`apple/Sources` targets, three remote binary/checksum references and zero package
+dependencies. It remains unapplied; asset URLs are not checked or uploaded, so
+public SwiftPM installation is not established.
 
 KMP iOS applications need one owner for the Kotlin core and exported callback
 types. The current Swift companion imports `OnDeviceAI`; it must be compiled
@@ -71,17 +79,22 @@ own limits in the distribution guide.
 1. Preserve the selected public group, version and display identity above. Their
    approval is separate from namespace access, signing identity and public
    exposure of historical author/committer metadata.
-2. Verify publisher access to the selected namespace and its project subgroup.
-   Keep `release.namespaceConfirmed` false until that evidence exists.
-3. Supply the selected `release.*` POM values explicitly for the eventual
-   candidate. The local alpha stage supplied group/version/staging-directory
-   overrides only; its optional project, SCM and developer fields remain omitted.
-   A separate negative metadata check supplied the selected fields and
+2. Retain the verified namespace evidence. An explicit candidate can now set
+   `release.namespaceConfirmed=true`; defaults remain unset. Configure approved
+   publisher credentials, transport and signatures separately.
+3. Retain the selected `release.*` POM values and refresh their checks when the
+   candidate changes. The earlier alpha stage supplied group/version/staging-directory
+   overrides only; its optional project, SCM and developer fields were omitted.
+   The documented alpha now verifies the selected fields in all 88 POMs, with
+   personal email absent.
+   An earlier negative metadata check supplied the selected fields and
    `release.metadataApproved=true`, but intentionally retained
    `release.namespaceConfirmed=false`; it rejected only the missing namespace
-   approval. These flags cannot verify registry access or disclosure delivery.
+   approval before the portal verification. Preserve that historical result;
+   these flags cannot verify registry access or disclosure delivery.
 4. Preserve and refresh the two local consumer proofs when artifacts change.
-   Configure approved public SwiftPM hosting and verify final app embedding,
+   Keep the root-manifest overlay unapplied until its hosted assets are ready,
+   then verify the actual remote consumer and final app embedding,
    signing and complete notices before advertising a public installation URL.
 5. The maintainer selected GitHub private vulnerability reporting for public
    launch. Enable it after a separately authorized public-visibility change;
@@ -96,6 +109,14 @@ does not establish Maven Central readiness. Documentation artifacts, signatures,
 the complete selected publication set and the applicable notices must still be
 verified against [Central's requirements](https://central.sonatype.org/publish/requirements/).
 Do not substitute an empty documentation archive for usable API documentation.
+The opt-in Dokka 2.3.0 stage in `build/maven-staging-alpha-docs-04` now passes:
+all 88 required documentation archives have verified module identity, and all
+88 POMs match the selected project/SCM/developer fields without a personal email.
+`stageLibraries`, `validateReleaseMetadata` and full ktlint passed. The
+[delivery receipt](../../validation/releases/results/2026-12-08/public-delivery.json)
+binds the separate documented selection. Documentation shape/API checks do not
+clear attribution for generated assets; the core archive contains seven
+JavaScript files and ten fonts whose review remains open.
 
 The explicit alpha staging audit passed for **19 libraries / 88 publications /
 493 payloads**, with **1,972 checksum sidecars** and **2,465 manifest-bound
