@@ -16,6 +16,10 @@ The final source-security scan, dependency review and public-release identity
 still have open gates. An alpha must state its tested providers,
 artifacts and hardware; it must not present the full production checklist as cleared.
 
+The later [private-hosting phase](private-hosting.md) was explicitly authorized
+on 8 December. Reviewed source history is now hosted privately on GitHub; this
+does not approve public visibility, package publication or release metadata.
+
 `PASS` below means the named evidence exists within its stated scope.
 `NOT_RUN` means the check has not been established for the release candidate.
 `PENDING` identifies work underway; `BLOCKED` identifies a missing prerequisite
@@ -203,17 +207,29 @@ historical `e18bb629` review above and does not establish complete security.
 
 ## Publication prerequisites
 
-- [ ] **BLOCKED — hosted identity and namespace.** There are no configured
-  Git remotes or tags at the baseline. [build.gradle.kts](../../build.gradle.kts)
+- [x] **PASS within scope — authorized private GitHub hosting.**
+  The private [sirKings/ondevice-ai repository](https://github.com/sirKings/ondevice-ai)
+  was created with verified administrator access and `main` as its default
+  branch. The authorized explicit `main` push contained **77 reviewed commits**,
+  with tip `dac73f251bc9e0b1bc6ede05534ec51498f1537b`. The fresh pre-hosting
+  source/history preflight retained four known prose matches and found no new
+  confirmed credential within that scope; no zero-match or complete security
+  claim is made. [Private-hosting evidence](private-hosting.md) distinguishes
+  this later authorization from the earlier local-only phases and scan receipts.
+- [ ] **BLOCKED — public metadata, namespace and version.** The initial local
+  baseline had no configured Git remote or tag; private hosting is now verified.
+  [build.gradle.kts](../../build.gradle.kts)
   declares provisional group `dev.ondevice.ai` and version `0.1.0-SNAPSHOT`;
-  the [README](../../README.md) explicitly says nothing is published. Confirm
-  the repository owner/URL, maintainers and an owned publication namespace
-  before setting release URLs or claiming usable coordinates. Select the
+  no package release is published. Approve the public project/maintainer metadata
+  and an owned publication namespace before setting POM URLs or claiming usable
+  coordinates. Account-lookup contact information is not approved public POM
+  metadata, and future public visibility requires an authorship/privacy decision.
+  Select the
   alpha version deliberately; this assessment changes no version or tag.
 - [ ] **BLOCKED — verified private security reporting.**
   [SECURITY.md](../../SECURITY.md) explicitly requires a verified disclosure
   contact and configured private reporting before first public release.
-  Neither a working contact nor a hosted configuration is established here.
+  Neither a working disclosure contact nor a verified reporting route is established here.
   Configure and verify these without publishing private reports or tokens.
 - [x] **PASS — 7 December local Maven staging and bounded artifact inspection.** The
   [publication convention](local-publishing.md) staged **19 libraries / 88
@@ -312,14 +328,24 @@ historical `e18bb629` review above and does not establish complete security.
   runs; the separate actual Qwen regression has its own APK/source binding.
   These scoped local passes are not signed public-release provenance or a full
   post-freeze candidate attestation.
-- [ ] **NOT_RUN — post-freeze candidate verification and remote CI.** Run all
+- [ ] **FAIL — first private hosted CI execution.** The
+  [first main CI run](https://github.com/sirKings/ondevice-ai/actions/runs/48042354991)
+  completed with failure for source `dac73f251bc9e0b1bc6ede05534ec51498f1537b`.
+  The Linux job passed every step. Apple native unit/device-compilation/ABI
+  checks passed in **921 seconds**, and framework synchronization passed in
+  **70 seconds**. Simulator creation then failed with CoreSimulator error
+  **403, incompatible device**, before Swift tests began; later Apple steps
+  were skipped. The selector fix passed **31 Apple Python tests and 19 Swift
+  tests locally**, but the second hosted run is **NOT_RUN**. No overall hosted
+  pass or trained-model/cloud inference is established. See
+  [private hosting](private-hosting.md) for the failure and correction details.
+- [ ] **NOT_RUN — final public-candidate verification.** Run all
   applicable shared, Android host, iOS simulator, ABI, style, migration and
   coverage gates after source freeze; record the commit and artifacts. The
   [dated receipts](../../validation/device/results/2026-12-07/README.md)
-  document earlier scoped runs and explicitly say remote CI was not run.
-  Verify that the Apple job's `xcode-27` runner label resolves to an available
-  runner with the declared SDK/toolchains. This local audit did not inspect
-  hosted settings or establish runner availability.
+  document the earlier local-only scope. Actual hosted runner/setup observations
+  now belong to the separate private CI run above; they do not rewrite those
+  historical receipts or attest a future public-release candidate.
 - [x] **PASS within scope — exact-version Maven advisory query and replay.**
   The initial completed OSV query returned **three advisory records** affecting
   Guava `31.0.1-jre` in the ML Kit Android graph and `33.5.0-android` in the
@@ -347,8 +373,9 @@ historical `e18bb629` review above and does not establish complete security.
 
 ## Next source changes
 
-1. Confirm release ownership/namespace, alpha version and security-reporting
-   details, then populate reviewed public metadata and verify private reporting.
+1. Confirm the public-release namespace, alpha version, authorship/contact and
+   security-reporting decisions, then populate reviewed public metadata and
+   verify private reporting. The current private GitHub owner is already verified.
    No host, contact or identity should be invented by a build script.
 2. Finish the applicable third-party notice/legal review and excluded
    native/tooling/model scopes. Retain the scoped Guava artifact/consumer/SBOM,
@@ -361,10 +388,13 @@ historical `e18bb629` review above and does not establish complete security.
    bindings and rerun them whenever the selected artifacts change.
 4. Freeze the candidate, rerun the declared CI/device scope and final archive/
    history checks, then review the concrete staged outputs. Publication, tags,
-   remote repository changes and release uploads remain separate actions.
+   public-visibility changes and release uploads remain separate actions from
+   the authorized private hosting.
 
 The initial audit ran no Gradle tasks, tests, native/device operations, publication,
-account changes or network uploads. Later results above come from separate local
-test and staging runs. This documentation update performed no builds, device
-operations or uploads. No source was uploaded, and no GitHub push, repository
-creation, tag or public publication is authorized by this preparation work.
+account changes or network uploads. Later local results came from separate test
+and staging runs. Those earlier local-only phases did not authorize source upload;
+the later private repository creation, reviewed-history push and hosted CI were
+explicitly authorized as recorded above. This documentation update performed no
+builds, device operations or uploads. Public visibility, tags, package signing
+and public publication remain outside that private-hosting authorization.

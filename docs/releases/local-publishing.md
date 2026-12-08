@@ -106,7 +106,28 @@ attest future bytes or approve publication. The separate
 binds `e18bb629` and its exact TAR: four matches at two prose locations were
 independently reviewed as non-secret. Later evidence/docs commits are outside
 that scan, and the eventual public release needs its own candidate binding.
-No source has been uploaded.
+That 7 December local-only stage uploaded no source. The later authorized
+[private-hosting phase](private-hosting.md) is recorded separately below.
+
+## Private hosting phase — 8 December 2026
+
+The maintainer authorized creation of the private
+[sirKings/ondevice-ai repository](https://github.com/sirKings/ondevice-ai), an
+explicit push of reviewed `main` history and hosted CI. Private visibility,
+administrator access and the default `main` branch were verified. The first
+push contained **77 commits**, with tip
+`dac73f251bc9e0b1bc6ede05534ec51498f1537b`.
+
+The [first hosted CI run](https://github.com/sirKings/ondevice-ai/actions/runs/48042354991)
+completed with **FAILURE**. Linux passed every step; Apple native checks passed
+in **921 seconds** and framework synchronization in **70 seconds**. Simulator
+creation failed with CoreSimulator error **403, incompatible device**, before
+Swift tests began; later Apple steps were skipped. The fix passed **31 Apple
+Python tests and 19 Swift tests locally**; a second hosted run is **NOT_RUN**.
+The file-only Maven staging destination, provisional coordinates, release metadata
+and publication authorization remain unchanged. See
+[private hosting](private-hosting.md) for the failure, correction and distinct
+source/preflight/privacy scope.
 
 ## Owner-approved metadata
 
@@ -115,12 +136,14 @@ license. Project, SCM and developer identity fields are omitted until supplied.
 Supply approved values through Gradle properties; no repository host, maintainer
 identity or namespace ownership is invented by the convention.
 
-The connected personal GitHub identity was verified as `sirKings`. The proposed
-repository name is `sirKings/ondevice-ai`; this document does not claim it was
-created or configured. `io.github.sirkings` is a proposed Maven group, subject to
-explicit namespace approval and registry ownership verification. Neither proposal
-changes the current group or populates POM defaults. Account-lookup contact
-information is not publication metadata.
+The personal GitHub identity `sirKings` and private `sirKings/ondevice-ai`
+repository are verified. `io.github.sirkings` remains a proposed Maven group,
+subject to explicit namespace approval and registry ownership verification.
+Private repository creation does not populate POM defaults or approve a public
+project URL, maintainer identity or contact. Account-lookup contact information
+is not publication metadata; do not copy it into POMs. Before any public-visibility
+change, decide how historical author/committer metadata should be exposed;
+private hosting does not imply a history rewrite or a noreply authorship choice.
 
 Required for the explicit `validateReleaseMetadata` gate:
 
@@ -170,8 +193,9 @@ repeat them after the final candidate or staged artifacts change.
 The [alpha assessment](alpha-readiness.md), [changelog](../../CHANGELOG.md),
 [security policy](../../SECURITY.md) and live
 [device checklist](../../validation/device/checklist.json) retain the remaining
-release limits. Dependency legal/vulnerability review and the SBOM remain open,
-as do the chosen version, namespace, disclosure setup and source-publication
-decisions. No GitHub push, repository creation, tag or remote publication is
-authorized by the local preparation work. Those actions require their own
-explicitly authorized stage.
+release limits. Complete dependency/legal/notice review and SBOM scope remain open,
+as do the chosen version, namespace, disclosure setup and public-source decisions.
+The local preparation stage itself authorized no remote change; the later private
+repository creation, reviewed-history push and hosted CI have their own explicit
+authorization above. Public visibility, tags, remote Maven publication and release
+uploads remain separate decisions.

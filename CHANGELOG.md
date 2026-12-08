@@ -4,8 +4,8 @@
 
 No version has been published. `0.1.0-alpha1` is a proposed first experimental
 release name; the build remains `0.1.0-SNAPSHOT` with provisional group
-`dev.ondevice.ai`. Repository ownership, publication namespace and release
-metadata require maintainer confirmation.
+`dev.ondevice.ai`. Private repository ownership is verified; public-release
+metadata, publication namespace and version decisions remain open.
 
 ### Added
 
@@ -25,6 +25,27 @@ metadata require maintainer confirmation.
   publications, source JARs and verified SDK license packaging. This prepares
   inspectable local artifacts and does not enable a public repository, signing
   or release upload.
+
+### Private hosting — 8 December 2026
+
+- Authorized private [sirKings/ondevice-ai hosting](docs/releases/private-hosting.md)
+  was created with verified administrator access and default branch `main`.
+  An explicit push of 77 reviewed commits set its tip to
+  `dac73f251bc9e0b1bc6ede05534ec51498f1537b`. This is private source hosting,
+  without public visibility, tags or package publication.
+- The fresh pre-hosting source/history preflight retained four known reviewed
+  prose matches, with no new confirmed credential within that scope. It is not
+  a zero-match or complete security claim and does not change older receipt
+  bindings. Future public exposure of author/committer metadata and public POM
+  contact information remain separate maintainer/privacy decisions.
+- The [first hosted CI run](https://github.com/sirKings/ondevice-ai/actions/runs/48042354991)
+  completed with **FAILURE**: Linux passed all steps; Apple native checks passed
+  in 921 seconds and framework synchronization in 70 seconds. Simulator creation
+  failed with CoreSimulator error 403, incompatible device, before Swift tests;
+  later Apple steps were skipped. The fix passed 31 Apple Python and 19 Swift
+  tests locally, while the second hosted run is **NOT_RUN**. The
+  [private-hosting record](docs/releases/private-hosting.md) retains details;
+  no overall hosted pass or model/cloud inference is claimed.
 
 ### Dependency preparation — 8 December 2026
 
@@ -127,7 +148,9 @@ The scoped Maven SBOM and advisory progress above do not complete dependency
 legal/notice or security review. In particular, public ML Kit GenAI terms include
 18+ use/client-audience and Preview/Experimental production conditions; optional
 adapter inclusion does not establish product eligibility. Verified security
-disclosure, namespace, version and source-publication decisions remain open. Source has not
-been uploaded, and no GitHub push, repository creation, tag or publication is
-authorized by this preparation work. Fresh post-freeze candidate checks remain
-separate from the local passes above.
+disclosure, namespace, version and public-source decisions remain open. The earlier
+local preparation phases uploaded no source; later private repository creation,
+reviewed-history push and hosted CI were explicitly authorized as recorded above.
+That private stage does not authorize public visibility, tags, signing or package
+publication. Fresh post-freeze public-candidate checks remain separate from the
+local passes and the failed first hosted CI result above.
