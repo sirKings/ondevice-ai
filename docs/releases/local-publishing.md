@@ -7,9 +7,10 @@ keys, configure a remote publication repository or establish ownership of a
 namespace. Dependency/toolchain resolution can still require network access when
 the corresponding artifacts are not already cached.
 
-The group `dev.ondevice.ai` and version `0.1.0-SNAPSHOT` remain provisional.
-No coordinates are advertised as publicly resolvable. `0.1.0-alpha1` is a proposal
-in the changelog, without a version change or tag.
+The default group `dev.ondevice.ai` and version `0.1.0-SNAPSHOT` remain
+provisional. Explicit overrides can stage the selected
+`io.github.sirkings.ondeviceai:*:0.1.0-alpha1` in a separate local directory.
+No coordinates are advertised as publicly resolvable, and no tag is created.
 
 ## Build and inspect
 
@@ -25,6 +26,22 @@ To inspect one library before staging the full set:
 ```sh
 ./gradlew :core:publishAllPublicationsToLocalStagingRepository
 ```
+
+To stage the selected alpha without changing the snapshot defaults:
+
+```sh
+./gradlew --offline -Prelease.group=io.github.sirkings.ondeviceai \
+  -Prelease.version=0.1.0-alpha1 \
+  -Prelease.stagingDirectory=build/maven-staging-alpha stageLibraries
+
+python3 validation/consumers/audit_staging.py \
+  --repository build/maven-staging-alpha \
+  --group io.github.sirkings.ondeviceai --version 0.1.0-alpha1
+```
+
+These overrides select local coordinates and a file destination; they do not
+approve a namespace or enable remote publication. This alpha staging command
+does not supply optional project, SCM or developer POM fields.
 
 The convention uses `maven-publish` and the Kotlin/Android plugins' generated
 publications, including target variants and real source JARs. It does not create
@@ -71,6 +88,40 @@ present, samples/test code/trained weights/private files are absent, required
 upstream licenses/notices are retained and no absolute local paths or secrets
 have entered the artifacts. Do not infer those results from successful task
 execution alone.
+
+## Local Apple distribution results — 8 December 2026
+
+The selected alpha audit passed for **19 libraries / 88 publications / 493
+payloads**, with **1,972 checksum sidecars**, **2,465 manifest-bound files** and
+zero findings. This is a new alpha selection; the snapshot counts and manifest
+below remain historical. The
+[receipt](../../validation/releases/results/2026-12-08/apple-distribution.json)
+also records **578 Python tests across eleven suites**, full root ktlint and ABI
+checks, and the separate Apple consumer results.
+
+The [Apple distribution guide](apple-distribution.md) describes the two paths.
+A standalone Swift consumer adds a prepared local Swift package containing a
+Release core, exact pinned ONNX/LiteRT archives, companion sources and accessible
+notice resources. It needs no Gradle in the consumer and no SDK source fallback.
+A KMP consumer resolves alpha KLIBs exclusively from local staging and compiles
+the Apple companion against one app-owned `OnDeviceAI` umbrella. It must not add
+the standalone aggregate as a second core.
+
+Six standalone Swift simulator tests and one KMP host ownership test passed on
+iPhone 17 / iOS 27.2 with Xcode 27.2, with zero failures/skips. Three unsigned
+generic ARM64 compile/link builds passed: Swift device, KMP device and KMP
+simulator. The Swift cases exercise scripted normalized streaming, cancellation,
+unavailability, structured/session/retrieval public contracts, three-product
+coexistence and notice access. The KMP case checks shared provider identity and
+idle global initialization/shutdown. No trained model, cloud inference or
+physical device was used.
+
+The aggregate exports eleven SDK modules, including sessions and structured
+output. This does not automatically create Swift Codable/async façades. The
+local package is usable from its prepared directory; a public SwiftPM feed/root
+manifest, approved binary hosting and tag/version delivery remain unconfigured.
+Complete notices/source mapping, final signed-app embedding and final public
+candidate verification remain separate gates.
 
 ## Local results — 7 December 2026
 
@@ -176,8 +227,8 @@ full artifact checks for source/configuration and uncertain changes, while
 recognized documentation/new results keep guard/validation without repeating
 the heavy jobs.
 
-The file-only Maven staging destination, provisional coordinates, release metadata
-and publication authorization remain unchanged. See
+That private-hosting phase left the file-only Maven staging destination,
+provisional default coordinates and publication authorization unchanged. See
 [private hosting](private-hosting.md) for the failures, corrections and distinct
 source/preflight/privacy scope.
 
@@ -219,9 +270,13 @@ not signing keys, repository passwords or deployment tokens.
 ./gradlew validateReleaseMetadata
 ```
 
-The current provisional snapshot intentionally fails that gate until ownership,
-metadata and a release version are approved. Local staging remains available
-while the gate is incomplete, allowing review of concrete outputs first.
+The default snapshot invocation intentionally fails that gate. A separate local
+negative check supplied the selected alpha group/version and public metadata,
+`release.metadataApproved=true` and `release.namespaceConfirmed=false`. It
+rejected only the missing namespace approval, as expected. That check does not
+populate the optional POM fields in the alpha stage above or establish publisher
+access. Local staging remains available while the gate is incomplete, allowing
+review of concrete outputs first.
 The task checks structure and explicit approval flags; it does not verify domain
 ownership, contact delivery, hosted settings or dependency license compatibility.
 
@@ -252,7 +307,8 @@ The [alpha assessment](alpha-readiness.md), [changelog](../../CHANGELOG.md),
 [security policy](../../SECURITY.md) and live
 [device checklist](../../validation/device/checklist.json) retain the remaining
 release limits. Complete dependency/legal/notice review and SBOM scope remain open,
-as do the chosen version, namespace, disclosure setup and public-source decisions.
+as do namespace approval, disclosure setup and public-source decisions. The alpha
+identity is selected; public delivery and a release tag are still unconfigured.
 The local preparation stage itself authorized no remote change; the later private
 repository creation, reviewed-history push and hosted CI have their own explicit
 authorization above. Public visibility, tags, remote Maven publication and release

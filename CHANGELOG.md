@@ -5,7 +5,7 @@
 No version has been published. The maintainer selected `0.1.0-alpha1`, group
 `io.github.sirkings.ondeviceai` and public display name `sirKings`, without a
 personal POM email. The build remains `0.1.0-SNAPSHOT` with provisional group
-`dev.ondevice.ai`; Central access, final artifacts and public-release gates
+`dev.ondevice.ai`; Central access, frozen public artifacts and public-release gates
 remain open. See the [publication record](docs/releases/publication-proposal.md).
 
 ### Added
@@ -27,6 +27,41 @@ remain open. See the [publication record](docs/releases/publication-proposal.md)
   inspectable local artifacts and does not enable a public repository, signing
   or release upload.
 
+### Local Apple distribution preparation — 8 December 2026
+
+- Added a [local distribution workflow](docs/releases/apple-distribution.md)
+  for a self-contained standalone Swift package with a Release core, exact
+  pinned ONNX/LiteRT archives, companion sources and resource-backed notices.
+  Native Swift consumers can add the prepared local directory without Gradle
+  or an SDK source-checkout fallback. The aggregate now exports eleven modules,
+  including sessions and structured output; Kotlin exports do not automatically
+  provide Swift Codable/async façades.
+- Added the separate app-owned KMP integration: staged alpha KLIBs feed one
+  application `OnDeviceAI` umbrella, and the Apple Swift companion uses that
+  core rather than adding a second SDK aggregate. The
+  [local receipt](validation/releases/results/2026-12-08/apple-distribution.json)
+  records **6 standalone Swift + 1 KMP simulator tests**, all passing with zero
+  failures/skips on Xcode 27.2 / iOS 27.2. Three unsigned generic ARM64 builds
+  passed: Swift device, KMP device and KMP simulator. The Swift tests use
+  scripted text; the KMP test checks identity and idle runtime ownership.
+  This stage used no trained model, cloud inference or physical device.
+- Explicit `release.group`, `release.version` and `release.stagingDirectory`
+  overrides staged the selected alpha locally. Its bounded audit passed for
+  **19 libraries / 88 publications / 493 payloads**, **1,972 checksum sidecars**
+  and **2,465 manifest-bound files**, with zero findings. Default
+  `dev.ondevice.ai:…:0.1.0-SNAPSHOT` coordinates remain unchanged. The stage
+  supplied no optional project/SCM/developer POM fields; a separate negative
+  check supplied the selected metadata and `metadataApproved=true` but retained
+  `namespaceConfirmed=false`, correctly rejecting only namespace approval.
+- All **578 Python tests across eleven suites**, full root ktlint and ABI
+  checks passed locally. Producer/input/tree hashes, package inventory and
+  consumer results are scoped candidate evidence, not an independently attested
+  or signed public release. Earlier test totals and receipts remain historical.
+- A public SwiftPM feed/root manifest and approved hosted binaries remain
+  unconfigured. Complete notices/source mapping, final app embedding/signing,
+  namespace access, disclosure delivery and final public-candidate checks remain
+  open. No publication, push, tag, signing or hosted-CI change was performed.
+
 ### Release notice preparation — 8 December 2026
 
 - Added [offline notice collectors](validation/notices/README.md) with 48 focused
@@ -45,10 +80,10 @@ remain open. See the [publication record](docs/releases/publication-proposal.md)
   service terms and legal clearance remain open. Generated material and raw
   logs remain local; committed receipts contain metadata/hashes. This stage
   ran no Gradle/Xcode, cloud inference, physical-device or hosted-CI work.
-- Recorded both native Swift and KMP consumers as release requirements. The
-  standalone Swift installation path still needs packaging and separate
-  consumer proof with one Kotlin core owner; current source-checkout examples
-  are not evidence of that standalone distribution.
+- Recorded both native Swift and KMP consumers as release requirements. At this
+  notice-collection stage, standalone packaging and separate consumer proof were
+  still pending; the later local Apple distribution results are recorded above.
+  Source-checkout examples alone were not standalone distribution evidence.
 - GitHub private vulnerability reporting is selected for public launch. It is
   unavailable for the current private repository; no route was enabled, report
   sent, visibility changed or release published.
@@ -227,7 +262,8 @@ The scoped Maven SBOM and advisory progress above do not complete dependency
 legal/notice or security review. In particular, public ML Kit GenAI terms include
 18+ use/client-audience and Preview/Experimental production conditions; optional
 adapter inclusion does not establish product eligibility. Verified security
-disclosure, namespace, version and public-source decisions remain open. The earlier
+disclosure, namespace approval, public delivery and public-source decisions
+remain open. The earlier
 local preparation phases uploaded no source; later private repository creation,
 reviewed-history push and hosted CI were explicitly authorized as recorded above.
 That private stage does not authorize public visibility, tags, signing or package

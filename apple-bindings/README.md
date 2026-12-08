@@ -6,6 +6,11 @@ implement native backends against that framework. Embed one aggregate Kotlin
 framework in an application, rather than separate frameworks containing their
 own copies of the runtime.
 
+The aggregate also exports session and structured-output types. Release
+production and the independent Swift/KMP paths are described in the
+[distribution workflow](../docs/releases/apple-distribution.md). Exported Kotlin
+types do not by themselves establish a complete native Swift façade.
+
 Swift application entry points can initialize the global runtime directly:
 
 ```swift

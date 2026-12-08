@@ -21,6 +21,11 @@ committed. A hosted versioned binary distribution, checksum, signing, and releas
 artifact policy are production-release work; this package currently uses a local
 artifact built from this checkout.
 
+The [local distribution workflow](../docs/releases/apple-distribution.md) now
+prepares a self-contained Release candidate for Swift users and an app-owned
+companion for KMP users, with independent consumer checks. These candidates are
+not a public SwiftPM feed or publication approval.
+
 The preparation script downloads the official Microsoft ONNX Runtime 1.24.3
 NuGet archive, verifies both archive layers against pinned SHA-256 hashes, and
 extracts its unchanged static XCFramework. An already downloaded official archive

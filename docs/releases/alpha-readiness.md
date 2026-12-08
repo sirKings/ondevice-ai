@@ -16,6 +16,12 @@ The final source-security scan, dependency review and public-release identity
 still have open gates. An alpha must state its tested providers,
 artifacts and hardware; it must not present the full production checklist as cleared.
 
+The later [local Apple distribution stage](apple-distribution.md) passed separate
+standalone Swift and app-owned KMP consumer checks for the selected alpha. Its
+[receipt](../../validation/releases/results/2026-12-08/apple-distribution.json)
+adds local package, staging and compiler evidence without changing the earlier
+source, hosted-CI or physical-device receipt scopes.
+
 The later [private-hosting phase](private-hosting.md) was explicitly authorized
 on 8 December. Reviewed source history is now hosted privately on GitHub; this
 does not approve public visibility, package publication or release metadata.
@@ -83,8 +89,8 @@ explicitly injected validator failure and single-turn passage dropping do not
 close those criteria.
 
 If the first alpha is source-only, say so and document building from this
-checkout. The passing local Maven checks below prepare inspectable artifacts;
-public Maven and standalone Swift distribution still require their own gates.
+checkout. The local Maven and standalone Swift checks below prepare inspectable
+artifacts; public Maven and SwiftPM delivery still require their own gates.
 
 ## Source and history checks
 
@@ -239,19 +245,19 @@ historical `e18bb629` review above and does not establish complete security.
   confirmed credential within that scope; no zero-match or complete security
   claim is made. [Private-hosting evidence](private-hosting.md) distinguishes
   this later authorization from the earlier local-only phases and scan receipts.
-- [ ] **BLOCKED — public metadata, namespace and version.** The initial local
+- [ ] **BLOCKED — public namespace and publication configuration.** The initial local
   baseline had no configured Git remote or tag; private hosting is now verified.
   [build.gradle.kts](../../build.gradle.kts)
   declares provisional group `dev.ondevice.ai` and version `0.1.0-SNAPSHOT`;
-  no package release is published. Approve the public project/maintainer metadata
-  and an owned publication namespace before setting POM URLs or claiming usable
-  coordinates. Account-lookup contact information is not approved public POM
+  no package release is published. Explicit local overrides can stage the selected
+  alpha without changing those defaults or proving namespace ownership.
+  Account-lookup contact information is not approved public POM
   metadata, and future public visibility requires an authorship/privacy decision.
   The maintainer selected group `io.github.sirkings.ondeviceai`, version
   `0.1.0-alpha1` and public display name `sirKings`, without a personal POM email.
   The [publication record](publication-proposal.md) keeps those choices separate
-  from registry ownership and actual artifacts. No Central namespace access is
-  verified, and the current build coordinates and tags remain unchanged.
+  from registry ownership and public delivery. No Central namespace access is
+  verified; default coordinates and tags remain unchanged.
 - [ ] **BLOCKED — verified private security reporting.**
   [SECURITY.md](../../SECURITY.md) explicitly requires a verified disclosure
   contact and configured private reporting before first public release.
@@ -307,37 +313,62 @@ historical `e18bb629` review above and does not establish complete security.
   later source matching is not a clean or reproducible-build attestation.
   This functional run does not refresh sustained performance, ML Kit, remote
   providers or the broader hardware matrix.
+- [x] **PASS within local scope — selected alpha staging and Apple distribution.**
+  The [distribution guide](apple-distribution.md) and
+  [receipt](../../validation/releases/results/2026-12-08/apple-distribution.json)
+  bind separate `io.github.sirkings.ondeviceai:*:0.1.0-alpha1` staging:
+  **19 libraries / 88 publications / 493 payloads**, **1,972 checksum sidecars**
+  and **2,465 manifest-bound files**, with zero audit findings. A standalone
+  Swift consumer uses the prepared package directory without Gradle. Six Swift
+  simulator tests and one app-owned KMP ownership test passed on iOS 27.2 with
+  Xcode 27.2, with zero failures/skips. Three unsigned generic ARM64 builds also
+  passed: Swift device, KMP device and KMP simulator. The KMP host resolves staged
+  KLIBs and uses one app-owned `OnDeviceAI` umbrella, without a second SDK core.
+  The aggregate now exports eleven modules, including sessions and structured
+  output; exported Kotlin APIs do not automatically create Swift Codable/async
+  façades. Scripted Swift streaming/cancellation/unavailability and public
+  structured/session/retrieval contracts were exercised; the KMP test checks
+  reference identity and idle global-runtime ownership without inference.
+  Notice resources were accessible. Complete attribution/source mapping,
+  final signed-app embedding and broader platform/device qualification remain
+  open. This stage used no trained model, cloud inference or physical device.
 - [ ] **BLOCKED for public Maven binaries — approved release metadata.**
-  Project/SCM/developer fields remain omitted, namespace/version remain
-  provisional, and the explicit metadata gate intentionally fails. No remote
-  publication repository or signing/upload flow is enabled. Select registry
-  documentation requirements and reviewed public metadata before remote release.
-- [ ] **BLOCKED for standalone Swift binaries — distributable inputs.**
-  [apple/Package.swift](../../apple/Package.swift) references ignored local
-  `OnDeviceAI.xcframework` and `onnxruntime.xcframework` paths. The documented
-  sync task creates a **debug** aggregate framework. A source-checkout workflow
-  exists; a public package requiring no local preparation is not ready.
-  The [publication record](publication-proposal.md) requires both native Swift
-  and KMP consumers. Prepare the standalone Swift package and app-owned KMP
-  umbrella integration, then verify release configuration, supported slices,
-  checksums, notice delivery, embedding/signing and single Kotlin core ownership
-  before advertising either installation path as independently consumable.
-- [ ] **NOT_RUN — final source/binary provenance.** Define frozen candidate
+  The alpha staging command supplied group/version/staging-directory overrides
+  only; optional project/SCM/developer POM fields remain omitted. A separate
+  negative invocation supplied the selected metadata and approval flag, with
+  `release.namespaceConfirmed=false`, and failed only for namespace approval as
+  expected. This is not a publication pass. No remote publication repository or
+  signing/upload flow is enabled; registry documentation requirements remain open.
+- [ ] **BLOCKED for public SwiftPM delivery — hosting and final app checks.**
+  The prepared standalone directory now has local package and consumer proof.
+  The source-checkout [apple/Package.swift](../../apple/Package.swift) remains a
+  separate integration path. No public SwiftPM feed/root manifest, approved
+  hosted binaries or version/tag delivery policy is configured. Complete notice
+  review and final app embedding/signing need separate evidence before a public
+  installation URL is advertised.
+- [ ] **NOT_RUN — final public-source/binary provenance.** Define frozen candidate
   artifacts, content hashes, signing/attestation policy and reproducible source
   provenance. The selected Maven archives have passed the bounded inspection
-  above; the final source archive, any standalone XCFramework and post-freeze
-  candidate binding remain separate. Existing device APK and local-staging
+  above. Local Apple producer metadata now binds source inputs, toolchain and
+  framework trees as worktree-candidate evidence; it is not a clean, hermetic or
+  independently attested build. The final source archive and public-candidate
+  binding remain separate. Existing device APK and local-staging
   hashes are not signed public-release provenance.
 - [x] **PASS — preparation documentation refreshed.** The
   [changelog](../../CHANGELOG.md), [local publishing guide](local-publishing.md)
   and [security policy](../../SECURITY.md) retain experimental scope and open
   release gates. The policy now describes optional SQLDelight persistence and
-  application-owned lifecycle, encryption and backups. The alpha version,
-  maintainership, supported-version window and compatibility policy still need
-  explicit decisions.
+  application-owned lifecycle, encryption and backups. Alpha identity is
+  selected; the supported-version window and compatibility policy remain open.
 
 ## Candidate verification
 
+- [x] **PASS within local scope — Apple distribution tooling and source checks.**
+  The [local distribution receipt](../../validation/releases/results/2026-12-08/apple-distribution.json)
+  records **578 Python tests across eleven suites**, plus full root ktlint and
+  ABI checks. The seven Apple consumer simulator cases and three generic builds
+  above apply to their exact prepared artifacts. These passes do not replace
+  the final public-candidate test, scan, coverage or device gates below.
 - [x] **PASS — verification gates are configured in source.**
   [CI](../../.github/workflows/ci.yml) has read-only repository permissions,
   action references pinned by commit, offline tooling tests, host/native
@@ -489,9 +520,10 @@ longer describe the current hosted result.
    Bind the eventual release source to a fresh scan and retain the hosted
    secret-scanning gate. Keep service terms and sample-only dependencies distinguishable from
    redistributable SDK code.
-3. Prepare the standalone Swift distribution and the KMP app-owned framework
-   integration as separate consumer paths, with one Kotlin core owner. Retain
-   local staging/audit/consumer bindings and rerun them when artifacts change.
+3. Preserve the standalone Swift and KMP app-owned framework paths, with one
+   Kotlin core owner. Retain their local staging/audit/consumer bindings and
+   rerun them when artifacts change. Prepare approved public SwiftPM hosting
+   and final app embedding/signing separately.
 4. Freeze the candidate, rerun the declared CI/device scope and final archive/
    history checks, then review the concrete staged outputs. Publication, tags,
    public-visibility changes and release uploads remain separate actions from

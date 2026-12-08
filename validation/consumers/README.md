@@ -1,5 +1,10 @@
 # Staged artifact consumer smoke builds
 
+Separate [standalone Swift](apple-swift/README.md) and
+[app-owned KMP iOS](apple-kmp/README.md) fixtures verify the new local alpha
+distribution paths. They use the [release workflow](../../docs/releases/apple-distribution.md)
+and keep the provisional snapshot builds below independent.
+
 These are three independent Gradle builds that consume provisional
 `dev.ondevice.ai:*:0.1.0-SNAPSHOT` artifacts from this checkout's
 `build/maven-staging`. They have no SDK project dependencies, composite builds,
