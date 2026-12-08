@@ -111,7 +111,7 @@ class WorkflowPolicyTests(unittest.TestCase):
         for suite in ["validation/ci", "validation/embeddings", "apple/scripts", "samples/android", "validation/device",
                       "validation/text-models", "validation/consumers", "validation/consumers/apple-swift",
                       "validation/security", "validation/dependencies",
-                      "validation/notices"]:
+                      "validation/notices", "validation/releases"]:
             command = "python3 -m unittest discover -s " + suite + " -p 'test_*.py'"
             self.assertEqual(commands.count(command), 1)
             self.assertIn(command, cheap)
