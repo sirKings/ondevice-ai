@@ -130,13 +130,16 @@ public Maven and standalone Swift distribution still require their own gates.
   remain limitations. Later evidence/documentation commits are outside this
   frozen archive and history execution. An eventual public release needs its
   own exact candidate binding; this is not complete security clearance.
-- [ ] **LOCAL PASS; HOSTED PENDING — persistent prevention.** The
+- [x] **PASS within scope — persistent prevention.** The
   [pinned guard](../../validation/security/README.md) checks exact committed
   blobs and locally reachable history, retains exact reviewed prose findings,
   and blocks new findings or incomplete/tampered execution. All **49 offline
   security tests** pass. It runs before CI classification and tooling tests,
-  including documentation-only changes. Hosted execution of the new gate is
-  pending; no complete security claim is made.
+  including documentation-only changes. The [new hosted receipt](../../validation/releases/results/2026-12-08/private-hosted-ci-48087520542.json)
+  records a successful Linux guard step for exact source `02acc47c`; a separate
+  local pre-push report binds 523 tracked files and 88 reachable commits to four
+  retained reviewed findings and zero unreviewed findings. Local and hosted
+  scopes remain distinct; no complete security claim is made.
   [.gitignore](../../.gitignore) explicitly covers local signing keys,
   key stores, certificate bundles and provisioning material, as well as build
   caches, environment files, Firebase configurations and Xcode user state.
@@ -363,14 +366,18 @@ historical `e18bb629` review above and does not establish complete security.
   the keyboard toolbar to a focus-dependent bottom inset removed the warning;
   a clean original-source reversal reproduced it. The underlying SwiftUI cause
   remains unproven. The older four-warning receipt is unchanged historical
-  evidence. Hosted verification of the new source is pending.
-- [x] **PASS locally — conservative CI resource policy.** All **464 offline
+  evidence. The later hosted source run also passed all sample cases and
+  contains zero invalid-frame log messages. Hosted XCTest summary bundles were
+  not retrieved, so this is not a hosted summary-warning count.
+- [x] **PASS within scope — conservative CI resource policy.** All **464 offline
   tooling tests** pass, including **33 scope/workflow checks**. The
   [policy](../../validation/ci/README.md) preserves the full build commands for
   source/configuration or uncertain changes, while known documentation/new
   receipts use guard/validation only. A full manual candidate run remains
   available; branch protection must require `validation`. This source change
-  does not configure protection settings. Hosted behavior is pending.
+  does not configure protection settings. The hosted source run below verified
+  the full-verification path. Documentation fast-path results belong to their
+  separate source revision and must not be inferred from a full run.
 - [x] **PASS within scope — hosted SDK, samples, staging and consumers.**
   [Run 48062136064, attempt 2](https://github.com/sirKings/ondevice-ai/actions/runs/48062136064)
   completed with **SUCCESS for both jobs** on exact source
@@ -385,8 +392,20 @@ historical `e18bb629` review above and does not establish complete security.
   The **1,200-second** sample budget is now verified by hosted execution;
   simulator boot and SDK-test budgets remain **180/600 seconds**.
   This is fixture/simulator/compilation evidence, without trained-model, cloud
-  or physical-device inference. Later `main` tip `8ff093f` differs only in
+  or physical-device inference. Subsequent commit `8ff093f` differs only in
   documentation/receipts; the tested revision remains `6326e46e`, not that tip.
+- [x] **PASS within scope — local-first hardening batch hosted verification.**
+  [Run 48087520542](https://github.com/sirKings/ondevice-ai/actions/runs/48087520542)
+  passed all three jobs on source `02acc47c1adc02e07878d833dc3167a76a63b17d`.
+  Its [receipt](../../validation/releases/results/2026-12-08/private-hosted-ci-48087520542.json)
+  retains **464 Python tests**, **52 Swift SDK + 14 sample cases**, three
+  `TEST SUCCEEDED` markers, all acceptance compilations, the **19-library /
+  88-publication / 493-file** audit and all three isolated consumers. The selected
+  artifact manifest SHA-256 is
+  `a5aa416be2284177730b2a3a901cd961781c3d8f97d7d5cc08cc7980be197cd0`.
+  The raw Apple log contains zero invalid-frame messages. These are source,
+  fixture, simulator and artifact checks; cloud, trained-model and physical-device
+  acceptance remain separate. Later receipt/docs changes are not the tested SHA.
 
 The [first run](https://github.com/sirKings/ondevice-ai/actions/runs/48042354991)
 (`dac73f2`) and [second run](https://github.com/sirKings/ondevice-ai/actions/runs/48048937473)
@@ -440,8 +459,8 @@ longer describe the current hosted result.
 2. Finish the applicable third-party notice/legal review and excluded
    native/tooling/model scopes. Retain the scoped Guava artifact/consumer/SBOM,
    ancestor and Qwen evidence, and keep initial/patched advisory histories separate.
-   Bind the eventual release source to a fresh scan and verify the new
-   secret-scanning CI gate on the hosted runner. Keep service terms and sample-only dependencies distinguishable from
+   Bind the eventual release source to a fresh scan and retain the hosted
+   secret-scanning gate. Keep service terms and sample-only dependencies distinguishable from
    redistributable SDK code.
 3. Decide whether the first Apple alpha is explicitly source-only or includes
    a separately verified binary distribution. Retain local staging/audit/consumer

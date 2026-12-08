@@ -20,11 +20,13 @@ are not substitutes for that guard/validation result.
 This source change does not configure account or repository protection settings.
 
 There is no workflow-wide cancellation or shared validation concurrency group.
-A documentation push cannot cancel an older source change while its validation
-is running or while its heavy jobs are already active. Each heavy job has its own
-workflow/ref concurrency group: a newer full run can supersede that job, while a
-documentation-skipped job never acquires or cancels the group. Cheap validation
-continues independently for each source SHA unless explicitly cancelled.
+Changes classified for the fast path do not acquire heavy-job concurrency groups,
+so they cannot supersede older heavy jobs. Each heavy job has its own workflow/ref
+group, allowing a newer full run to supersede it. PRs use the complete
+merge-base-to-head diff: a docs-only follow-up within a code-changing PR still
+requests full verification and may supersede earlier heavy jobs for that PR.
+Cheap validation continues independently for each source SHA unless explicitly
+cancelled.
 
 The fast path permits only ordinary UTF-8, non-executable, non-symlink files:
 

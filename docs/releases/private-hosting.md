@@ -237,7 +237,7 @@ classifies committed changes and runs all offline tooling suites. Known
 documentation/new-result changes skip the two expensive build jobs. Code,
 configuration, security, workflow, license and uncertain comparisons keep both
 jobs. Their existing verification commands remain intact. Each heavy job can
-cancel its superseded full run; documentation-only runs cannot cancel those
+cancel its superseded full run; classified fast-path runs cannot cancel those
 jobs or their validation prerequisite. Manual full verification defaults on.
 
 Dependabot groups weekly non-major updates and limits open version-update PRs
@@ -253,8 +253,35 @@ bar. The original-source control reproduced the warning; its underlying SwiftUI
 cause remains unproven. The receipt binds the modified file bytes and base
 revision, without claiming a committed-source run before that commit exists.
 This stage uses fixture providers and newly owned simulators, with no physical
-devices, trained weights or cloud calls. Hosted verification of this batch and
-the documentation fast path is pending.
+devices, trained weights or cloud calls. The full batch's hosted result follows;
+documentation fast-path results belong to their own exact source revision.
+
+## Fifth hosted CI: hardening batch passed
+
+[Run 48087520542, attempt 1](https://github.com/sirKings/ondevice-ai/actions/runs/48087520542)
+passed all three jobs on exact source
+`02acc47c1adc02e07878d833dc3167a76a63b17d`. The
+[sanitized receipt](../../validation/releases/results/2026-12-08/private-hosted-ci-48087520542.json)
+binds the final run/jobs metadata, all three raw-log hashes and the separate
+local pre-push guard report. The Linux guard passed before classification and
+the nine Python suites: **33 + 43 + 38 + 188 + 8 + 16 + 24 + 49 + 65 = 464**
+tests. Source changes selected both heavy jobs as intended.
+
+All **52 Swift SDK cases** and **14 sample cases** passed: **66 observed cases**
+and three `TEST SUCCEEDED` markers. The Apple raw log contains **zero invalid-frame
+messages**. Hosted XCTest summary bundles were not retrieved, so no hosted
+summary-warning count is claimed. All six weight-free acceptance build categories passed.
+Staging/audit passed for **19 libraries / 88 publications / 493 files**, with no
+scoped findings and selection manifest SHA-256
+`a5aa416be2284177730b2a3a901cd961781c3d8f97d7d5cc08cc7980be197cd0`.
+All three isolated consumers and the four published Guava graphs passed.
+
+The separate local pre-push guard bound **523 tracked files / 88 locally reachable
+commits** to four retained reviewed prose findings and zero unreviewed findings.
+It is not a claim about uncommitted files, unavailable remote refs or complete
+security. Later documentation/results commits differ from the tested source.
+No live cloud, trained-model or physical-device inference was run, and public
+visibility, signing, tags and package publication are unchanged.
 
 ## Hosted scope
 

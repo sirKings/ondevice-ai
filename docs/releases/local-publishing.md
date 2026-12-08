@@ -165,8 +165,13 @@ fixture/simulator/compilation results, without trained-model, cloud or physical
 inference. A [later local comparison and 12-test replay](../../validation/releases/results/2026-12-08/native-sample-runtime-warning.json)
 records zero native runtime warnings after replacing the keyboard toolbar with
 a focus-dependent Done bar. The original-source control reproduced the warning;
-the underlying SwiftUI cause remains unproven. Hosted verification of that new
-source is pending. The [CI scope policy](../../validation/ci/README.md) preserves
+the underlying SwiftUI cause remains unproven. The [later hosted hardening run](../../validation/releases/results/2026-12-08/private-hosted-ci-48087520542.json)
+passed all three jobs on source `02acc47c1adc02e07878d833dc3167a76a63b17d`:
+464 Python tests, 66 Swift cases, all acceptance builds, the same artifact
+selection counts and all three consumers. Its selected artifact manifest is
+`a5aa416be2284177730b2a3a901cd961781c3d8f97d7d5cc08cc7980be197cd0`.
+The Apple raw log records zero invalid-frame messages; hosted XCTest summaries
+were not retrieved. The [CI scope policy](../../validation/ci/README.md) preserves
 full artifact checks for source/configuration and uncertain changes, while
 recognized documentation/new results keep guard/validation without repeating
 the heavy jobs.

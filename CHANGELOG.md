@@ -36,10 +36,14 @@ metadata, publication namespace and version decisions remain open.
   offline tooling tests, while recognized documentation/new-result changes skip
   the expensive build jobs. Source/configuration changes and uncertain inputs
   keep full verification. Heavy jobs cancel superseded full runs independently;
-  documentation pushes cannot cancel them. Dependabot groups weekly minor/patch
+  fast-path documentation runs cannot cancel them. Dependabot groups weekly minor/patch
   updates, with at most three open version-update PRs per ecosystem.
   All **464 offline tooling tests**, including **33 CI-policy checks**, pass
-  locally. Hosted verification of this new batch is pending.
+  locally and in [hosted CI](validation/releases/results/2026-12-08/private-hosted-ci-48087520542.json)
+  for source `02acc47c1adc02e07878d833dc3167a76a63b17d`. All three jobs
+  passed, including **66 Swift cases**, all acceptance builds, staging/audit
+  and all three isolated consumers. The Apple log records zero invalid-frame
+  messages; hosted XCTest summary bundles were not retrieved.
 - Replaced the native sample's keyboard toolbar with a focus-dependent bottom
   Done bar. The [local comparison and full-suite receipt](validation/releases/results/2026-12-08/native-sample-runtime-warning.json)
   records **8 unit + 4 UI tests passed**, zero failures/skips and zero runtime
@@ -76,7 +80,7 @@ metadata, publication namespace and version decisions remain open.
   single-use framework preparation: native 8 unit + 4 UI and CMP 2 UI, all 14
   passing with zero failures/skips and successful owned-simulator cleanup.
   The native summary records four invalid frame dimension runtime warnings;
-  CMP records zero, and follow-up remains open. This verifies local simulator
+  CMP records zero; the later fix is recorded above. This verifies local simulator
   fixture execution; hosted verification is recorded separately below.
   Trained-model and cloud inference are outside this sample scope.
 - **Attempt 1** of [run 48062136064](https://github.com/sirKings/ondevice-ai/actions/runs/48062136064)

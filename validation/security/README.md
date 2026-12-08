@@ -59,6 +59,11 @@ Every reviewed finding remains in `report.json`, with its review evidence. The
 local proof for commit `e573d129f6e20d13f779eea1808f0c8e7fe2b148` retained
 two candidate and two historical prose matches: four reviewed findings passed,
 with zero unreviewed findings. This is never reported as zero matches.
+The later [committed-batch receipt](../releases/results/2026-12-08/private-hosted-ci-48087520542.json)
+records a separate local scan of source `02acc47c1adc02e07878d833dc3167a76a63b17d`:
+523 tracked files, 88 locally reachable commits, four retained reviewed findings
+and zero unreviewed findings. Its hosted Linux guard step also passed; the local
+finding counts are not represented as a retrieved hosted scanner report.
 Exception changes require a deliberate source review, including the line in its
 original historical blob or candidate blob. Do not add an actual credential to
 this file to make the gate pass; remove/rotate it and address reachable history
