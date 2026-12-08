@@ -52,6 +52,7 @@ jobs:
           python3 -m unittest discover -s validation/device -p 'test_*.py'
           python3 -m unittest discover -s validation/text-models -p 'test_*.py'
           python3 -m unittest discover -s validation/consumers -p 'test_*.py'
+          python3 -m unittest discover -s validation/consumers/apple-swift -p 'test_*.py'
           python3 -m unittest discover -s validation/security -p 'test_*.py'
           python3 -m unittest discover -s validation/dependencies -p 'test_*.py'
           python3 -m unittest discover -s validation/notices -p 'test_*.py'

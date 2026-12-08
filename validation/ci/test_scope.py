@@ -27,7 +27,8 @@ class ClassificationTests(unittest.TestCase):
 
     def test_known_documentation_changes_use_the_fast_path(self):
         for path in ["README.md", "CHANGELOG.md", "docs/releases/alpha-readiness.md", "samples/android/README.md",
-                     "validation/notices/README.md"]:
+                     "validation/notices/README.md", "validation/consumers/apple-swift/README.md",
+                     "validation/consumers/apple-kmp/README.md"]:
             for status in ["A", "M", "D"]:
                 with self.subTest(path=path, status=status):
                     self.assertFalse(self.classify([change(path, status)])["runHeavy"])

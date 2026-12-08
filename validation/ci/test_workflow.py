@@ -109,7 +109,8 @@ class WorkflowPolicyTests(unittest.TestCase):
         commands = "\n".join(step.get("run", "") for job in self.workflow["jobs"].values() for step in job["steps"])
         cheap = "\n".join(step.get("run", "") for step in self.workflow["jobs"]["validation"]["steps"])
         for suite in ["validation/ci", "validation/embeddings", "apple/scripts", "samples/android", "validation/device",
-                      "validation/text-models", "validation/consumers", "validation/security", "validation/dependencies",
+                      "validation/text-models", "validation/consumers", "validation/consumers/apple-swift",
+                      "validation/security", "validation/dependencies",
                       "validation/notices"]:
             command = "python3 -m unittest discover -s " + suite + " -p 'test_*.py'"
             self.assertEqual(commands.count(command), 1)
