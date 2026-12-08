@@ -1,0 +1,60 @@
+{
+  "committedSourceGuard": {
+    "proof": {
+      "path": "build/security-guard/candidate-source-fix-committed-01/report.json",
+      "sha256": "07c6830e5cfe7042065a87b826c609fee8e6f176167460a281cb7398e4038f00",
+      "sizeBytes": 3848
+    },
+    "reviewedFindings": 4,
+    "status": "passed",
+    "unreviewedFindings": 0
+  },
+  "controls": {
+    "privateKeyAccessed": false,
+    "publicVisibilityChanged": false,
+    "publicationPerformed": false,
+    "secretValuesRead": false,
+    "signingPerformed": false,
+    "uploadReady": false
+  },
+  "limitations": [
+    "Original hosted dirty paths remain unidentified.",
+    "Local staging is not a successful hosted producer or real-key signing proof.",
+    "Consumer fixtures in this CI currently use snapshot coordinates; this audit does not claim exact alpha runtime consumer validation."
+  ],
+  "localStaging": {
+    "artifactAuditPassed": true,
+    "candidateEnvelopeCheckPassed": true,
+    "cleanSourceBeforeAndAfter": true,
+    "coordinates": "io.github.sirkings.ondeviceai:0.1.0-alpha1",
+    "fullDocumentedStagingPassed": true,
+    "hostedRunClaimed": false,
+    "localFixtureRunId": 1,
+    "payloadCount": 581,
+    "planSha256": "5c8bc4a7c14d022999e3e1977778d2f301821aae2ba48a63e3c5fddf81a76f9a",
+    "proof": {
+      "path": "build/release-signing/local-candidate-recovery-01/report.json",
+      "sha256": "2ff31fa18dbc285737c17efc73d580a8396c9ea6c77bce9dd65bc0bf427d790c",
+      "sizeBytes": 2204
+    }
+  },
+  "pythonChecks": {
+    "passedTests": 754,
+    "proof": {
+      "path": "build/release-signing/candidate-source-python-checks-01/report.json",
+      "sha256": "427fd1a22471742730b2b279269da98c939f87105dc0344d1d982893dc4bc1d8",
+      "sizeBytes": 12082
+    },
+    "ranTests": 755,
+    "skipReason": "Explicit opt-in standalone Gradle integration already recorded separately; ordinary unit suite does not launch that build.",
+    "skippedTests": 1,
+    "suiteCount": 12,
+    "testOnlyGpgFixturesRerunOutsideSandbox": true
+  },
+  "recordedOn": "2026-12-08",
+  "repository": "sirKings/ondevice-ai",
+  "repositoryPrivate": true,
+  "schemaVersion": 1,
+  "sourceSha": "79e746121878e54f7a9b95524a6b7049b79f9eaf",
+  "status": "local_recovery_validation_passed"
+}

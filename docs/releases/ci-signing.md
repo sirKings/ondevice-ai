@@ -14,7 +14,7 @@ job rather than introducing another automatic native build. It requires clean
 committed source before and after the documented alpha staging step, in a fresh
 checkout pinned to the run's commit. The earlier test checkout must retain that
 commit and unchanged tracked files. Its diagnostic records counts and filename
-hashes without exposing filenames or contents; generated untracked files remain
+hashes without exposing filenames or contents; untracked files remain
 in the test checkout and do not enter the candidate checkout.
 
 The first hosted attempt passed the library, sample and consumer checks but
@@ -23,6 +23,13 @@ stopped before alpha staging at its combined commit/cleanliness check. The
 records that the original error did not identify the affected paths. The separate
 checkout preserves strict candidate checks without resetting the test tree or
 adding broad ignore rules. A successful full producer remains required.
+
+The recovery passed a local build of all 581 alpha payloads from an isolated
+committed checkout, clean before and after staging, followed by the artifact
+audit and candidate checks. All 12 offline tooling suites passed (754 tests,
+one explicit opt-in skip). The
+[local validation receipt](../../validation/releases/results/2026-12-08/candidate-checkout-recovery.json)
+distinguishes this evidence from hosted CI and real-key signing.
 
 After all producer checks succeed, download the artifact named
 `ondevice-ai-unsigned-RUN_ID-RUN_ATTEMPT`. It contains exactly:
