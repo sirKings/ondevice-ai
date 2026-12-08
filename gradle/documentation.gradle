@@ -1,6 +1,7 @@
 import org.gradle.api.publish.PublishingExtension
 import org.gradle.api.publish.maven.MavenPublication
 import org.gradle.jvm.tasks.Jar
+import org.gradle.api.tasks.Exec
 
 // Loaded only in explicit documentation mode. Dynamic configuration keeps this
 // applied script on the root Kotlin/Dokka classloader without another tool pin.
@@ -57,6 +58,12 @@ rootProject.extensions.extraProperties.get('documentedLibraryPaths').each { path
             jar.preserveFileTimestamps = false
             jar.reproducibleFileOrder = true
             jar.from(documentationDirectory)
+            jar.inputs.file(rootProject.file('validation/notices/dokka.py'))
+            jar.inputs.dir(rootProject.file('validation/notices/documentation'))
+            jar.from(rootProject.file('validation/notices/documentation')) {
+                into 'META-INF/documentation-notices'
+            }
+            jar.from(rootProject.file('validation/notices/documentation/third-party-notices.html'))
             jar.doFirst {
                 def namespace = namespaces[path]
                 def pages = library.fileTree(documentationDirectory).matching { include "${library.name}/${namespace}/**/*.html" }.files
@@ -71,8 +78,20 @@ rootProject.extensions.extraProperties.get('documentedLibraryPaths').each { path
                 }
             }
         }
+        def verifyNotices = library.tasks.register('verifyDokkaJavadocNotices', Exec) { verification ->
+            verification.group = 'verification'
+            verification.description = 'Verifies pinned documentation assets and exact delivered notice resources.'
+            verification.dependsOn(documentationJar)
+            // No outputs: validate the actual JAR even when generation is up to date.
+            verification.doFirst {
+                verification.commandLine('python3', rootProject.file('validation/notices/dokka.py').absolutePath,
+                    '--archive', documentationJar.get().archiveFile.get().asFile.absolutePath,
+                    '--module', library.name)
+            }
+        }
+        documentationJar.configure { jar -> jar.finalizedBy(verifyNotices) }
         library.extensions.getByType(PublishingExtension).publications.withType(MavenPublication).configureEach { publication ->
-            publication.artifact(documentationJar)
+            publication.artifact(documentationJar) { artifact -> artifact.builtBy(verifyNotices) }
         }
     }
 }
