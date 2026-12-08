@@ -85,7 +85,7 @@ public interface LiteRtBackend {
 
 /**
  * Optional native JSON-schema extension. The original text backend contract stays unchanged.
- * [schemaJson] must come from the trusted, bounded core JSON constraint profile. Implementations
+ * `schemaJson` must come from the trusted, bounded core JSON constraint profile. Implementations
  * must install both the native schema provider and the per-request decoding constraint; they
  * must never silently downgrade a structured request to unconstrained text.
  *

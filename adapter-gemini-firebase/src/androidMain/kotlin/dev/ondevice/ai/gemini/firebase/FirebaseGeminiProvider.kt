@@ -34,7 +34,7 @@ import kotlinx.coroutines.withContext
  * Cloud-only Gemini text inference through Firebase AI Logic's managed service.
  *
  * Configure Firebase AI Logic and App Check in the application; no Gemini API key or
- * application-owned proxy is accepted. A null [firebaseApp] represents an unconfigured
+ * application-owned proxy is accepted. A null `firebaseApp` represents an unconfigured
  * provider and never starts Firebase operations. [status] reports local configuration
  * readiness, not network reachability, App Check validity, or server availability.
  *

@@ -2,6 +2,19 @@ import com.android.build.api.variant.KotlinMultiplatformAndroidComponentsExtensi
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 
+buildscript {
+    // Dokka shares the root Kotlin plugin classloader only in explicit docs mode.
+    // Ordinary builds never resolve the documentation toolchain.
+    if (providers.gradleProperty("release.documentation").orNull == "true") {
+        repositories {
+            mavenCentral()
+        }
+        dependencies {
+            classpath("org.jetbrains.dokka:dokka-gradle-plugin:2.3.0")
+        }
+    }
+}
+
 plugins {
     base
     alias(libs.plugins.kotlin.multiplatform) apply false

@@ -1,0 +1,78 @@
+import org.gradle.api.publish.PublishingExtension
+import org.gradle.api.publish.maven.MavenPublication
+import org.gradle.jvm.tasks.Jar
+
+// Loaded only in explicit documentation mode. Dynamic configuration keeps this
+// applied script on the root Kotlin/Dokka classloader without another tool pin.
+def toolLoader = rootProject.buildscript.classLoader
+def dokkaPlugin = toolLoader.loadClass('org.jetbrains.dokka.gradle.DokkaPlugin')
+def publicVisibility = toolLoader.loadClass('org.jetbrains.dokka.gradle.engine.parameters.VisibilityModifier').getField('Public').get(null)
+def namespaces = [
+    ':core': 'dev.ondevice.ai.core', ':routing': 'dev.ondevice.ai.routing', ':runtime': 'dev.ondevice.ai.runtime',
+    ':testkit': 'dev.ondevice.ai.testkit', ':adapter-apple': 'dev.ondevice.ai.apple', ':adapter-gemini': 'dev.ondevice.ai.gemini',
+    ':adapter-gemini-firebase': 'dev.ondevice.ai.gemini.firebase', ':adapter-mlkit': 'dev.ondevice.ai.mlkit',
+    ':model-management': 'dev.ondevice.ai.models', ':local-resources': 'dev.ondevice.ai.resources',
+    ':adapter-litert': 'dev.ondevice.ai.litert', ':apple-bindings': 'dev.ondevice.ai.bindings',
+    ':structured-output': 'dev.ondevice.ai.structured', ':sessions': 'dev.ondevice.ai.sessions',
+    ':session-storage-sqldelight': 'dev.ondevice.ai.sessions.sqldelight', ':retrieval': 'dev.ondevice.ai.retrieval',
+    ':retrieval-storage-sqldelight': 'dev.ondevice.ai.retrieval.sqldelight', ':embedding-tokenizer': 'dev.ondevice.ai.tokenizer',
+    ':adapter-onnx': 'dev.ondevice.ai.onnx',
+]
+if (namespaces.keySet() != rootProject.extensions.extraProperties.get('documentedLibraryPaths').toSet()) {
+    throw new GradleException('Documentation namespaces must match the library publication allowlist')
+}
+
+rootProject.extensions.extraProperties.get('documentedLibraryPaths').each { path ->
+    def library = project(path)
+    library.pluginManager.withPlugin('org.jetbrains.kotlin.multiplatform') {
+        library.pluginManager.apply(dokkaPlugin)
+        def documentationDirectory = library.layout.buildDirectory.dir('dokka/html')
+        def dokka = library.extensions.getByName('dokka')
+        dokka.dokkaPublications.named('html') { publication ->
+            publication.moduleName.set(library.name)
+            publication.moduleVersion.set(library.version.toString())
+            publication.outputDirectory.set(documentationDirectory)
+            publication.offlineMode.set(true)
+            publication.failOnWarning.set(true)
+        }
+        dokka.dokkaSourceSets.configureEach { sourceSet ->
+            sourceSet.suppress.set(!sourceSet.name.endsWith('Main'))
+            sourceSet.documentedVisibilities.set([publicVisibility] as Set)
+            sourceSet.suppressGeneratedFiles.set(true)
+            sourceSet.enableKotlinStdLibDocumentationLink.set(false)
+            sourceSet.enableJdkDocumentationLink.set(false)
+            sourceSet.enableAndroidDocumentationLink.set(false)
+            sourceSet.externalDocumentationLinks.configureEach { link -> link.enabled.set(false) }
+            sourceSet.sourceLinks.clear()
+            sourceSet.perPackageOption { option ->
+                option.matchingRegex.set('.*\\.(?:internal|sample|samples|test|tests)(?:\\..*)?')
+                option.suppress.set(true)
+            }
+        }
+        def documentationJar = library.tasks.register('dokkaJavadocJar', Jar) { jar ->
+            jar.group = 'documentation'
+            jar.description = 'Packages real multiplatform Dokka HTML API documentation as a Maven javadoc classifier.'
+            jar.dependsOn(library.tasks.named('dokkaGeneratePublicationHtml'))
+            jar.archiveClassifier.set('javadoc')
+            jar.preserveFileTimestamps = false
+            jar.reproducibleFileOrder = true
+            jar.from(documentationDirectory)
+            jar.doFirst {
+                def namespace = namespaces[path]
+                def pages = library.fileTree(documentationDirectory).matching { include "${library.name}/${namespace}/**/*.html" }.files
+                def hasDeclaration = pages.any { page ->
+                    def html = page.getText('UTF-8')
+                    (html.contains('data-page-type="classlike"') || html.contains('data-page-type="member"')) &&
+                        html.contains('pageIds="' + library.name + '::' + namespace + '/') &&
+                        html.contains('class="symbol monospace"')
+                }
+                if (!hasDeclaration) {
+                    throw new GradleException('Generated documentation has no SDK declaration page with an API signature')
+                }
+            }
+        }
+        library.extensions.getByType(PublishingExtension).publications.withType(MavenPublication).configureEach { publication ->
+            publication.artifact(documentationJar)
+        }
+    }
+}

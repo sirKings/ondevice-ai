@@ -232,3 +232,8 @@ libraryDescriptions.forEach { (path, moduleDescription) ->
         }
     }
 }
+
+if (providers.gradleProperty("release.documentation").orNull == "true") {
+    rootProject.extra["documentedLibraryPaths"] = libraryDescriptions.keys.toList()
+    apply(from = rootProject.layout.projectDirectory.file("gradle/documentation.gradle"))
+}
