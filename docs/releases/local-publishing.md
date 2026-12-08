@@ -118,20 +118,39 @@ administrator access and the default `main` branch were verified. The first
 push contained **77 commits**, with tip
 `dac73f251bc9e0b1bc6ede05534ec51498f1537b`.
 
-The [first hosted CI run](https://github.com/sirKings/ondevice-ai/actions/runs/48042354991)
-completed with **FAILURE**. Linux passed every step; Apple native checks passed
-in **921 seconds** and framework synchronization in **70 seconds**. Simulator
-creation failed with CoreSimulator error **403, incompatible device**, before
-Swift tests began; later Apple steps were skipped. The fix passed **31 Apple
-Python tests and 19 Swift tests locally**.
+The [first run](https://github.com/sirKings/ondevice-ai/actions/runs/48042354991)
+(`dac73f2`) and [second run](https://github.com/sirKings/ondevice-ai/actions/runs/48048937473)
+(`f0c2f74`) failed during simulator setup/readiness. Their historical details and
+corrections remain in [private hosting](private-hosting.md).
 
-The [second hosted run](https://github.com/sirKings/ondevice-ai/actions/runs/48048937473)
-also completed with **FAILURE**, for source `f0c2f74`. Linux passed 383 Python
-tests and all Gradle checks. Apple native checks, Native-cache saving and
-framework synchronization passed; compatible simulator creation succeeded,
-but readiness timed out after **180 seconds**, before Swift tests. Later Apple
-checks were skipped. A third hosted run is **NOT_RUN**; explicit Xcode 27.2
-selection and bounded lifecycle changes are being prepared.
+The [third run](https://github.com/sirKings/ondevice-ai/actions/runs/48054391400),
+source `7e6e90d`, passed 390 Python tests and all Linux Gradle checks, Apple native
+checks, 19 Swift SDK tests, both acceptance compilations, staging/audit for
+**19 libraries / 88 publications / 493 files**, and all three isolated consumers.
+Its overall result is still **FAILURE**: sample units and foreground-cancellation
+UI passed, but the next UI test was running when the combined **600-second**
+build/test deadline expired (exit 124); CMP was not run. The sample budget alone
+is now **1,200 seconds**, checked by 38 local Apple Python tests; boot and SDK
+budgets remain 180/600 seconds. Those passes and the timeout remain specific to
+`7e6e90d`; the updated sample budget is not yet verified by hosted execution.
+
+The complete [local Apple sample replay](../../validation/releases/results/2026-12-08/apple-samples-local.json)
+passed for source `6326e46e740519f70f12b2209c62a3c39c60d027` on the Xcode 27.2 /
+iPhone 17 / iOS 27.2 ARM64 simulator. Framework preparation took 24 seconds in
+a single-use Gradle process. All 14 sample tests passed: native 8 unit + 4 UI,
+and CMP 2 UI, with zero failures/skips and successful owned-simulator cleanup.
+The 1,200-second sample budget was used. The native summary records four invalid
+frame-dimension runtime warnings, CMP zero; follow-up remains open. These fixture
+tests establish local simulator evidence, without a hosted CI or model-inference
+claim.
+
+The [fourth attempt](https://github.com/sirKings/ondevice-ai/actions/runs/48062136064),
+for pushed source `6326e46e740519f70f12b2209c62a3c39c60d027`, is **BLOCKED before
+execution**. Both jobs ended with zero steps; GitHub's Apple-job annotation
+reported an account-level Actions restriction requiring maintainer review. No hosted
+tests ran in that attempt; detailed account diagnostics remain local and no account
+settings were changed. Hosted sample-fix verification remains
+outstanding despite the complete local pass.
 
 The file-only Maven staging destination, provisional coordinates, release metadata
 and publication authorization remain unchanged. See

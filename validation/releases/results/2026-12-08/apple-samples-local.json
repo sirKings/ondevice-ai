@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "recordedOn": "2026-12-08",
+  "status": "passed_scoped_local_sample_tests",
+  "sourceRevision": "6326e46e740519f70f12b2209c62a3c39c60d027",
+  "execution": "local_iOS_simulator",
+  "toolchain": {
+    "xcode": "27.2",
+    "simulatorSdk": "27.2",
+    "runtime": "27.2",
+    "deviceType": "iPhone 17",
+    "architecture": "arm64",
+    "codeSigningAllowed": false
+  },
+  "frameworkPreparation": {
+    "result": "passed",
+    "durationSecondsReportedByGradle": 24,
+    "singleUseGradleProcess": true
+  },
+  "testCommand": "samples/scripts/test-apple-samples.sh",
+  "testExitCode": 0,
+  "perSampleBuildAndTestDeadlineSeconds": 1200,
+  "bootReadinessDeadlineSeconds": 180,
+  "suites": [
+    {
+      "sample": "native",
+      "result": "Passed",
+      "unitTestsPassed": 8,
+      "uiTestsPassed": 4,
+      "totalTests": 12,
+      "passedTests": 12,
+      "failedTests": 0,
+      "skippedTests": 0,
+      "expectedFailures": 0,
+      "startedAt": "2026-12-08T12:44:19.060000+00:00",
+      "finishedAt": "2026-12-08T12:47:03.078000+00:00",
+      "runtimeWarningCount": 4,
+      "summaryEvidence": {
+        "schemaVersion": "0.5.0",
+        "sizeBytes": 1458,
+        "sha256": "04a9143b0801c26ed5e1edfa06545b68935a8fe370efa17a9156d117a5680030"
+      },
+      "runtimeWarningsSummary": [
+        {
+          "issueType": "Runtime Warning",
+          "message": "Invalid frame dimension (negative or non-finite).",
+          "occurrences": 4
+        }
+      ]
+    },
+    {
+      "sample": "cmp",
+      "result": "Passed",
+      "unitTestsPassed": 0,
+      "uiTestsPassed": 2,
+      "totalTests": 2,
+      "passedTests": 2,
+      "failedTests": 0,
+      "skippedTests": 0,
+      "expectedFailures": 0,
+      "startedAt": "2026-12-08T12:47:06.141000+00:00",
+      "finishedAt": "2026-12-08T12:48:07.290000+00:00",
+      "runtimeWarningCount": 0,
+      "summaryEvidence": {
+        "schemaVersion": "0.5.0",
+        "sizeBytes": 973,
+        "sha256": "d5824cc4af120100eee7b6b50653fae22f07a604f4cb509371066e39cd0740aa"
+      },
+      "runtimeWarningsSummary": []
+    }
+  ],
+  "totals": {
+    "unitTestsPassed": 8,
+    "uiTestsPassed": 6,
+    "passedTests": 14,
+    "failedTests": 0,
+    "skippedTests": 0
+  },
+  "cleanup": {
+    "ownership": "newly_created_simulator_only",
+    "shutdownReported": true,
+    "deletionReported": true,
+    "failureWarningsObserved": false
+  },
+  "inputEvidence": [
+    {
+      "kind": "framework_preparation",
+      "sizeBytes": 9036,
+      "sha256": "2e64db5eb1b23b8566ac0d9ce459746feff6a54b813f254693671611bfc3f511",
+      "rawLogCommitted": false
+    },
+    {
+      "kind": "sample_execution",
+      "sizeBytes": 481229,
+      "sha256": "651708e346e8338168a153b2089b322effbb4ce4aaa4974f1b740156d91e92df",
+      "rawLogCommitted": false
+    }
+  ],
+  "scope": {
+    "providers": "scripted_or_unavailable_fixtures",
+    "trainedModelInference": "NOT_RUN",
+    "liveCloudInference": "NOT_RUN",
+    "physicalDeviceAcceptance": "NOT_RUN",
+    "hostedCi": "BLOCKED_BEFORE_START_BY_ACCOUNT_RESTRICTION"
+  },
+  "limits": [
+    "Local simulator execution does not establish a hosted CI pass for this revision.",
+    "The result receipt and later documentation commits postdate the tested source snapshot.",
+    "Raw logs and XCTest bundles remain local and are not committed.",
+    "The native sample recorded four non-failing invalid-frame runtime warnings; their cause remains unconfirmed and requires follow-up."
+  ]
+}

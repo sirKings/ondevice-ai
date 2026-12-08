@@ -37,6 +37,9 @@ suppression or a zero-match claim. The committed
 binds the earlier `ea3b5997` snapshot and its exact archive; it must not be
 represented as a receipt for `dac73f2`. Retain a separate execution binding for
 the later scan. These bounded checks do not establish complete security clearance.
+The separate [private-hosting source receipt](../../validation/releases/results/2026-12-08/private-hosting-source-security.json)
+now binds `7e6e90da` and its archive, retaining the four reviewed benign matches
+without replacing either earlier source receipt.
 
 The history contains personal author/committer metadata. It remains within the
 private repository; a future public-visibility decision must explicitly consider
@@ -98,10 +101,9 @@ passing local SDK/runtime 27.2 pair. The reported
 [runner-images issue 14946](https://github.com/actions/runner-images/issues/14946)
 provides relevant context, but is not established as this failure's root cause.
 
-Follow-up changes are in preparation to select installed **Xcode 27.2**, stop
-Gradle daemons between framework generation and Swift execution, bound simulator
-creation/boot/cleanup, and collect bounded diagnostics. A third hosted CI run
-has **not started**. The hardened runner also passed **19 local Swift SDK tests**
+Follow-up changes for the third run selected installed **Xcode 27.2**, stopped
+Gradle daemons between framework generation and Swift execution, bounded simulator
+creation/boot/cleanup, and added bounded diagnostics. The hardened runner also passed **19 local Swift SDK tests**
 at **11:52:16 UTC**, with successful owned-simulator shutdown and deletion.
 All **38 Apple Python tests** passed, including seven lifecycle regressions that
 exercise both shell callers with isolated fake system commands.
@@ -110,6 +112,83 @@ These local passes remain separate from hosted verification.
 Independent acceptance compilation and local artifact staging now continue after
 a simulator-test failure when native checks succeeded; consumers require a
 successful staging/audit step. A failed test still fails the overall workflow.
+
+## Third hosted CI: sample deadline failure
+
+The third [CI run](https://github.com/sirKings/ondevice-ai/actions/runs/48054391400)
+completed with **FAILURE** on source
+[`7e6e90daf520aefbfcff1bdd348668f342376b16`](https://github.com/sirKings/ondevice-ai/commit/7e6e90daf520aefbfcff1bdd348668f342376b16).
+The [sanitized execution receipt](../../validation/releases/results/2026-12-08/private-hosted-ci-48054391400.json)
+retains both jobs and all 45 reported steps, including the skipped post-action
+step, plus metadata/log hashes. It contains no raw logs, source lines, contact
+information or local paths.
+
+Linux passed all **390 Python tests** across eight suites. Its log contains
+**eight successful Gradle executions**, including the post-action cleanup run;
+all seven workflow verification steps using Gradle passed. Apple native simulator
+tests, device compilation and ABI checks passed. Swift companion execution reached
+and passed the **19 core Swift SDK tests**. Both weight-free acceptance builds,
+the local publication audit and all three isolated consumers also passed.
+
+The hosted artifact audit selected **19 libraries / 88 publications / 493 files**,
+with zero findings within its bounded checks. Its selection manifest SHA-256 is
+`9c4e8eece191cc4e9aa47411753975a73b482bb8a3b5fa65dc13333f69d72fe3`.
+The Android consumer additionally verified the four separate published Guava
+compile/runtime graphs. These results establish artifact consumption and test
+fixture behavior, not live cloud or trained-model inference.
+
+The sole failing verification step was the Apple sample runner. All **eight
+native ChatModel tests** passed, and the foreground-cancellation UI case passed
+in **98.455 seconds**. The second UI case was still typing when the whole-command
+**600-second `xcodebuild` deadline** interrupted it around **12:27:51 UTC**,
+ultimately returning exit **124**. No assertion failure was observed before the
+timeout. The other two native UI cases did not start, and the CMP sample test
+invocation was never reached. This is an incomplete sample run, not a completed
+UI test failure or a passing sample suite.
+
+The next local change raises only the sample `xcodebuild` budget to **1,200
+seconds**; the SDK command remains **600 seconds** and simulator boot remains
+**180 seconds**. All **38 local Apple Python checks** passed with the updated
+budget expectation. That budget change was used for the fourth source revision
+below. The third run's
+successful independent steps do not override its overall failure.
+
+## Fourth hosted CI: blocked before execution
+
+The fourth [CI run](https://github.com/sirKings/ondevice-ai/actions/runs/48062136064)
+completed with **FAILURE** on source
+[`6326e46e740519f70f12b2209c62a3c39c60d027`](https://github.com/sirKings/ondevice-ai/commit/6326e46e740519f70f12b2209c62a3c39c60d027).
+Both jobs reported **zero steps**. All test, build, staging and consumer results
+for this run are **NOT_RUN**; no source-code test failure was observed because
+execution never started. The
+[sanitized startup receipt](../../validation/releases/results/2026-12-08/private-hosted-ci-48062136064.json)
+retains the run/job metadata, a categorized startup restriction and the private
+input's hash. Detailed account diagnostics remain in ignored local evidence.
+
+GitHub reported an account-level Actions restriction requiring maintainer review.
+That review has been requested; no account settings were changed. Account details
+are omitted from the committed receipt.
+
+Separate [local sample verification](../../validation/releases/results/2026-12-08/apple-samples-local.json)
+passed on source `6326e46e`: **8 native unit tests, 4 native UI tests and 2 CMP
+UI tests**, for **14 passes with zero failures or skips**. Framework preparation
+passed in **24 seconds**; the sample runner exited **0** and reported successful
+shutdown and deletion of only its newly created simulator. These runs used
+scripted/unavailable backend fixtures, with no trained-model or cloud inference.
+
+The native suite recorded **four invalid-frame runtime warnings**; CMP recorded
+**zero**. Their cause is not diagnosed, and follow-up remains open. The passing
+test result is not a warning-free claim. Both summary files and both raw log
+hashes were independently checked against the local receipt.
+
+Those local passes do not change the fourth hosted run's **NOT_RUN** test status.
+The requested owner response is still pending, and no further hosted run has
+been started. Documentation/evidence updates remain separate from hosted execution.
+
+The existing `7e6e90da` source-security receipt still covers only that revision.
+A separate local preflight for `6326e46e` retained the same four reviewed benign
+prose matches; its ignored working evidence does not overwrite the earlier
+receipt or establish complete security clearance.
 
 ## Hosted scope
 

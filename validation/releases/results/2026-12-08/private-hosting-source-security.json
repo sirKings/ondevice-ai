@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "recordedOn": "2026-12-08",
+  "purpose": "authorized_private_hosting_preflight",
+  "status": "passed_scoped_review_with_matches",
+  "securityComplete": false,
+  "sourceRevision": "7e6e90daf520aefbfcff1bdd348668f342376b16",
+  "sourceArchiveSha256": "7f8c921e3fde268afc2c3f53ce4b27807312a6b07dc10653b7cd0c5bd571824d",
+  "sourceArchiveSizeBytes": 10782720,
+  "findingCount": 4,
+  "reviewedBenignCount": 4,
+  "confirmedCredentialFindings": 0,
+  "scopes": [
+    "all_reachable_refs_git_patches",
+    "candidate_archive_depth_1"
+  ],
+  "findings": [
+    {
+      "commit": "e18bb6296b058ec4b614d456ec2df15d729ecc38",
+      "line": 213,
+      "path": "docs/releases/staged-artifact-review.md",
+      "ruleId": "generic-api-key",
+      "source": "history",
+      "classification": "reviewed_non_secret_documentation",
+      "sourceLineSha256WithoutNewline": "ec8826105b2c97a72901ecf49828aad00bbc96a657a482052e53d81113e35478"
+    },
+    {
+      "commit": "b3f3830b027145ff800eacd05bf2da453c1e9788",
+      "line": 76,
+      "path": "validation/device/README.md",
+      "ruleId": "generic-api-key",
+      "source": "history",
+      "classification": "reviewed_non_secret_documentation",
+      "sourceLineSha256WithoutNewline": "3126702b693f783bd54c2c63fb4425dc52ec5db69ce8ae64554e1bc617447ece"
+    },
+    {
+      "commit": "",
+      "line": 213,
+      "path": "ondevice-ai/docs/releases/staged-artifact-review.md",
+      "ruleId": "generic-api-key",
+      "source": "candidate",
+      "classification": "reviewed_non_secret_documentation",
+      "sourceLineSha256WithoutNewline": "ec8826105b2c97a72901ecf49828aad00bbc96a657a482052e53d81113e35478"
+    },
+    {
+      "commit": "",
+      "line": 191,
+      "path": "ondevice-ai/validation/device/README.md",
+      "ruleId": "generic-api-key",
+      "source": "candidate",
+      "classification": "reviewed_non_secret_documentation",
+      "sourceLineSha256WithoutNewline": "3126702b693f783bd54c2c63fb4425dc52ec5db69ce8ae64554e1bc617447ece"
+    }
+  ],
+  "execution": {
+    "sourceRevision": "7e6e90daf520aefbfcff1bdd348668f342376b16",
+    "sourceArchiveSha256": "7f8c921e3fde268afc2c3f53ce4b27807312a6b07dc10653b7cd0c5bd571824d",
+    "sourceArchiveSizeBytes": 10782720,
+    "toolVerification": {
+      "tool": "gitleaks",
+      "version": "8.30.1",
+      "platform": "darwin_arm64",
+      "archiveSha256": "b40ab0ae55c505963e365f271a8d3846efbc170aa17f2607f13df610a9aeb6a5",
+      "checksumsSha256": "061476c21adaf5441516f96f185c1a4706a83cd6329b9b38762271b3d4a52fae",
+      "binarySha256": "ba52fb1bfabbcde42f032afad3d6e0b19dff8ed105229a16e7caa338bbc0e84f",
+      "networkUse": "download_public_tool_bytes_only",
+      "sourceUploaded": false
+    },
+    "executions": [
+      {
+        "scope": "history",
+        "exitCode": 42,
+        "durationSeconds": 0.705,
+        "archiveDepth": 0
+      },
+      {
+        "scope": "candidate",
+        "exitCode": 42,
+        "durationSeconds": 0.834,
+        "archiveDepth": 1
+      }
+    ],
+    "sourceUploadedDuringScan": false,
+    "privateUploadTarget": "sirKings/ondevice-ai",
+    "refsToPush": [
+      "refs/heads/main"
+    ]
+  },
+  "limits": [
+    "This receipt binds the named source snapshot; the receipt itself and later commits postdate that archive.",
+    "The four scanner matches remain recorded; no suppression or zero-match claim is made.",
+    "A bounded local source/history scan does not establish complete security or approve public exposure of authorship metadata."
+  ]
+}

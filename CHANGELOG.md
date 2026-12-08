@@ -38,21 +38,33 @@ metadata, publication namespace and version decisions remain open.
   a zero-match or complete security claim and does not change older receipt
   bindings. Future public exposure of author/committer metadata and public POM
   contact information remain separate maintainer/privacy decisions.
-- The [first hosted CI run](https://github.com/sirKings/ondevice-ai/actions/runs/48042354991)
-  completed with **FAILURE**: Linux passed all steps; Apple native checks passed
-  in 921 seconds and framework synchronization in 70 seconds. Simulator creation
-  failed with CoreSimulator error 403, incompatible device, before Swift tests;
-  later Apple steps were skipped. The fix passed 31 Apple Python and 19 Swift
-  tests locally. The
-  [private-hosting record](docs/releases/private-hosting.md) retains details;
-  no overall hosted pass or model/cloud inference is claimed.
-- The [second hosted run](https://github.com/sirKings/ondevice-ai/actions/runs/48048937473)
-  for `f0c2f74` also failed. Linux passed 383 Python tests and all Gradle checks;
-  Apple native checks, Native-cache saving and framework synchronization passed.
-  Compatible simulator creation succeeded, but readiness timed out after 180
-  seconds before Swift tests; later Apple checks were skipped. Xcode 27.2 and
-  bounded lifecycle changes are being prepared; the third hosted run is
-  **NOT_RUN**.
+- The [first](https://github.com/sirKings/ondevice-ai/actions/runs/48042354991)
+  (`dac73f2`) and [second](https://github.com/sirKings/ondevice-ai/actions/runs/48048937473)
+  (`f0c2f74`) hosted failures during simulator setup/readiness remain historical
+  in the [private-hosting record](docs/releases/private-hosting.md).
+- The [third run](https://github.com/sirKings/ondevice-ai/actions/runs/48054391400)
+  for `7e6e90d` passed 390 Python tests, all Linux Gradle checks, Apple native
+  checks, 19 Swift SDK tests, both acceptance compilations, the 19-library /
+  88-publication / 493-file staging audit and all three isolated consumers.
+  Overall CI still failed only in the sample phase: eight sample unit tests and
+  foreground-cancellation UI passed, but the next UI test was running at the
+  combined 600-second build/test timeout (exit 124); CMP was not run.
+- Increased only the sample build/test budget to 1,200 seconds, checked by 38
+  local Apple Python tests. Boot remains 180 seconds and SDK tests 600 seconds.
+  A [complete local sample replay](validation/releases/results/2026-12-08/apple-samples-local.json)
+  passed on source `6326e46e740519f70f12b2209c62a3c39c60d027` after 24-second
+  single-use framework preparation: native 8 unit + 4 UI and CMP 2 UI, all 14
+  passing with zero failures/skips and successful owned-simulator cleanup.
+  The native summary records four invalid frame dimension runtime warnings;
+  CMP records zero, and follow-up remains open. This verifies local simulator
+  fixture execution, without a hosted CI, trained-model or cloud-inference pass.
+- The [fourth attempt](https://github.com/sirKings/ondevice-ai/actions/runs/48062136064)
+  for `6326e46e740519f70f12b2209c62a3c39c60d027` was **BLOCKED before execution**:
+  both jobs ended with zero steps. GitHub's Apple-job annotation reported an
+  account-level Actions restriction requiring maintainer review. No hosted tests
+  ran in that attempt; detailed account diagnostics remain local and no account
+  settings were changed. The third run's passes and timeout remain historical
+  results for `7e6e90d`.
 
 ### Dependency preparation — 8 December 2026
 
@@ -160,4 +172,4 @@ local preparation phases uploaded no source; later private repository creation,
 reviewed-history push and hosted CI were explicitly authorized as recorded above.
 That private stage does not authorize public visibility, tags, signing or package
 publication. Fresh post-freeze public-candidate checks remain separate from the
-local passes and the two failed hosted CI results above.
+local and scoped hosted passes and the unresolved sample completion above.

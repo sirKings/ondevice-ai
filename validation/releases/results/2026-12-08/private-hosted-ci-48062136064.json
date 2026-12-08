@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "recordedOn": "2026-12-08",
+  "purpose": "Private hosted CI startup restriction; no repository tests or build steps executed.",
+  "repository": "sirKings/ondevice-ai",
+  "repositoryVisibility": "private",
+  "sourceRevision": "6326e46e740519f70f12b2209c62a3c39c60d027",
+  "observedAt": "2026-12-08T12:43:21.852661+00:00",
+  "run": {
+    "id": 48062136064,
+    "url": "https://github.com/sirKings/ondevice-ai/actions/runs/48062136064",
+    "status": "completed",
+    "conclusion": "failure"
+  },
+  "executionStatus": "blocked_before_steps",
+  "actualTestStatus": "NOT_RUN",
+  "jobs": [
+    {
+      "databaseId": 147462660241,
+      "name": "apple-tests",
+      "url": "https://github.com/sirKings/ondevice-ai/actions/runs/48062136064/job/147462660241",
+      "status": "completed",
+      "conclusion": "failure",
+      "startedAt": "2026-12-08T12:40:55Z",
+      "completedAt": "2026-12-08T12:40:57Z",
+      "steps": [],
+      "annotations": [
+        {
+          "level": "failure",
+          "classification": "account_action_required",
+          "providerDiagnosticOmitted": true
+        }
+      ],
+      "actualTestStatus": "NOT_RUN",
+      "executedStepCount": 0
+    },
+    {
+      "databaseId": 147462660692,
+      "name": "shared-tests",
+      "url": "https://github.com/sirKings/ondevice-ai/actions/runs/48062136064/job/147462660692",
+      "status": "completed",
+      "conclusion": "failure",
+      "startedAt": "2026-12-08T12:40:55Z",
+      "completedAt": "2026-12-08T12:40:57Z",
+      "steps": [],
+      "annotations": [
+        {
+          "level": "failure",
+          "classification": "account_action_required",
+          "providerDiagnosticOmitted": true
+        }
+      ],
+      "actualTestStatus": "NOT_RUN",
+      "executedStepCount": 0
+    }
+  ],
+  "inputEvidence": {
+    "runMetadataAndAnnotations": {
+      "sizeBytes": 1563,
+      "sha256": "11d988ecea08396c491985e4e8b6e61fc875dc0a840dd89fdd909d1aa5d85bc9"
+    },
+    "jobLogEvidenceIncluded": false,
+    "metadataScope": "Captured run fields are retained; account diagnostics are categorized only. The full original capture remains in ignored local evidence, bound by its recorded hash."
+  },
+  "startupRestriction": {
+    "provider": "GitHub Actions",
+    "classification": "account_action_required",
+    "providerDiagnosticRetainedInPrivateLocalEvidence": true,
+    "accountSettingsChanged": false,
+    "nextStep": "Maintainer review of the account-level Actions restriction is required before another hosted execution."
+  },
+  "scope": {
+    "sourceCheckout": "NOT_RUN",
+    "pythonTests": "NOT_RUN",
+    "gradleBuildsAndTests": "NOT_RUN",
+    "swiftAndSampleTests": "NOT_RUN",
+    "artifactStagingAndConsumerChecks": "NOT_RUN",
+    "liveCloudInference": "NOT_RUN",
+    "trainedModelInference": "NOT_RUN",
+    "physicalDeviceAcceptance": "NOT_RUN",
+    "productionReleaseApproval": false
+  },
+  "limits": [
+    "Detailed account diagnostics are deliberately omitted from the committed record; the original private capture remains local.",
+    "Recorded job timestamps describe provider metadata, not proof that a runner or any test step executed.",
+    "The overall failure is a pre-execution provider restriction and does not establish a source-code test failure.",
+    "Earlier source-security and CI receipts retain their own source bindings and are not updated by this receipt."
+  ]
+}
