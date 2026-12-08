@@ -148,7 +148,7 @@
       "url": "https://github.com/google-ai-edge/LiteRT-LM/releases/download/v0.20.0/CLiteRTLM.xcframework.zip",
       "archiveSha256Pin": "ae6b2b2ea3e46964152110ad5bd64b754f39273add2eb4cc417bbbbd72c5e6e7",
       "officialManifestCorroborationUrl": "https://github.com/google-ai-edge/LiteRT-LM/blob/v0.20.0/Package.swift",
-      "compressedArchiveRehashedThisReview": false,
+      "compressedArchiveRehashedThisReview": true,
       "inspectionSource": "existing extracted SwiftPM artifact cache",
       "slices": [
         {
@@ -2392,7 +2392,18 @@
           ],
           "exactComponentRevisionEstablished": false
         }
-      ]
+      ],
+      "compressedArchiveSizeBytes": 94534683,
+      "compressedArchiveVerification": {
+        "verifiedOn": "2026-12-08",
+        "method": "offline SHA-256 of the existing original compressed SwiftPM artifact; all selected LICENSE and OSS ZIP members matched the inventory",
+        "source": "existing local SwiftPM artifact cache",
+        "archiveName": "CLiteRTLM.xcframework.zip",
+        "sha256": "ae6b2b2ea3e46964152110ad5bd64b754f39273add2eb4cc417bbbbd72c5e6e7",
+        "sizeBytes": 94534683,
+        "collector": "validation/notices/native.py",
+        "evidenceScope": "notice bytes only; not a final consumer archive, linked-component/source mapping or legal clearance"
+      }
     },
     {
       "id": "onnxruntime-apple",

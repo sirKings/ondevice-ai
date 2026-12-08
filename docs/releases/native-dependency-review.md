@@ -53,8 +53,11 @@ The repository pins
 to SHA-256
 `ae6b2b2ea3e46964152110ad5bd64b754f39273add2eb4cc417bbbbd72c5e6e7`.
 The [official v0.20.0 manifest](https://github.com/google-ai-edge/LiteRT-LM/blob/v0.20.0/Package.swift)
-corroborates that pin. This review inspected an existing extracted SwiftPM cache;
-it did **not** independently rehash the original compressed ZIP.
+corroborates that pin. On **8 December 2026**, the offline notice-evidence review
+independently rehashed the existing **94,534,683-byte** compressed ZIP in the
+local SwiftPM artifact cache. Its digest matches that pin, and its two supplied
+`LICENSE` files and two OSS ZIPs match the extracted-cache inventory below.
+No new download or SDK execution was involved.
 
 The upstream project [declares Apache-2.0](https://raw.githubusercontent.com/google-ai-edge/LiteRT-LM/v0.20.0/LICENSE).
 Both cached framework slices contain a 16,086-byte `LICENSE`, including additional
