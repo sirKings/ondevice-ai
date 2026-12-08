@@ -57,12 +57,26 @@ val releaseMetadata =
     }
 val stagedGroup = rootProject.group.toString()
 val stagedVersion = rootProject.version.toString()
-val stagingUri =
-    rootProject.layout.buildDirectory
-        .dir("maven-staging")
-        .get()
-        .asFile
-        .toURI()
+val stagingRelativePath = providers.gradleProperty("release.stagingDirectory").getOrElse("build/maven-staging")
+check(
+    stagingRelativePath.startsWith("build/") &&
+        stagingRelativePath.split('/').all { it.matches(Regex("[A-Za-z0-9_][A-Za-z0-9_.-]*")) && it != ".." },
+) { "Staging must use a safe project-relative path below build/" }
+val stagingDirectory =
+    rootProject.layout.projectDirectory
+        .dir(stagingRelativePath)
+        .asFile.canonicalFile
+check(
+    stagingDirectory.toPath().startsWith(
+        rootProject.layout.buildDirectory
+            .get()
+            .asFile.canonicalFile
+            .toPath(),
+    ),
+) {
+    "Staging must remain below the repository build directory"
+}
+val stagingUri = stagingDirectory.toURI()
 
 fun approvedHttps(value: String?): Boolean =
     value != null &&

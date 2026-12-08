@@ -16,9 +16,13 @@ plugins {
     alias(libs.plugins.kover)
 }
 
+val publicationGroup = providers.gradleProperty("release.group").getOrElse("dev.ondevice.ai")
+val publicationVersion = providers.gradleProperty("release.version").getOrElse("0.1.0-SNAPSHOT")
+check(publicationGroup.matches(Regex("[A-Za-z0-9_][A-Za-z0-9_.-]{0,199}"))) { "Invalid publication group" }
+check(publicationVersion.matches(Regex("[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}"))) { "Invalid publication version" }
 allprojects {
-    group = "dev.ondevice.ai"
-    version = "0.1.0-SNAPSHOT"
+    group = publicationGroup
+    version = publicationVersion
 }
 
 apply(from = "gradle/publishing.gradle.kts")

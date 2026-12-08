@@ -18,6 +18,12 @@ kotlin {
         target.binaries.framework {
             baseName = "OnDeviceAI"
             isStatic = true
+            // KLIB IR paths and final DWARF paths are distinct inputs. Keep the
+            // producer workspace and upstream CI directories out of the binary.
+            freeCompilerArgs +=
+                "-Xdebug-prefix-map=${rootProject.projectDir.canonicalPath}=.," +
+                "/Users/runner/work=third-party,/home/runner/work=third-party"
+            binaryOption("debugCompilationDir", ".")
             listOf(
                 ":core",
                 ":adapter-apple",
@@ -25,6 +31,8 @@ kotlin {
                 ":adapter-litert",
                 ":routing",
                 ":runtime",
+                ":sessions",
+                ":structured-output",
                 ":retrieval",
                 ":embedding-tokenizer",
                 ":adapter-onnx",
@@ -41,6 +49,8 @@ kotlin {
         api(project(":adapter-litert"))
         api(project(":routing"))
         api(project(":runtime"))
+        api(project(":sessions"))
+        api(project(":structured-output"))
         api(project(":retrieval"))
         api(project(":embedding-tokenizer"))
         api(project(":adapter-onnx"))
