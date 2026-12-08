@@ -123,10 +123,19 @@ completed with **FAILURE**. Linux passed every step; Apple native checks passed
 in **921 seconds** and framework synchronization in **70 seconds**. Simulator
 creation failed with CoreSimulator error **403, incompatible device**, before
 Swift tests began; later Apple steps were skipped. The fix passed **31 Apple
-Python tests and 19 Swift tests locally**; a second hosted run is **NOT_RUN**.
+Python tests and 19 Swift tests locally**.
+
+The [second hosted run](https://github.com/sirKings/ondevice-ai/actions/runs/48048937473)
+also completed with **FAILURE**, for source `f0c2f74`. Linux passed 383 Python
+tests and all Gradle checks. Apple native checks, Native-cache saving and
+framework synchronization passed; compatible simulator creation succeeded,
+but readiness timed out after **180 seconds**, before Swift tests. Later Apple
+checks were skipped. A third hosted run is **NOT_RUN**; explicit Xcode 27.2
+selection and bounded lifecycle changes are being prepared.
+
 The file-only Maven staging destination, provisional coordinates, release metadata
 and publication authorization remain unchanged. See
-[private hosting](private-hosting.md) for the failure, correction and distinct
+[private hosting](private-hosting.md) for the failures, corrections and distinct
 source/preflight/privacy scope.
 
 ## Owner-approved metadata

@@ -43,9 +43,16 @@ metadata, publication namespace and version decisions remain open.
   in 921 seconds and framework synchronization in 70 seconds. Simulator creation
   failed with CoreSimulator error 403, incompatible device, before Swift tests;
   later Apple steps were skipped. The fix passed 31 Apple Python and 19 Swift
-  tests locally, while the second hosted run is **NOT_RUN**. The
+  tests locally. The
   [private-hosting record](docs/releases/private-hosting.md) retains details;
   no overall hosted pass or model/cloud inference is claimed.
+- The [second hosted run](https://github.com/sirKings/ondevice-ai/actions/runs/48048937473)
+  for `f0c2f74` also failed. Linux passed 383 Python tests and all Gradle checks;
+  Apple native checks, Native-cache saving and framework synchronization passed.
+  Compatible simulator creation succeeded, but readiness timed out after 180
+  seconds before Swift tests; later Apple checks were skipped. Xcode 27.2 and
+  bounded lifecycle changes are being prepared; the third hosted run is
+  **NOT_RUN**.
 
 ### Dependency preparation — 8 December 2026
 
@@ -153,4 +160,4 @@ local preparation phases uploaded no source; later private repository creation,
 reviewed-history push and hosted CI were explicitly authorized as recorded above.
 That private stage does not authorize public visibility, tags, signing or package
 publication. Fresh post-freeze public-candidate checks remain separate from the
-local passes and the failed first hosted CI result above.
+local passes and the two failed hosted CI results above.

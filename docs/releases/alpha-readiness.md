@@ -336,15 +336,25 @@ historical `e18bb629` review above and does not establish complete security.
   **70 seconds**. Simulator creation then failed with CoreSimulator error
   **403, incompatible device**, before Swift tests began; later Apple steps
   were skipped. The selector fix passed **31 Apple Python tests and 19 Swift
-  tests locally**, but the second hosted run is **NOT_RUN**. No overall hosted
+  tests locally**. No overall hosted
   pass or trained-model/cloud inference is established. See
   [private hosting](private-hosting.md) for the failure and correction details.
+- [ ] **FAIL — second private hosted CI execution.** The
+  [second run](https://github.com/sirKings/ondevice-ai/actions/runs/48048937473)
+  failed for source `f0c2f74`. Linux passed **383 Python tests** and all its
+  Gradle checks. Apple native checks, Native-cache saving and framework
+  synchronization passed. Compatible simulator creation succeeded, but
+  `bootstatus` reached its **180-second** timeout before Swift tests began;
+  later Apple checks were skipped. The third hosted run is **NOT_RUN** while
+  explicit Xcode 27.2 selection and bounded simulator lifecycle changes are
+  prepared. See
+  [private hosting](private-hosting.md) for details.
 - [ ] **NOT_RUN — final public-candidate verification.** Run all
   applicable shared, Android host, iOS simulator, ABI, style, migration and
   coverage gates after source freeze; record the commit and artifacts. The
   [dated receipts](../../validation/device/results/2026-12-07/README.md)
   document the earlier local-only scope. Actual hosted runner/setup observations
-  now belong to the separate private CI run above; they do not rewrite those
+  now belong to the separate private CI runs above; they do not rewrite those
   historical receipts or attest a future public-release candidate.
 - [x] **PASS within scope — exact-version Maven advisory query and replay.**
   The initial completed OSV query returned **three advisory records** affecting

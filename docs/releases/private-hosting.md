@@ -71,8 +71,47 @@ Local Apple tooling checks passed **31 Python tests**, including **17 new
 selector tests**. An actual local `apple/scripts/test.sh` run then passed
 **19 Swift SDK tests** with exit 0 at **11:17:30 UTC on 8 December 2026**, using
 active SDK **27.2** and simulator runtime **27.2**. This confirms the local fix;
-it does not change the failed hosted conclusion. Commit `e2afda2` records the simulator fix, Kotlin/Native compiler caching and
-the main-only push filter. A second hosted CI run has not yet started.
+it does not change the failed hosted conclusion. Commit `e2afda2` records the
+simulator fix, Kotlin/Native compiler caching and the main-only push filter,
+subsequently included in the second source revision below.
+
+## Second hosted CI: failed
+
+The second [CI run](https://github.com/sirKings/ondevice-ai/actions/runs/48048937473),
+bound to source
+[`f0c2f7459fa20cc4622a09f77d4330ac31dad8fa`](https://github.com/sirKings/ondevice-ai/commit/f0c2f7459fa20cc4622a09f77d4330ac31dad8fa),
+also completed with **FAILURE**. Linux passed all checks: **383 offline Python
+tests** and **eight successful Gradle invocations**. Apple native simulator tests,
+device compilation and ABI checks passed, and the Kotlin/Native cache was saved.
+Framework synchronization passed in **82 seconds**.
+
+With active SDK **27.1**, the selector chose an **iOS 27.0 / iPhone 17** simulator.
+Creation succeeded, but `bootstatus` exceeded its **180-second** deadline around
+**11:37:51 UTC**, returning exit **124**. Unbounded cleanup then delayed process
+exit until approximately **11:42:38 UTC**. The Swift SDK tests never started;
+later Apple steps were skipped. Neither hosted run is a complete pass.
+
+The published [runner image inventory](https://github.com/actions/runner-images/blob/main/images/macos/xcode-27-arm64-Readme.md)
+lists installed Xcode 27.2 and iPhone 17 simulators on iOS 27.0 and 27.2; its
+listed iOS 27.1 simulator is iPhone Duo. Selecting Xcode 27.2 aligns CI with the
+passing local SDK/runtime 27.2 pair. The reported
+[runner-images issue 14946](https://github.com/actions/runner-images/issues/14946)
+provides relevant context, but is not established as this failure's root cause.
+
+Follow-up changes are in preparation to select installed **Xcode 27.2**, stop
+Gradle daemons between framework generation and Swift execution, bound simulator
+creation/boot/cleanup, and collect bounded diagnostics. A third hosted CI run
+has **not started**. The hardened runner also passed **19 local Swift SDK tests**
+at **11:52:16 UTC**, with successful owned-simulator shutdown and deletion.
+All **38 Apple Python tests** passed, including seven lifecycle regressions that
+exercise both shell callers with isolated fake system commands.
+These local passes remain separate from hosted verification.
+
+Independent acceptance compilation and local artifact staging now continue after
+a simulator-test failure when native checks succeeded; consumers require a
+successful staging/audit step. A failed test still fails the overall workflow.
+
+## Hosted scope
 
 Hosted CI runs source/tooling tests, simulator checks, weight-free acceptance
 compilation and local artifact/consumer verification. It makes no cloud inference
