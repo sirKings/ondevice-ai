@@ -4,20 +4,68 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+    inputs:
+      force_full:
+        description: Run all verification jobs for a release candidate
+        type: boolean
+        default: true
 
 permissions:
   contents: read
 
-concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
+  validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      run-heavy: ${{ steps.scope.outputs.run-heavy }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Guard committed source and reachable history against new secrets
+        run: >-
+          python3 validation/security/guard.py --repo . --revision HEAD
+          --output "build/security-guard/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+      - name: Classify committed changes conservatively
+        id: scope
+        env:
+          CI_EVENT_NAME: ${{ github.event_name }}
+          CI_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          CI_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          CI_FORCE_FULL: ${{ inputs.force_full || false }}
+        run: >-
+          python3 validation/ci/scope.py --event "$CI_EVENT_NAME"
+          --base "$CI_BASE_SHA" --head "$CI_HEAD_SHA" --force-full "$CI_FORCE_FULL"
+          --github-output "$GITHUB_OUTPUT"
+      - name: Test offline validation and report tooling
+        run: |
+          python3 -m unittest discover -s validation/ci -p 'test_*.py'
+          python3 -m unittest discover -s validation/embeddings -p 'test_*.py'
+          python3 -m unittest discover -s apple/scripts -p 'test_*.py'
+          python3 -m unittest discover -s samples/android -p 'test_*.py'
+          python3 -m unittest discover -s validation/device -p 'test_*.py'
+          python3 -m unittest discover -s validation/text-models -p 'test_*.py'
+          python3 -m unittest discover -s validation/consumers -p 'test_*.py'
+          python3 -m unittest discover -s validation/security -p 'test_*.py'
+          python3 -m unittest discover -s validation/dependencies -p 'test_*.py'
   shared-tests:
+    needs: validation
+    if: ${{ needs.validation.outputs.run-heavy == 'true' }}
+    concurrency:
+      group: ci-shared-${{ github.workflow }}-${{ github.ref }}
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
@@ -36,16 +84,6 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --version
       - name: Install Android compile SDK
         run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "platforms;android-37.1" "build-tools;36.0.0" "build-tools;37.0.0"'
-      - name: Test offline validation and report tooling
-        run: |
-          python3 -m unittest discover -s validation/embeddings -p 'test_*.py'
-          python3 -m unittest discover -s apple/scripts -p 'test_*.py'
-          python3 -m unittest discover -s samples/android -p 'test_*.py'
-          python3 -m unittest discover -s validation/device -p 'test_*.py'
-          python3 -m unittest discover -s validation/text-models -p 'test_*.py'
-          python3 -m unittest discover -s validation/consumers -p 'test_*.py'
-          python3 -m unittest discover -s validation/security -p 'test_*.py'
-          python3 -m unittest discover -s validation/dependencies -p 'test_*.py'
       - name: Test, lint, and verify migrations, public API, and JVM coverage
         run: >-
           ./gradlew jvmTest testAndroidHostTest ktlintCheck checkKotlinAbi
@@ -88,12 +126,19 @@ jobs:
             :sample-android:assembleAutomationBenchmarkAndroidTest :sample-android:ktlintCheck --console=plain
 
   apple-tests:
+    needs: validation
+    if: ${{ needs.validation.outputs.run-heavy == 'true' }}
+    concurrency:
+      group: ci-apple-${{ github.workflow }}-${{ github.ref }}
+      cancel-in-progress: true
     runs-on: xcode-27
     timeout-minutes: 90
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
