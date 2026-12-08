@@ -9,6 +9,7 @@ credential/vulnerability audit.
 import argparse
 from collections import Counter
 import hashlib
+from html.parser import HTMLParser
 import io
 import ipaddress
 import json
@@ -33,8 +34,33 @@ MAX_TOTAL_BYTES = 536870912
 MAX_ARCHIVE_ENTRIES = 10000
 MAX_ARCHIVE_DEPTH = 2
 MAX_LICENSE_BYTES = 16384
+MAX_DOCUMENTATION_PAGE_BYTES = 2097152
+MAX_DOCUMENTATION_HTML_BYTES = 33554432
 SDK_LICENSE_SHA256 = "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
 HASH_ALGORITHMS = ("sha256", "sha512", "sha1", "md5")
+# Small public API anchors identify each owning module, rather than claiming
+# complete API coverage. Review this map when a public anchor is renamed.
+DOCUMENTATION_MODULES = {
+    "core": ("dev.ondevice.ai.core", ("InferenceProvider", "Capability")),
+    "routing": ("dev.ondevice.ai.routing", ("InferenceRouter",)),
+    "runtime": ("dev.ondevice.ai.runtime", ("HybridAi", "OnDeviceAi")),
+    "testkit": ("dev.ondevice.ai.testkit", ("ScriptedProvider",)),
+    "adapter-apple": ("dev.ondevice.ai.apple", ("AppleProvider",)),
+    "adapter-gemini": ("dev.ondevice.ai.gemini", ("GeminiProvider",)),
+    "adapter-gemini-firebase": ("dev.ondevice.ai.gemini.firebase", ("FirebaseGeminiProvider",)),
+    "adapter-mlkit": ("dev.ondevice.ai.mlkit", ("MlKitProvider",)),
+    "model-management": ("dev.ondevice.ai.models", ("ModelStore",)),
+    "local-resources": ("dev.ondevice.ai.resources", ("LocalInferenceResources",)),
+    "adapter-litert": ("dev.ondevice.ai.litert", ("LiteRtProvider",)),
+    "apple-bindings": ("dev.ondevice.ai.bindings", ("AppleAiStream",)),
+    "structured-output": ("dev.ondevice.ai.structured", ("StructuredAi",)),
+    "sessions": ("dev.ondevice.ai.sessions", ("ChatSession",)),
+    "session-storage-sqldelight": ("dev.ondevice.ai.sessions.sqldelight", ("SqlDelightSessionStore",)),
+    "retrieval": ("dev.ondevice.ai.retrieval", ("OfflineRetriever",)),
+    "retrieval-storage-sqldelight": ("dev.ondevice.ai.retrieval.sqldelight", ("SqlDelightVectorStore",)),
+    "embedding-tokenizer": ("dev.ondevice.ai.tokenizer", ("BertWordPieceTokenizer",)),
+    "adapter-onnx": ("dev.ondevice.ai.onnx", ("OnnxEmbeddingProvider",)),
+}
 NS = {"m": "http://maven.apache.org/POM/4.0.0"}
 RECOGNIZERS = {
     "private_key_material": re.compile(rb"-----BEGIN (?:RSA |EC |OPENSSH |ENCRYPTED |DSA )?PRIVATE KEY-----"),
@@ -54,6 +80,59 @@ SENSITIVE_NAMES = re.compile(
 
 class AuditError(ValueError):
     pass
+
+
+class DocumentationPage(HTMLParser):
+    """Read Dokka identity/signature text without displaying or executing HTML."""
+
+    VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+
+    def __init__(self, raw):
+        super().__init__(convert_charrefs=True)
+        self.stack = []
+        self.titles, self.headings, self.signatures, self.page_ids, self.page_types = [], [], [], [], []
+        self.feed(raw.decode("utf-8"))
+        self.close()
+
+    def handle_starttag(self, tag, attributes):
+        attrs = dict(attributes)
+        flags = dict(self.stack[-1][1]) if self.stack else {}
+        flags["ignore"] = flags.get("ignore", False) or tag in {"script", "style", "noscript"}
+        classes = (attrs.get("class") or "").split()
+        if "main-content" in classes or attrs.get("id") == "content":
+            flags["main"] = True
+            if attrs.get("pageids"):
+                self.page_ids.append(attrs["pageids"])
+            if attrs.get("data-page-type"):
+                self.page_types.append(attrs["data-page-type"])
+        if tag == "title":
+            flags["title"] = True
+        if flags.get("main") and tag == "h1":
+            flags["heading"] = True
+        if flags.get("main") and "symbol" in classes:
+            flags["signature"] = True
+        if tag not in self.VOID_TAGS:
+            if len(self.stack) >= 512:
+                raise AuditError("Documentation HTML nesting exceeds its bound")
+            self.stack.append((tag, flags))
+
+    def handle_endtag(self, tag):
+        for index in range(len(self.stack) - 1, -1, -1):
+            if self.stack[index][0] == tag:
+                del self.stack[index:]
+                break
+
+    def handle_data(self, data):
+        flags = self.stack[-1][1] if self.stack else {}
+        if flags.get("ignore"):
+            return
+        for key, target in [("title", self.titles), ("heading", self.headings), ("signature", self.signatures)]:
+            if flags.get(key):
+                target.append(data)
+
+    @staticmethod
+    def text(parts):
+        return " ".join(" ".join(parts).split())
 
 
 def expected_publications():
@@ -107,7 +186,7 @@ def _authored_fixture_hashes():
 
 
 class Auditor:
-    def __init__(self, repository, group="dev.ondevice.ai", version="0.1.0-SNAPSHOT"):
+    def __init__(self, repository, group="dev.ondevice.ai", version="0.1.0-SNAPSHOT", require_documentation=False):
         self.root = Path(repository).resolve()
         self.group, self.version = group, version
         if (not re.fullmatch(r"[A-Za-z0-9]+(?:\.[A-Za-z0-9]+)+", group)
@@ -125,6 +204,10 @@ class Auditor:
         self.release_inputs = {}
         self.release_directories = {}
         self.release_coordinate_inventory = None
+        if type(require_documentation) is not bool:
+            raise AuditError("Documentation requirement must be a boolean")
+        self.require_documentation = require_documentation
+        self.documentation_archives = []
         self.authored_fixtures = _authored_fixture_hashes()
 
     @property
@@ -377,6 +460,67 @@ class Auditor:
                           "scmPresent": root.find("m:scm", NS) is not None, "developersPresent": root.find("m:developers", NS) is not None,
                           "dependencies": [{key: _safe_label(value) if value is not None else None for key, value in row.items()} for row in dependencies]})
 
+    def documentation(self, raw, artifact, location):
+        library = expected_publications()[artifact]
+        namespace, anchors = DOCUMENTATION_MODULES[library]
+        before = len(self.findings)
+        index_verified, declarations, matched_anchors = False, 0, 0
+        try:
+            with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+                entries = archive.infolist()
+                if len(entries) > MAX_ARCHIVE_ENTRIES or len({entry.filename for entry in entries}) != len(entries):
+                    raise AuditError("Documentation entry inventory exceeds its bound or contains duplicates")
+                html = []
+                html_bytes = 0
+                for entry in entries:
+                    name = entry.filename[:-1] if entry.is_dir() else entry.filename
+                    mode = stat.S_IFMT(entry.external_attr >> 16)
+                    if (entry.filename != entry.orig_filename or not re.fullmatch(r"[A-Za-z0-9_./-]+", name)
+                            or PurePosixPath(name).is_absolute() or any(part in {"", ".", ".."} for part in name.split("/"))
+                            or mode not in {0, stat.S_IFREG, stat.S_IFDIR} or entry.flag_bits & 1):
+                        raise AuditError("Unsafe documentation archive entry")
+                    if entry.is_dir() or not name.endswith(".html"):
+                        continue
+                    html_bytes += entry.file_size
+                    if entry.file_size > MAX_DOCUMENTATION_PAGE_BYTES or html_bytes > MAX_DOCUMENTATION_HTML_BYTES:
+                        raise AuditError("Documentation HTML exceeds its bound")
+                    html.append(entry)
+                if not html:
+                    self.finding(location, "documentation_archive_contains_no_html")
+                prefix = library + "/" + namespace + "/"
+                for entry in html:
+                    if entry.filename != "index.html" and not entry.filename.startswith(prefix):
+                        continue
+                    with archive.open(entry) as source:
+                        data = source.read(MAX_DOCUMENTATION_PAGE_BYTES + 1)
+                    if len(data) != entry.file_size or len(data) > MAX_DOCUMENTATION_PAGE_BYTES:
+                        raise AuditError("Documentation page changed beyond its bound")
+                    page = DocumentationPage(data)
+                    title, heading, signature = (page.text(parts) for parts in [page.titles, page.headings, page.signatures])
+                    if entry.filename == "index.html":
+                        index_verified = title == library and heading.replace(" ", "") == library and any(
+                            identity.startswith(library + "::") for identity in page.page_ids)
+                        if not index_verified:
+                            self.finding(location, "documentation_module_identity_mismatch")
+                    elif ("classlike" in page.page_types
+                          and any(identity.startswith(library + "::" + namespace + "/") for identity in page.page_ids)
+                          and re.search(r"\b(?:class|interface|object|enum)\b", signature)):
+                        declarations += 1
+                        if (title in anchors and heading.replace(" ", "") == title and re.search(r"\b" + re.escape(title) + r"\b", signature)
+                                and any(identity.startswith(library + "::" + namespace + "/" + title + "/")
+                                        for identity in page.page_ids)):
+                            matched_anchors += 1
+                if not any(entry.filename == "index.html" for entry in html):
+                    self.finding(location, "documentation_archive_missing_root_index")
+                if not matched_anchors:
+                    self.finding(location, "documentation_archive_missing_public_module_declaration")
+        except (AuditError, OSError, RuntimeError, UnicodeError, ValueError, zipfile.BadZipFile, NotImplementedError):
+            self.finding(location, "invalid_or_unbounded_documentation_archive")
+        self.documentation_archives.append({"artifact": artifact, "module": library, "namespace": namespace,
+                                            "indexVerified": index_verified, "declarationHtmlPages": declarations,
+                                            "publicAnchorPages": matched_anchors,
+                                            "identityVerified": len(self.findings) == before and index_verified and matched_anchors > 0})
+
     def json_metadata(self, value, location):
         if isinstance(value, dict):
             for key, content in value.items():
@@ -425,7 +569,10 @@ class Auditor:
                             if source_count == 0 and not intentional_empty:
                                 self.finding(location, "source_jar_contains_no_source_files")
                         if classifier == "javadoc":
-                            self.finding(location, "documentation_archive_requires_separate_content_review", "review")
+                            if self.require_documentation:
+                                self.documentation(raw, artifact, location)
+                            else:
+                                self.finding(location, "documentation_archive_requires_separate_content_review", "review")
                     elif extension == "pom":
                         self.pom(raw, artifact, location)
                     elif extension == "module":
@@ -447,6 +594,8 @@ class Auditor:
             required = {(extension, classifier) for _, extension, classifier in publication["files"].values()}
             if not {("pom", ""), ("module", ""), ("jar", "sources"), ("txt", "license")} <= required:
                 self.finding(artifact, "publication_missing_pom_module_sources_or_license")
+            if self.require_documentation and ("jar", "javadoc") not in required:
+                self.finding(artifact, "publication_missing_required_documentation")
 
     def check_variants(self):
         for artifact, module in self.variants.items():
@@ -540,12 +689,24 @@ class Auditor:
                                  sorted((self.label(path), values[0]) for path, values in self.release_inputs.items()))
             release_binding = {"selectionMode": "exact-release", "selectionManifestFileCount": len(self.release_inputs),
                                "selectionManifestBytes": sum(values[1] for values in self.release_inputs.values())}
+        documentation_binding = {}
+        if self.require_documentation:
+            documentation_binding = {"documentationValidation": {
+                "required": True, "requiredPublicationCount": len(self.selected),
+                "archivesInspected": len(self.documentation_archives),
+                "identityVerifiedArchiveCount": sum(row["identityVerified"] for row in self.documentation_archives),
+                "declarationHtmlPages": sum(row["declarationHtmlPages"] for row in self.documentation_archives),
+                "publicAnchorPages": sum(row["publicAnchorPages"] for row in self.documentation_archives),
+                "publications": self.documentation_archives,
+                "scope": "Bounded Dokka HTML index and known public declaration identity checks; anchors require review when public APIs are renamed.",
+                "limitations": "Does not establish complete API documentation, rendering/link quality, legal clearance or publication readiness."}}
         return {
             "schemaVersion": 1, "status": "needs_review" if self.findings else "passed",
             "group": self.group, "version": self.version, "libraryCount": len(LIBRARIES),
             "selectedPublicationCount": len(self.selected), "counts": dict(self.counts),
             "selectionManifestSha256": hashlib.sha256(manifest.encode()).hexdigest(),
             **release_binding,
+            **documentation_binding,
             "selectedPublications": {name: {"library": expected_publications()[name], "snapshotValues": [_safe_label(value) for value in row["snapshotValues"]]}
                                      for name, row in sorted(self.selected.items())},
             "configuredInventory": configured, "sourceJars": self.sources, "poms": self.poms,
@@ -557,8 +718,8 @@ class Auditor:
                              if self.is_release else "Only metadata-selected files for this version are inspected; older snapshot files are excluded.")]}
 
 
-def audit(repository, inventory_log=None, group="dev.ondevice.ai", version="0.1.0-SNAPSHOT"):
-    return Auditor(repository, group, version).result(inventory_log)
+def audit(repository, inventory_log=None, group="dev.ondevice.ai", version="0.1.0-SNAPSHOT", require_documentation=False):
+    return Auditor(repository, group, version, require_documentation).result(inventory_log)
 
 
 def main(argv=None):
@@ -567,9 +728,11 @@ def main(argv=None):
     parser.add_argument("--inventory-log", type=Path)
     parser.add_argument("--group", default="dev.ondevice.ai")
     parser.add_argument("--version", default="0.1.0-SNAPSHOT")
+    parser.add_argument("--require-documentation", action="store_true",
+                        help="Require bounded, module-matching Dokka HTML documentation in every selected publication")
     args = parser.parse_args(argv)
     try:
-        result = audit(args.repository, args.inventory_log, args.group, args.version)
+        result = audit(args.repository, args.inventory_log, args.group, args.version, args.require_documentation)
     except (AuditError, OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError):
         print(json.dumps({"schemaVersion": 1, "status": "failed", "classification": "invalid_or_unreadable_staging_input"}))
         return 2

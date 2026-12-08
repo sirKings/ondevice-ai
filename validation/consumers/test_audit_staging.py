@@ -23,6 +23,24 @@ def zipped(entries):
     return output.getvalue()
 
 
+def documentation_pages(module="core", namespace="dev.ondevice.ai.core", declaration="InferenceProvider"):
+    # Small authored equivalents of Dokka module/declaration pages. Scripts and
+    # navigation are intentionally unnecessary to read the public signature.
+    heading = "Inference<wbr>Provider" if declaration == "InferenceProvider" else declaration
+    return {
+        "index.html": (f'<html><head><title>{module}</title></head><body>'
+                       f'<div class="main-content" id="content" pageIds="{module}::////PointingToDeclaration//1239919082">'
+                       f'<h1>{module}</h1><p>Public Kotlin API</p></div></body></html>').encode(),
+        f"{module}/{namespace}/-inference-provider/index.html": (
+            f'<html><head><title>{declaration}</title></head><body>'
+            f'<div class="main-content" data-page-type="classlike" id="content" pageIds="{module}::{namespace}/{declaration}///PointingToDeclaration//1239919082">'
+            f'<h1>{heading}</h1><div class="symbol monospace"><span>interface </span>{declaration}'
+            '<div><span>abstract </span>fun status()</div></div>'
+            '<p>Application-owned provider contract.</p></div></body></html>').encode(),
+        "scripts/navigation.js": b"/* navigation asset */",
+    }
+
+
 class StagingAuditTests(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()
@@ -143,6 +161,18 @@ class StagingAuditTests(unittest.TestCase):
     def release_result(self, fixture):
         root, group, version, _ = fixture
         return audit.audit(root, group=group, version=version)
+
+    def add_documentation(self):
+        entries = {"META-INF/LICENSE": self.sdk_license, **documentation_pages()}
+        for artifact in self.files:
+            self.put(artifact, "jar", "javadoc", zipped(entries))
+            self.metadata(artifact)
+
+    def documentation_result(self, fixture=None):
+        if fixture:
+            root, group, version, _ = fixture
+            return audit.audit(root, group=group, version=version, require_documentation=True)
+        return audit.audit(self.root, require_documentation=True)
 
     def test_complete_latest_snapshots_sources_variants_and_sidecars_pass(self):
         result = self.result()
@@ -540,6 +570,136 @@ class StagingAuditTests(unittest.TestCase):
         self.assertFalse(path.exists())
         self.assertTrue(path.is_symlink())
         self.assertEqual({"unexpected_publication_coordinate": 1}, self.release_result(fixture)["findingCounts"])
+
+    def test_documentation_is_opt_in_and_missing_for_every_selected_publication(self):
+        for fixture in [None, self.release_fixture()]:
+            with self.subTest(mode="release" if fixture else "snapshot"):
+                default = self.release_result(fixture) if fixture else self.result()
+                self.assertEqual("passed", default["status"])
+                self.assertNotIn("documentationValidation", default)
+                required = self.documentation_result(fixture)
+                self.assertEqual({"publication_missing_required_documentation": 5}, required["findingCounts"])
+                self.assertEqual(5, required["documentationValidation"]["requiredPublicationCount"])
+                self.assertEqual(0, required["documentationValidation"]["archivesInspected"])
+
+    def test_documentation_module_identity_passes_for_all_platform_publications(self):
+        self.add_documentation()
+        for fixture in [None, self.release_fixture()]:
+            with self.subTest(mode="release" if fixture else "snapshot"):
+                result = self.documentation_result(fixture)
+                self.assertEqual("passed", result["status"])
+                docs = result["documentationValidation"]
+                self.assertEqual(5, docs["archivesInspected"])
+                self.assertEqual(5, docs["identityVerifiedArchiveCount"])
+                self.assertEqual(5, docs["publicAnchorPages"])
+                self.assertEqual(30, result["counts"]["selectedFiles"])
+                self.assertEqual(120, result["counts"]["sidecarChecks"])
+                self.assertTrue(all(row["module"] == "core" for row in docs["publications"]))
+                default = self.release_result(fixture) if fixture else self.result()
+                self.assertEqual({"documentation_archive_requires_separate_content_review": 5}, default["findingCounts"])
+                self.assertNotIn("documentationValidation", default)
+
+    def test_snapshot_documentation_must_be_selected_by_metadata(self):
+        self.save(self.target("core", "jar", "javadoc"), zipped({"META-INF/LICENSE": self.sdk_license, **documentation_pages()}))
+        result = self.documentation_result()
+        self.assertEqual({"publication_missing_required_documentation": 5}, result["findingCounts"])
+
+    def test_documentation_rejects_empty_assets_only_and_index_only_with_valid_checksums(self):
+        self.add_documentation()
+        valid = documentation_pages()
+        for entries in [{}, {"scripts/navigation.js": b"/* asset */"}, {"index.html": valid["index.html"]}]:
+            with self.subTest(files=sorted(entries)):
+                fixture = self.release_fixture()
+                path = fixture[3][("core", "jar", "javadoc")]
+                self.save(path, zipped({"META-INF/LICENSE": self.sdk_license, **entries}))
+                result = self.documentation_result(fixture)
+                self.has(result, "documentation_archive_missing_public_module_declaration")
+                self.assertEqual(4, result["documentationValidation"]["identityVerifiedArchiveCount"])
+                self.assertNotIn("missing_or_mismatched_checksum_sidecar", result["findingCounts"])
+
+    def test_wrong_module_test_only_and_sample_pages_cannot_satisfy_documentation(self):
+        self.add_documentation()
+        for entries in [documentation_pages("retrieval", "dev.ondevice.ai.retrieval", "OfflineRetriever"),
+                        documentation_pages(declaration="InferenceProviderTest"),
+                        documentation_pages(namespace="dev.ondevice.ai.core.testing"),
+                        documentation_pages(namespace="dev.ondevice.ai.sample")]:
+            with self.subTest(paths=sorted(entries)):
+                fixture = self.release_fixture()
+                self.save(fixture[3][("core", "jar", "javadoc")], zipped({"META-INF/LICENSE": self.sdk_license, **entries}))
+                result = self.documentation_result(fixture)
+                self.has(result, "documentation_archive_missing_public_module_declaration")
+                self.assertEqual(4, result["documentationValidation"]["identityVerifiedArchiveCount"])
+
+    def test_navigation_and_script_text_are_not_declaration_content(self):
+        self.add_documentation()
+        entries = documentation_pages()
+        declaration = next(path for path in entries if path.startswith("core/"))
+        entries[declaration] = (
+            b'<html><title>InferenceProvider</title><nav><h1>InferenceProvider</h1>'
+            b'<div class="symbol">interface InferenceProvider</div></nav>'
+            b'<div class="main-content" data-page-type="classlike" pageIds="core::dev.ondevice.ai.core/InferenceProvider///PointingToDeclaration//1239919082">'
+            b'<h1>InferenceProvider</h1><script><div class="symbol">interface InferenceProvider</div></script>'
+            b'</div></html>')
+        fixture = self.release_fixture()
+        self.save(fixture[3][("core", "jar", "javadoc")], zipped({"META-INF/LICENSE": self.sdk_license, **entries}))
+        self.has(self.documentation_result(fixture), "documentation_archive_missing_public_module_declaration")
+
+    def test_documentation_requires_root_index_identity(self):
+        self.add_documentation()
+        for replacement in [None, b"<html><title>core</title><h1>core</h1></html>"]:
+            with self.subTest(missing=replacement is None):
+                fixture = self.release_fixture()
+                entries = documentation_pages()
+                if replacement is None:
+                    del entries["index.html"]
+                else:
+                    entries["index.html"] = replacement
+                self.save(fixture[3][("core", "jar", "javadoc")], zipped({"META-INF/LICENSE": self.sdk_license, **entries}))
+                result = self.documentation_result(fixture)
+                self.has(result, "documentation_archive_missing_root_index" if replacement is None else "documentation_module_identity_mismatch")
+                self.assertEqual(4, result["documentationValidation"]["identityVerifiedArchiveCount"])
+
+    def test_required_documentation_preserves_unsafe_archive_and_license_checks(self):
+        self.add_documentation()
+        for entries in [{"META-INF/LICENSE": b"wrong license", **documentation_pages()},
+                        {"META-INF/LICENSE": self.sdk_license, **documentation_pages(), "../escape.html": b"unsafe"}]:
+            fixture = self.release_fixture()
+            self.save(fixture[3][("core", "jar", "javadoc")], zipped(entries))
+            result = self.documentation_result(fixture)
+            self.assertEqual("needs_review", result["status"])
+            self.has(result, "sdk_license_archive_digest_mismatch" if entries["META-INF/LICENSE"] != self.sdk_license else
+                     "invalid_or_unbounded_documentation_archive")
+        self.assertFalse((self.root.parent / "escape.html").exists())
+
+    def test_documentation_page_bound_and_utf8_are_enforced(self):
+        self.add_documentation()
+        fixture = self.release_fixture()
+        with mock.patch.object(audit, "MAX_DOCUMENTATION_PAGE_BYTES", 64):
+            self.has(self.documentation_result(fixture), "invalid_or_unbounded_documentation_archive")
+        entries = documentation_pages()
+        entries["index.html"] = b"\xff"
+        self.save(fixture[3][("core", "jar", "javadoc")], zipped({"META-INF/LICENSE": self.sdk_license, **entries}))
+        self.has(self.documentation_result(fixture), "invalid_or_unbounded_documentation_archive")
+
+    def test_documentation_checksum_tamper_and_post_inspection_mutation_are_bound(self):
+        self.add_documentation()
+        fixture = self.release_fixture()
+        path = fixture[3][("core", "jar", "javadoc")]
+        Path(str(path) + ".sha256").write_bytes(b"0" * 64)
+        self.has(self.documentation_result(fixture), "missing_or_mismatched_checksum_sidecar")
+        fixture = self.release_fixture()
+        root, group, version, paths = fixture
+        auditor = audit.Auditor(root, group, version, require_documentation=True)
+        with mock.patch.object(auditor, "check_variants", side_effect=lambda: paths[("core", "jar", "javadoc")].write_bytes(b"changed docs")):
+            self.has(auditor.result(), "release_input_changed_during_audit")
+
+    def test_documentation_cli_flag_is_opt_in(self):
+        self.add_documentation()
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            status = audit.main(["--repository", str(self.root), "--require-documentation"])
+        self.assertEqual(0, status)
+        self.assertEqual(5, json.loads(output.getvalue())["documentationValidation"]["identityVerifiedArchiveCount"])
 
 
 if __name__ == "__main__":
