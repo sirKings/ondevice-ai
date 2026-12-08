@@ -31,23 +31,13 @@ cleanup() {
 }
 trap cleanup EXIT HUP INT TERM
 
-sdk_runtime=$(xcrun simctl list runtimes --json | python3 -c '
-import json, sys
-runtimes = [r for r in json.load(sys.stdin)["runtimes"]
-            if r.get("isAvailable") and "iOS" in r["name"]
-            and int(r["version"].split(".")[0]) >= 27]
-if not runtimes:
-    sys.exit("An installed iOS 27+ simulator runtime is required")
-print(max(runtimes, key=lambda r: tuple(map(int, r["version"].split("."))))["identifier"])
-')
-sdk_device_type=$(xcrun simctl list devicetypes --json | python3 -c '
-import json, sys
-types = [d for d in json.load(sys.stdin)["devicetypes"] if d["name"] == "iPhone 17"]
-if not types:
-    sys.exit("The iPhone 17 simulator device type is required")
-print(types[0]["identifier"])
-')
+sdk_selection=$(python3 "$sdk_script_dir/select_simulator.py")
+sdk_runtime=$(printf '%s\n' "$sdk_selection" | python3 -c 'import json, sys; print(json.load(sys.stdin)["runtimeIdentifier"])')
+sdk_device_type=$(printf '%s\n' "$sdk_selection" | python3 -c 'import json, sys; print(json.load(sys.stdin)["deviceTypeIdentifier"])')
+echo "Selected SDK-compatible simulator: $sdk_selection"
+echo "Creating owned SDK test simulator"
 sdk_simulator_id=$(xcrun simctl create "OnDeviceAI SDK Tests" "$sdk_device_type" "$sdk_runtime")
+echo "Booting owned SDK test simulator"
 xcrun simctl boot "$sdk_simulator_id"
 python3 "$sdk_script_dir/run_with_timeout.py" --timeout-seconds 180 -- \
     xcrun simctl bootstatus "$sdk_simulator_id" -b

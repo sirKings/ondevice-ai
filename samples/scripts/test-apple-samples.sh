@@ -44,23 +44,13 @@ trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM HUP
 
-sample_runtime=$(xcrun simctl list runtimes --json | python3 -c '
-import json, sys
-items = [r for r in json.load(sys.stdin)["runtimes"]
-         if r.get("isAvailable") and r.get("platform") == "iOS"
-         and int(r["version"].split(".")[0]) >= 27]
-if not items:
-    sys.exit("An installed iOS 27+ simulator runtime is required")
-print(max(items, key=lambda r: tuple(map(int, r["version"].split("."))))["identifier"])
-')
-sample_device_type=$(xcrun simctl list devicetypes --json | python3 -c '
-import json, sys
-items = [d for d in json.load(sys.stdin)["devicetypes"] if d["name"] == "iPhone 17"]
-if not items:
-    sys.exit("The iPhone 17 simulator device type is required")
-print(items[0]["identifier"])
-')
+sample_selection=$(python3 "$sample_repo_dir/apple/scripts/select_simulator.py")
+sample_runtime=$(printf '%s\n' "$sample_selection" | python3 -c 'import json, sys; print(json.load(sys.stdin)["runtimeIdentifier"])')
+sample_device_type=$(printf '%s\n' "$sample_selection" | python3 -c 'import json, sys; print(json.load(sys.stdin)["deviceTypeIdentifier"])')
+echo "Selected SDK-compatible simulator: $sample_selection"
+echo "Creating owned sample test simulator"
 sample_simulator_id=$(xcrun simctl create "OnDeviceAI Sample Tests" "$sample_device_type" "$sample_runtime")
+echo "Booting owned sample test simulator"
 xcrun simctl boot "$sample_simulator_id"
 python3 "$sample_timeout" --timeout-seconds 180 -- xcrun simctl bootstatus "$sample_simulator_id" -b
 

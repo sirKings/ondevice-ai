@@ -2,6 +2,7 @@ name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
 
 permissions:
@@ -111,8 +112,47 @@ jobs:
           xcodebuild -showsdks
       - name: Install Android SDKs used by the root project
         run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "platforms;android-37.1" "build-tools;36.0.0" "build-tools;37.0.0"'
+      - name: Derive Kotlin/Native cache key
+        id: konan_key
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import subprocess
+          import tomllib
+
+          with open("gradle/libs.versions.toml", "rb") as source:
+              kotlin = tomllib.load(source)["versions"]["kotlin"]
+          if not isinstance(kotlin, str) or not re.fullmatch(r"[0-9]+(?:\.[0-9]+){1,3}(?:[-+][A-Za-z0-9.-]+)*", kotlin):
+              raise SystemExit("A safe exact Kotlin version is required for the native cache")
+          xcode = subprocess.check_output(["xcodebuild", "-version"], text=True, timeout=30)
+          match = re.search(r"^Build version ([A-Za-z0-9._-]+)$", xcode, re.MULTILINE)
+          if match is None:
+              raise SystemExit("An active Xcode build version is required for the native cache")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"kotlin={kotlin}\nxcode={match[1]}\n")
+          print(f"Kotlin {kotlin}; Xcode build {match[1]}")
+          PY
+      - name: Restore Kotlin/Native compiler cache
+        id: konan_cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.konan
+          key: konan-v1-${{ runner.os }}-${{ runner.arch }}-kotlin-${{ steps.konan_key.outputs.kotlin }}-xcode-${{ steps.konan_key.outputs.xcode }}
+      - name: Report Kotlin/Native cache state
+        env:
+          KONAN_CACHE_HIT: ${{ steps.konan_cache.outputs.cache-hit }}
+        run: |
+          printf 'Kotlin/Native cache hit: %s\n' "$KONAN_CACHE_HIT"
       - name: Test Apple simulator and compile device libraries
+        id: native_checks
         run: ./gradlew iosSimulatorArm64Test compileKotlinIosArm64 checkKotlinAbi --console=plain
+      - name: Save successful Kotlin/Native compiler cache
+        if: github.ref == 'refs/heads/main' && steps.native_checks.outcome == 'success' && steps.konan_cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.konan
+          key: konan-v1-${{ runner.os }}-${{ runner.arch }}-kotlin-${{ steps.konan_key.outputs.kotlin }}-xcode-${{ steps.konan_key.outputs.xcode }}
       - name: Build the Swift companions and run simulator tests
         run: |
           python3 apple/scripts/prepare-onnx.py
