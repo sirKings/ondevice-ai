@@ -163,6 +163,19 @@ confirmed the library repository remains private. No source push, hosted-CI run,
 publisher token, GPG/Apple signing, artifact upload, tag, model/cloud inference or
 physical-device operation occurred in this stage.
 
+## Local release signing preparation — 8 December 2026
+
+The [signing guide](signing.md) separates library release signatures from
+developers' app signing. It provides a user-run interactive `sirKings` key setup,
+a frozen unsigned signing workspace and an offline public-certificate /
+single-payload verifier. The [new receipt](../../validation/releases/results/2026-12-08/signing-preparation.json)
+records 694 local Python tests and a checked preliminary workspace with
+581 missing signatures, zero present and no fingerprint pin. Its exact three
+unsigned evidence files and all 2,905 extracted repository files are bound.
+No real maintainer key or release signatures were created. The private-key
+passphrase must be entered locally through Pinentry; key backup, public
+distribution, signing and Central acceptance remain later steps.
+
 ## Documentation notice delivery and unsigned review — 8 December 2026
 
 The later `build/maven-staging-alpha-notices-02` passed `stageLibraries`,

@@ -61,6 +61,11 @@ requires detached signatures for the payloads; the
 [signature requirements](https://central.sonatype.org/publish/requirements/)
 remain a later stage.
 
+The next [local signing workflow](signing.md) freezes this review into a separate
+workspace and supports public-certificate and single-payload verification. The
+preliminary workspace has no fingerprint pin or signatures. The unsigned review
+itself remains unchanged; no key or signature belongs in this directory.
+
 The 93 retained licence/notice files cover the recorded project, package and
 conservative dependency candidates. Font package and project-attribution variants
 remain together, unchanged. These files and their delivery do not establish a

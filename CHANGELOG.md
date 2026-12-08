@@ -27,6 +27,22 @@ remain open. See the [publication record](docs/releases/publication-proposal.md)
   inspectable local artifacts and does not enable a public repository, signing
   or release upload.
 
+### Local signing preparation — 8 December 2026
+
+- Added an interactive, user-run `sirKings` release-key setup outside source
+  trees, an exact unsigned signing workspace and an offline public-certificate /
+  single-payload verifier. Library users keep their own application signing.
+- The [new receipt](validation/releases/results/2026-12-08/signing-preparation.json)
+  records 694 local Python tests, including 67 release-tooling tests. Temporary
+  TEST-ONLY keys exercise actual RSA/SHA-256 verification and policy failures.
+  Review fixes bound repeated ZIP metadata reads and protect key-home/input
+  paths against unsafe shared directories, symlinks and nonregular files.
+- The real preliminary workspace has 581 unsigned payloads, 2,324 sidecars and
+  exact copies of the three prior review evidence files. No maintainer key,
+  release signatures, publisher credentials, upload, push or Actions run was
+  created. Key creation, backups, public distribution, signing and complete
+  candidate approval remain pending. Apple app signing remains LENCE LTD.
+
 ### Documentation notice delivery and unsigned review — 8 December 2026
 
 - Added exact documentation notice delivery for **52 pinned static assets +

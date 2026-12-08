@@ -1,0 +1,135 @@
+# Maven release signing
+
+Maven Central requires OpenPGP signatures for published library artifacts. A
+consumer can verify those signatures against the maintainer's public key. This
+is separate from Android or Apple application signing: developers sign their
+apps with their own credentials. Building this repository or using its libraries
+requires no access to the maintainer's private release key. The key is never
+shipped in an SDK, sample or repository. Apple sample signing remains LENCE LTD.
+
+This workflow covers local preparation and verification. It does not upload a
+key, request a publisher token, publish a package or approve a release.
+
+## Create the maintainer key locally
+
+The selected public identity is `sirKings`, with no email address. The initial
+supported profile is a version 4 RSA primary key with certification and signing
+usage, at least 3,072 bits and a finite future expiry. The setup command requests
+RSA 3,072 and a one-year expiry. This conservative primary-key profile follows
+[Sonatype's current signing guidance](https://central.sonatype.org/publish/requirements/gpg/).
+It is a local compatibility choice; Central acceptance still requires a later
+deployment validation.
+
+From the repository root, review the public parameters without writing a key:
+
+```sh
+python3 validation/releases/create_key.py plan \
+  --home "$HOME/.ondevice-ai-release-signing"
+```
+
+Run creation yourself in a Terminal on your Mac:
+
+```sh
+python3 validation/releases/create_key.py create \
+  --home "$HOME/.ondevice-ai-release-signing"
+```
+
+Enter a strong, nonempty passphrase into GnuPG's Pinentry prompt. Cancel creation
+if you cannot set one; the helper cannot prove passphrase protection from GPG's
+exit code. Never put the passphrase in chat,
+command arguments, source code or environment variables. The helper accepts no
+passphrase argument. It requires an interactive terminal and a new, private
+directory outside source trees, under an existing parent owned by you. It rejects
+existing homes, symlink paths and writable shared parents. It
+does not change the default GPG keyring. An interrupted generation leaves its
+home intact because it may already contain a key and revocation certificate.
+Review that home locally before retrying; do not delete it automatically.
+
+A successful process exit is not yet a verified production key or permission to
+sign. Next inspect only the public key, record its complete primary fingerprint,
+and export its **public certificate** for the checks below. Do not export a
+private key into this repository. GnuPG's
+[key-management documentation](https://www.gnupg.org/documentation/manuals/gnupg/OpenPGP-Key-Management.html)
+describes key expiry and the automatically generated revocation certificate.
+Make an encrypted offline backup of the private key and keep the revocation
+certificate separately protected before relying on the key for a release.
+
+Public-key distribution is a separate, explicit step. A public certificate
+exposes its user ID and fingerprint; a keyserver upload can be retained by
+others. A name-only user ID also needs a compatible distribution route. Do not
+assume that a certificate can be removed after publication. Keyserver discovery
+and Central acceptance have not been established by these local commands.
+
+## Freeze the signing inputs
+
+Start with the previously checked [unsigned review](unsigned-review.md), and
+choose a new ignored output directory:
+
+```sh
+python3 validation/releases/signing_workspace.py prepare \
+  --review-directory build/central-unsigned-review-02 \
+  --output build/central-signing-next
+
+python3 validation/releases/signing_workspace.py check \
+  --directory build/central-signing-next
+```
+
+The workspace holds an exact copy of the three unsigned evidence files and an
+extracted Maven repository. Its manifest records each payload's size, digest
+and expected detached-signature path. It reuses the unsigned review audit;
+source reviews and stages stay unchanged. All upload, publication and signature
+verification controls remain false.
+
+Once a full primary fingerprint has been reviewed, prepare a new workspace with
+`--expected-primary-fingerprint FULL_PRIMARY_FINGERPRINT` added to preparation.
+Merely finding an `.asc` file does not verify
+a signature. Pending-signature inventory is an explicit check mode and cannot
+make the workspace upload-ready.
+
+## Verify public material offline
+
+The verifier uses an explicitly supplied public certificate, a pinned complete
+primary fingerprint, and the frozen payload digests. It uses a temporary GPG
+home with automatic network lookup disabled and an explicitly selected public
+keyring. A bounded public-packet check rejects private-key material before any
+temporary certificate or keyring is written. GPG performs cryptographic
+verification; the Python tools do not implement cryptography.
+
+Inspect an explicitly exported public certificate using its complete fingerprint:
+
+```sh
+python3 validation/releases/verify_signatures.py inspect-key \
+  --public-key PUBLIC_CERTIFICATE.asc \
+  --expected-primary-fingerprint FULL_PRIMARY_FINGERPRINT
+```
+
+After a signature has been produced separately, verify one selected payload:
+
+```sh
+python3 validation/releases/verify_signatures.py verify-one \
+  --workspace build/central-signing-next \
+  --payload io/github/sirkings/ondeviceai/core/0.1.0-alpha1/core-0.1.0-alpha1.pom \
+  --public-key PUBLIC_CERTIFICATE.asc \
+  --expected-primary-fingerprint FULL_PRIMARY_FINGERPRINT
+```
+
+The certificate and fingerprint names above are placeholders. `verify-one`
+checks one planned payload against the workspace before and after verification;
+it does not declare that every artifact is signed. GnuPG 2.4 or newer with the
+required isolation/status features is needed; the local tested version is 2.5.20.
+
+The first supported path accepts signatures made by the RSA primary key with
+SHA-256, SHA-384 or SHA-512. It checks current key expiry, revocation information
+present in the supplied certificate and signature validity. It does not establish
+that the offline certificate includes every newer revocation or update.
+
+GPG status records and full fingerprints matter: a successful exit code or a
+human-readable “good signature” line alone is insufficient. In particular,
+[GPG documents that `gpgv` does not check expired or revoked keys](https://www.gnupg.org/documentation/manuals/gnupg/gpgv.html).
+The local verifier therefore uses GPG's key and signature status checks as well.
+
+All expected payload signatures must pass against unchanged workspace inputs.
+That result would establish local signature consistency, not legal clearance,
+namespace ownership, approved public exposure, keyserver availability or Central
+acceptance. Publisher transport, complete notice/source review and final release
+approval remain separate gates.

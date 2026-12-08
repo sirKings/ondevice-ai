@@ -1,0 +1,417 @@
+{
+  "controls": {
+    "gitPushPerformed": false,
+    "hostedActionsStarted": false,
+    "legalClearance": false,
+    "liveInference": false,
+    "physicalDeviceWork": false,
+    "publicationAuthorized": false,
+    "publicationPerformed": false,
+    "publisherTokenCreated": false,
+    "releaseArtifactSigningPerformed": false,
+    "releaseSignatureVerificationComplete": false,
+    "securityClearance": false,
+    "uploadReady": false
+  },
+  "keySetup": {
+    "algorithm": "RSA3072",
+    "emailIncluded": false,
+    "interactivePinentryRequired": true,
+    "keyserverPublicationPerformed": false,
+    "maintainerKeyGenerationPerformed": false,
+    "maintainerPrimaryFingerprint": null,
+    "maintainerPublicCertificateInspected": false,
+    "newHomeOutsideSourceTrees": true,
+    "nonemptyPassphraseRequiredByProcedure": true,
+    "passphraseProtectionVerifiedByTool": false,
+    "planResult": {
+      "algorithm": "rsa3072",
+      "expiry": "1y",
+      "interactivePinentryRequired": true,
+      "keyGenerationPerformed": false,
+      "networkPerformed": false,
+      "privateKeyExported": false,
+      "signingPerformed": false,
+      "status": "key-setup-plan",
+      "usage": [
+        "cert",
+        "sign"
+      ],
+      "userId": "sirKings"
+    },
+    "privateKeyExported": false,
+    "requestedExpiry": "1y",
+    "selectedPublicUserId": "sirKings",
+    "usage": [
+      "certify",
+      "sign"
+    ]
+  },
+  "limitations": [
+    "The real key still requires the maintainer to create it locally using a nonempty Pinentry passphrase and to protect backup/revocation material.",
+    "No current release payload has a detached signature; the preliminary workspace has no approved fingerprint pin.",
+    "Offline verification can inspect revocation state only in its supplied certificate snapshot; certificate freshness is unverified.",
+    "Name-only certificate keyserver distribution, remote retrieval and Central deployment acceptance remain unverified.",
+    "Complete native/Maven/documentation source-notice correspondence, final candidate provenance, signed-app and public-exposure approval gates remain open.",
+    "Apple app signing remains separate and configured to LENCE LTD; no Apple signing changes were made."
+  ],
+  "localCheckReports": [
+    {
+      "path": "build/release-signing/workspace-checks-01/01.json",
+      "sha256": "8f55b5dad7ca872e2edbd4c4bca618038c5700af04593c04ee086c4cd4611c49",
+      "sizeBytes": 820
+    },
+    {
+      "path": "build/release-signing/workspace-checks-01/02.json",
+      "sha256": "de59ad87f82198c4b002e9b92352507eb1482c07c12ea647d34b07a70138249f",
+      "sizeBytes": 818
+    },
+    {
+      "path": "build/release-signing/workspace-checks-01/03.json",
+      "sha256": "5ebb8f1977273f27fe7e6ed30a6fdfbd3a42547f8cba9e4426997d10b9a5a562",
+      "sizeBytes": 289
+    },
+    {
+      "path": "build/release-signing/workspace-checks-01/04.json",
+      "sha256": "679177d3880209c7d04285a683f5fe9e3a8f872fb24ae38d1a0e9582c8be4ceb",
+      "sizeBytes": 401
+    }
+  ],
+  "recordedOn": "2026-12-08",
+  "review": {
+    "additionalChecks": [
+      "Enforce signature creation within primary key lifetime.",
+      "Select public-only GPG keyring; no agent startup, public import or automatic key lookup.",
+      "Treat pending signature files as unverified and retain false publication controls."
+    ],
+    "closedFindings": [
+      "Reject writable or foreign key-home ancestors; require existing private parent.",
+      "Bound repeated ZIP constructor metadata reads after EOCD validation.",
+      "Use no-follow nonblocking descriptor reads for public certificate/signature/payload snapshots."
+    ],
+    "scope": "Internal focused review, not an independent security certification."
+  },
+  "schemaVersion": 1,
+  "scope": "Local maintainer tooling and unsigned workspace; no production key or artifact signatures.",
+  "sourceGuard": {
+    "completeSecurityClaimed": false,
+    "report": {
+      "path": "build/security-guard/release-signing-tools-01/report.json",
+      "sha256": "8a89f6e39e620d0d9fb30bedd4bd987ede599fca7eac71869535c38655684f37",
+      "sizeBytes": 3848
+    },
+    "reviewedFindingCount": 4,
+    "scope": "Committed tool-stage source and reachable history before this receipt/documentation commit.",
+    "status": "passed",
+    "unreviewedFindingCount": 0
+  },
+  "sourceState": {
+    "baseRevision": "1e2165a4ca15d842aa5fed6b9836d7eea63a21c2",
+    "exactCleanHeadTestClaimed": false,
+    "sourceBindings": [
+      {
+        "path": "validation/releases/create_key.py",
+        "sha256": "bbb4d8c8ee11f424dde0aadb55c54765332fac93f65f706a462d49e4bbc1ad3e",
+        "sizeBytes": 4940
+      },
+      {
+        "path": "validation/releases/test_create_key.py",
+        "sha256": "0448d86629911da06a9d6e59b0efe3b56d48bb6f73ed91118baebc2548cfa449",
+        "sizeBytes": 8093
+      },
+      {
+        "path": "validation/releases/signing_workspace.py",
+        "sha256": "fc091d7398d80b45300c2e27705b98834e9c86bb6301b192a8fd203151f54ec9",
+        "sizeBytes": 20769
+      },
+      {
+        "path": "validation/releases/test_signing_workspace.py",
+        "sha256": "29c155b0de03ceeb18210758a5d632e051058edb25993640cd2efa610a411acd",
+        "sizeBytes": 16746
+      },
+      {
+        "path": "validation/releases/verify_signatures.py",
+        "sha256": "014db2aed96b640c82ebda969c086d82d6f989aede9fb93e926dfb132b55212e",
+        "sizeBytes": 22262
+      },
+      {
+        "path": "validation/releases/test_verify_signatures.py",
+        "sha256": "abe889cc5f0065a43f6c267500661c2e0c91771e04de70304b786fbd8723e62d",
+        "sizeBytes": 18089
+      },
+      {
+        "path": ".gitattributes",
+        "sha256": "64b352ed95856ba30b3549f8a4dcbf07ae2fcf90c3c1aebfeade5238ed068d5d",
+        "sizeBytes": 551
+      },
+      {
+        "path": "validation/notices/dokka.py",
+        "sha256": "f6a0e80cc5d4d3a22e64d1b78e1a921bdc393f823efa526475e4f5572a150d01",
+        "sizeBytes": 14321
+      },
+      {
+        "path": "validation/notices/test_dokka.py",
+        "sha256": "bb5f23a8badb2d7203b2dca11015e6ca67fe8a9350be185cfffe02171be6b3b1",
+        "sizeBytes": 11122
+      },
+      {
+        "path": "validation/releases/prepare_bundle.py",
+        "sha256": "c02ff4cde5d08bc6d3e6e67cf5aba4b41505466e3540c57c869c117ef2f4e491",
+        "sizeBytes": 27537
+      },
+      {
+        "path": "validation/releases/test_prepare_bundle.py",
+        "sha256": "40158fba6acc8d56294f47ffb24d3f29913a9e4eb8ad140000d876b9a8c20add",
+        "sizeBytes": 23939
+      },
+      {
+        "path": "validation/notices/documentation/manifest.json",
+        "sha256": "908970b40122dbe55718551447b652d51708239b674336f3a1646deb272491fd",
+        "sizeBytes": 78411
+      },
+      {
+        "path": "apple/scripts/prepare_swift_feed.py",
+        "sha256": "c543db8b5827dbb83a9a51421ac124d80c5cd035ffc6ce167433fac64ca7e862",
+        "sizeBytes": 15572
+      },
+      {
+        "path": "apple/scripts/test_prepare_swift_feed.py",
+        "sha256": "c511055ca15805abbd2c1c05d55df0b4d86a7a6d416e28626f6bb49bc324e21c",
+        "sizeBytes": 18360
+      },
+      {
+        "path": "gradle/documentation.gradle",
+        "sha256": "a4e3c517d3e9bb85cca203d18b0c42aa1b69e3dd4560b95cad9e5f62b6a218d4",
+        "sizeBytes": 6107
+      },
+      {
+        "path": "apple/scripts/build_distribution_framework.py",
+        "sha256": "add5f6b417e56abac55a2752802a56fe66a8a7f9183df75331d3682713f3b56a",
+        "sizeBytes": 8877
+      },
+      {
+        "path": "apple/scripts/package_distribution.py",
+        "sha256": "83bf9bca0bd9110fff148a761e8399f46f3aff4cc45e6af8141db63fb40fa7bd",
+        "sizeBytes": 31758
+      },
+      {
+        "path": "apple/scripts/test_build_distribution_framework.py",
+        "sha256": "369cad9718a8eec19574dbd9a21960829caaf2f5fd18f1961b099ff995ac46d1",
+        "sizeBytes": 17010
+      },
+      {
+        "path": "apple/scripts/test_package_distribution.py",
+        "sha256": "3b354e022446a059ba8ee0cb1728d9a7202be833d7e3d82c1826e7bd347b9f8d",
+        "sizeBytes": 22252
+      },
+      {
+        "path": "validation/consumers/apple-swift/prepare.py",
+        "sha256": "64c9642fae1095e25a57e06bb30c5b16f7070713191ec70ec65f251b80cbe978",
+        "sizeBytes": 11039
+      },
+      {
+        "path": "validation/consumers/apple-swift/test_prepare.py",
+        "sha256": "e4ad6c01608cc5dae177f4366a1102287b59cdc4e45c1030eab4109445d95714",
+        "sizeBytes": 11510
+      },
+      {
+        "path": "validation/consumers/audit_staging.py",
+        "sha256": "17de0d141274c0577c15a14bf9876960d625c99ff4aa4027d37a0ebfed64c1ce",
+        "sizeBytes": 44842
+      },
+      {
+        "path": "validation/consumers/test_audit_staging.py",
+        "sha256": "b311c5b5b518569b7c5cc00d9ee80da5cec8f4066cbbf4b8bcb19f0db4c1bbe2",
+        "sizeBytes": 43028
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "sha256": "947c3b9fdb3e3425169f62880e4e68fee6d41cd3981098111fdbf9a962c61326",
+        "sizeBytes": 13765
+      },
+      {
+        "path": "validation/ci/scope.py",
+        "sha256": "0573c42f96cce3805e59e25465e4907f59ffb2325ca23b46c09e21f2db91923d",
+        "sizeBytes": 8326
+      },
+      {
+        "path": "validation/ci/test_scope.py",
+        "sha256": "abd7e98560d68964488fb12567aee9df309cd1112f6b4772a2929c3603e7fde9",
+        "sizeBytes": 10960
+      },
+      {
+        "path": "validation/ci/test_workflow.py",
+        "sha256": "da13f77c9592323ad13b93c01b604b37fef6350dbb0da3014f27ac41382fe96b",
+        "sizeBytes": 11460
+      },
+      {
+        "path": "build.gradle.kts",
+        "sha256": "78820d6b1af98aaf05ca694f024a7c765572d6637e05299886146cd03adcd76a",
+        "sizeBytes": 4973
+      },
+      {
+        "path": "gradle/publishing.gradle.kts",
+        "sha256": "ffe9579c3ed414d9303028a625a4a960c8fd62d7639f345e202bcd49b88d7e1e",
+        "sizeBytes": 11889
+      },
+      {
+        "path": "apple-bindings/build.gradle.kts",
+        "sha256": "282451256f65279c4ca06308aa09cc82645e464b3ec5375b4a56bcddcf24e9b3",
+        "sizeBytes": 2861
+      }
+    ],
+    "testSourceBindingsMatchCommittedToolBytes": true,
+    "toolingRevision": "bff329035555add127a37fd2f7b682de59ab898d"
+  },
+  "status": "passed_scoped_local_release_signing_preparation",
+  "verification": {
+    "allReleaseSignaturesVerified": false,
+    "cryptographicFixtures": "Disposable TEST-ONLY key homes and authored payloads; no production identity.",
+    "gnupgTestedVersion": "2.5.20",
+    "otherPlatformOrInferenceTestsAdded": false,
+    "passedTests": 694,
+    "pythonReport": {
+      "path": "build/release-signing/python-checks-02/report.json",
+      "sha256": "7402dd44c622083808e23865f9000915b05fd19142aa4d00360cc03d38c6bc45",
+      "sizeBytes": 10450
+    },
+    "suiteCount": 12,
+    "suites": [
+      {
+        "passedTests": 33,
+        "suite": "validation/ci"
+      },
+      {
+        "passedTests": 43,
+        "suite": "validation/embeddings"
+      },
+      {
+        "passedTests": 96,
+        "suite": "apple/scripts"
+      },
+      {
+        "passedTests": 188,
+        "suite": "samples/android"
+      },
+      {
+        "passedTests": 8,
+        "suite": "validation/device"
+      },
+      {
+        "passedTests": 16,
+        "suite": "validation/text-models"
+      },
+      {
+        "passedTests": 48,
+        "suite": "validation/consumers"
+      },
+      {
+        "passedTests": 49,
+        "suite": "validation/security"
+      },
+      {
+        "passedTests": 65,
+        "suite": "validation/dependencies"
+      },
+      {
+        "passedTests": 64,
+        "suite": "validation/notices"
+      },
+      {
+        "passedTests": 17,
+        "suite": "validation/consumers/apple-swift"
+      },
+      {
+        "passedTests": 67,
+        "suite": "validation/releases"
+      }
+    ],
+    "verifiedProductionPayloadCount": 0,
+    "verifierScope": "Public certificate inspection and one selected frozen payload; no all-artifacts completeness claim."
+  },
+  "workspace": {
+    "directory": "build/central-signing-workspace-01",
+    "evidence": [
+      {
+        "frozenCopy": {
+          "path": "build/central-signing-workspace-01/evidence/unsigned-review.zip",
+          "sha256": "193dc1ef6eab57c8e8375cb461e6f0dfe3365a487da665ff203314b80d5049ab",
+          "sizeBytes": 76932357
+        },
+        "source": {
+          "path": "build/central-unsigned-review-02/unsigned-review.zip",
+          "sha256": "193dc1ef6eab57c8e8375cb461e6f0dfe3365a487da665ff203314b80d5049ab",
+          "sizeBytes": 76932357
+        }
+      },
+      {
+        "frozenCopy": {
+          "path": "build/central-signing-workspace-01/evidence/plan.json",
+          "sha256": "5c8bc4a7c14d022999e3e1977778d2f301821aae2ba48a63e3c5fddf81a76f9a",
+          "sizeBytes": 983644
+        },
+        "source": {
+          "path": "build/central-unsigned-review-02/plan.json",
+          "sha256": "5c8bc4a7c14d022999e3e1977778d2f301821aae2ba48a63e3c5fddf81a76f9a",
+          "sizeBytes": 983644
+        }
+      },
+      {
+        "frozenCopy": {
+          "path": "build/central-signing-workspace-01/evidence/audit.json",
+          "sha256": "b01f0d27aa37a0464bb5622e7e5fab1758e4cc9eeb9c89c0adf51b5fff5b712a",
+          "sizeBytes": 143214
+        },
+        "source": {
+          "path": "build/central-unsigned-review-02/audit.json",
+          "sha256": "b01f0d27aa37a0464bb5622e7e5fab1758e4cc9eeb9c89c0adf51b5fff5b712a",
+          "sizeBytes": 143214
+        }
+      }
+    ],
+    "evidenceFileCount": 3,
+    "expectedPrimaryFingerprint": null,
+    "group": "io.github.sirkings.ondeviceai",
+    "manifest": {
+      "path": "build/central-signing-workspace-01/workspace.json",
+      "sha256": "310ab6173d76297a0c5a6453806ace92e67558f913faf161ab1235bfd5a985e8",
+      "sizeBytes": 1161405
+    },
+    "payloadCount": 581,
+    "prepareAndCheckResultsMatch": true,
+    "prepareResult": {
+      "controls": {
+        "legalClearance": false,
+        "namespaceOwnershipVerifiedByThisTool": false,
+        "ownerApprovalEstablishedByThisTool": false,
+        "publicationAuthorized": false,
+        "publicationPerformed": false,
+        "ready": false,
+        "securityClearance": false,
+        "signatureVerificationPerformed": false,
+        "signatureVerified": false,
+        "signed": false,
+        "signingPerformed": false,
+        "signingReady": false,
+        "uploadReady": false
+      },
+      "missingSignatureCount": 581,
+      "presentUnverifiedSignatureCount": 0,
+      "requiredSignatureCount": 581,
+      "status": "valid-pristine-signing-workspace",
+      "workspaceManifestSha256": "310ab6173d76297a0c5a6453806ace92e67558f913faf161ab1235bfd5a985e8"
+    },
+    "repositoryBytes": 87134902,
+    "repositoryFileCount": 2905,
+    "selectionManifestSha256": "15c6a100da1199a2be8c6616aad44ac3c512bf842d23bc8009dcec3599a2a853",
+    "snapshotIdentityScope": "Workspace snapshot hashes include local file identities and are not portable artifact hashes.",
+    "unsignedReviewRecheck": {
+      "fileCount": 2905,
+      "missingSignatureCount": 581,
+      "status": "valid-unsigned-review",
+      "uploadReady": false,
+      "zipSha256": "193dc1ef6eab57c8e8375cb461e6f0dfe3365a487da665ff203314b80d5049ab"
+    },
+    "version": "0.1.0-alpha1"
+  }
+}

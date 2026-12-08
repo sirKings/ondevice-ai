@@ -370,6 +370,17 @@ historical `e18bb629` review above and does not establish complete security.
   readiness/signing/upload/legal flags remain false. Compiled
   `main.js`/`main.css` surviving-module correspondence and overall native/Maven
   source/legal review remain open; byte delivery is not complete compliance.
+- [x] **PASS within local scope — signing preparation and public-only verifier.**
+  The [signing receipt](../../validation/releases/results/2026-12-08/signing-preparation.json)
+  records 694 local Python tests, including 67 release-tooling tests. The
+  [workflow](signing.md) prepares a preliminary workspace with exact unsigned
+  evidence, 581 payloads and 2,324 checksum sidecars. Its fingerprint pin is null;
+  all 581 signatures remain missing. Temporary TEST-ONLY RSA keys exercise real
+  cryptographic verification, expiry, revocation and mutation failures. These
+  tests create no maintainer key or release signatures. The verifier checks one
+  selected payload and only the revocation information supplied in its public
+  certificate; complete signed-candidate validation remains open. Interactive
+  real-key creation, backup, distribution and publisher setup remain pending.
 - [ ] **BLOCKED for public Maven binaries — publisher and final artifact gates.**
   The earlier alpha staging command supplied group/version/staging-directory overrides
   only; optional project/SCM/developer POM fields were omitted in that selection. A separate
