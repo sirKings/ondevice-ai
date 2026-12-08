@@ -162,7 +162,14 @@ passed, with no observed skips and three `TEST SUCCEEDED` summaries. The updated
 1,200-second sample budget is now verified on hosted CI. The later `8ff093f`
 commit changes only documentation/receipts and is not the tested SHA. These are
 fixture/simulator/compilation results, without trained-model, cloud or physical
-inference. The native runtime-warning follow-up remains open.
+inference. A [later local comparison and 12-test replay](../../validation/releases/results/2026-12-08/native-sample-runtime-warning.json)
+records zero native runtime warnings after replacing the keyboard toolbar with
+a focus-dependent Done bar. The original-source control reproduced the warning;
+the underlying SwiftUI cause remains unproven. Hosted verification of that new
+source is pending. The [CI scope policy](../../validation/ci/README.md) preserves
+full artifact checks for source/configuration and uncertain changes, while
+recognized documentation/new results keep guard/validation without repeating
+the heavy jobs.
 
 The file-only Maven staging destination, provisional coordinates, release metadata
 and publication authorization remain unchanged. See

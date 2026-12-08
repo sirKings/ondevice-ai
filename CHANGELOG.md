@@ -28,6 +28,24 @@ metadata, publication namespace and version decisions remain open.
 
 ### Private hosting — 8 December 2026
 
+- Added a pinned, fail-closed source/history secret guard for Darwin ARM64 and
+  Linux x64. It retains exact reviewed prose findings and rejects new findings,
+  incomplete execution and altered tool/policy bytes. Forty-nine offline
+  security tests pass; this does not establish complete security clearance.
+- Added conservative CI scope selection: every change runs the guard and
+  offline tooling tests, while recognized documentation/new-result changes skip
+  the expensive build jobs. Source/configuration changes and uncertain inputs
+  keep full verification. Heavy jobs cancel superseded full runs independently;
+  documentation pushes cannot cancel them. Dependabot groups weekly minor/patch
+  updates, with at most three open version-update PRs per ecosystem.
+  All **464 offline tooling tests**, including **33 CI-policy checks**, pass
+  locally. Hosted verification of this new batch is pending.
+- Replaced the native sample's keyboard toolbar with a focus-dependent bottom
+  Done bar. The [local comparison and full-suite receipt](validation/releases/results/2026-12-08/native-sample-runtime-warning.json)
+  records **8 unit + 4 UI tests passed**, zero failures/skips and zero runtime
+  warnings. A clean reversal reproduced the original warning. The underlying
+  SwiftUI implementation cause was not established; no model, initialization,
+  signing or physical-device behavior changed.
 - Authorized private [sirKings/ondevice-ai hosting](docs/releases/private-hosting.md)
   was created with verified administrator access and default branch `main`.
   An explicit push of 77 reviewed commits set its tip to

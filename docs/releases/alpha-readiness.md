@@ -130,8 +130,14 @@ public Maven and standalone Swift distribution still require their own gates.
   remain limitations. Later evidence/documentation commits are outside this
   frozen archive and history execution. An eventual public release needs its
   own exact candidate binding; this is not complete security clearance.
-- [ ] **NOT_RUN — persistent prevention.** Add a reviewed secret-scanning CI
-  gate. [.gitignore](../../.gitignore) now explicitly covers local signing keys,
+- [ ] **LOCAL PASS; HOSTED PENDING — persistent prevention.** The
+  [pinned guard](../../validation/security/README.md) checks exact committed
+  blobs and locally reachable history, retains exact reviewed prose findings,
+  and blocks new findings or incomplete/tampered execution. All **49 offline
+  security tests** pass. It runs before CI classification and tooling tests,
+  including documentation-only changes. Hosted execution of the new gate is
+  pending; no complete security claim is made.
+  [.gitignore](../../.gitignore) explicitly covers local signing keys,
   key stores, certificate bundles and provisioning material, as well as build
   caches, environment files, Firebase configurations and Xcode user state.
   Ignore rules alone do not clean an exposed history or replace scanning.
@@ -349,11 +355,22 @@ historical `e18bb629` review above and does not establish complete security.
   are retained in the receipt. These use scripted/unavailable fixtures and
   establish local simulator evidence; the hosted result has its own attempt-2
   binding below. Trained-model inference is outside this local sample scope.
-- [ ] **PENDING — native sample runtime-warning follow-up.** The native sample
-  XCTest summary records four `Invalid frame dimension (negative or non-finite).`
-  runtime warnings; CMP records zero. Read-only review observed warnings around
-  prompt focus, without a source location, stack or proven application cause.
-  Follow-up remains open; passing tests do not establish a warning-free run.
+- [x] **PASS within local scope — native sample runtime-warning follow-up.**
+  The [new comparison receipt](../../validation/releases/results/2026-12-08/native-sample-runtime-warning.json)
+  binds the candidate `ChatView.swift` bytes to **8 unit + 4 UI tests passed**,
+  zero failures/skips and zero XCTest runtime warnings or invalid-frame log
+  messages. The Done control was exercised in all four UI cases. Moving it from
+  the keyboard toolbar to a focus-dependent bottom inset removed the warning;
+  a clean original-source reversal reproduced it. The underlying SwiftUI cause
+  remains unproven. The older four-warning receipt is unchanged historical
+  evidence. Hosted verification of the new source is pending.
+- [x] **PASS locally — conservative CI resource policy.** All **464 offline
+  tooling tests** pass, including **33 scope/workflow checks**. The
+  [policy](../../validation/ci/README.md) preserves the full build commands for
+  source/configuration or uncertain changes, while known documentation/new
+  receipts use guard/validation only. A full manual candidate run remains
+  available; branch protection must require `validation`. This source change
+  does not configure protection settings. Hosted behavior is pending.
 - [x] **PASS within scope — hosted SDK, samples, staging and consumers.**
   [Run 48062136064, attempt 2](https://github.com/sirKings/ondevice-ai/actions/runs/48062136064)
   completed with **SUCCESS for both jobs** on exact source
@@ -423,8 +440,8 @@ longer describe the current hosted result.
 2. Finish the applicable third-party notice/legal review and excluded
    native/tooling/model scopes. Retain the scoped Guava artifact/consumer/SBOM,
    ancestor and Qwen evidence, and keep initial/patched advisory histories separate.
-   Bind the eventual release source to a fresh scan and add a reviewed secret-scanning
-   CI gate. Keep service terms and sample-only dependencies distinguishable from
+   Bind the eventual release source to a fresh scan and verify the new
+   secret-scanning CI gate on the hosted runner. Keep service terms and sample-only dependencies distinguishable from
    redistributable SDK code.
 3. Decide whether the first Apple alpha is explicitly source-only or includes
    a separately verified binary distribution. Retain local staging/audit/consumer

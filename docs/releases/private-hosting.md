@@ -228,6 +228,34 @@ simulator, compilation and artifact-consumption results, with no live cloud,
 trained-model inference or physical-device acceptance. Later documentation-only
 commits do not create another execution or change the tested source binding.
 
+## Local-first hardening after the successful retry
+
+The [CI policy](../../validation/ci/README.md) now keeps a small always-run
+`validation` job for every configured push/PR. It runs the pinned
+[source/history secret guard](../../validation/security/README.md) first, then
+classifies committed changes and runs all offline tooling suites. Known
+documentation/new-result changes skip the two expensive build jobs. Code,
+configuration, security, workflow, license and uncertain comparisons keep both
+jobs. Their existing verification commands remain intact. Each heavy job can
+cancel its superseded full run; documentation-only runs cannot cancel those
+jobs or their validation prerequisite. Manual full verification defaults on.
+
+Dependabot groups weekly non-major updates and limits open version-update PRs
+to three per ecosystem. Existing PRs, major upgrades, security-update limits,
+repository visibility and account settings are unchanged. Branch protection
+must require `validation`; skipped heavy checks alone cannot enforce the guard.
+
+All **464 offline tooling tests** passed locally, including **49 security** and
+**33 CI-policy** checks. The [native sample comparison](../../validation/releases/results/2026-12-08/native-sample-runtime-warning.json)
+also passed **8 unit + 4 UI tests** with zero recorded runtime warnings after
+moving the Done button from the keyboard toolbar to a focus-dependent bottom
+bar. The original-source control reproduced the warning; its underlying SwiftUI
+cause remains unproven. The receipt binds the modified file bytes and base
+revision, without claiming a committed-source run before that commit exists.
+This stage uses fixture providers and newly owned simulators, with no physical
+devices, trained weights or cloud calls. Hosted verification of this batch and
+the documentation fast path is pending.
+
 ## Hosted scope
 
 Hosted CI runs source/tooling tests, simulator checks, weight-free acceptance
