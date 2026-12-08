@@ -1,0 +1,657 @@
+{
+  "schemaVersion": 1,
+  "recordedOn": "2026-12-08",
+  "purpose": "Successful second attempt of private hosted CI, bound to the exact tested source and retained local evidence.",
+  "repository": "sirKings/ondevice-ai",
+  "repositoryVisibility": "private",
+  "sourceRevision": "6326e46e740519f70f12b2209c62a3c39c60d027",
+  "run": {
+    "id": 48062136064,
+    "attempt": 2,
+    "url": "https://github.com/sirKings/ondevice-ai/actions/runs/48062136064/attempts/2",
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "apiRun": {
+    "id": 48062136064,
+    "run_attempt": 2,
+    "html_url": "https://github.com/sirKings/ondevice-ai/actions/runs/48062136064",
+    "head_sha": "6326e46e740519f70f12b2209c62a3c39c60d027",
+    "head_branch": "main",
+    "event": "push",
+    "path": ".github/workflows/ci.yml",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-08T12:40:54Z",
+    "run_started_at": "2026-12-08T13:37:09Z",
+    "updated_at": "2026-12-08T14:03:05Z"
+  },
+  "apiTimestampScope": "created_at belongs to the original run; run_started_at identifies this attempt; updated_at is an API update timestamp, not an invented completion time.",
+  "jobs": [
+    {
+      "databaseId": 147497424161,
+      "name": "apple-tests",
+      "url": "https://github.com/sirKings/ondevice-ai/actions/runs/48062136064/job/147497424161",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-08T13:37:34Z",
+      "completedAt": "2026-12-08T14:03:04Z",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T13:37:35Z",
+          "completedAt": "2026-12-08T13:37:42Z"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T13:37:42Z",
+          "completedAt": "2026-12-08T13:37:45Z"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T13:37:45Z",
+          "completedAt": "2026-12-08T13:37:45Z"
+        },
+        {
+          "number": 4,
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T13:37:45Z",
+          "completedAt": "2026-12-08T13:37:45Z"
+        },
+        {
+          "number": 5,
+          "name": "Run gradle/actions/setup-gradle@4c125117fe7c5aed11272ec4213f602f012f89f2",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T13:37:45Z",
+          "completedAt": "2026-12-08T13:38:13Z"
+        },
+        {
+          "number": 6,
+          "name": "Report configured toolchain versions",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T13:38:13Z",
+          "completedAt": "2026-12-08T13:38:23Z"
+        },
+        {
+          "number": 7,
+          "name": "Install Android SDKs used by the root project",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T13:38:23Z",
+          "completedAt": "2026-12-08T13:38:26Z"
+        },
+        {
+          "number": 8,
+          "name": "Derive Kotlin/Native cache key",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T13:38:26Z",
+          "completedAt": "2026-12-08T13:38:26Z"
+        },
+        {
+          "number": 9,
+          "name": "Restore Kotlin/Native compiler cache",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T13:38:26Z",
+          "completedAt": "2026-12-08T13:39:01Z"
+        },
+        {
+          "number": 10,
+          "name": "Report Kotlin/Native cache state",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T13:39:01Z",
+          "completedAt": "2026-12-08T13:39:02Z"
+        },
+        {
+          "number": 11,
+          "name": "Test Apple simulator and compile device libraries",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T13:39:02Z",
+          "completedAt": "2026-12-08T13:40:25Z"
+        },
+        {
+          "number": 12,
+          "name": "Save successful Kotlin/Native compiler cache",
+          "status": "completed",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-08T13:40:25Z",
+          "completedAt": "2026-12-08T13:40:25Z"
+        },
+        {
+          "number": 13,
+          "name": "Build the Swift companions and run simulator tests",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T13:40:25Z",
+          "completedAt": "2026-12-08T13:51:14Z"
+        },
+        {
+          "number": 14,
+          "name": "Test native SwiftUI and shared Compose sample applications",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T13:51:14Z",
+          "completedAt": "2026-12-08T14:00:16Z"
+        },
+        {
+          "number": 15,
+          "name": "Compile opt-in Swift acceptance without trained weights",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T14:00:16Z",
+          "completedAt": "2026-12-08T14:00:36Z"
+        },
+        {
+          "number": 16,
+          "name": "Compile physical acceptance host without weights or device execution",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T14:00:36Z",
+          "completedAt": "2026-12-08T14:00:55Z"
+        },
+        {
+          "number": 17,
+          "name": "Stage library publications locally and audit selected artifacts",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T14:00:55Z",
+          "completedAt": "2026-12-08T14:01:39Z"
+        },
+        {
+          "number": 18,
+          "name": "Run the isolated JVM artifact smoke fixture",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T14:01:39Z",
+          "completedAt": "2026-12-08T14:01:49Z"
+        },
+        {
+          "number": 19,
+          "name": "Compile the isolated Android artifact consumer",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T14:01:49Z",
+          "completedAt": "2026-12-08T14:02:06Z"
+        },
+        {
+          "number": 20,
+          "name": "Compile the isolated common, JVM, and iOS artifact consumer",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T14:02:06Z",
+          "completedAt": "2026-12-08T14:02:16Z"
+        },
+        {
+          "number": 37,
+          "name": "Post Run gradle/actions/setup-gradle@4c125117fe7c5aed11272ec4213f602f012f89f2",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T14:02:16Z",
+          "completedAt": "2026-12-08T14:02:56Z"
+        },
+        {
+          "number": 38,
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T14:02:56Z",
+          "completedAt": "2026-12-08T14:02:56Z"
+        },
+        {
+          "number": 39,
+          "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T14:02:56Z",
+          "completedAt": "2026-12-08T14:02:56Z"
+        },
+        {
+          "number": 40,
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T14:02:56Z",
+          "completedAt": "2026-12-08T14:02:57Z"
+        },
+        {
+          "number": 41,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T14:02:57Z",
+          "completedAt": "2026-12-08T14:03:01Z"
+        }
+      ]
+    },
+    {
+      "databaseId": 147497424817,
+      "name": "shared-tests",
+      "url": "https://github.com/sirKings/ondevice-ai/actions/runs/48062136064/job/147497424817",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-08T13:37:14Z",
+      "completedAt": "2026-12-08T13:40:42Z",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T13:37:15Z",
+          "completedAt": "2026-12-08T13:37:17Z"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T13:37:17Z",
+          "completedAt": "2026-12-08T13:37:18Z"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T13:37:18Z",
+          "completedAt": "2026-12-08T13:37:19Z"
+        },
+        {
+          "number": 4,
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T13:37:19Z",
+          "completedAt": "2026-12-08T13:37:19Z"
+        },
+        {
+          "number": 5,
+          "name": "Run gradle/actions/setup-gradle@4c125117fe7c5aed11272ec4213f602f012f89f2",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T13:37:19Z",
+          "completedAt": "2026-12-08T13:37:39Z"
+        },
+        {
+          "number": 6,
+          "name": "Report configured toolchain versions",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T13:37:39Z",
+          "completedAt": "2026-12-08T13:37:44Z"
+        },
+        {
+          "number": 7,
+          "name": "Install Android compile SDK",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T13:37:44Z",
+          "completedAt": "2026-12-08T13:37:47Z"
+        },
+        {
+          "number": 8,
+          "name": "Test offline validation and report tooling",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T13:37:47Z",
+          "completedAt": "2026-12-08T13:38:14Z"
+        },
+        {
+          "number": 9,
+          "name": "Test, lint, and verify migrations, public API, and JVM coverage",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T13:38:14Z",
+          "completedAt": "2026-12-08T13:39:01Z"
+        },
+        {
+          "number": 10,
+          "name": "Compile and lint opt-in embedding acceptance without model assets",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T13:39:01Z",
+          "completedAt": "2026-12-08T13:39:07Z"
+        },
+        {
+          "number": 11,
+          "name": "Compile and lint physical Android acceptance without a device or model",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T13:39:07Z",
+          "completedAt": "2026-12-08T13:39:19Z"
+        },
+        {
+          "number": 12,
+          "name": "Test and compile the Android example without model assets",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T13:39:19Z",
+          "completedAt": "2026-12-08T13:39:40Z"
+        },
+        {
+          "number": 13,
+          "name": "Test and compile the Compose Multiplatform example",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T13:39:40Z",
+          "completedAt": "2026-12-08T13:39:48Z"
+        },
+        {
+          "number": 14,
+          "name": "Compile larger-model and workflow acceptance without weights or device execution",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T13:39:48Z",
+          "completedAt": "2026-12-08T13:39:52Z"
+        },
+        {
+          "number": 15,
+          "name": "Build nondebuggable benchmark acceptance with lock metadata only",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T13:39:52Z",
+          "completedAt": "2026-12-08T13:40:13Z"
+        },
+        {
+          "number": 27,
+          "name": "Post Run gradle/actions/setup-gradle@4c125117fe7c5aed11272ec4213f602f012f89f2",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T13:40:13Z",
+          "completedAt": "2026-12-08T13:40:39Z"
+        },
+        {
+          "number": 28,
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T13:40:39Z",
+          "completedAt": "2026-12-08T13:40:39Z"
+        },
+        {
+          "number": 29,
+          "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T13:40:39Z",
+          "completedAt": "2026-12-08T13:40:39Z"
+        },
+        {
+          "number": 30,
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T13:40:39Z",
+          "completedAt": "2026-12-08T13:40:40Z"
+        },
+        {
+          "number": 31,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T13:40:40Z",
+          "completedAt": "2026-12-08T13:40:40Z"
+        }
+      ]
+    }
+  ],
+  "inputEvidence": {
+    "runMetadata": {
+      "sizeBytes": 13653,
+      "sha256": "8bc3014c24329465cf3b29d8ddb9b866a1525fd698988efdbb4846235e715db2"
+    },
+    "runApiMetadata": {
+      "sizeBytes": 458,
+      "sha256": "c88317bffc735f2a3875d6995ca70e6ca596ef97c3527f05a0ab732154999ec7"
+    },
+    "jobLogs": [
+      {
+        "job": "apple-tests",
+        "sizeBytes": 2078171,
+        "sha256": "44128ec6ae027090dc283449f285158097f78da6e9a5c8fe3ad25051e3578ab1"
+      },
+      {
+        "job": "shared-tests",
+        "sizeBytes": 383070,
+        "sha256": "c0d948feeab8d757b5b02a514c787401a528e54bc78c38508111afbd344e5348"
+      }
+    ],
+    "stagingAudit": {
+      "sizeBytes": 118528,
+      "sha256": "332bab0b88c7431bdab02297706befb9d1d292637ae4d12dce48e9637052d6cb"
+    },
+    "stagingAuditMatchesTimestampStrippedJobLog": true,
+    "rawLogsCommitted": false
+  },
+  "observations": {
+    "linux": {
+      "status": "passed",
+      "pythonSuites": [
+        {
+          "suite": "embeddings",
+          "tests": 43
+        },
+        {
+          "suite": "apple_scripts",
+          "tests": 38
+        },
+        {
+          "suite": "android_samples",
+          "tests": 188
+        },
+        {
+          "suite": "device_tooling",
+          "tests": 8
+        },
+        {
+          "suite": "text_models",
+          "tests": 16
+        },
+        {
+          "suite": "artifact_consumers",
+          "tests": 24
+        },
+        {
+          "suite": "security_tooling",
+          "tests": 8
+        },
+        {
+          "suite": "dependency_tooling",
+          "tests": 65
+        }
+      ],
+      "pythonTestTotal": 390,
+      "gradleBuildSuccessfulMarkers": 8,
+      "verificationGradleStepsPassed": 7,
+      "postActionGradleNoopAlsoPassed": true
+    },
+    "appleNativeSimulatorDeviceCompilationAndAbi": {
+      "status": "passed",
+      "jobStepNumber": 11
+    },
+    "swiftSdk": {
+      "status": "passed",
+      "jobStepNumber": 13,
+      "passedTests": 52,
+      "observedFailures": 0,
+      "observedSkips": 0,
+      "suites": [
+        {
+          "suite": "onnx_native_backend",
+          "passedTests": 11
+        },
+        {
+          "suite": "litert_native_backend",
+          "passedTests": 22
+        },
+        {
+          "suite": "foundation_constraints",
+          "passedTests": 10
+        },
+        {
+          "suite": "foundation_models_backend",
+          "passedTests": 9
+        }
+      ],
+      "historicalCountScope": "Earlier 19-core-test figures cover Foundation constraints plus Foundation Models only; ONNX and LiteRT add 33 cases."
+    },
+    "appleSamples": {
+      "status": "passed",
+      "jobStepNumber": 14,
+      "nativeUnitTestsPassed": 8,
+      "nativeUiTestsPassed": 4,
+      "cmpUiTestsPassed": 2,
+      "passedTests": 14,
+      "observedFailures": 0,
+      "observedSkips": 0,
+      "nativeRuntimeWarnings": {
+        "count": 4,
+        "category": "invalid_frame_dimension",
+        "causeDiagnosed": false
+      },
+      "warningFree": false
+    },
+    "swiftCaseTotals": {
+      "passed": 66,
+      "observedFailures": 0,
+      "observedSkips": 0,
+      "testSucceededMarkers": 3
+    },
+    "acceptanceBuilds": [
+      {
+        "suite": "swift_embedding_acceptance",
+        "status": "passed",
+        "jobStepNumber": 15,
+        "trainedWeightsIncluded": false,
+        "testsExecuted": false
+      },
+      {
+        "suite": "physical_acceptance_host",
+        "status": "passed",
+        "jobStepNumber": 16,
+        "trainedWeightsIncluded": false,
+        "deviceExecution": false
+      }
+    ],
+    "stagingAudit": {
+      "status": "passed",
+      "libraryCount": 19,
+      "selectedPublicationCount": 88,
+      "counts": {
+        "selectedFiles": 493,
+        "jsonFiles": 19,
+        "sidecarChecks": 1972,
+        "moduleFiles": 88,
+        "jarFiles": 158,
+        "topLevelArchives": 210,
+        "zipContainers": 228,
+        "zipEntries": 4442,
+        "scannedEntryBytes": 14930624,
+        "sdkLicenseArchiveEntriesVerified": 176,
+        "topLevelJarAarWithVerifiedSdkLicense": 176,
+        "pomFiles": 88,
+        "txtFiles": 88,
+        "sdkLicenseSidecarsVerified": 88,
+        "aarFiles": 18,
+        "klibFiles": 34,
+        "gradleVariantCount": 452,
+        "variantFileChecks": 245,
+        "variantDigestChecks": 980,
+        "variantRedirectChecks": 207
+      },
+      "selectionManifestSha256": "180c30594ab2e9c5d1e9b2a8cc059abf77fe6d5d6549fb9d993e5bf86587fe6a",
+      "findingCounts": {},
+      "jobStepNumber": 17
+    },
+    "isolatedConsumers": [
+      {
+        "target": "jvm",
+        "status": "passed",
+        "jobStepNumber": 18
+      },
+      {
+        "target": "android",
+        "status": "passed",
+        "jobStepNumber": 19,
+        "publishedGuavaChecks": [
+          {
+            "adapter": "adapter-litert",
+            "usage": "java-api",
+            "guavaVersion": null,
+            "status": "passed"
+          },
+          {
+            "adapter": "adapter-litert",
+            "usage": "java-runtime",
+            "guavaVersion": "33.7.2-android",
+            "status": "passed"
+          },
+          {
+            "adapter": "adapter-mlkit",
+            "usage": "java-api",
+            "guavaVersion": "33.7.2-android",
+            "status": "passed"
+          },
+          {
+            "adapter": "adapter-mlkit",
+            "usage": "java-runtime",
+            "guavaVersion": "33.7.2-android",
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "target": "common_jvm_ios_arm64_ios_simulator_arm64",
+        "status": "passed",
+        "jobStepNumber": 20
+      }
+    ],
+    "conditionalSkippedWorkflowSteps": [
+      {
+        "job": "apple-tests",
+        "number": 12,
+        "name": "Save successful Kotlin/Native compiler cache",
+        "conclusion": "skipped"
+      }
+    ]
+  },
+  "precedingAttempt": {
+    "attempt": 1,
+    "receipt": "private-hosted-ci-48062136064.json",
+    "receiptSha256": "f695436c232d22f18778257ee4605e57e76300ae97c0922cc26dd86776b2367d",
+    "status": "completed",
+    "conclusion": "failure",
+    "actualTestStatus": "NOT_RUN",
+    "historyPreserved": true
+  },
+  "scope": {
+    "providers": "scripted_or_unavailable_fixtures",
+    "liveCloudInference": "NOT_RUN",
+    "trainedModelInference": "NOT_RUN",
+    "physicalDeviceAcceptance": "NOT_RUN",
+    "publicPackagePublication": "NOT_RUN"
+  },
+  "limits": [
+    "The successful result applies to attempt 2 and the exact source revision above; attempt 1 remains a separate failed startup record.",
+    "Observed test skips are distinct from conditional workflow-step skips; the cache-save step was skipped and is retained in the job metadata.",
+    "Swift fixture and simulator tests, weight-free builds and isolated consumers do not establish live provider inference, device availability or model quality.",
+    "The four native sample runtime warnings remain an undiagnosed follow-up; a passing test suite is not a warning-free claim.",
+    "Later documentation-only changes do not represent another execution of this source."
+  ]
+}

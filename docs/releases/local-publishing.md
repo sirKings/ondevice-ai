@@ -125,14 +125,16 @@ corrections remain in [private hosting](private-hosting.md).
 
 The [third run](https://github.com/sirKings/ondevice-ai/actions/runs/48054391400),
 source `7e6e90d`, passed 390 Python tests and all Linux Gradle checks, Apple native
-checks, 19 Swift SDK tests, both acceptance compilations, staging/audit for
+checks, 52 Swift SDK tests, both acceptance compilations, staging/audit for
 **19 libraries / 88 publications / 493 files**, and all three isolated consumers.
 Its overall result is still **FAILURE**: sample units and foreground-cancellation
 UI passed, but the next UI test was running when the combined **600-second**
 build/test deadline expired (exit 124); CMP was not run. The sample budget alone
 is now **1,200 seconds**, checked by 38 local Apple Python tests; boot and SDK
 budgets remain 180/600 seconds. Those passes and the timeout remain specific to
-`7e6e90d`; the updated sample budget is not yet verified by hosted execution.
+`7e6e90d`. The previously reported 19 SDK cases covered only the constraints/
+Foundation subset; raw logs establish the full 52-case SDK suite. Prior receipts
+are preserved.
 
 The complete [local Apple sample replay](../../validation/releases/results/2026-12-08/apple-samples-local.json)
 passed for source `6326e46e740519f70f12b2209c62a3c39c60d027` on the Xcode 27.2 /
@@ -141,16 +143,26 @@ a single-use Gradle process. All 14 sample tests passed: native 8 unit + 4 UI,
 and CMP 2 UI, with zero failures/skips and successful owned-simulator cleanup.
 The 1,200-second sample budget was used. The native summary records four invalid
 frame-dimension runtime warnings, CMP zero; follow-up remains open. These fixture
-tests establish local simulator evidence, without a hosted CI or model-inference
-claim.
+tests establish local simulator evidence. The hosted result has its separate
+attempt-2 binding below; model inference is outside this sample scope.
 
-The [fourth attempt](https://github.com/sirKings/ondevice-ai/actions/runs/48062136064),
-for pushed source `6326e46e740519f70f12b2209c62a3c39c60d027`, is **BLOCKED before
-execution**. Both jobs ended with zero steps; GitHub's Apple-job annotation
-reported an account-level Actions restriction requiring maintainer review. No hosted
-tests ran in that attempt; detailed account diagnostics remain local and no account
-settings were changed. Hosted sample-fix verification remains
-outstanding despite the complete local pass.
+**Attempt 1** of [run 48062136064](https://github.com/sirKings/ondevice-ai/actions/runs/48062136064)
+ended before execution with zero steps under an account-level Actions startup
+restriction. Its [original receipt](../../validation/releases/results/2026-12-08/private-hosted-ci-48062136064.json)
+remains immutable historical evidence.
+
+**Attempt 2 completed with SUCCESS in both jobs**, on exact source
+`6326e46e740519f70f12b2209c62a3c39c60d027`. Its
+[separate receipt](../../validation/releases/results/2026-12-08/private-hosted-ci-48062136064-attempt-2.json)
+binds 390 Python tests, the Gradle/native checks, both acceptance compilations,
+the **19-library / 88-publication / 493-file** staging audit and all three
+isolated consumers. All **52 SDK Swift cases** (ONNX 11, LiteRT 22, constraints
+10, Foundation 9) and **14 sample cases** (native 8 unit + 4 UI, CMP 2 UI)
+passed, with no observed skips and three `TEST SUCCEEDED` summaries. The updated
+1,200-second sample budget is now verified on hosted CI. The later `8ff093f`
+commit changes only documentation/receipts and is not the tested SHA. These are
+fixture/simulator/compilation results, without trained-model, cloud or physical
+inference. The native runtime-warning follow-up remains open.
 
 The file-only Maven staging destination, provisional coordinates, release metadata
 and publication authorization remain unchanged. See

@@ -72,7 +72,7 @@ major/minor version at the active SDK, check device compatibility bounds and
 runtime support, and use the fixed iPhone 17 device choice for iOS 27 or later.
 Local Apple tooling checks passed **31 Python tests**, including **17 new
 selector tests**. An actual local `apple/scripts/test.sh` run then passed
-**19 Swift SDK tests** with exit 0 at **11:17:30 UTC on 8 December 2026**, using
+**19 Apple framework tests** with exit 0 at **11:17:30 UTC on 8 December 2026**, using
 active SDK **27.2** and simulator runtime **27.2**. This confirms the local fix;
 it does not change the failed hosted conclusion. Commit `e2afda2` records the
 simulator fix, Kotlin/Native compiler caching and the main-only push filter,
@@ -103,7 +103,7 @@ provides relevant context, but is not established as this failure's root cause.
 
 Follow-up changes for the third run selected installed **Xcode 27.2**, stopped
 Gradle daemons between framework generation and Swift execution, bounded simulator
-creation/boot/cleanup, and added bounded diagnostics. The hardened runner also passed **19 local Swift SDK tests**
+creation/boot/cleanup, and added bounded diagnostics. The hardened runner also passed **19 local Apple framework tests**
 at **11:52:16 UTC**, with successful owned-simulator shutdown and deletion.
 All **38 Apple Python tests** passed, including seven lifecycle regressions that
 exercise both shell callers with isolated fake system commands.
@@ -130,6 +130,11 @@ tests, device compilation and ABI checks passed. Swift companion execution reach
 and passed the **19 core Swift SDK tests**. Both weight-free acceptance builds,
 the local publication audit and all three isolated consumers also passed.
 
+The historical 19-test figure covers the **10 Foundation constraint tests plus
+9 Foundation Models backend tests**. The full Swift companion execution also
+passed **11 ONNX and 22 LiteRT tests**, for **52 SDK cases**. The earlier receipt
+retains its original subset count and is not rewritten.
+
 The hosted artifact audit selected **19 libraries / 88 publications / 493 files**,
 with zero findings within its bounded checks. Its selection manifest SHA-256 is
 `9c4e8eece191cc4e9aa47411753975a73b482bb8a3b5fa65dc13333f69d72fe3`.
@@ -153,13 +158,13 @@ budget expectation. That budget change was used for the fourth source revision
 below. The third run's
 successful independent steps do not override its overall failure.
 
-## Fourth hosted CI: blocked before execution
+## Fourth hosted CI, attempt 1: blocked before execution
 
-The fourth [CI run](https://github.com/sirKings/ondevice-ai/actions/runs/48062136064)
+The fourth [CI run's first attempt](https://github.com/sirKings/ondevice-ai/actions/runs/48062136064/attempts/1)
 completed with **FAILURE** on source
 [`6326e46e740519f70f12b2209c62a3c39c60d027`](https://github.com/sirKings/ondevice-ai/commit/6326e46e740519f70f12b2209c62a3c39c60d027).
 Both jobs reported **zero steps**. All test, build, staging and consumer results
-for this run are **NOT_RUN**; no source-code test failure was observed because
+for attempt 1 are **NOT_RUN**; no source-code test failure was observed because
 execution never started. The
 [sanitized startup receipt](../../validation/releases/results/2026-12-08/private-hosted-ci-48062136064.json)
 retains the run/job metadata, a categorized startup restriction and the private
@@ -181,14 +186,47 @@ The native suite recorded **four invalid-frame runtime warnings**; CMP recorded
 test result is not a warning-free claim. Both summary files and both raw log
 hashes were independently checked against the local receipt.
 
-Those local passes do not change the fourth hosted run's **NOT_RUN** test status.
-The requested owner response is still pending, and no further hosted run has
-been started. Documentation/evidence updates remain separate from hosted execution.
+Those local passes do not change attempt 1's **NOT_RUN** test status. The
+subsequent hosted execution is recorded separately below; documentation/evidence
+updates remain distinct from test execution.
 
 The existing `7e6e90da` source-security receipt still covers only that revision.
 A separate local preflight for `6326e46e` retained the same four reviewed benign
 prose matches; its ignored working evidence does not overwrite the earlier
 receipt or establish complete security clearance.
+
+## Fourth hosted CI, attempt 2: passed
+
+[Attempt 2](https://github.com/sirKings/ondevice-ai/actions/runs/48062136064/attempts/2)
+completed with **SUCCESS** for the same exact source
+[`6326e46e740519f70f12b2209c62a3c39c60d027`](https://github.com/sirKings/ondevice-ai/commit/6326e46e740519f70f12b2209c62a3c39c60d027).
+Both jobs succeeded. The
+[separate successful-attempt receipt](../../validation/releases/results/2026-12-08/private-hosted-ci-48062136064-attempt-2.json)
+retains all 45 reported job steps, API attempt/start/update fields, and input/log
+hashes. The conditional cache-save step is recorded as **SKIPPED**. The API's
+`updated_at` remains an update timestamp, rather than an invented completion time.
+The failed first-attempt receipt is unchanged.
+
+Linux passed **390 Python tests** across eight suites, all seven Gradle
+verification steps and the post-action Gradle cleanup run. Apple native simulator
+tests, iOS device compilation and ABI verification passed. All **52 Swift SDK
+cases** passed: **11 ONNX, 22 LiteRT, 10 Foundation constraints and 9 Foundation
+Models backend tests**. Samples passed **8 native unit tests, 4 native UI tests
+and 2 CMP UI tests**. This gives **66 passed Swift cases**, zero observed test
+failures or skips, and three successful `xcodebuild` test invocations. Workflow
+step skips are recorded separately from test skips.
+
+Both weight-free acceptance builds, the artifact audit and all three isolated
+consumers passed. The audit selected **19 libraries / 88 publications / 493 files**,
+with zero findings within its bounded checks and selection manifest SHA-256
+`180c30594ab2e9c5d1e9b2a8cc059abf77fe6d5d6549fb9d993e5bf86587fe6a`.
+The Android consumer's four separate published Guava graphs also passed.
+
+The native sample still emitted **four invalid-frame runtime warnings**. Their
+cause remains undiagnosed; success is not a warning-free claim. These are fixture,
+simulator, compilation and artifact-consumption results, with no live cloud,
+trained-model inference or physical-device acceptance. Later documentation-only
+commits do not create another execution or change the tested source binding.
 
 ## Hosted scope
 

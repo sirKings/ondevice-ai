@@ -331,11 +331,13 @@ historical `e18bb629` review above and does not establish complete security.
 - [x] **PASS within scope — third-run hosted SDK, compilation and artifact checks.**
   The [third CI run](https://github.com/sirKings/ondevice-ai/actions/runs/48054391400)
   tested source `7e6e90d`. Linux passed **390 Python tests** and all Gradle
-  checks. Apple native checks, **19 Swift SDK tests**, both metadata-only
+  checks. Apple native checks, **52 Swift SDK tests**, both metadata-only
   acceptance compilations, the staging audit (**19 libraries / 88 publications /
   493 selected files**) and all three isolated consumers passed. These are
   source/fixture/simulator/compilation results, not trained-model or cloud
-  inference acceptance.
+  inference acceptance. The earlier reported SDK count of 19 covered only
+  constraints/Foundation; the complete raw-log suite count is 52. Prior receipts
+  retain their original records.
 - [x] **PASS within scope — complete local Apple sample replay.** The
   [local sample receipt](../../validation/releases/results/2026-12-08/apple-samples-local.json)
   binds source `6326e46e740519f70f12b2209c62a3c39c60d027` to Xcode 27.2 /
@@ -345,38 +347,40 @@ historical `e18bb629` review above and does not establish complete security.
   and zero skips**. The per-sample combined build/test budget was **1,200 seconds**;
   owned-simulator cleanup passed. XCTest summary schema 0.5.0 and log hashes
   are retained in the receipt. These use scripted/unavailable fixtures and
-  establish local simulator evidence, not hosted CI or trained-model inference.
+  establish local simulator evidence; the hosted result has its own attempt-2
+  binding below. Trained-model inference is outside this local sample scope.
 - [ ] **PENDING — native sample runtime-warning follow-up.** The native sample
   XCTest summary records four `Invalid frame dimension (negative or non-finite).`
-  runtime warnings; CMP records zero. Investigate these observations without
-  assuming a root cause or claiming a warning-free sample run.
-- [ ] **NOT_RUN — hosted verification of the sample-timeout fix.** The third run's overall
-  conclusion is **FAILURE**, limited to the sample phase. Eight native sample
-  unit tests and the foreground-cancellation UI test passed. The next UI test
-  was still running when the combined build/test **600-second** deadline ended
-  the process with exit **124**; its completion is unproved, and CMP was not
-  run. The narrow sample budget is now **1,200 seconds**, locally checked by
-  **38 Apple Python tests**; simulator boot remains **180 seconds** and the
-  SDK-test budget remains **600 seconds**. Complete local sample execution now
-  passed on the newly pushed source as recorded above; hosted verification
-  remains unproved because the fourth attempt executed no steps.
-  [Private hosting](private-hosting.md) retains the exact execution and fixes.
-- [ ] **BLOCKED — fourth hosted execution prerequisite.** The
-  [fourth attempt](https://github.com/sirKings/ondevice-ai/actions/runs/48062136064)
-  targets `6326e46e740519f70f12b2209c62a3c39c60d027`. Both jobs ended before
-  execution, with **zero steps**. GitHub's Apple-job annotation reported an
-  account-level Actions restriction requiring maintainer review. No hosted tests
-  ran in that attempt; detailed account diagnostics remain local and no account
-  settings were changed. The earlier third-run timeout
-  and scoped passes remain bound to `7e6e90d`.
+  runtime warnings; CMP records zero. Read-only review observed warnings around
+  prompt focus, without a source location, stack or proven application cause.
+  Follow-up remains open; passing tests do not establish a warning-free run.
+- [x] **PASS within scope — hosted SDK, samples, staging and consumers.**
+  [Run 48062136064, attempt 2](https://github.com/sirKings/ondevice-ai/actions/runs/48062136064)
+  completed with **SUCCESS for both jobs** on exact source
+  `6326e46e740519f70f12b2209c62a3c39c60d027`. The separate
+  [attempt-2 receipt](../../validation/releases/results/2026-12-08/private-hosted-ci-48062136064-attempt-2.json)
+  binds **390 Python tests**, the Gradle/native/ABI checks, both acceptance
+  compilations, staging/audit (**19 libraries / 88 publications / 493 files**)
+  and all three isolated consumers. The full Swift SDK suite passed **52 cases**:
+  ONNX **11**, LiteRT **22**, constraints **10**, Foundation **9**. Samples passed
+  native **8 unit + 4 UI** and CMP **2 UI**: **66 observed Swift cases total**,
+  all passed with no observed skips and three `TEST SUCCEEDED` summaries.
+  The **1,200-second** sample budget is now verified by hosted execution;
+  simulator boot and SDK-test budgets remain **180/600 seconds**.
+  This is fixture/simulator/compilation evidence, without trained-model, cloud
+  or physical-device inference. Later `main` tip `8ff093f` differs only in
+  documentation/receipts; the tested revision remains `6326e46e`, not that tip.
 
 The [first run](https://github.com/sirKings/ondevice-ai/actions/runs/48042354991)
 (`dac73f2`) and [second run](https://github.com/sirKings/ondevice-ai/actions/runs/48048937473)
 (`f0c2f74`) failed during earlier simulator creation/readiness stages. Those
 historical failures and corrections remain in [private hosting](private-hosting.md);
-the current execution prerequisite is maintainer review of the account restriction, while hosted replay
-remains outstanding despite the complete local sample pass. Those earlier setup
-failures are historical.
+the third run's sample deadline failure remains specific to `7e6e90d`.
+**Attempt 1** of run 48062136064 ended before execution with zero steps because
+of an account-level Actions startup restriction. Its immutable
+[attempt-1 receipt](../../validation/releases/results/2026-12-08/private-hosted-ci-48062136064.json)
+remains historical and is not replaced by attempt 2. Those earlier failures no
+longer describe the current hosted result.
 
 - [ ] **NOT_RUN — final public-candidate verification.** Run all
   applicable shared, Android host, iOS simulator, ABI, style, migration and
