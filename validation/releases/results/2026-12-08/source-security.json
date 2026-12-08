@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "recordedOn": "2026-12-08",
+  "status": "passed_scoped_review_with_matches",
+  "securityComplete": false,
+  "sourceRevision": "ea3b5997609d111b3377a15521dbd8df12e2f774",
+  "sourceArchiveSha256": "a39dc2597819e22421dadb87f92b300ff43716a0f4ef8cac423a975824d010fa",
+  "sourceArchiveSizeBytes": 10731520,
+  "findingCount": 4,
+  "reviewedBenignCount": 4,
+  "distinctProseLocations": 2,
+  "confirmedCredentialFindings": 0,
+  "findings": [
+    {
+      "commit": "e18bb6296b058ec4b614d456ec2df15d729ecc38",
+      "line": 213,
+      "path": "docs/releases/staged-artifact-review.md",
+      "ruleId": "generic-api-key",
+      "source": "history",
+      "classification": "reviewed_non_secret_documentation",
+      "sourceLineSha256WithoutNewline": "ec8826105b2c97a72901ecf49828aad00bbc96a657a482052e53d81113e35478",
+      "reviewMethod": "Exact matched line equals prior independently reviewed prose; current commit/TAR bytes reverified."
+    },
+    {
+      "commit": "b3f3830b027145ff800eacd05bf2da453c1e9788",
+      "line": 76,
+      "path": "validation/device/README.md",
+      "ruleId": "generic-api-key",
+      "source": "history",
+      "classification": "reviewed_non_secret_documentation",
+      "sourceLineSha256WithoutNewline": "3126702b693f783bd54c2c63fb4425dc52ec5db69ce8ae64554e1bc617447ece",
+      "reviewMethod": "Exact matched line equals prior independently reviewed prose; current commit/TAR bytes reverified."
+    },
+    {
+      "commit": "",
+      "line": 213,
+      "path": "ondevice-ai/docs/releases/staged-artifact-review.md",
+      "ruleId": "generic-api-key",
+      "source": "candidate",
+      "classification": "reviewed_non_secret_documentation",
+      "sourceLineSha256WithoutNewline": "ec8826105b2c97a72901ecf49828aad00bbc96a657a482052e53d81113e35478",
+      "reviewMethod": "Exact matched line equals prior independently reviewed prose; current commit/TAR bytes reverified."
+    },
+    {
+      "commit": "",
+      "line": 191,
+      "path": "ondevice-ai/validation/device/README.md",
+      "ruleId": "generic-api-key",
+      "source": "candidate",
+      "classification": "reviewed_non_secret_documentation",
+      "sourceLineSha256WithoutNewline": "3126702b693f783bd54c2c63fb4425dc52ec5db69ce8ae64554e1bc617447ece",
+      "reviewMethod": "Exact matched line equals prior independently reviewed prose; current commit/TAR bytes reverified."
+    }
+  ],
+  "execution": {
+    "schemaVersion": 1,
+    "sourceRevision": "ea3b5997609d111b3377a15521dbd8df12e2f774",
+    "archiveSha256": "a39dc2597819e22421dadb87f92b300ff43716a0f4ef8cac423a975824d010fa",
+    "archiveSizeBytes": 10731520,
+    "archiveFormat": "tar",
+    "toolVerification": {
+      "tool": "gitleaks",
+      "version": "8.30.1",
+      "platform": "darwin_arm64",
+      "archiveSha256": "b40ab0ae55c505963e365f271a8d3846efbc170aa17f2607f13df610a9aeb6a5",
+      "checksumsSha256": "061476c21adaf5441516f96f185c1a4706a83cd6329b9b38762271b3d4a52fae",
+      "binarySha256": "ba52fb1bfabbcde42f032afad3d6e0b19dff8ed105229a16e7caa338bbc0e84f",
+      "networkUse": "download_public_tool_bytes_only",
+      "sourceUploaded": false
+    },
+    "executions": [
+      {
+        "scope": "history",
+        "exitCode": 42,
+        "elapsedSeconds": 0.738,
+        "archiveDepth": 0
+      },
+      {
+        "scope": "candidate",
+        "exitCode": 42,
+        "elapsedSeconds": 0.83,
+        "archiveDepth": 1
+      }
+    ],
+    "templateSha256": "aafb482753868b351442295bc1fb160564eb24ceef9778b60da9b0fd6cd7e915",
+    "configurationSha256": "27630a96d6c55755cc37620f3933d5cab94b1eb78a726a32e11212972525d76e",
+    "inlineSuppressionsIgnored": true,
+    "emptyIgnoreFile": true,
+    "maxDecodeDepth": 2,
+    "scanNetworkUsed": false,
+    "sourceUploaded": false
+  },
+  "sourceUploaded": false,
+  "ruleSuppressionsAdded": false,
+  "baselineAdded": false,
+  "priorIndependentReview": "validation/releases/results/2026-12-07/source-security.json",
+  "candidateArchiveInventory": {
+    "regularFileCount": 504,
+    "authoredTinyOnnxFixtures": 14,
+    "selectedTrainedModelApkConfigurationSigningPatternsFound": 0
+  },
+  "scope": "Exact ea3b599 source snapshot and reachable Git patch history. Later receipt/documentation commits are outside this execution. Pinned upstream heuristics and built-in allowlists, archive depth one and decode depth two apply; dangling/reflog-only objects and exhaustive secret/privacy analysis are excluded."
+}

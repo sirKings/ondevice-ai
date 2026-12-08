@@ -134,6 +134,14 @@ public Maven and standalone Swift distribution still require their own gates.
 
 ## License and dependency inventory
 
+The [8 December source review](../../validation/releases/results/2026-12-08/source-security.json)
+also scans exact snapshot `ea3b599`, including the dependency tooling, remediation
+and SBOM evidence, plus reachable Git patch history. Four matches remain at the
+same two independently reviewed prose locations; their commit/TAR line bytes
+were reverified. No confirmed credential was found within the pinned scan scope.
+Later receipt/docs commits are outside that execution. This supplements the
+historical `e18bb629` review above and does not establish complete security.
+
 - [x] **PASS — baseline project and contribution terms exist.** The root
   [LICENSE](../../LICENSE) contains Apache-2.0 and
   [CONTRIBUTING.md](../../CONTRIBUTING.md) states the contribution terms.

@@ -28,6 +28,11 @@ metadata require maintainer confirmation.
 
 ### Dependency preparation — 8 December 2026
 
+Source snapshot `ea3b599` and reachable history were also scanned locally. Four
+matches at previously reviewed prose locations were retained and reverified;
+no confirmed credential was found within that scope. Later receipt/docs commits
+remain outside the scan, and no complete security claim is made.
+
 - Added owner-resolved production dependency inventory for 123 configuration
   contexts across 19 libraries, recording graph edges, variants, artifact hashes
   and POM evidence. The initial 310-coordinate snapshot retrieved all POMs;

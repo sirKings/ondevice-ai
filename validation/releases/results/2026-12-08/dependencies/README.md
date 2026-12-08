@@ -83,3 +83,9 @@ namespace/version, private reporting, complete native/notice/legal review and
 remaining device criteria are still open. No source, package, tag or release was
 published by this stage. Build-source hashes do not attest reproducible or
 production-signed artifacts.
+
+The subsequent [source snapshot review](../source-security.json) scanned exact
+commit `ea3b599` and its source TAR locally, alongside reachable Git patch history.
+It retained four matches at the same two previously reviewed prose locations;
+the exact line bytes were reverified. No confirmed credentials were found within
+that scope. Later receipt/docs commits are outside that scan execution.
