@@ -80,6 +80,14 @@ branch allowed, and the encryption-public-key endpoint was verified successfully
 The [configuration receipt](../../validation/releases/results/2026-12-08/signing-environment.json)
 records this settings-only change. Secret values remain a separate local step.
 
+The maintainer subsequently completed that local step. A
+[metadata-only check](../../validation/releases/results/2026-12-08/signing-secrets.json)
+confirmed both expected secret names and the unchanged `main`-only restriction.
+Their values cannot be retrieved from GitHub and have not yet been validated by
+a real signing run. The next hosted candidate run will perform full CI once;
+the push-triggered duplicate is suppressed with a commit skip instruction while
+the explicit manual full run remains required.
+
 After those checks pass, these commands transfer the encrypted private export
 directly to its secret:
 
