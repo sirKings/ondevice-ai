@@ -1,0 +1,63 @@
+{
+  "controls": {
+    "gitPushPerformed": false,
+    "privateKeyAccessed": false,
+    "publicationPerformed": false,
+    "publisherTokenCreated": false,
+    "repositoryVisibilityChanged": false,
+    "requiredReviewersConfigured": false,
+    "secretValuesCreatedOrChanged": false,
+    "uploadReady": false,
+    "workflowDispatched": false
+  },
+  "diagnosis": {
+    "authenticatedAccount": "sirKings",
+    "cause": "release-signing environment did not exist",
+    "encryptionPublicKeyBeforeHttpStatus": 404,
+    "environmentCountBefore": 0,
+    "environmentGetBeforeHttpStatus": 404,
+    "repositoryAdminAccess": true,
+    "repositoryPrivate": true
+  },
+  "limitations": [
+    "Environment branch restriction and public-encryption-key access are confirmed; no secret value or actual signing workflow was tested.",
+    "Required-reviewer rules were not added; availability differs for private repository plans. Manual candidate/source/plan approval remains part of the prepared workflow."
+  ],
+  "nextStep": "Maintainer retries the existing local secret-setting commands after the read-only preflight succeeds; no secrets should be sent in chat.",
+  "observationReport": {
+    "path": "build/release-signing/environment-configured-01.json",
+    "sha256": "c347377b383434bb1bcdea6a1c99a4e019262df1953a917ed32175d3b807c2b9",
+    "sizeBytes": 446
+  },
+  "recordedOn": "2026-12-08",
+  "schemaVersion": 1,
+  "settings": {
+    "allowedBranches": [
+      "main"
+    ],
+    "allowedTags": [],
+    "environment": "release-signing",
+    "environmentCreated": true,
+    "environmentEncryptionKeyAvailable": true,
+    "privateKeyAccessed": false,
+    "repository": "sirKings/ondevice-ai",
+    "repositoryPrivate": true,
+    "requiredReviewersConfigured": false,
+    "secretValuesChanged": false,
+    "status": "configured-and-verified",
+    "visibilityChanged": false,
+    "workflowRunStarted": false
+  },
+  "sourceRevision": "dea5df2d4f32c2148ffe5bf7e4e470a3c1459c6f",
+  "status": "configured_release_signing_environment_and_verified_secret_access",
+  "validation": {
+    "branchPolicyReadAfter": "exactly one main branch rule; no tag rule",
+    "codeOrWorkflowChanges": false,
+    "environmentReadAfter": "success",
+    "environmentSecretEncryptionPublicKeyReadAfter": "success",
+    "privateKeyReadOrExported": false,
+    "reason": "Remote environment setup plus documentation only; no implementation change.",
+    "secretValuesRead": false,
+    "unitTestsRerun": false
+  }
+}

@@ -55,7 +55,33 @@ chat, source files, build properties or command arguments. Protect and check you
 offline backup and revocation certificate before relying on this key for releases.
 
 With the GitHub CLI authenticated locally and the environment already configured,
-these commands transfer the encrypted private export directly to its secret:
+first check access **before exporting any private-key material**:
+
+```sh
+gh api user --jq .login
+gh api repos/sirKings/ondevice-ai/environments/release-signing \
+  --jq '{name, deployment_branch_policy}'
+gh api repos/sirKings/ondevice-ai/environments/release-signing/deployment-branch-policies \
+  --jq '[.branch_policies[] | {name, type}]'
+gh api repos/sirKings/ondevice-ai/environments/release-signing/secrets/public-key --silent
+```
+
+The deployment policy must use custom rules allowing only the `main` branch,
+and all commands must succeed. The last endpoint serves GitHub's encryption key
+for environment-secret storage; it is separate from the OpenPGP release key.
+A 404 can mean that the environment is missing or inaccessible to the CLI.
+Check the authenticated account, private-repository permissions and plan support
+before retrying. Creating the environment alone does not select `main`: add an
+explicit branch rule in its **Deployment branches and tags** settings.
+
+On 8 December, the first secret setup failed because this repository had no
+environments. The environment was subsequently created with only the `main`
+branch allowed, and the encryption-public-key endpoint was verified successfully.
+The [configuration receipt](../../validation/releases/results/2026-12-08/signing-environment.json)
+records this settings-only change. Secret values remain a separate local step.
+
+After those checks pass, these commands transfer the encrypted private export
+directly to its secret:
 
 ```sh
 set -o pipefail
