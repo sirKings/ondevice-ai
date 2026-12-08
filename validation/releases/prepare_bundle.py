@@ -273,6 +273,30 @@ def archive_identity(path):
     return (info.st_dev, info.st_ino, info.st_mode, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
 
 
+class ZipMetadataReader:
+    """Keep constructor metadata reads bounded even if an open ZIP changes."""
+    def __init__(self, source, directory_bytes):
+        self.source = source
+        self.maximum = max(65558, directory_bytes)
+
+    def seek(self, *args):
+        return self.source.seek(*args)
+
+    def tell(self):
+        return self.source.tell()
+
+    def seekable(self):
+        return True
+
+    def read(self, size=-1):
+        if size < 0:
+            position = self.source.tell()
+            size = self.source.seek(0, 2) - position
+            self.source.seek(position)
+        require(size <= self.maximum, "zip_metadata_read_bound_exceeded")
+        return self.source.read(size)
+
+
 def verify_zip(path, records, expected_hash, destination=None):
     safe_path(path)
     require(path.is_file() and not path.is_symlink(), "unsafe_or_missing_file")
@@ -289,7 +313,7 @@ def verify_zip(path, records, expected_hash, destination=None):
                 and end[5] == expected_directory_bytes and 0 < end[6] < archive_size - 22
                 and end[5] + end[6] == archive_size - 22 and end[7] == 0, "invalid_zip_layout")
         source.seek(0)
-        with zipfile.ZipFile(source) as archive:
+        with zipfile.ZipFile(ZipMetadataReader(source, expected_directory_bytes)) as archive:
             infos = archive.infolist()
             require([entry.filename for entry in infos] == names and not archive.comment, "invalid_zip_inventory")
             total, cursor = 0, 0

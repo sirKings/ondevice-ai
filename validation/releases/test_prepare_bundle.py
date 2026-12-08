@@ -372,6 +372,27 @@ class BundleTests(unittest.TestCase):
             with self.subTest(value=value):
                 self.assertTrue(bundle.public_https(value))
 
+    def test_zip_mutation_at_constructor_cannot_expand_metadata_allocation(self):
+        plan = self.prepare()
+        archive = self.output / bundle.ZIP_NAME
+        original = archive.read_bytes()
+        end = list(struct.unpack("<4s4H2LH", original[-22:]))
+        padding = bytes(1024 * 1024)
+        end[5] += len(padding)
+        forged = original[:-22] + padding + struct.pack("<4s4H2LH", *end)
+        constructor = bundle.zipfile.ZipFile
+
+        def mutate_then_construct(source, *args, **kwargs):
+            self.assertIsInstance(source, bundle.ZipMetadataReader)
+            # Initial EOCD validation and digest have already passed. The same
+            # descriptor now sees a larger directory on ZipFile's second read.
+            archive.write_bytes(forged)
+            return constructor(source, *args, **kwargs)
+
+        with mock.patch.object(bundle.zipfile, "ZipFile", side_effect=mutate_then_construct):
+            self.assert_error("zip_metadata_read_bound_exceeded", lambda: bundle.verify_zip(
+                archive, plan["inputs"]["records"], hashlib.sha256(original).hexdigest()))
+
     def test_private_url_aliases_cannot_pass_the_secondary_pom_gate(self):
         path = self.target("core", ".pom")
         original = path.read_bytes()
