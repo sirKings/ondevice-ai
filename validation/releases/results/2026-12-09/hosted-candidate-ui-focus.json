@@ -1,0 +1,91 @@
+{
+  "controls": {
+    "candidateUploaded": false,
+    "privateKeyAccessed": false,
+    "publicVisibilityChanged": false,
+    "publicationPerformed": false,
+    "secretValuesRead": false,
+    "signingStarted": false,
+    "uploadReady": false
+  },
+  "evidence": {
+    "appleLog": {
+      "path": "build/release-signing/hosted-candidate-02/apple-job.log",
+      "sha256": "676936e008626ac18611996974d9b281789ca2c8d65e090eb07e63cf398a4cc0",
+      "sizeBytes": 1849513
+    },
+    "jobs": {
+      "path": "build/release-signing/hosted-candidate-02/completed-jobs-metadata.json",
+      "sha256": "9026f4784b81b49585a5a06857b4e53303fa01c9e5132d728b1b532d60edc1cd",
+      "sizeBytes": 16208
+    },
+    "run": {
+      "path": "build/release-signing/hosted-candidate-02/completed-run-metadata.json",
+      "sha256": "ad20b8bbf2e6922adeadcf5e1b7babf1804158ddc8319ae959a927d26dbafd40",
+      "sizeBytes": 411
+    }
+  },
+  "failedStep": {
+    "completed_at": "2026-12-08T22:19:30Z",
+    "conclusion": "failure",
+    "name": "Test native SwiftUI and shared Compose sample applications",
+    "number": 14,
+    "started_at": "2026-12-08T22:05:35Z",
+    "status": "completed"
+  },
+  "failure": {
+    "candidatePreparationNotReached": true,
+    "classification": "XCTest typeText had no keyboard focus after the initial prompt tap",
+    "cmpSampleNotExecutedAfterNativeFailure": true,
+    "line": 57,
+    "nativeUiTestsFailed": 1,
+    "nativeUiTestsPassed": 3,
+    "nativeUnitTestsPassed": 8,
+    "occurredBeforeInference": true,
+    "sameUiSourcePassedInPriorHostedRun": 48157232095,
+    "sourceFile": "samples/ios/OnDeviceAiIosUITests/ChatUITests.swift",
+    "test": "OnDeviceAiIosUITests/ChatUITests/testLeavingForegroundCancelsGeneration"
+  },
+  "jobConclusions": [
+    {
+      "conclusion": "success",
+      "name": "validation"
+    },
+    {
+      "conclusion": "success",
+      "name": "shared-tests"
+    },
+    {
+      "conclusion": "failure",
+      "name": "apple-tests"
+    }
+  ],
+  "recordedOn": "2026-12-09",
+  "recovery": {
+    "boundedFocusAcquisition": "Wait for editable prompt; at most three taps with focus-marker and software-keyboard readiness",
+    "exactPromptValueAssertionAdded": true,
+    "generationAndCancellationAssertionsRetained": true,
+    "keyboardIntroductionHandling": "Only the known first-use keyboard tutorial Continue button, matching the existing CMP test helper",
+    "localValidationRecordedSeparately": true,
+    "scope": "Native iOS sample UI test send helper only",
+    "typeTextCallsPerRequest": 1,
+    "wholeTestRetriesAdded": false
+  },
+  "repository": "sirKings/ondevice-ai",
+  "repositoryPrivate": true,
+  "run": {
+    "conclusion": "failure",
+    "created_at": "2026-12-08T21:46:30Z",
+    "event": "workflow_dispatch",
+    "head_branch": "main",
+    "head_sha": "207f47baa781744bbca63a4c87b32355206ceb6f",
+    "html_url": "https://github.com/sirKings/ondevice-ai/actions/runs/48168971344",
+    "id": 48168971344,
+    "path": ".github/workflows/ci.yml",
+    "run_attempt": 1,
+    "status": "completed",
+    "updated_at": "2026-12-08T22:23:47Z"
+  },
+  "schemaVersion": 1,
+  "status": "producer_rejected_native_sample_keyboard_focus"
+}

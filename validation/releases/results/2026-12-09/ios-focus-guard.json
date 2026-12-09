@@ -1,0 +1,71 @@
+{
+  "baseRevision": "207f47baa781744bbca63a4c87b32355206ceb6f",
+  "controls": {
+    "cancellationAssertionsRemoved": false,
+    "libraryOrApplicationBehaviorChanged": false,
+    "liveProviderInferencePerformed": false,
+    "physicalDeviceWork": false,
+    "privateKeyAccessed": false,
+    "publicationPerformed": false,
+    "secretValuesRead": false,
+    "signingStarted": false,
+    "uploadReady": false,
+    "wholeTestRetriesAdded": false
+  },
+  "earlierGuardStress": {
+    "freshSimulatorCasesPassed": 3,
+    "note": "These three repetitions used the same focus guard before the final narrowly scoped keyboard tutorial handler was added; the final source above was validated by the full native suite.",
+    "proof": {
+      "path": "build/release-signing/ios-focus-repeats-02/report.json",
+      "sha256": "5b11073a60aac2aa070c82d3be2ce1c9578cedad08e6182cd13e0943aea3fb8b",
+      "sizeBytes": 2003
+    },
+    "sourceSha256": "b4f6e26aba5090f86ec3b1c4efadab9320a0bcb12b771e14bfcca684dc600771",
+    "wholeTestRetries": 0
+  },
+  "finalValidation": {
+    "architecture": "arm64",
+    "cmpLog": {
+      "path": "build/release-signing/ios-focus-cmp-01.log",
+      "sha256": "04ae7aff79427f3c9cdd857eb81d1a7fcf67b957641f7bf2296d06bb22a163e6",
+      "sizeBytes": 193635
+    },
+    "cmpUiTestsPassed": 2,
+    "frameworks": "Existing local sample framework builds; no exact-alpha consumer proof claimed.",
+    "freshOwnedSimulators": true,
+    "nativeLog": {
+      "path": "build/release-signing/ios-focus-native-02.log",
+      "sha256": "8d88a07758ff8b665939dd6b4ef404ab169a8b4ea6854d9a58869b8eca1425d5",
+      "sizeBytes": 304173
+    },
+    "nativeUiTestsPassed": 4,
+    "nativeUnitTestsPassed": 8,
+    "runtime": "iOS 27.2",
+    "simulatorsShutDownAndDeleted": true,
+    "xcode": "27.2"
+  },
+  "localOperatorSetupCorrections": [
+    "A repeat preflight stopped before device creation because xcodebuild test did not emit an xctestrun file.",
+    "The first repeat build stopped before UI execution because its operator command omitted arm64; its owned simulator was cleaned up. The corrected cases passed."
+  ],
+  "nextStep": "Commit the reviewed test fix and proof, then run one full producer on the new source before candidate review or signing.",
+  "observedRecovery": {
+    "keyboardTutorialContinueTapped": false,
+    "missedFirstTapObserved": true,
+    "originalCancellationAssertionsPassed": true,
+    "promptTapEvents": 2,
+    "test": "testLeavingForegroundCancelsGeneration",
+    "tutorialCauseClaimed": false,
+    "typeTextEvents": 1,
+    "wholeTestRetries": 0
+  },
+  "recordedOn": "2026-12-09",
+  "schemaVersion": 1,
+  "source": {
+    "path": "samples/ios/OnDeviceAiIosUITests/ChatUITests.swift",
+    "sha256": "6f24f0c1b7a302596d5c15dd314e833a20290fe72257b66b0709f565ae041637",
+    "sizeBytes": 4050
+  },
+  "sourceState": "Uncommitted native UI test helper fix over the named base; application and library sources unchanged.",
+  "status": "local_final_ios_focus_guard_validation_passed"
+}

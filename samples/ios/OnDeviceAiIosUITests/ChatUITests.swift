@@ -53,8 +53,31 @@ final class ChatUITests: XCTestCase {
 
     private func send(_ text: String, in app: XCUIApplication) {
         let prompt = app.textViews["prompt-input"]
-        prompt.tap()
+        let editable = NSPredicate { _, _ in prompt.exists && prompt.isEnabled && prompt.isHittable }
+        guard XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: editable, object: prompt)], timeout: 10) == .completed else {
+            XCTFail("Prompt must be editable before acquiring keyboard focus")
+            return
+        }
+        let focused = NSPredicate { _, _ in
+            app.buttons["keyboard-done"].exists && app.keyboards.firstMatch.exists
+        }
+        var acquiredFocus = false
+        let keyboardIntroduction = app.otherElements["UIContinuousPathIntroductionView"].buttons["Continue"]
+        for _ in 0..<3 {
+            prompt.tap()
+            // Dismiss only iOS's first-use keyboard tutorial, as in the CMP tests.
+            if keyboardIntroduction.waitForExistence(timeout: 2) { keyboardIntroduction.tap() }
+            if XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: focused, object: app)], timeout: 5) == .completed {
+                acquiredFocus = true
+                break
+            }
+        }
+        guard acquiredFocus else {
+            XCTFail("Prompt must acquire keyboard focus before typing")
+            return
+        }
         prompt.typeText(text)
+        XCTAssertEqual(prompt.value as? String, text)
         if app.buttons["keyboard-done"].exists { app.buttons["keyboard-done"].tap() }
         app.buttons["send-button"].tap()
     }

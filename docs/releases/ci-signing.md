@@ -31,6 +31,16 @@ one explicit opt-in skip). The
 [local validation receipt](../../validation/releases/results/2026-12-08/candidate-checkout-recovery.json)
 distinguishes this evidence from hosted CI and real-key signing.
 
+A subsequent producer stopped in the native sample's first UI test because
+typing began without keyboard focus, before inference. The test helper now waits
+for an editable prompt and visible keyboard, handles only the known first-use
+keyboard tutorial, and checks the entered text. It types once and retains every
+cancellation assertion. Local verification passed 12 native and two CMP tests;
+the final native run observed and recovered a missed first tap. The
+[failure](../../validation/releases/results/2026-12-09/hosted-candidate-ui-focus.json)
+and [local verification](../../validation/releases/results/2026-12-09/ios-focus-guard.json)
+receipts preserve the scope and remaining hosted/signing checks.
+
 After all producer checks succeed, download the artifact named
 `ondevice-ai-unsigned-RUN_ID-RUN_ATTEMPT`. It contains exactly:
 
