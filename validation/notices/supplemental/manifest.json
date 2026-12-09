@@ -1,0 +1,70 @@
+{
+  "controls": {
+    "completeDependencyAttribution": false,
+    "concludedLicensesAssigned": false,
+    "legalClearance": false,
+    "publicationAuthorized": false
+  },
+  "kind": "supplemental_exact_version_project_terms",
+  "limitations": [
+    "Retention is not proof of delivery with every downstream app, binary or source distribution.",
+    "This bundle does not assess other components, binary build correspondence, source sufficiency or license compatibility."
+  ],
+  "recordedOn": "2026-12-09",
+  "records": [
+    {
+      "coordinate": "org.reactivestreams:reactive-streams:1.0.3",
+      "path": "reactive-streams/1.0.3/LICENSE",
+      "resolvedCommit": "7207b1b4fb618c0cf17f3391a5e551648c75769d",
+      "role": "project_license_notice",
+      "sha256": "69fa93e08eca4aef819fa0e9b35328d0e47ded0de3d57a9677db063fda64b5ab",
+      "sizeBytes": 329,
+      "sourceUrl": "https://raw.githubusercontent.com/reactive-streams/reactive-streams-jvm/7207b1b4fb618c0cf17f3391a5e551648c75769d/LICENSE",
+      "tag": "v1.0.3"
+    },
+    {
+      "coordinate": "org.reactivestreams:reactive-streams:1.0.3",
+      "path": "reactive-streams/1.0.3/COPYING",
+      "resolvedCommit": "7207b1b4fb618c0cf17f3391a5e551648c75769d",
+      "role": "full_license_text",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "sizeBytes": 7048,
+      "sourceUrl": "https://raw.githubusercontent.com/reactive-streams/reactive-streams-jvm/7207b1b4fb618c0cf17f3391a5e551648c75769d/COPYING",
+      "tag": "v1.0.3"
+    },
+    {
+      "coordinate": "org.reactivestreams:reactive-streams:1.0.4",
+      "path": "reactive-streams/1.0.4/LICENSE",
+      "resolvedCommit": "944163a4b2477a2bebaaada86b0ba910b6302f2f",
+      "role": "full_license_text",
+      "sha256": "96a3b2d45af72054d0676e8eb9a944a096812a7f8ff1b71bd82dadbc60ce0444",
+      "sizeBytes": 911,
+      "sourceUrl": "https://raw.githubusercontent.com/reactive-streams/reactive-streams-jvm/944163a4b2477a2bebaaada86b0ba910b6302f2f/LICENSE",
+      "tag": "v1.0.4"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "Official version-tag commit texts supplement the selected source-JAR header evidence; these texts were absent from the selected runtime JARs.",
+  "sourceHeaderEvidence": [
+    {
+      "coordinate": "org.reactivestreams:reactive-streams:1.0.3",
+      "javaSourceHeaderCount": 5,
+      "observedDeclaration": "CC0",
+      "sourceArchive": {
+        "fileName": "reactive-streams-1.0.3-sources.jar",
+        "sha256": "d5b4070a22c9b1ca5b9b5aa668466bcca391dbe5d5fe8311c300765c1621feba",
+        "sizeBytes": 6153
+      }
+    },
+    {
+      "coordinate": "org.reactivestreams:reactive-streams:1.0.4",
+      "javaSourceHeaderCount": 5,
+      "observedDeclaration": "MIT No Attribution (SPDX: MIT-0)",
+      "sourceArchive": {
+        "fileName": "reactive-streams-1.0.4-sources.jar",
+        "sha256": "5a7a36ae9536698c434ebe119feb374d721210fee68eb821a37ef3859b64b708",
+        "sizeBytes": 5287
+      }
+    }
+  ]
+}

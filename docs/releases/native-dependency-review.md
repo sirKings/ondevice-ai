@@ -12,12 +12,15 @@ preserved with occurrence numbers. The recorded source baseline identifies the
 checkout; it does not attest a clean or reproducible binary build. No build,
 device operation, cloud request, or model download was performed for this review.
 
-Source-input digests describe the inspected workspace bytes. The inventory also
-records separate baseline Git-blob hashes and sizes. The prepared ONNX license
-and notice files have upstream CRLF endings; the repository's text attributes
-store their Git blobs with LF endings. The content differs only by that newline
-normalization. Upstream byte-equality observations apply to the prepared
-workspace/resources, rather than asserting identical Git-blob bytes.
+Source-input digests and Git-blob records in that inventory are historical.
+Since commit `1782c49`, narrow Git attributes retain the original ONNX CRLF bytes,
+and preparation verifies the resources without rewriting source. The later
+[byte review](../../validation/releases/results/2026-12-09/native-maven-attribution.json)
+rehashed both vendor archives and confirmed that the two current ONNX resources
+match their upstream members and current Git blobs exactly. It also rechecked
+the older standalone candidate's 147 file records, including 129 native evidence
+files. That candidate retains its original producer revision; these checks do
+not claim a new framework build or final signed application.
 
 ## What the Apple package distributes
 
@@ -40,8 +43,10 @@ The manifest also contains local framework paths, so it describes a source-check
 workflow rather than a complete standalone hosted Swift binary release.
 
 [apple-bindings](../../apple-bindings/build.gradle.kts) builds the first-party
-`OnDeviceAI` static XCFramework from nine exported project modules plus its
-runtime dependencies. The root [Apache-2.0 license](../../LICENSE) covers the
+`OnDeviceAI` static XCFramework from eleven exported project modules plus its
+runtime dependencies. The historical inventory's nine-module description
+predates the `sessions` and `structured-output` exports; it is not a current
+aggregate SBOM. The root [Apache-2.0 license](../../LICENSE) covers the
 project's source; it does not replace licenses of Kotlin/runtime code or native
 dependencies incorporated into generated artifacts. Reconcile that aggregate
 with the candidate dependency inventory before distributing the binary.
@@ -119,6 +124,27 @@ It does not establish that Intel MKL or every mentioned component is present in
 the iOS archive. A target-specific component/source mapping is still needed;
 neither deleting unfamiliar notice sections nor attributing every section to
 the iOS binary is justified by this evidence.
+
+## Tagged native source recipes
+
+The later byte review also records source candidates from immutable upstream
+recipes. LiteRT-LM's `v0.20.0` source resolves to
+`95df4c2a932b4917ace66fcfef6c154e8d2a6699`; its TensorFlow dependency leads to an
+[Eigen recipe](https://raw.githubusercontent.com/tensorflow/tensorflow/faa06da43657488c1f7479289d11d15e03a15ba1/third_party/xla/third_party/eigen3/workspace.bzl)
+declaring revision `ea13a98decd497a8c5588fb5de71b57bcf10d864`.
+ONNX's `v1.24.3` resolves to `3a728b75062256951b6e19ce718907cf1a1d4cf0`; its
+[dependency recipe](https://raw.githubusercontent.com/microsoft/onnxruntime/3a728b75062256951b6e19ce718907cf1a1d4cf0/cmake/deps.txt)
+declares Eigen revision `1d8b82b0740839c0de7f1242a3585e3390ff5f33`.
+These are tagged recipe declarations. They do not attest which source files,
+patches or build flags produced the released binaries. In particular, the
+supplied LiteRT Eigen notice's `3.3.90` label and moving repository URL do not
+establish that correspondence.
+
+The cached Kotlin/Native 2.4.21 license README separately identifies source
+ancestry used by parts of the standard library. Its compiler-distribution
+NOTICE is explicitly scoped to the compiler. Copying every toolchain notice
+would not establish which runtime code is incorporated into the aggregate;
+that linked-runtime mapping remains open.
 
 ## Optional model artifacts have separate provenance
 

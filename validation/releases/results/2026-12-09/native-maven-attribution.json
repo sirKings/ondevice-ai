@@ -1,0 +1,164 @@
+{
+  "controls": {
+    "deviceWorkPerformed": false,
+    "legalClearance": false,
+    "licenseReviewComplete": false,
+    "paidGitHubRunsStarted": false,
+    "privateKeyAccessed": false,
+    "providerInferencePerformed": false,
+    "publicationAuthorized": false,
+    "publicationPerformed": false,
+    "realSigningPerformed": false,
+    "sourceMappingComplete": false
+  },
+  "mavenAuxiliary": {
+    "baselineReportSha256": "a3df05b5c3fdab3ec206335ade276a6079a134361bbd7c1de2c5086503633530",
+    "baselineReproduced": true,
+    "baselineUnchanged": true,
+    "counts": {
+      "affectedArtifactCount": 22,
+      "auxiliaryStatuses": {
+        "NO_CANDIDATE": 26
+      },
+      "candidateOccurrenceCount": 0,
+      "distinctCandidateContentCount": 0,
+      "inspectedRecordedMemberCount": 26,
+      "processedTextBytes": 0,
+      "remainingUninspectedNestedArchiveCount": 0,
+      "retainedBytes": 0,
+      "rootMemberNames": {
+        "annotations.zip": 15,
+        "inspector.jar": 1,
+        "lint.jar": 10
+      }
+    },
+    "inputEvidenceUnchangedAtEnd": true,
+    "proof": {
+      "path": "validation/notices/build/maven-nested-02/report.json",
+      "sha256": "5a0489aef663db63a9bb0efdef2123658c98b7450a621e5812786c29531188b7",
+      "sizeBytes": 22637
+    },
+    "receipt": {
+      "path": "validation/notices/build/maven-nested-02/receipt.json",
+      "sha256": "048339b33b47180949dfa5db252dda5738b690b74302bf3e6800d12b9162932a",
+      "sizeBytes": 916
+    },
+    "shippingExclusionConcluded": false,
+    "tests": {
+      "passedTests": 17,
+      "proof": {
+        "path": "validation/notices/build/maven-nested-tests-01/report.json",
+        "sha256": "79c21b0497db2e9dbc3936e7f5f30ff669001bffcb3ffb57fd143eb62afdd92a",
+        "sizeBytes": 1169
+      }
+    }
+  },
+  "native": {
+    "currentAggregateExportedProjectCount": 11,
+    "currentOnnxResourceBytesMatchVendorAndGit": true,
+    "embeddedNoticeOccurrences": 355,
+    "historicalInventoryProjectCount": 9,
+    "newFrameworkBuildPerformed": false,
+    "noticeObjectCount": 127,
+    "noticeRecordCount": 361,
+    "olderCandidateFileRecordsVerified": 147,
+    "olderCandidateNativeEvidenceFilesVerified": 129,
+    "olderCandidateProducerSource": "69be3758af7a8a276472442998114cb31af08304",
+    "proof": {
+      "path": "build/native-attribution/review-01/report.json",
+      "sha256": "5f9e9dda40be1f96d4874c9cf119bd08dc9c5a9a50f60946fe55a9b11abda188",
+      "sizeBytes": 11339
+    },
+    "recipePinsAreReleasedBinaryAttestation": false,
+    "recipeProof": {
+      "path": "build/native-attribution/upstream-source-01/report.json",
+      "sha256": "27cd86fbab453d28d5d4f4ecb46da7703e2fd796b305abe4711af79c63e9410a",
+      "sizeBytes": 7493
+    },
+    "sourceArchivesRehashed": [
+      {
+        "name": "CLiteRTLM.xcframework.zip",
+        "rehashed": true,
+        "sha256": "ae6b2b2ea3e46964152110ad5bd64b754f39273add2eb4cc417bbbbd72c5e6e7",
+        "sizeBytes": 94534683
+      },
+      {
+        "name": "Microsoft.ML.OnnxRuntime.1.24.3.nupkg",
+        "rehashed": true,
+        "sha256": "e4ab3b236c1b803e1e7167fe9a75caa1b82a2fd4ae82abbd130937c07517bcdb",
+        "sizeBytes": 125168387
+      }
+    ]
+  },
+  "recordedOn": "2026-12-09",
+  "remaining": [
+    "Released native binary to exact components/source/build-flag correspondence, including Eigen.",
+    "Generated Kotlin aggregate linked runtime/source and applicable notice mapping.",
+    "Embedded publicsuffix source snapshot and datastore external-protobuf terms/source evidence.",
+    "Applicable Google SDK/service terms and intended distribution review.",
+    "Optional model-pack provenance/terms before redistribution, and final signed-app recipient-accessible notices.",
+    "Compiled documentation frontend mapping and any missing notice delivery are a separate follow-up."
+  ],
+  "schemaVersion": 1,
+  "scope": "Technical notice retention, auxiliary archive inspection and declared source evidence; no legal clearance.",
+  "selectedMavenPackaging": {
+    "absenceOfCopiedGeneratedOrInlinedThirdPartyCodeEstablished": false,
+    "archiveCount": 298,
+    "archiveKinds": {
+      "android-aar": 18,
+      "binary-or-metadata-jar": 70,
+      "documentation": 88,
+      "native-klib": 34,
+      "sources": 88
+    },
+    "classCount": 1340,
+    "classPathsOutsideProjectNamespace": 0,
+    "externalDirectDeclaredCoordinateCount": 32,
+    "nativeObjectPaths": 0,
+    "planSha256": "5c8bc4a7c14d022999e3e1977778d2f301821aae2ba48a63e3c5fddf81a76f9a",
+    "proof": {
+      "path": "build/release-signing/attribution-boundaries-01/report.json",
+      "sha256": "fc7e7f83e9a4e390ee33a260c4a3f756abcef8582764e949c87b650da6a1ba53",
+      "sizeBytes": 903647
+    },
+    "stagedFilesUnchanged": true,
+    "stagedSourceSha": "4bf68175c3e008994837f4e51c554a26f291804f"
+  },
+  "sourceBaselineCommit": "a70699e3c83004c3503f0e860318985509e651ba",
+  "status": "scoped_native_and_maven_attribution_evidence_extended",
+  "supplementaryMaven": {
+    "cachedEvidence": {
+      "path": "validation/notices/build/maven-supplementary-01/cached-evidence.json",
+      "sha256": "f283361fed0893c217ac278c0c84df1e602b2ea85b48358191c0cbd2a615211f",
+      "sizeBytes": 29169
+    },
+    "concludedSbomLicensesChanged": false,
+    "datastoreExternalProtobuf": "The 261-byte sources JAR supplies no Java files or named terms.",
+    "okhttpPublicSuffix": "Binary/source JARs retain the same MPL-2.0 notice; exact original list snapshot remains unestablished.",
+    "onnxAndroid": "37 MIT Java source headers do not assess embedded native code.",
+    "reactiveStreams103HeaderDeclaration": "CC0 in five Java source headers.",
+    "reactiveStreams104HeaderDeclaration": "MIT-0 in five Java source headers.",
+    "retainedTerms": {
+      "path": "validation/notices/supplemental/manifest.json",
+      "sha256": "3fd225c6102765baab734db860b2230d685ed939aefedf7fa5fd6a71b3478f71",
+      "sizeBytes": 2983
+    },
+    "upstreamEvidence": {
+      "path": "validation/notices/build/maven-supplementary-01/upstream-texts.json",
+      "sha256": "056e17a807a29cb627e4f648e33afa0498bcaf156380e5ab31d4a11ca49dbffb",
+      "sizeBytes": 1603
+    }
+  },
+  "tooling": [
+    {
+      "path": "validation/notices/maven_nested.py",
+      "sha256": "ac082c165615928a2002b26267bbda4220aa1ee6bbdcc90df772308fca770191",
+      "sizeBytes": 12698
+    },
+    {
+      "path": "validation/notices/test_maven_nested.py",
+      "sha256": "73c5d2b6fbf1043482fb9d4051dec7dd890b5ea7197dd7a52f8c3dfb98301544",
+      "sizeBytes": 9892
+    }
+  ]
+}

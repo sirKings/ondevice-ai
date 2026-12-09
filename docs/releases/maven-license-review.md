@@ -277,6 +277,41 @@ embedded-component review. Existing POM findings, Google terms and shipping
 content decisions remain separate. Full candidate material stays under ignored
 `validation/notices/build/maven-01`; no blanket root NOTICE was invented.
 
+## Auxiliary and source evidence — 9 December 2026
+
+The [supplemental review](../../validation/releases/results/2026-12-09/native-maven-attribution.json)
+reproduced the original collector report without changing it, then inspected all
+26 recorded auxiliary archives across 22 AARs: 15 `annotations.zip`, ten
+`lint.jar` and one `inspector.jar`. No named notice candidates or further nested
+archives were found. Seventeen supplemental tests passed, including changed
+inputs, unsafe ZIP paths, duplicate occurrences and inspection limits. These
+auxiliary roles do not establish exclusion from delivery of an entire AAR.
+
+Exact source-JAR evidence distinguishes the Reactive Streams versions: all five
+Java headers in 1.0.3 name CC0, while all five in 1.0.4 name MIT-0. The
+[retained terms manifest](../../validation/notices/supplemental/manifest.json)
+binds the official version-tag commits, original full texts and source-JAR
+hashes. The 1.0.3 project LICENSE and CC0 legal code, and the 1.0.4 project
+LICENSE, are retained unchanged. These supplementary texts do not change the
+direct-only SBOM or establish notice delivery in a downstream app.
+
+The ONNX Android 1.24.3 source JAR contains 37 MIT Java source headers; that does
+not assess its embedded native code. The datastore external-protobuf 1.1.7 source
+JAR is only 261 bytes, with no Java files or named terms, so it does not close
+that evidence gap. OkHttp 4.12.0's binary and source JARs contain identical
+publicsuffix notices and compiled data. Its
+[official notice](https://raw.githubusercontent.com/square/okhttp/parent-4.12.0/okhttp/src/main/resources/okhttp3/internal/publicsuffix/NOTICE)
+identifies MPL 2.0, but the exact original list snapshot remains unestablished.
+
+A separate packaging-path check covered all 298 selected alpha archive payloads,
+including 18 first-party AARs and 34 KLIBs. The AARs contain `classes.jar` without
+additional nested archives. The 1,340 observed class entries are under the
+project namespace; no native object paths were found. The 88 POMs contain 32
+distinct directly declared external coordinates. These path and metadata checks
+distinguish the inspected Maven containers from the linked Apple frameworks;
+they do not detect copied, generated or inlined third-party code or replace the
+305-coordinate transitive inventory.
+
 ## Notice and release work still required
 
 - Preserve the selected child/ancestor POM hashes and retrieve applicable full
