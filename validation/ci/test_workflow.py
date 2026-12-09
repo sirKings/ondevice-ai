@@ -172,8 +172,8 @@ class WorkflowPolicyTests(unittest.TestCase):
             for command in required:
                 with self.subTest(job=name, command=command):
                     self.assertIn(command, commands[name])
-        self.assertEqual(self.workflow["jobs"]["apple-tests"]["env"]["DEVELOPER_DIR"],
-                         "/Applications/Xcode_27.2.app/Contents/Developer")
+        self.assertTrue(self.workflow["jobs"]["apple-tests"]["env"]["DEVELOPER_DIR"].endswith(
+            "|| '/Applications/Xcode_27.2.app/Contents/Developer' }}"))
 
     def test_shell_commands_and_embedded_python_parse_without_execution(self):
         for job in self.workflow["jobs"].values():

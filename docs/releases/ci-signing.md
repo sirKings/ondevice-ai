@@ -122,6 +122,33 @@ publisher token is separate and is not used by this signing-only workflow.
 [GitHub secret input documentation](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets)
 describes environment-scoped secret storage.
 
+## Optional one-job local Apple verification
+
+When hosted simulators cannot start, the manual CI input `apple_runner` can use
+`local_ephemeral`. The default stays hosted. Local scheduling is restricted to
+manual `main` runs in this repository and a custom label containing the complete
+source SHA. It runs the same required Apple checks; Linux verification and
+protected release signing stay on hosted Ubuntu. Local test scripts manage only
+their own simulators. The operator utility restricts this fallback to the private
+repository during release preparation.
+
+The [operator utility](../../validation/ci/local_apple_runner.py) prepares an
+offline plan with a pinned official runner artifact, a private work directory,
+one-job registration and no OS service. Preparation neither registers nor starts
+a runner:
+
+```sh
+python3 validation/ci/local_apple_runner.py prepare \
+  --source-sha "$(git rev-parse HEAD)" \
+  --output "$PWD/build/local-apple-runner-review"
+```
+
+Review the plan and its SHA-256 before approving execution. Registration connects
+this Mac to GitHub to execute the reviewed repository job with this macOS
+account's permissions. The listener accepts one job, and cleanup targets only its
+recorded runner ID. This does not authorize
+publication or provide signing/provider credentials to the local producer.
+
 ## Run signing only after candidate review
 
 Run **Release signing (manual)** on the same `main` commit as the producer. Supply

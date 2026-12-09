@@ -1,0 +1,88 @@
+{
+  "controls": {
+    "candidateUploaded": false,
+    "localRunnerRegistered": false,
+    "privateKeyAccessed": false,
+    "publicVisibilityChanged": false,
+    "publicationPerformed": false,
+    "realSigningStarted": false,
+    "secretValuesRead": false,
+    "uploadReady": false
+  },
+  "evidence": {
+    "jobs": {
+      "path": "build/release-signing/hosted-apple-preflight-01/completed-jobs-metadata.json",
+      "sha256": "d2583765234604f34729ecf99f147e8d9c1e65f2ac52a23cd93f39b58cb782a3",
+      "sizeBytes": 2587
+    },
+    "log": {
+      "path": "build/release-signing/hosted-apple-preflight-01/job.log",
+      "sha256": "44d4f8de61895f09f79b2e5468ad8729bd3a112005acfb154acc2eabab31e5c7",
+      "sizeBytes": 19558
+    },
+    "run": {
+      "path": "build/release-signing/hosted-apple-preflight-01/completed-run-metadata.json",
+      "sha256": "de5a43ab9d16af23928c0cf456a6a5018e2bdf1836fc0d16aaf200c523e0e742",
+      "sizeBytes": 424
+    }
+  },
+  "health": {
+    "cleanup": [
+      {
+        "exitCode": 124,
+        "phase": "shutdown"
+      },
+      {
+        "exitCode": 124,
+        "phase": "delete"
+      }
+    ],
+    "exitCode": 124,
+    "hostedRunnerVerified": true,
+    "inventory": {
+      "availableRuntimeCount": 10,
+      "deviceCount": 40,
+      "deviceStateCounts": {
+        "Booted": 0,
+        "Booting": 0,
+        "Shutdown": 40,
+        "Shutting Down": 0
+      },
+      "runtimeCount": 10
+    },
+    "kind": "github-hosted-simulator-health",
+    "mode": "probe",
+    "ownedDeviceCreated": true,
+    "phase": "bootstatus",
+    "schemaVersion": 1,
+    "status": "failed"
+  },
+  "nextOption": "Prepare a separately approved one-job local Apple runner with exact-source scheduling; keep Linux and protected signing hosted.",
+  "recordedOn": "2026-12-09",
+  "resourceAction": "No full producer dispatched on this source after the standalone probe failed; hosted retries stopped.",
+  "run": {
+    "conclusion": "failure",
+    "created_at": "2026-12-09T20:32:14Z",
+    "event": "workflow_dispatch",
+    "head_branch": "main",
+    "head_sha": "13f0ace3beec0916d24576b35e266920dc247c8d",
+    "html_url": "https://github.com/sirKings/ondevice-ai/actions/runs/48398787320",
+    "id": 48398787320,
+    "path": ".github/workflows/apple-preflight.yml",
+    "run_attempt": 1,
+    "status": "completed",
+    "updated_at": "2026-12-09T20:38:31Z"
+  },
+  "schemaVersion": 1,
+  "scope": {
+    "kotlinSimulatorLeakageRequiredToReproduce": false,
+    "modelOrProviderInferencePerformed": false,
+    "priorBootedSimulatorsBeforeProbe": 0,
+    "rootCauseOfCoreSimulatorHangEstablished": false,
+    "sdkOrCompilerWorkload": false,
+    "sourceCheckAfterSkippedDueFailedProbe": true,
+    "sourceCleanBeforeProbe": true,
+    "swiftOrSampleTestsExecuted": false
+  },
+  "status": "standalone_hosted_simulator_probe_failed_before_any_build"
+}

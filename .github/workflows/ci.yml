@@ -14,6 +14,13 @@ on:
         description: Prepare an unsigned alpha candidate after full checks (main only)
         type: boolean
         default: false
+      apple_runner:
+        description: Apple verification runner (local ephemeral requires separate registration approval)
+        type: choice
+        default: hosted
+        options:
+          - hosted
+          - local_ephemeral
 
 permissions:
   contents: read
@@ -138,11 +145,44 @@ jobs:
     concurrency:
       group: ci-apple-${{ github.workflow }}-${{ github.ref }}
       cancel-in-progress: true
-    runs-on: xcode-27
+    runs-on: >-
+      ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
+      github.repository == 'sirKings/ondevice-ai' && inputs.apple_runner == 'local_ephemeral' &&
+      format('ondevice-ai-apple-{0}', github.sha) || 'xcode-27' }}
     timeout-minutes: 90
     env:
-      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+      CI_APPLE_RUNNER_MODE: >-
+        ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
+        github.repository == 'sirKings/ondevice-ai' && inputs.apple_runner == 'local_ephemeral' &&
+        'local_ephemeral' || 'hosted' }}
+      DEVELOPER_DIR: >-
+        ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
+        github.repository == 'sirKings/ondevice-ai' && inputs.apple_runner == 'local_ephemeral' &&
+        '/Applications/Xcode.app/Contents/Developer' || '/Applications/Xcode_27.2.app/Contents/Developer' }}
     steps:
+      - name: Verify the selected Apple runner environment
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import sys
+
+          mode = os.environ.get("CI_APPLE_RUNNER_MODE")
+          expected_environment = {"hosted": "github-hosted", "local_ephemeral": "self-hosted"}.get(mode)
+          if (expected_environment is None or sys.platform != "darwin"
+                  or os.environ.get("GITHUB_ACTIONS") != "true"
+                  or os.environ.get("RUNNER_OS") != "macOS"
+                  or os.environ.get("RUNNER_ENVIRONMENT") != expected_environment
+                  or re.fullmatch(r"[0-9a-f]{40}", os.environ.get("GITHUB_SHA", "")) is None):
+              raise SystemExit("The selected Apple runner environment is not valid")
+          if mode == "local_ephemeral" and (
+                  os.environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch"
+                  or os.environ.get("GITHUB_REF") != "refs/heads/main"
+                  or os.environ.get("GITHUB_REPOSITORY") != "sirKings/ondevice-ai"
+                  or os.environ.get("ONDEVICE_LOCAL_APPLE_SOURCE_SHA") != os.environ.get("GITHUB_SHA")):
+              raise SystemExit("Local Apple verification requires approved source and a manual main run in this repository")
+          print("Verified Apple runner mode: " + mode)
+          PY
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
@@ -213,14 +253,18 @@ jobs:
           python3 apple/scripts/prepare-onnx.py
           ./gradlew :adapter-apple:syncAppleFramework --console=plain
           ./gradlew --stop
-          python3 apple/scripts/hosted_simulator.py isolate
+          if [ "$CI_APPLE_RUNNER_MODE" = hosted ]; then
+            python3 apple/scripts/hosted_simulator.py isolate
+          fi
           apple/scripts/test.sh
       - name: Test native SwiftUI and shared Compose sample applications
         id: sample_checks
         run: |
           ./gradlew :sample-cmp-shared:linkDebugFrameworkIosSimulatorArm64 --console=plain
           ./gradlew --stop
-          python3 apple/scripts/hosted_simulator.py isolate
+          if [ "$CI_APPLE_RUNNER_MODE" = hosted ]; then
+            python3 apple/scripts/hosted_simulator.py isolate
+          fi
           samples/scripts/test-apple-samples.sh
       - name: Compile opt-in Swift acceptance without trained weights
         if: ${{ !cancelled() && steps.native_checks.outcome == 'success' && steps.sample_checks.outcome == 'success' }}

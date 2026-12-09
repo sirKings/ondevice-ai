@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "repository": "actions/runner",
+  "version": "2.338.2",
+  "platform": "osx-arm64",
+  "fileName": "actions-runner-osx-arm64-2.338.2.tar.gz",
+  "sizeBytes": 128748638,
+  "sha256": "25a065af409ffa317ab4d5a3b614dd15fc9c40f2172bc1b35a1b1258e919a388",
+  "url": "https://github.com/actions/runner/releases/download/v2.338.2/actions-runner-osx-arm64-2.338.2.tar.gz",
+  "releaseId": 424372770,
+  "assetId": 678461029,
+  "metadataUrl": "https://api.github.com/repos/actions/runner/releases/tags/v2.338.2",
+  "releaseUrl": "https://github.com/actions/runner/releases/tag/v2.338.2",
+  "tokenEnvironmentSource": "https://github.com/actions/runner/blob/v2.338.2/src/Runner.Listener/CommandSettings.cs#L101",
+  "oneJobSource": "https://docs.github.com/en/actions/reference/runners/self-hosted-runners#ephemeral-runners-for-autoscaling"
+}

@@ -38,7 +38,8 @@ class ApplePreflightTests(unittest.TestCase):
         self.assertEqual(
             {"DEVELOPER_DIR": "/Applications/Xcode_27.2.app/Contents/Developer"}, self.job["env"],
         )
-        self.assertEqual(self.producer["jobs"]["apple-tests"]["env"], self.job["env"])
+        producer_directory = self.producer["jobs"]["apple-tests"]["env"]["DEVELOPER_DIR"]
+        self.assertTrue(producer_directory.endswith("|| '" + self.job["env"]["DEVELOPER_DIR"] + "' }}"))
         for name in ("permissions", "strategy", "environment", "services", "container", "outputs"):
             self.assertNotIn(name, self.job)
 
@@ -100,7 +101,8 @@ class HostedSimulatorIsolationTests(unittest.TestCase):
                                  ("sample_checks", "samples/scripts/test-apple-samples.sh")):
             step = next(step for step in self.steps if step.get("id") == identity)
             commands = [line.strip() for line in step["run"].splitlines() if line.strip()]
-            self.assertEqual(["./gradlew --stop", ISOLATE, caller], commands[-3:])
+            self.assertEqual(["./gradlew --stop", 'if [ "$CI_APPLE_RUNNER_MODE" = hosted ]; then',
+                              ISOLATE, "fi", caller], commands[-5:])
             self.assertNotIn("if", step)
             self.assertNotIn("continue-on-error", step)
             self.assertEqual(1, commands.count(ISOLATE))
