@@ -82,9 +82,11 @@ Backup/recovery, passphrase protection and private-key possession have not been
 verified by these public checks. At this public-key check, CI still ran
 validation/builds only. The subsequent [manual CI signing workflow](ci-signing.md)
 is now prepared locally with candidate/provenance checks, an isolated in-memory
-signer and complete public signature verification. Protected CI secrets and a
-hosted real-key run remain unconfigured;
-the signing key/passphrase and the Sonatype publisher token have separate roles.
+signer and complete public signature verification. A later
+[metadata-only check](../../validation/releases/results/2026-12-08/signing-secrets.json)
+confirmed both protected signing-secret names and the `main` restriction. Their
+values and a hosted real-key signing run remain unverified. The signing
+key/passphrase and the Sonatype publisher token have separate roles.
 In CI, the signing job will receive credentials through the protected secret
 mechanism. Local creation continues to use Pinentry. No CI secrets, private-key
 export, keyserver upload or release publication occurred in this check.

@@ -1,0 +1,75 @@
+{
+  "appleAndSharedJobsSkipped": true,
+  "candidateArtifactCount": 0,
+  "controls": {
+    "additionalBudgetAuthorized": false,
+    "budgetChanged": false,
+    "candidateUploaded": false,
+    "privateKeyAccessed": false,
+    "publicVisibilityChanged": false,
+    "publicationPerformed": false,
+    "realSigningStarted": false,
+    "secretValuesRead": false,
+    "uploadReady": false
+  },
+  "evidence": [
+    {
+      "path": "build/release-signing/hosted-candidate-05/failed-run-metadata.json",
+      "sha256": "40c853f85961b7acd29ed3345899f612346358d64e28a8e7409fec936f7b0cb3",
+      "sizeBytes": 13620
+    },
+    {
+      "path": "build/release-signing/hosted-candidate-05/failed-jobs-metadata.json",
+      "sha256": "a7901a36098a087b23d95dc0081c0be9ae8308a09879f4538b75b0099e7093c5",
+      "sizeBytes": 3242
+    },
+    {
+      "path": "build/release-signing/hosted-candidate-05/validation-annotations.json",
+      "sha256": "ac8dac9505435fca1f6bfae8759a96405d232d62d860c15c1bed0da3a6c0a1e7",
+      "sizeBytes": 505
+    },
+    {
+      "path": "build/release-signing/hosted-candidate-05/runner-cleanup-metadata.json",
+      "sha256": "5707b020b0a05c113d88334fe0adf108fbeedd86f7d0abb9ed779a7ec1e13e44",
+      "sizeBytes": 40
+    },
+    {
+      "path": "build/release-signing/hosted-candidate-05/candidate-artifacts-metadata.json",
+      "sha256": "733015529a249a421892ec83190af9d23593d1877609d3653ae94f945a220490",
+      "sizeBytes": 42
+    },
+    {
+      "path": "build/release-signing/local-apple-runner-review-01/execution-result.json",
+      "sha256": "3a6f69a181d4999c3adacf7d52b7bba6b3b358a2d9849157af860069023d68a6",
+      "sizeBytes": 640
+    }
+  ],
+  "failureClassification": "Account-level Actions budget restriction; validation did not receive a runner.",
+  "jobStepsExecuted": 0,
+  "localRunner": {
+    "approvalReceived": true,
+    "cleanupMethod": "Exact recorded owned runner ID only.",
+    "cleanupNeeded": false,
+    "jobAccepted": false,
+    "privateWorkingDirectoriesRemoved": true,
+    "registrationRemoved": true
+  },
+  "operatorDecision": "Paid hosted runs remain stopped; complete preparation locally and defer final hosted verification.",
+  "pending": [
+    "Successful complete same-source candidate producer.",
+    "Protected real-key signing followed by complete public-signature verification."
+  ],
+  "recordedOn": "2026-12-09",
+  "run": {
+    "conclusion": "failure",
+    "event": "workflow_dispatch",
+    "head_sha": "4bf68175c3e008994837f4e51c554a26f291804f",
+    "html_url": "https://github.com/sirKings/ondevice-ai/actions/runs/48407409702",
+    "id": 48407409702,
+    "run_attempt": 1,
+    "status": "completed"
+  },
+  "schemaVersion": 1,
+  "sourceSha": "4bf68175c3e008994837f4e51c554a26f291804f",
+  "status": "hosted_runs_stopped_after_account_level_budget_rejection"
+}

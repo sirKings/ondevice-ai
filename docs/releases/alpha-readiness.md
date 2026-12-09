@@ -32,6 +32,15 @@ The later [private-hosting phase](private-hosting.md) was explicitly authorized
 on 8 December. Reviewed source history is now hosted privately on GitHub; this
 does not approve public visibility, package publication or release metadata.
 
+A later [local preparation](../../validation/releases/results/2026-12-09/local-alpha-preparation.json)
+on source `4bf6817` passed a fresh selected-alpha stage, unsigned artifact audit
+and JVM, Android, KMP and Apple KMP consumer checks. The
+[latest hosted attempt](../../validation/releases/results/2026-12-09/hosted-budget-stop.json)
+was rejected before any job steps by an account-level Actions budget restriction;
+the unused temporary runner and its private working directories were removed.
+Paid hosted runs are stopped. Complete candidate CI, real-key signing and public
+publication remain unverified; local checks do not close those gates.
+
 `PASS` below means the named evidence exists within its stated scope.
 `NOT_RUN` means the check has not been established for the release candidate.
 `PENDING` identifies work underway; `BLOCKED` identifies a missing prerequisite

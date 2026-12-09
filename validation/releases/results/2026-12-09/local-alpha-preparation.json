@@ -1,0 +1,69 @@
+{
+  "consumers": {
+    "allGradleCommandsUseOffline": true,
+    "android": "APK compilation and patched Guava dependency verification passed; no device execution.",
+    "appleKlibBindings": {
+      "artifactCount": 24,
+      "configurationCount": 2,
+      "manifestSha256": "a8a71bb99f9e5ad17f8577c3d916fbe4c0b7cedd0f17bbbdea58c7a3c4291412"
+    },
+    "appleKmp": "Common metadata and both iOS targets compiled; resolved SDK KLIB bytes matched staging.",
+    "jvm": "Scripted streaming runtime fixture passed; no native/cloud inference.",
+    "kmp": "Common metadata, JVM, iOS device and iOS simulator compilation passed.",
+    "osNetworkSandboxApplied": false,
+    "proof": {
+      "path": "build/release-signing/local-unsigned-alpha-consumers-01/report.json",
+      "sha256": "caef0f212e7f6d9f9a6bf136cb0f605bb93bda7496819a119253a3e14f1823d3",
+      "sizeBytes": 12262
+    },
+    "sourceFixtureCopies": 10,
+    "unsignedRepositoryUnchangedAfterConsumers": true
+  },
+  "controls": {
+    "paidGitHubRunsStartedDuringThisLocalFollowUp": false,
+    "privateKeyAccessed": false,
+    "providerInferencePerformed": false,
+    "publicVisibilityChanged": false,
+    "publicationPerformed": false,
+    "secretValuesRead": false,
+    "signaturesVerified": false,
+    "signingPerformed": false,
+    "uploadReady": false
+  },
+  "coordinates": {
+    "group": "io.github.sirkings.ondeviceai",
+    "version": "0.1.0-alpha1"
+  },
+  "limits": [
+    "No protected-secret or real-key signing verification.",
+    "No successful full hosted candidate producer or Maven Central acceptance.",
+    "No new physical-device or live-provider inference run.",
+    "No new SwiftPM hosted installation or final native framework embedding.",
+    "Artifact audit checks its declared scope; dependency attribution and legal clearance remain separate."
+  ],
+  "recordedOn": "2026-12-09",
+  "schemaVersion": 1,
+  "scope": "Local follow-up after paid hosted runs were stopped; this is not CI or signing proof.",
+  "sourceSha": "4bf68175c3e008994837f4e51c554a26f291804f",
+  "staging": {
+    "auditFindings": 0,
+    "cleanSourceBeforeAndAfter": true,
+    "documentationArchivesInspected": 88,
+    "isolatedCommittedCheckout": true,
+    "libraryCount": 19,
+    "payloadCount": 581,
+    "planSha256": "5c8bc4a7c14d022999e3e1977778d2f301821aae2ba48a63e3c5fddf81a76f9a",
+    "proof": {
+      "path": "build/release-signing/local-alpha-preparation-01/report.json",
+      "sha256": "7148f6b0a9f9902c87d40bd24f8f250cb6ef311b412e61d245cd02dfeb179963",
+      "sizeBytes": 2221
+    },
+    "publicationCount": 88,
+    "repositoryRecordCount": 2905,
+    "sameUnsignedPlanAsEarlierLocalSource": "79e746121878e54f7a9b95524a6b7049b79f9eaf",
+    "selectionManifestSha256": "15c6a100da1199a2be8c6616aad44ac3c512bf842d23bc8009dcec3599a2a853",
+    "stageLibrariesAndMetadataPassed": true,
+    "unsignedBundleCheckPassed": true
+  },
+  "status": "local_unsigned_alpha_stage_and_consumers_passed"
+}

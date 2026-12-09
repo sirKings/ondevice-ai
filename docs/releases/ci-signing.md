@@ -99,9 +99,9 @@ The maintainer subsequently completed that local step. A
 [metadata-only check](../../validation/releases/results/2026-12-08/signing-secrets.json)
 confirmed both expected secret names and the unchanged `main`-only restriction.
 Their values cannot be retrieved from GitHub and have not yet been validated by
-a real signing run. The next hosted candidate run will perform full CI once;
-the push-triggered duplicate is suppressed with a commit skip instruction while
-the explicit manual full run remains required.
+a real signing run. A successful full candidate producer and hosted real-key
+signing proof remain pending. Paid hosted runs are stopped while local artifact
+preparation continues; the required release checks remain in place.
 
 After those checks pass, these commands transfer the encrypted private export
 directly to its secret:
@@ -244,3 +244,16 @@ after the known failure, and the retry reused the passed Linux checks. The
 [startup receipt](../../validation/releases/results/2026-12-09/hosted-simulator-startup.json)
 records both attempts. Phase isolation and a small bootstrap preflight help
 diagnose runner startup; they do not establish the cause or waive test failures.
+
+The later [manual run](https://github.com/sirKings/ondevice-ai/actions/runs/48407409702)
+(attempt 1, source `4bf6817`) was rejected before every job step by an
+account-level Actions budget restriction. Apple and shared checks were skipped.
+The approved temporary Apple runner accepted no job; its exact owned registration
+and private working directories were removed. No candidate was uploaded and no
+real-key signing started. The
+[pause receipt](../../validation/releases/results/2026-12-09/hosted-budget-stop.json)
+records this interruption separately from test failures. Paid hosted runs remain
+stopped. The [local preparation receipt](../../validation/releases/results/2026-12-09/local-alpha-preparation.json)
+binds the fresh selected-alpha stage, unsigned audit and passing JVM, Android,
+KMP and Apple KMP consumer checks. The complete hosted candidate and real-key
+signing proofs remain pending.
