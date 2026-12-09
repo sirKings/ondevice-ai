@@ -2,8 +2,10 @@
 """Prepare the unchanged, checksum-pinned official Microsoft iOS runtime."""
 import argparse
 import hashlib
+import os
 from pathlib import Path, PurePosixPath
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -15,6 +17,10 @@ URL = "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/1.24.3/mi
 OUTER = "e4ab3b236c1b803e1e7167fe9a75caa1b82a2fd4ae82abbd130937c07517bcdb"
 INNER = "c0be787ef509d06261f0e5232a381de577f38a5ea60d7d9810ed014c99e90142"
 ARCHIVE_BYTES = 125168387
+NOTICE_PINS = {
+    "LICENSE": (1094, "c250d6278f0b47a6439fb7592b08b58a55eb9f535aa49a1db63211c3f982b674"),
+    "ThirdPartyNotices.txt": (331175, "fb0af774b4d7cffc5b9d046f2aaeade2f37df2f80abf8033c95dfffcc77a8866"),
+}
 
 
 def digest(path):
@@ -23,6 +29,32 @@ def digest(path):
         for chunk in iter(lambda: handle.read(1024 * 1024), b""):
             result.update(chunk)
         return result.hexdigest()
+
+
+def verify_retained_notices(notices, archive_zip):
+    """Require retained original notice bytes without creating or rewriting source."""
+    try:
+        directory = os.open(notices, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    except OSError:
+        sys.exit("Retained ONNX Runtime notice directory must exist without symlinks")
+    try:
+        for name, (size, checksum) in NOTICE_PINS.items():
+            if archive_zip.getinfo(name).file_size != size:
+                sys.exit("ONNX Runtime archive notice size mismatch")
+            original = archive_zip.read(name)
+            if len(original) != size or hashlib.sha256(original).hexdigest() != checksum:
+                sys.exit("ONNX Runtime archive notice checksum mismatch")
+            descriptor = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=directory)
+            with os.fdopen(descriptor, "rb") as retained:
+                metadata = os.fstat(retained.fileno())
+                if not stat.S_ISREG(metadata.st_mode) or metadata.st_size != size:
+                    sys.exit("Retained ONNX Runtime notice must be a regular file of its pinned size")
+                if retained.read(size + 1) != original:
+                    sys.exit("Retained ONNX Runtime notice differs from its pinned original bytes")
+    except (OSError, KeyError, RuntimeError, zipfile.BadZipFile):
+        sys.exit("Could not verify retained ONNX Runtime notices without following symlinks")
+    finally:
+        os.close(directory)
 
 
 def main():
@@ -52,14 +84,11 @@ def main():
             sys.exit("ONNX Runtime archive checksum mismatch")
         inner = scratch / "runtime.zip"
         with zipfile.ZipFile(archive) as source:
+            verify_retained_notices(package / "Sources/OnDeviceAIOnnx/Resources", source)
             if source.getinfo("runtimes/ios/native/onnxruntime.xcframework.zip").file_size != 50209008:
                 sys.exit("Unexpected SDK framework size")
             with source.open("runtimes/ios/native/onnxruntime.xcframework.zip") as handle, inner.open("wb") as output:
                 shutil.copyfileobj(handle, output)
-            notices = package / "Sources/OnDeviceAIOnnx/Resources"
-            notices.mkdir(exist_ok=True)
-            for name in ["LICENSE", "ThirdPartyNotices.txt"]:
-                (notices / name).write_bytes(source.read(name))
         if digest(inner) != INNER:
             sys.exit("ONNX Runtime XCFramework checksum mismatch")
         with zipfile.ZipFile(inner) as source:

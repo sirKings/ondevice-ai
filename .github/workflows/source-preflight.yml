@@ -1,0 +1,32 @@
+name: Source preflight
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-preflight:
+    if: ${{ github.repository == 'sirKings/ondevice-ai' && github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Verify exact clean source before notice checks
+        run: >-
+          python3 validation/releases/source_state.py --expected-sha "$GITHUB_SHA"
+          --output build/source-preflight-before.json
+      - name: Test retained ONNX notice bytes and checkout behavior
+        run: python3 -m unittest discover -s apple/scripts -p 'test_prepare_onnx.py'
+      - name: Verify exact clean source after notice checks
+        run: >-
+          python3 validation/releases/source_state.py --expected-sha "$GITHUB_SHA"
+          --output build/source-preflight-after.json

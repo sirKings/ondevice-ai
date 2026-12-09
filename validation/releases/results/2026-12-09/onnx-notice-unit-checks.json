@@ -1,0 +1,51 @@
+{
+  "baseRevision": "ad18b5e38b4d31e1acd5ee714aa9b627fd99dde5",
+  "controls": {
+    "modelOrProviderInferencePerformed": false,
+    "officialArchiveDownloadedForThisCheck": false,
+    "privateKeyAccessed": false,
+    "publicationPerformed": false,
+    "secretValuesRead": false,
+    "signingStarted": false,
+    "uploadReady": false
+  },
+  "explicitGitIndexRehash": {
+    "path": "build/release-signing/onnx-notice-byte-fix-01/index-verification.json",
+    "sha256": "85a9218d77dd4dd79645cafc6baf7e33b365e67eed3dc9ed9b4283e82c47a2ae",
+    "sizeBytes": 514
+  },
+  "nextStep": "Commit then run the complete preparer from a fresh isolated checkout with the cached pinned official archive, then the cheap Ubuntu source preflight.",
+  "originalArchive": {
+    "path": "build/release-signing/onnx-notice-byte-fix-01/original-archive-verification.json",
+    "sha256": "b8898e2dd356203dcd5909ce8b27dead17a876fa476bbc2abfa590ef2e2789ea",
+    "sizeBytes": 575
+  },
+  "pythonChecks": {
+    "passedTests": 772,
+    "proof": {
+      "path": "build/release-signing/onnx-notice-python-checks-01/report.json",
+      "sha256": "6916412dd3cd41d8f2577db1fc601c7ffe8790ca39e3a13e43d545132f4d24da",
+      "sizeBytes": 14990
+    },
+    "ranTests": 773,
+    "skippedTests": 1,
+    "suiteCount": 12
+  },
+  "readOnlyHelperWithOfficialArchive": {
+    "path": "build/release-signing/onnx-notice-byte-fix-01/official-notice-helper-check.json",
+    "sha256": "1f6057e0915f40552df4ce420768567aa6d2e64e9e5917b4ad33c81a0637d3cb",
+    "sizeBytes": 400
+  },
+  "recordedOn": "2026-12-09",
+  "regressionCoverage": [
+    "Fresh checkouts retain exact original bytes for core.autocrlf false/input/true.",
+    "The former LF-checkout/CRLF-rewrite behavior reproduces dirty source in a fresh fixture.",
+    "Adjacent Kotlin source remains LF; only the two legal resources preserve original CRLF.",
+    "Normalized/changed/missing/symlink/nonregular retained files are rejected without repair or source writes.",
+    "Pinned notice identities match the independent native dependency inventory.",
+    "Preparation verifies notice pins only after the official outer archive size/SHA check."
+  ],
+  "schemaVersion": 1,
+  "sourceState": "Uncommitted source notice preservation fix over named base; exact tested files are bound in the raw report.",
+  "status": "onnx_notice_unit_and_original_byte_checks_passed"
+}

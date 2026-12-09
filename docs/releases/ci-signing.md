@@ -7,6 +7,11 @@ create a GitHub release/tag, change repository visibility or grant legal clearan
 
 ## Prepare and review an unsigned candidate
 
+Run **Source preflight** manually on the reviewed commit before spending hosted
+Apple build time. It uses one short Ubuntu job to check clean source and the
+retained ONNX notice bytes, without building or uploading a candidate. A passing
+preflight does not replace full CI or authorize signing.
+
 After the reviewed source is committed and available on `main`, run **CI** using
 `workflow_dispatch`, with `force_full=true` and `prepare_release_candidate=true`.
 The new option defaults to false. This reuses the existing macOS verification
@@ -40,6 +45,14 @@ the final native run observed and recovered a missed first tap. The
 [failure](../../validation/releases/results/2026-12-09/hosted-candidate-ui-focus.json)
 and [local verification](../../validation/releases/results/2026-12-09/ios-focus-guard.json)
 receipts preserve the scope and remaining hosted/signing checks.
+
+After the sample fix, the safe diagnostic identified two tracked ONNX notice
+rewrites. The provider archive uses CRLF bytes while the old Git blobs contained
+LF bytes; a local clean status had concealed the difference. The narrow text
+attributes now preserve the original pinned bytes, and SDK preparation verifies
+them without rewriting source. The
+[diagnostic receipt](../../validation/releases/results/2026-12-09/hosted-candidate-onnx-notices.json)
+records the exact affected paths and the unchanged release gates.
 
 After all producer checks succeed, download the artifact named
 `ondevice-ai-unsigned-RUN_ID-RUN_ATTEMPT`. It contains exactly:

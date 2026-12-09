@@ -1,0 +1,105 @@
+{
+  "controls": {
+    "candidateUploaded": false,
+    "privateKeyAccessed": false,
+    "publicVisibilityChanged": false,
+    "publicationPerformed": false,
+    "secretValuesRead": false,
+    "signingStarted": false,
+    "uploadReady": false
+  },
+  "diagnosis": {
+    "committedFilesLfNormalized": true,
+    "differenceOnlyCrlfVersusLf": true,
+    "localAutocrlfAloneClaimedAsCause": false,
+    "localCleanStatusDidNotProveRawCommittedByteEquality": true,
+    "officialArchiveAndCurrentRawFilesMatch": true,
+    "prepareOnnxWasRewritingTrackedFiles": true
+  },
+  "evidence": {
+    "appleLog": {
+      "path": "build/release-signing/hosted-candidate-03/apple-job.log",
+      "sha256": "2ebfaf6345a7c27f824eccd14f2cc1a51a9536f48407380df37483e30d5b892f",
+      "sizeBytes": 2059720
+    },
+    "jobs": {
+      "path": "build/release-signing/hosted-candidate-03/completed-jobs-metadata.json",
+      "sha256": "88addcf5c60d67f6f08b6b4c1733f51594b572596ba8b23160d756c5d5b29fd5",
+      "sizeBytes": 16208
+    },
+    "officialArchiveNoticeComparison": {
+      "path": "build/release-signing/onnx-notice-byte-fix-01/original-archive-verification.json",
+      "sha256": "b8898e2dd356203dcd5909ce8b27dead17a876fa476bbc2abfa590ef2e2789ea",
+      "sizeBytes": 575
+    },
+    "run": {
+      "path": "build/release-signing/hosted-candidate-03/completed-run-metadata.json",
+      "sha256": "74ad79149e469f331da35d86a6f766c0efdca9bcb292b40f254d4c5965f4b530",
+      "sizeBytes": 411
+    }
+  },
+  "failedStep": {
+    "completed_at": "2026-12-09T19:20:32Z",
+    "conclusion": "failure",
+    "name": "Record the tested checkout state without exposing filenames",
+    "number": 21,
+    "started_at": "2026-12-09T19:20:32Z",
+    "status": "completed"
+  },
+  "jobConclusions": [
+    {
+      "conclusion": "success",
+      "name": "validation"
+    },
+    {
+      "conclusion": "success",
+      "name": "shared-tests"
+    },
+    {
+      "conclusion": "failure",
+      "name": "apple-tests"
+    }
+  ],
+  "recordedOn": "2026-12-09",
+  "recovery": {
+    "cheapUbuntuSourcePreflightBeforeNextFullProducer": true,
+    "exactSourceAndTrackedCleanGatesRetained": true,
+    "explicitGitBlobRehashRequired": true,
+    "narrowAttributesPreserveOriginalBytes": true,
+    "preparerWillVerifyWithoutRewritingSource": true,
+    "rawHashAndFreshGitTestsRequired": true
+  },
+  "repository": "sirKings/ondevice-ai",
+  "run": {
+    "conclusion": "failure",
+    "created_at": "2026-12-09T18:40:23Z",
+    "event": "workflow_dispatch",
+    "head_branch": "main",
+    "head_sha": "ad18b5e38b4d31e1acd5ee714aa9b627fd99dde5",
+    "html_url": "https://github.com/sirKings/ondevice-ai/actions/runs/48376666224",
+    "id": 48376666224,
+    "path": ".github/workflows/ci.yml",
+    "run_attempt": 1,
+    "status": "completed",
+    "updated_at": "2026-12-09T19:21:00Z"
+  },
+  "safeDiagnostic": {
+    "classification": "source_not_clean",
+    "headMatches": true,
+    "identifiedPaths": [
+      {
+        "path": "apple/Sources/OnDeviceAIOnnx/Resources/LICENSE",
+        "pathSha256": "686b26dcab9ba7e38bf548a596045bac7efd0021080453a707aae2455586303a"
+      },
+      {
+        "path": "apple/Sources/OnDeviceAIOnnx/Resources/ThirdPartyNotices.txt",
+        "pathSha256": "545b82c52ef7a5f6b2aa85142552e24914a6abd383525147b985db590055cd5e"
+      }
+    ],
+    "stable": true,
+    "trackedCount": 2,
+    "untrackedCount": 0
+  },
+  "schemaVersion": 1,
+  "status": "producer_rejected_tracked_onnx_notice_rewrites"
+}
