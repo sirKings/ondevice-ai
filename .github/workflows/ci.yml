@@ -208,18 +208,22 @@ jobs:
           path: ~/.konan
           key: konan-v1-${{ runner.os }}-${{ runner.arch }}-kotlin-${{ steps.konan_key.outputs.kotlin }}-xcode-${{ steps.konan_key.outputs.xcode }}
       - name: Build the Swift companions and run simulator tests
+        id: swift_checks
         run: |
           python3 apple/scripts/prepare-onnx.py
           ./gradlew :adapter-apple:syncAppleFramework --console=plain
           ./gradlew --stop
+          python3 apple/scripts/hosted_simulator.py isolate
           apple/scripts/test.sh
       - name: Test native SwiftUI and shared Compose sample applications
+        id: sample_checks
         run: |
           ./gradlew :sample-cmp-shared:linkDebugFrameworkIosSimulatorArm64 --console=plain
           ./gradlew --stop
+          python3 apple/scripts/hosted_simulator.py isolate
           samples/scripts/test-apple-samples.sh
       - name: Compile opt-in Swift acceptance without trained weights
-        if: ${{ !cancelled() && steps.native_checks.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.native_checks.outcome == 'success' && steps.sample_checks.outcome == 'success' }}
         run: |
           validation_assets=validation/embeddings/swift/Tests/TrainedEmbeddingAcceptanceTests/build/Assets
           mkdir -p "$validation_assets"
@@ -231,7 +235,7 @@ jobs:
             -derivedDataPath "$RUNNER_TEMP/embedding-acceptance-build" \
             ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO build-for-testing
       - name: Compile physical acceptance host without weights or device execution
-        if: ${{ !cancelled() && steps.native_checks.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.native_checks.outcome == 'success' && steps.sample_checks.outcome == 'success' }}
         run: |
           device_assets=validation/device/swift/Tests/OnDeviceAIDeviceAcceptanceTests/build/Assets
           mkdir -p "$device_assets"
@@ -246,24 +250,24 @@ jobs:
       # repository only; ordinary toolchain/transitive dependencies may download.
       - name: Stage library publications locally and audit selected artifacts
         id: staged_libraries
-        if: ${{ !cancelled() && steps.native_checks.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.native_checks.outcome == 'success' && steps.sample_checks.outcome == 'success' }}
         run: |
           ./gradlew stageLibraries --console=plain
           python3 validation/consumers/audit_staging.py --repository build/maven-staging
       - name: Run the isolated JVM artifact smoke fixture
-        if: ${{ !cancelled() && steps.staged_libraries.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.sample_checks.outcome == 'success' && steps.staged_libraries.outcome == 'success' }}
         run: ./gradlew -p validation/consumers/jvm run --console=plain
       - name: Compile the isolated Android artifact consumer
-        if: ${{ !cancelled() && steps.staged_libraries.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.sample_checks.outcome == 'success' && steps.staged_libraries.outcome == 'success' }}
         run: ./gradlew -p validation/consumers/android assembleDebug verifyPatchedGuava --console=plain
       - name: Compile the isolated common, JVM, and iOS artifact consumer
-        if: ${{ !cancelled() && steps.staged_libraries.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.sample_checks.outcome == 'success' && steps.staged_libraries.outcome == 'success' }}
         run: >-
           ./gradlew -p validation/consumers/kmp compileCommonMainKotlinMetadata
           compileKotlinJvm compileKotlinIosArm64 compileKotlinIosSimulatorArm64 --console=plain
       # Explicit maintainer opt-in only. Build processes never receive signing secrets.
       - name: Record the tested checkout state without exposing filenames
-        if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.prepare_release_candidate }}
+        if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.prepare_release_candidate && steps.sample_checks.outcome == 'success' }}
         run: |
           python3 - <<'PY'
           import json, os, sys
@@ -277,7 +281,7 @@ jobs:
           PY
       - name: Check out exact clean source for candidate preparation
         id: release_source
-        if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.prepare_release_candidate }}
+        if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.prepare_release_candidate && steps.sample_checks.outcome == 'success' }}
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           ref: ${{ github.sha }}
@@ -286,7 +290,7 @@ jobs:
           persist-credentials: false
       - name: Prepare the documented unsigned alpha candidate
         id: release_candidate
-        if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.prepare_release_candidate }}
+        if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.prepare_release_candidate && steps.sample_checks.outcome == 'success' }}
         working-directory: build/release-source
         run: |
           python3 validation/releases/source_state.py --expected-sha "$GITHUB_SHA" \
@@ -313,13 +317,13 @@ jobs:
             --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" \
             --policy validation/releases/signing-policy.json --github-output "$GITHUB_OUTPUT"
       - name: Show the candidate plan digest for review
-        if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.prepare_release_candidate && steps.release_candidate.outcome == 'success' }}
+        if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.prepare_release_candidate && steps.sample_checks.outcome == 'success' && steps.release_candidate.outcome == 'success' }}
         env:
           REVIEW_PLAN_SHA256: ${{ steps.release_candidate.outputs.plan-sha256 }}
         run: |
           printf 'Candidate plan SHA-256 for review: `%s`\n' "$REVIEW_PLAN_SHA256" >> "$GITHUB_STEP_SUMMARY"
       - name: Retain the unsigned candidate for explicit review
-        if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.prepare_release_candidate && steps.release_candidate.outcome == 'success' }}
+        if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.prepare_release_candidate && steps.sample_checks.outcome == 'success' && steps.release_candidate.outcome == 'success' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ondevice-ai-unsigned-${{ github.run_id }}-${{ github.run_attempt }}

@@ -12,6 +12,12 @@ Apple build time. It uses one short Ubuntu job to check clean source and the
 retained ONNX notice bytes, without building or uploading a candidate. A passing
 preflight does not replace full CI or authorize signing.
 
+**Apple simulator preflight** checks the selected hosted runtime and an owned
+simulator without compiling the SDK. Run it before another full producer when
+simulator startup is failing. Simulator isolation is restricted to ephemeral
+GitHub-hosted macOS runners; local scripts continue to manage only their own
+devices. Full CI still has to pass its actual SDK and sample tests afterward.
+
 After the reviewed source is committed and available on `main`, run **CI** using
 `workflow_dispatch`, with `force_full=true` and `prepare_release_candidate=true`.
 The new option defaults to false. This reuses the existing macOS verification
@@ -21,38 +27,6 @@ checkout pinned to the run's commit. The earlier test checkout must retain that
 commit and unchanged tracked files. Its diagnostic records counts and filename
 hashes without exposing filenames or contents; untracked files remain
 in the test checkout and do not enter the candidate checkout.
-
-The first hosted attempt passed the library, sample and consumer checks but
-stopped before alpha staging at its combined commit/cleanliness check. The
-[failure receipt](../../validation/releases/results/2026-12-08/hosted-candidate-source-gate.json)
-records that the original error did not identify the affected paths. The separate
-checkout preserves strict candidate checks without resetting the test tree or
-adding broad ignore rules. A successful full producer remains required.
-
-The recovery passed a local build of all 581 alpha payloads from an isolated
-committed checkout, clean before and after staging, followed by the artifact
-audit and candidate checks. All 12 offline tooling suites passed (754 tests,
-one explicit opt-in skip). The
-[local validation receipt](../../validation/releases/results/2026-12-08/candidate-checkout-recovery.json)
-distinguishes this evidence from hosted CI and real-key signing.
-
-A subsequent producer stopped in the native sample's first UI test because
-typing began without keyboard focus, before inference. The test helper now waits
-for an editable prompt and visible keyboard, handles only the known first-use
-keyboard tutorial, and checks the entered text. It types once and retains every
-cancellation assertion. Local verification passed 12 native and two CMP tests;
-the final native run observed and recovered a missed first tap. The
-[failure](../../validation/releases/results/2026-12-09/hosted-candidate-ui-focus.json)
-and [local verification](../../validation/releases/results/2026-12-09/ios-focus-guard.json)
-receipts preserve the scope and remaining hosted/signing checks.
-
-After the sample fix, the safe diagnostic identified two tracked ONNX notice
-rewrites. The provider archive uses CRLF bytes while the old Git blobs contained
-LF bytes; a local clean status had concealed the difference. The narrow text
-attributes now preserve the original pinned bytes, and SDK preparation verifies
-them without rewriting source. The
-[diagnostic receipt](../../validation/releases/results/2026-12-09/hosted-candidate-onnx-notices.json)
-records the exact affected paths and the unchanged release gates.
 
 After all producer checks succeed, download the artifact named
 `ondevice-ai-unsigned-RUN_ID-RUN_ATTEMPT`. It contains exactly:
@@ -202,3 +176,44 @@ records 744 passing tests and one explicitly skipped integration case in the
 cheap aggregate, plus the separate 581-payload encrypted TEST-ONLY acceptance.
 No real private-key export, remote secret setup, hosted run or publication was
 performed while preparing this workflow.
+
+## Recorded validation
+
+The first hosted attempt passed the library, sample and consumer checks but
+stopped before alpha staging at its combined commit/cleanliness check. The
+[failure receipt](../../validation/releases/results/2026-12-08/hosted-candidate-source-gate.json)
+records that the original error did not identify the affected paths. The separate
+checkout preserves strict candidate checks without resetting the test tree or
+adding broad ignore rules. A successful full producer remains required.
+
+The recovery passed a local build of all 581 alpha payloads from an isolated
+committed checkout, clean before and after staging, followed by the artifact
+audit and candidate checks. All 12 offline tooling suites passed (754 tests,
+one explicit opt-in skip). The
+[local validation receipt](../../validation/releases/results/2026-12-08/candidate-checkout-recovery.json)
+distinguishes this evidence from hosted CI and real-key signing.
+
+A subsequent producer stopped in the native sample's first UI test because
+typing began without keyboard focus, before inference. The test helper now waits
+for an editable prompt and visible keyboard, handles only the known first-use
+keyboard tutorial, and checks the entered text. It types once and retains every
+cancellation assertion. Local verification passed 12 native and two CMP tests;
+the final native run observed and recovered a missed first tap. The
+[failure](../../validation/releases/results/2026-12-09/hosted-candidate-ui-focus.json)
+and [local verification](../../validation/releases/results/2026-12-09/ios-focus-guard.json)
+receipts preserve the scope and remaining hosted/signing checks.
+
+After the sample fix, the safe diagnostic identified two tracked ONNX notice
+rewrites. The provider archive uses CRLF bytes while the old Git blobs contained
+LF bytes; a local clean status had concealed the difference. The narrow text
+attributes now preserve the original pinned bytes, and SDK preparation verifies
+them without rewriting source. The
+[diagnostic receipt](../../validation/releases/results/2026-12-09/hosted-candidate-onnx-notices.json)
+records the exact affected paths and the unchanged release gates.
+
+Two later Apple attempts stopped at the 180-second simulator readiness boundary,
+before Swift test execution. Their remaining diagnostic builds were cancelled
+after the known failure, and the retry reused the passed Linux checks. The
+[startup receipt](../../validation/releases/results/2026-12-09/hosted-simulator-startup.json)
+records both attempts. Phase isolation and a small bootstrap preflight help
+diagnose runner startup; they do not establish the cause or waive test failures.

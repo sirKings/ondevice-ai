@@ -1,0 +1,61 @@
+{
+  "aggregateBeforeFinalCapture": {
+    "passedTests": 800,
+    "proof": {
+      "path": "build/release-signing/hosted-simulator-python-checks-01/report.json",
+      "sha256": "341fb6c2865e75c87eaf8b82b89705c7aac4b88475d1b9620e8ed0cfc42c3fef",
+      "sizeBytes": 15698
+    },
+    "skippedTests": 1,
+    "suiteCount": 12
+  },
+  "baseRevision": "1782c49dcc2e6f78ceeca92fa37cb4f3d52af942",
+  "behavior": {
+    "existingLocalLifecycleAndDeadlinesUnchanged": true,
+    "failedProbeCleanupFailsWorkflow": true,
+    "globalIsolationRestrictedToGitHubHostedMac": true,
+    "localAndSelfHostedRejectedBeforeCommands": true,
+    "outputCaptureAvoidsInheritedPipeEofWait": true,
+    "ownedProbeCleanupOnly": true,
+    "swiftAndSampleFailuresStopDownstreamDiagnosticBuilds": true,
+    "testFailuresOrExactSourceGatesNotWaived": true
+  },
+  "controls": {
+    "actualSimulatorCommandsInLocalChecks": false,
+    "modelOrProviderInferencePerformed": false,
+    "privateKeyAccessed": false,
+    "publicationPerformed": false,
+    "realSigningStarted": false,
+    "secretValuesRead": false,
+    "uploadReady": false
+  },
+  "effectiveCombinedTests": {
+    "method": "Use final Apple suite in place of its earlier aggregate result; retain unchanged other11suite results.",
+    "passedTests": 802,
+    "skippedTests": 1
+  },
+  "finalAffectedSuite": {
+    "allOtherAggregateBindingsUnchanged": true,
+    "newFakeRunnerTests": 21,
+    "onlyChangedInputsSinceAggregate": [
+      "apple/scripts/hosted_simulator.py",
+      "apple/scripts/test_hosted_simulator.py"
+    ],
+    "passedTests": 129,
+    "proof": {
+      "path": "build/release-signing/hosted-simulator-final-apple-01/report.json",
+      "sha256": "ff99d8c79ab46744739b37ce63943f9114a39d71c86d4c750ddeb9e154eb9e06",
+      "sizeBytes": 3817
+    },
+    "skippedTests": 0
+  },
+  "localEnvironmentGuard": {
+    "path": "build/release-signing/hosted-simulator-local-guard.json",
+    "sha256": "2bbc22ea0ab79fda50c5c6e8fb2a37f66d6f8634596e9e02bd543d2af1d20e2b",
+    "sizeBytes": 377
+  },
+  "nextStep": "Commit reviewed controls, then execute manual Apple simulator preflight before a full producer. A passing probe does not replace post-Kotlin startup or actual SDK/sample tests.",
+  "recordedOn": "2026-12-09",
+  "schemaVersion": 1,
+  "status": "hosted_simulator_isolation_local_checks_passed"
+}

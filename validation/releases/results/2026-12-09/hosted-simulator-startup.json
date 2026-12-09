@@ -1,0 +1,123 @@
+{
+  "attempts": [
+    {
+      "appleLog": {
+        "path": "build/release-signing/hosted-candidate-04/apple-job.log",
+        "sha256": "c0b07a7036ad42b894838cb508ae141d9fcacd8a25fa32cc7befca666e00f94f",
+        "sizeBytes": 829961
+      },
+      "failedStep": {
+        "completed_at": "2026-12-09T19:49:31Z",
+        "conclusion": "failure",
+        "name": "Build the Swift companions and run simulator tests",
+        "number": 13,
+        "started_at": "2026-12-09T19:42:41Z",
+        "status": "completed"
+      },
+      "jobProof": {
+        "path": "build/release-signing/hosted-candidate-04/completed-jobs-metadata.json",
+        "sha256": "9de40f284828bc7fd3d035a988cba8f9b48df198ac5821e4b8e61faf0a21e579",
+        "sizeBytes": 16212
+      },
+      "run": {
+        "conclusion": "cancelled",
+        "created_at": "2026-12-09T19:38:47Z",
+        "event": "workflow_dispatch",
+        "head_branch": "main",
+        "head_sha": "1782c49dcc2e6f78ceeca92fa37cb4f3d52af942",
+        "html_url": "https://github.com/sirKings/ondevice-ai/actions/runs/48388341024",
+        "id": 48388341024,
+        "path": ".github/workflows/ci.yml",
+        "run_attempt": 1,
+        "status": "completed",
+        "updated_at": "2026-12-09T19:52:48Z"
+      },
+      "runProof": {
+        "path": "build/release-signing/hosted-candidate-04/completed-run-metadata.json",
+        "sha256": "bd6d277680125c846ca4611590146167cef3ef4c35bbc5f71dff5a0f32c12cde",
+        "sizeBytes": 413
+      }
+    },
+    {
+      "appleLog": {
+        "path": "build/release-signing/hosted-candidate-04-attempt-2/apple-job.log",
+        "sha256": "0644c5abe19c4fe5845999214b0c7db33e974168097b271cca15a726cc72993a",
+        "sizeBytes": 1098435
+      },
+      "failedStep": {
+        "completed_at": "2026-12-09T20:05:50Z",
+        "conclusion": "failure",
+        "name": "Build the Swift companions and run simulator tests",
+        "number": 13,
+        "started_at": "2026-12-09T19:57:55Z",
+        "status": "completed"
+      },
+      "jobProof": {
+        "path": "build/release-signing/hosted-candidate-04-attempt-2/completed-jobs-metadata.json",
+        "sha256": "0df6626fe08ecfe5c7eb1c97c0e2f65c7fd8ab09d7a04947da7606e74c0e917b",
+        "sizeBytes": 16212
+      },
+      "run": {
+        "conclusion": "cancelled",
+        "created_at": "2026-12-09T19:38:47Z",
+        "event": "workflow_dispatch",
+        "head_branch": "main",
+        "head_sha": "1782c49dcc2e6f78ceeca92fa37cb4f3d52af942",
+        "html_url": "https://github.com/sirKings/ondevice-ai/actions/runs/48388341024",
+        "id": 48388341024,
+        "path": ".github/workflows/ci.yml",
+        "run_attempt": 2,
+        "status": "completed",
+        "updated_at": "2026-12-09T20:10:10Z"
+      },
+      "runProof": {
+        "path": "build/release-signing/hosted-candidate-04-attempt-2/completed-run-metadata.json",
+        "sha256": "733340791e9fc25316257a3601b8bfedef4dfccdd5cfd0e49ed14e340db3ea0b",
+        "sizeBytes": 413
+      }
+    }
+  ],
+  "controls": {
+    "candidateUploaded": false,
+    "privateKeyAccessed": false,
+    "publicVisibilityChanged": false,
+    "publicationPerformed": false,
+    "realSigningStarted": false,
+    "secretValuesRead": false,
+    "uploadReady": false
+  },
+  "failure": {
+    "attemptOneRunnerImage": "xcode-27-arm64/20261123.0387.2",
+    "attemptTwoRunnerImage": "xcode-27-arm64/20261207.0423.1",
+    "deadlineSeconds": 180,
+    "leakedKotlinSimulatorClaimedAsRootCause": false,
+    "libraryDefectClaimed": false,
+    "phase": "Owned SDK simulator readiness before xcodebuild test",
+    "runtimeOrDeviceDiagnosticsUnresponsive": true,
+    "swiftTestsStarted": false
+  },
+  "passedSourceValidation": {
+    "freshCompleteOfficialSdkPreparation": "build/release-signing/onnx-official-preparation-01/report.json",
+    "hostedUbuntuRunId": 48388122891,
+    "offlineToolingPassedTests": 772,
+    "offlineToolingSkippedTests": 1,
+    "sourcePreflightDirectory": "build/release-signing/hosted-source-preflight-01"
+  },
+  "producerRunId": 48388341024,
+  "recordedOn": "2026-12-09",
+  "recoveryPlan": [
+    "Bounded simulator phase isolation only inside a GitHub-hosted macOS runner.",
+    "A small manual simulator bootstrap preflight before heavy builds.",
+    "Fail fast after Swift/sample failure instead of continuing unrelated diagnostic compilation.",
+    "Keep existing test requirements, readiness deadlines and exact-source candidate/signing gates."
+  ],
+  "resourceActions": {
+    "noThirdBlindRetryStarted": true,
+    "passedLinuxChecksReused": true,
+    "remainingDiagnosticBuildsCancelledAfterKnownFailure": true,
+    "retryOnlyAppleJob": true
+  },
+  "schemaVersion": 1,
+  "sourceSha": "1782c49dcc2e6f78ceeca92fa37cb4f3d52af942",
+  "status": "hosted_apple_simulator_startup_rejected_twice"
+}

@@ -1,0 +1,34 @@
+name: Apple simulator preflight
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apple-preflight:
+    if: ${{ github.repository == 'sirKings/ondevice-ai' && github.event_name == 'workflow_dispatch' }}
+    runs-on: xcode-27
+    timeout-minutes: 10
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Verify exact clean source before simulator checks
+        run: >-
+          python3 validation/releases/source_state.py --expected-sha "$GITHUB_SHA"
+          --output build/apple-preflight-before.json
+      - name: Check isolated hosted simulator startup
+        run: python3 apple/scripts/hosted_simulator.py probe
+      - name: Verify exact clean source after simulator checks
+        run: >-
+          python3 validation/releases/source_state.py --expected-sha "$GITHUB_SHA"
+          --output build/apple-preflight-after.json
