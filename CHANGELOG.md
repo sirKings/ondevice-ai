@@ -27,6 +27,19 @@ remain open. See the [publication record](docs/releases/publication-proposal.md)
   inspectable local artifacts and does not enable a public repository, signing
   or release upload.
 
+### Public source launch — 10 December 2026
+
+- Made `sirKings/ondevice-ai` public at reviewed source `52c6e3a`, following
+  explicit approval for exposure of the existing Git history and retained GitHub
+  content. No history rewrite, release tag or package upload was performed.
+- Enabled GitHub private vulnerability reporting and verified its setting.
+  Observed the signed-out report link and sign-in requirement; authenticated
+  non-admin submission and end-to-end notification delivery remain untested.
+  Notification preferences were preserved by maintainer choice; notification
+  readiness remains unverified. The
+  [launch receipt](validation/releases/results/2026-12-10/public-source-launch.json)
+  records the exact transition and check scope. Paid CI remains stopped.
+
 ### Public launch preparation — 10 December 2026
 
 - Added [draft alpha release notes](docs/releases/alpha-release-notes.md) and an

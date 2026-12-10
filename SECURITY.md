@@ -1,19 +1,22 @@
 # Security policy
 
-This is an unpublished experimental SDK.
+This is an experimental SDK with public source and no published package version.
 Only the current development branch receives fixes until a release policy exists.
 
-Do not disclose exploitable vulnerabilities or private data in public issues or
-pull requests. This repository is currently private on GitHub. GitHub's
-[private vulnerability reporting is available only for public repositories](https://docs.github.com/en/code-security/concepts/vulnerability-reporting-and-management/repository-security-advisories),
-so that reporting route is unavailable here while the repository remains private.
+Report vulnerabilities privately through
+[GitHub's vulnerability-reporting form](https://github.com/sirKings/ondevice-ai/security/advisories/new),
+maintained by `sirKings`. Do not disclose exploitable vulnerabilities, credentials
+or private data in public issues, pull requests or discussions. If the form is
+unavailable, request a private contact route without including vulnerability
+details.
 
-The selected private reporting route is GitHub private vulnerability reporting,
-maintained by `sirKings`. Its setting, reporter view and notification readiness
-still require live verification at public launch. The
-[transition plan](docs/releases/security-reporting-transition.md) records the
-enablement/readback steps and proposed public policy. No personal email or
-response-time SLA is published by this policy.
+Private reporting was enabled and read back on 10 December 2026. The signed-out
+reporting entry point was observed; authenticated non-admin submission and
+end-to-end notification delivery remain untested. Existing notification
+preferences were preserved at the maintainer's request; notification readiness
+remains unverified. The
+[transition record](docs/releases/security-reporting-transition.md) distinguishes
+these checks. No personal email or response-time SLA is published by this policy.
 
 Reports should identify the affected version, prerequisites, minimal reproduction,
 and impact using synthetic data. Never include real API keys, private documents,
@@ -68,8 +71,7 @@ and scoped debug device receipts do not establish security or regulatory
 compliance. The project remains experimental; only the current development
 branch is supported, and no published-version support window is promised yet.
 
-Private reporting is **not verified or enabled by this policy file**. Publishing
-this text does not activate GitHub's setting. The first public release requires
-a configured and verified private reporting route. If that route is unavailable,
-request a contact route without including vulnerability details or private data
-in public issues.
+Publishing this policy file does not activate GitHub's reporting setting or prove
+notification delivery. The first public package release still requires a
+configured and verified private reporting route, including maintainer notification
+readiness. Public source availability does not satisfy that release gate by itself.

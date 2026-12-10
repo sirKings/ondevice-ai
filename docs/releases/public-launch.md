@@ -1,8 +1,13 @@
-# Public source launch candidate
+# Public source launch
 
-This prepares the existing `sirKings/ondevice-ai` repository for public source
-access. It does not announce an alpha package, change visibility, publish a tag,
-upload Maven/SwiftPM binaries or resume paid CI.
+The maintainer approved public access to the existing
+[`sirKings/ondevice-ai`](https://github.com/sirKings/ondevice-ai) source repository
+and its reviewed history and logs. On 10 December 2026, visibility was changed
+on reviewed commit `52c6e3a755108a1953d63a88834cf50f365765ac`. The
+[launch receipt](../../validation/releases/results/2026-12-10/public-source-launch.json)
+records the transition and its verification scope. This was a public source
+launch; it did not publish an alpha package or tag, upload Maven/SwiftPM binaries
+or resume paid CI.
 
 The public-facing candidate includes the [README](../../README.md),
 [draft alpha release notes](alpha-release-notes.md),
@@ -20,38 +25,41 @@ Raw contacts, log candidates and local review material stay in ignored private
 
 The Git history contains personal author/committer name and email metadata.
 Selecting `sirKings` as the public POM maintainer does not rewrite that history.
-Making this existing repository public requires approval for that exposure.
-No history rewrite, identity replacement or deletion has been performed.
+The maintainer explicitly approved that existing metadata's public exposure,
+together with the reviewed GitHub history and retained Actions logs. No history
+rewrite, identity replacement or deletion was performed.
 
 GitHub also exposes Actions history and logs when a repository becomes public.
-The source review therefore includes retained logs and PR content, with their
+The source review included retained logs and PR content, with their
 coverage limits recorded separately. See GitHub's
 [visibility consequences](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility).
 Making the repository private again cannot recall copies already obtained by
-other people. The launch approval concerns source/history exposure; package
+other people. The launch approval concerned source/history exposure; package
 publication remains a separate step.
 
-## Prepared transition
+## Recorded transition and remaining checks
 
-1. Freeze and review the exact candidate. Check local source/history, remote
-   branch and PR heads, and the retained-log inventory. If any reviewed input
-   changes, review that change before proceeding.
-2. Stage the reviewed commits on private `main` with the CI skip instruction,
-   then verify the remote SHA and private visibility. This preparation does not
-   require another paid build.
-3. Obtain approval to expose the existing source, author metadata and GitHub
-   history. Keep the repository private if that approval is absent.
-4. Change visibility only for the approved repository/candidate, then immediately
-   follow the [private reporting transition](security-reporting-transition.md).
-   Require successful setting readback; check the reporter entry point and
-   maintainer notification readiness before describing the route as operational.
-5. Update only the preparation-specific security-policy wording after those
-   live checks. No synthetic report or advisory is authorized by this plan.
-6. Review branch protection before accepting contributions. The observed browser
-   state showed `main` unprotected; no protection rule has been added here.
-   Keep release-signing credentials restricted to their existing manual workflow.
+The exact candidate was reviewed and pushed to private `main` before the
+approved visibility change. The final review covered source/history, remote
+branch and PR refs, and retained GitHub content; regenerated PR merge refs were
+reviewed separately. The source launch did not require another paid build.
 
-There is no automatic public launch, package upload or workflow dispatch in
-these steps. Remaining native/source and terms review, protected-key signing,
-final candidate CI and hosted package-consumer acceptance stay visible in
-[alpha readiness](alpha-readiness.md).
+Private vulnerability reporting was then enabled: the API returned HTTP 204,
+and readback returned HTTP 200 with `enabled: true`. A signed-out browser showed
+the reporting entry point, which led to sign-in. No authenticated non-admin
+reporter form or submission was tested. The maintainer chose to leave
+notification preferences unchanged; notification readiness remains unverified.
+No notification preference change was saved during the transition.
+See the [reporting transition](security-reporting-transition.md) for the precise
+scope. The setting alone is not evidence of end-to-end delivery or a fully
+operational reporting process. No test report or advisory was submitted.
+
+Review branch protection before accepting contributions. The earlier browser
+observation showed `main` unprotected; no protection rule was added by this
+transition. Keep release-signing credentials restricted to their existing
+manual workflow.
+
+Remaining native/source and terms review, protected-key signing, final candidate
+CI and hosted package-consumer acceptance stay visible in
+[alpha readiness](alpha-readiness.md). Versioned packages remain unpublished,
+and package publication requires its separate delivery gates.

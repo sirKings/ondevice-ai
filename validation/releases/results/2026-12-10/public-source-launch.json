@@ -1,0 +1,103 @@
+{
+  "approvedLaunchPlanSha256": "e389465828c6aaec22e0bad9131ca6ec6dafb1e8106ba7d1af6fdd77e491aca0",
+  "authorization": {
+    "privateVulnerabilityReportingEnablementApproved": true,
+    "publicExposureOfExistingSourceHistoryAndReviewedActionsLogsApproved": true,
+    "rawPersonalIdentityValuesIncluded": false
+  },
+  "controls": {
+    "accountWideNotificationPreferencesChanged": false,
+    "historyRewritten": false,
+    "packageUploaded": false,
+    "paidActionsRunStarted": false,
+    "privateKeyAccessed": false,
+    "privateReportingEnabled": true,
+    "publicVisibilityChanged": true,
+    "realSigningPerformed": false,
+    "releaseTagCreated": false,
+    "reportOrMessageSent": false,
+    "workflowDispatched": false
+  },
+  "proofs": [
+    {
+      "path": "build/public-launch-review-01/public-execution-01/transition-result.json",
+      "sha256": "20eef21353c3930f9506f09a189f7e04a361007ba9b9b218c285f4047efd21bb",
+      "sizeBytes": 1975
+    },
+    {
+      "path": "build/public-launch-review-01/public-execution-01/anonymous-source-check.json",
+      "sha256": "b28ff47d7212858b80b07bf9fb0bac352ea8df082bb631d3a92bb7b343b2a50e",
+      "sizeBytes": 502
+    },
+    {
+      "path": "build/public-launch-review-01/public-execution-01/ui-observations.json",
+      "sha256": "c7cb58d87ac337f351ef4d87a8acdda47f72e76a25a8036ad60194870da38786",
+      "sizeBytes": 1099
+    },
+    {
+      "path": "build/public-launch-review-01/public-execution-01/preflight/remote-delta-report.json",
+      "sha256": "ee18fe102d2fe43dd228b5ff1ffca35f858fda5cdab214d240997ef84c5e3aef",
+      "sizeBytes": 5150
+    },
+    {
+      "path": "build/public-launch-review-01/final/remote-history-review-02/report.json",
+      "sha256": "95b97e49ca01c594431cb2ccccc9ca1c7d9332bbabb44afdac5cfd42ec741723",
+      "sizeBytes": 5524
+    },
+    {
+      "path": "build/public-launch-review-01/public-execution-01/notification-decision.json",
+      "sha256": "f01961b394aca63cdcf38f423e5f1a95ae2b12a5df7bcb38894bb4b36ff86215",
+      "sizeBytes": 424
+    }
+  ],
+  "publicSourceSha": "52c6e3a755108a1953d63a88834cf50f365765ac",
+  "recordedAtUtc": "2026-12-10T19:06:35.836344+00:00",
+  "remaining": [
+    "Maintainer chose to preserve notification preferences; notification readiness remains unverified and the package-release reporting gate stays open.",
+    "Authenticated non-admin reporter form and end-to-end delivery remain unverified; no synthetic report is authorized.",
+    "Package publication remains subject to the existing alpha release gates."
+  ],
+  "reporting": {
+    "authenticatedNonAdminFormVerified": false,
+    "contactEmailPublished": false,
+    "draftAdvisoryCreated": false,
+    "enableHttpStatus": 204,
+    "enabled": true,
+    "entryPointViewerKind": "signed_out",
+    "maintainer": "sirKings",
+    "maintainerNotificationReadinessVerified": false,
+    "notificationDeliveryVerified": false,
+    "notificationPreferencesPreservedByUserChoice": true,
+    "notificationSubscriptionApprovalPending": false,
+    "notificationSubscriptionChanged": false,
+    "publicEntryPointObserved": true,
+    "readbackHttpStatus": 200,
+    "reportLinkRequiresSignIn": true,
+    "reportSubmitted": false,
+    "responseSlaPromised": false,
+    "route": "GitHub private vulnerability reporting",
+    "url": "https://github.com/sirKings/ondevice-ai/security/advisories/new"
+  },
+  "repository": "https://github.com/sirKings/ondevice-ai",
+  "review": {
+    "allAdvertisedBranchesAndPrRefsCovered": true,
+    "preVisibilityAttemptCount": 53,
+    "preVisibilityContentFingerprintCount": 23,
+    "preVisibilityContentFingerprintsUnchanged": true,
+    "preVisibilityRunCount": 51,
+    "reachableCommitReviewUnionIncludingPriorMergeSnapshots": 146,
+    "reviewedSecretGuardFindings": 4,
+    "unresolvedDeltaContentCandidates": 0,
+    "unreviewedSecretGuardFindings": 0
+  },
+  "schemaVersion": 1,
+  "source": {
+    "anonymousReadmeHttpStatus": 200,
+    "anonymousReadmeMatchesApprovedCommit": true,
+    "anonymousRepositoryHttpStatus": 200,
+    "readmeSha256": "a4d02c5e2760f44425235c52fee49d4a43e105e37751fa98ed469dc55d71ad02",
+    "sourceArchiveSha256": "376379a5208e1932da9ac5e58b6bdcf6c36ed5a163d6ce4f88a1900323104b0b",
+    "visibility": "public"
+  },
+  "status": "public_source_available_private_reporting_enabled_notification_readiness_unverified"
+}

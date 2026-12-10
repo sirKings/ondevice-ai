@@ -2,36 +2,61 @@
 
 The selected reporting route is GitHub private vulnerability reporting for
 `sirKings/ondevice-ai`, with maintainer account `sirKings`. No personal email or
-response SLA is proposed. This is a launch plan; it does not change visibility,
-enable the setting or submit a report.
+response SLA is proposed. The source repository is now public and the GitHub
+reporting setting is enabled. The
+[public source launch receipt](../../validation/releases/results/2026-12-10/public-source-launch.json)
+separates setting verification from the remaining reporter and delivery checks.
 
-## Current checked state
+## Historical pre-transition observations
 
-Read-only checks on 10 December 2026 confirmed that the repository is private,
-its default branch is `main`, and the authenticated `sirKings` operator has
+Read-only checks before the approved transition on 10 December 2026 confirmed
+that the repository was private,
+its default branch was `main`, and the authenticated `sirKings` operator had
 repository admin permission. The private-reporting status endpoint returned 404.
 GitHub documents this reporting feature for
 [public repositories](https://docs.github.com/en/code-security/concepts/vulnerability-reporting-and-management/repository-security-advisories).
-It cannot be described as enabled or verified here while the repository remains
-private.
+The feature was unavailable while the repository remained private. That earlier
+404 observation is historical; it is not the post-transition setting status.
 
 The repository subscription read also returned 404. That observation does not
 verify security-alert subscriptions or email delivery preferences. GitHub's
 [watching API](https://docs.github.com/en/rest/activity/watching#get-a-repository-subscription)
 has token-type restrictions; notification readiness needs its own check. No
-notification settings were changed. The current [security policy](../../SECURITY.md)
-must retain its truthful preparation status until the live transition succeeds.
+notification settings were changed during those checks. The
+[security policy](../../SECURITY.md) must describe the actual verification scope.
 
 Private local evidence is retained under
 `build/public-launch-review-01/security/observed-state.json` and `plan.json`.
 These contain selected settings metadata, not credentials or contact emails.
 
-## Launch sequence
+## Observed post-transition state
 
-Complete source/history review and obtain approval for the exact candidate's
-public exposure first. A repository visibility change is separate from enabling
-this reporting route. The commands below are prepared instructions and have
-not been executed to change settings.
+The maintainer explicitly approved public exposure of the existing source,
+history and reviewed logs, and enabling private reporting. The transition was
+performed on reviewed source `52c6e3a755108a1953d63a88834cf50f365765ac`:
+
+- Repository visibility was confirmed as public.
+- Reporting enablement returned HTTP 204; readback returned HTTP 200 with
+  `enabled: true`.
+- A signed-out browser showed **Report a vulnerability**. Following that link
+  led to sign-in. This verifies the anonymous entry point, not an authenticated
+  non-admin reporter form or a completed submission.
+- The maintainer chose to leave notification preferences unchanged. Notification
+  readiness remains unverified; no preference change was saved.
+- No test report, draft advisory or end-to-end notification delivery test was
+  performed. No personal contact email or account notification details are
+  published here.
+
+The reporting setting is enabled; a fully operational reporting process and
+end-to-end delivery have not been established. The historical preparation
+evidence remains unchanged, and the launch receipt records the newer state.
+
+## Procedure and outstanding verification
+
+Repository visibility and reporting enablement are separate operations. The
+commands below document the prepared enable/readback procedure; the API steps
+were completed as recorded above. Remaining UI and notification checks must not
+be inferred from API success alone.
 
 1. Confirm the expected repository is public and the operator still has admin
    permission. Stop if either condition is false:
@@ -72,18 +97,21 @@ Do not broaden a credential or create a token as an automatic fallback.
    `SECURITY.md` as
    [separate mechanisms](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately).
 
-5. Have the maintainer verify repository Watch preferences: All Activity or
-   Custom with Security alerts, with notifications enabled. Check the desired
-   account delivery preferences as well. GitHub describes these prerequisites in
+5. If notification readiness is assessed later, verify the actual repository
+   Watch and account delivery preferences. GitHub describes its notification
+   prerequisites in
    its [notification guidance](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository#configuring-notifications-for-private-vulnerability-reporting).
-   This plan does not assume an inbox is monitored or promise a turnaround time.
+   The maintainer chose to retain existing preferences for this transition;
+   this guide does not authorize changing them. Do not assume an inbox is
+   monitored or promise a turnaround time.
 
-6. Apply the public policy wording only after setting and route checks, and
-   retain the setting/form/notification observations. Do not announce the launch
-   or describe private reporting as operational before those checks pass.
+6. Keep public policy wording aligned with the verified scope, and retain the
+   setting/form/notification observations. Do not describe private reporting as
+   fully operational or delivery-tested before the relevant checks pass.
 
-No test report, draft advisory or notification has been sent. A synthetic
-end-to-end delivery test would be a separate explicitly authorized communication;
+No test report or draft advisory was submitted, and no test notification was
+sent. A synthetic end-to-end delivery test would be a separate explicitly
+authorized communication;
 enabling the setting and viewing a form do not prove delivery.
 
 ## Proposed public policy wording
@@ -102,6 +130,6 @@ keep the existing privacy and integration guidance. Suggested wording:
 > is unavailable, open an issue asking only for a private contact route; include
 > no vulnerability details.
 
-The maintainer account is the public contact identity. This plan does not publish
+The maintainer account is the public contact identity. This guide does not publish
 an email address, create another contact channel, set a support window for an
 unpublished alpha, or assert production certification.
