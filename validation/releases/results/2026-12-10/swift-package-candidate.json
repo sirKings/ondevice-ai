@@ -1,0 +1,101 @@
+{
+  "controls": {
+    "cloudInferencePerformed": false,
+    "hostedConsumerExecuted": false,
+    "independentBuildAttestation": false,
+    "legalClearance": false,
+    "newDeviceInferencePerformed": false,
+    "notificationPreferencesChanged": false,
+    "packageUploaded": false,
+    "privateKeyAccessed": false,
+    "realReleaseSigningPerformed": false,
+    "releaseTagCreated": false
+  },
+  "evidence": [
+    {
+      "path": "build/apple-distribution/producer-release-01/provenance.json",
+      "sha256": "2d87aad0889089311e6e8828f4e542242559e5033428a7a4e8bbee14a791b4df",
+      "sizeBytes": 766
+    },
+    {
+      "path": "build/apple-distribution/producer-release-01/source-inputs.json",
+      "sha256": "f134edab798e2f777ae5687dcf946a0b13c22fa7daead8e0d06a08052df51bae",
+      "sizeBytes": 13531
+    },
+    {
+      "path": "build/apple-distribution/standalone-release-01/distribution.json",
+      "sha256": "3d1b0ab0bdcd06f415cba58250286e4843a765dd98127e533cc0056fa0a3732d",
+      "sizeBytes": 91331
+    },
+    {
+      "path": "build/swift-feed/monorepo-release-01/delivery-plan.json",
+      "sha256": "857f49206e724f0e4a19b80d09c78bc9dbb69483a6a20f3e11a307df260545e6",
+      "sizeBytes": 57251
+    },
+    {
+      "path": "build/release-alpha-01/swift-consumer-summary-01.json",
+      "sha256": "bfc916b632275d24ab233b5119e15debc96ca96732add0d01651c5e1e9bc21c3",
+      "sizeBytes": 1049
+    }
+  ],
+  "limitations": [
+    "Native Swift standalone feed must not be added beside a KMP application-owned Kotlin core.",
+    "Maven Central and hosted SwiftPM resolution remain pending actual publication.",
+    "Producer inputs match current source bytes; this is not a hermetic whole-commit build claim."
+  ],
+  "recordedAtUtc": "2026-12-10T21:04:57.444035+00:00",
+  "rootFeed": {
+    "all164AppliedFilesMatchPlan": true,
+    "appliedNewFiles": 152,
+    "assets": [
+      {
+        "module": "OnDeviceAI",
+        "path": "Artifacts/OnDeviceAI.xcframework.zip",
+        "sha256": "5eba9da85409fa148a1d6153bb7be21dbe2acab408de3783521b0ec7d6b8e2b4",
+        "sizeBytes": 6996482
+      },
+      {
+        "module": "onnxruntime",
+        "path": "Artifacts/onnxruntime.xcframework.zip",
+        "sha256": "c0be787ef509d06261f0e5232a381de577f38a5ea60d7d9810ed014c99e90142",
+        "sizeBytes": 50209008
+      },
+      {
+        "module": "CLiteRTLM",
+        "path": "Artifacts/CLiteRTLM.xcframework.zip",
+        "sha256": "ae6b2b2ea3e46964152110ad5bd64b754f39273add2eb4cc417bbbbd72c5e6e7",
+        "sizeBytes": 94534683
+      }
+    ],
+    "binaryTargetCount": 3,
+    "existingFilesChanged": 0,
+    "fileCount": 164,
+    "kotlinNoticeResources": 19,
+    "manifestParses": true,
+    "nativeSourceInformationSha256": "013f7fed24d29f45532091c8e4c3a2dee1d5abc162665b4240014e08814597d2",
+    "packageDependencies": 0,
+    "releaseBaseUrl": "https://github.com/sirKings/ondevice-ai/releases/download/0.1.0-alpha1"
+  },
+  "schemaVersion": 1,
+  "selection": {
+    "frameworkTreeSha256": "3d73eea0de4b36314b2632551d29f730b0f75c7cfbbb55c7f5bb6549bb53143f",
+    "group": "io.github.sirkings.ondeviceai",
+    "packageKind": "standalone",
+    "producerInputFileCount": 72,
+    "producerInputsMatchCurrentBytes": true,
+    "producerInputsSha256": "3ccebcb26c2e5cb15ff239274bd662351ce0f94668cd6b476e7c45f848850e30",
+    "sourceRevisionAtProducer": "83d3b765528978f3bafb2b9b9e013277087ff60f",
+    "sourceState": "worktree_candidate_over_revision",
+    "version": "0.1.0-alpha1"
+  },
+  "status": "fresh_standalone_release_package_and_local_consumer_passed_root_feed_applied_public_delivery_pending",
+  "swiftConsumer": {
+    "classification": "isolated_local_artifact_consumer_simulator_no_model_inference",
+    "failed": 0,
+    "ownedSimulatorCleanupSucceeded": true,
+    "passed": 6,
+    "simulator": "iPhone 17 / iOS 27.2",
+    "skipped": 0,
+    "testResult": "Passed"
+  }
+}
