@@ -109,11 +109,14 @@ if python3 "$sdk_script_dir/run_with_timeout.py" --timeout-seconds 180 -- \
 fi
 
 cd "$sdk_package_dir"
-python3 "$sdk_script_dir/run_with_timeout.py" --timeout-seconds 600 -- \
+echo "Running SDK xcodebuild with a 900-second wall-clock limit"
+python3 "$sdk_script_dir/run_with_timeout.py" --timeout-seconds 900 -- \
     xcodebuild -scheme "$sdk_scheme" \
     -destination "platform=iOS Simulator,id=$sdk_simulator_id" \
     -destination-timeout 60 -parallel-testing-enabled NO \
     -derivedDataPath "$sdk_derived_dir" \
+    -resultBundlePath "$sdk_derived_dir/SDK-tests.xcresult" \
     "$@" \
     ARCHS=arm64 ONLY_ACTIVE_ARCH=YES \
     CODE_SIGNING_ALLOWED=NO test
+echo "SDK xcodebuild completed successfully"

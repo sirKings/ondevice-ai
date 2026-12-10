@@ -1,0 +1,88 @@
+{
+  "controls": {
+    "hostedRerunPerformedByThisReceipt": false,
+    "notificationPreferencesChanged": false,
+    "packageUploaded": false,
+    "privateKeyAccessed": false,
+    "realReleaseSigningPerformed": false,
+    "releaseTagCreated": false,
+    "spendingCapChanged": false
+  },
+  "correction": {
+    "explicitResultBundle": true,
+    "otherLoadWaitSeconds": 10,
+    "productionApiOrImplementationChanged": false,
+    "sampleXcodeWallClockSeconds": 1200,
+    "sdkColdOnnxCoexistenceLoadWaitSeconds": 30,
+    "sdkXcodeWallClockSeconds": 900,
+    "simulatorBootReadySeconds": 180,
+    "successStillRequiresProcessExitZero": true
+  },
+  "localReproduction": {
+    "commandExitCode": 65,
+    "failed": 1,
+    "failingCheck": "ONNX first native SDK load exceeded its 10-second functional-test wait",
+    "passed": 51,
+    "summary": {
+      "path": "build/release-alpha-01/local-full-swift-01/summary.json",
+      "sha256": "5655baac1ffde07fc970051bd02e08771dae14f4e7839145813245ca04ddc306",
+      "sizeBytes": 3169
+    }
+  },
+  "priorHostedProducer": {
+    "appleKotlinTestsAndDeviceCompilation": "success",
+    "attempt": 1,
+    "conclusion": "failure",
+    "logBinding": {
+      "path": "build/release-alpha-01/producer-48647978585-failed.log",
+      "sha256": "03f3501de338641bb047973a0b42f52962c0018fb520b0a08cc0d6490c694cc8",
+      "sizeBytes": 496067
+    },
+    "ownedSimulatorCleanupCompleted": true,
+    "runId": 48647978585,
+    "sharedTestsJob": "success",
+    "signedOrPublishableCandidateProduced": false,
+    "sourceRevision": "7483db278320fe49f56e6a54fda17fded1cd73f2",
+    "swiftCaseFailuresObserved": 0,
+    "swiftCasePassesObserved": 52,
+    "swiftProcessExitCode": 124,
+    "url": "https://github.com/sirKings/ondevice-ai/actions/runs/48647978585",
+    "validationJob": "success",
+    "wholeSwiftCommandPassed": false
+  },
+  "recordedAtUtc": "2026-12-10T21:39:40.197221+00:00",
+  "schemaVersion": 1,
+  "sourceFiles": [
+    {
+      "path": "apple/scripts/test.sh",
+      "sha256": "32ef9db445724df1489359ffcf13602a62cb7ed882d6f31fe967f53de626af02",
+      "sizeBytes": 5137
+    },
+    {
+      "path": "apple/scripts/test_simulator_lifecycle.py",
+      "sha256": "f44a0d4cd09464c562f7dea136098814fdee62af19d45b20483eb665d66382fd",
+      "sizeBytes": 10695
+    },
+    {
+      "path": "apple/Tests/OnDeviceAIOnnxTests/OnnxNativeBackendTests.swift",
+      "sha256": "2ffc9417b674f08a8d86c71543370ce9b57cce22842ba9e9e7e239ef18816ed6",
+      "sizeBytes": 12979
+    }
+  ],
+  "status": "targeted_timing_corrections_pass_local_full_swift_and_lifecycle_tests_hosted_reverification_pending",
+  "verification": {
+    "existingReleaseBinaryChecksumStillApplicable": true,
+    "fullSwiftProcessExitCode": 0,
+    "fullSwiftTestsFailed": 0,
+    "fullSwiftTestsPassed": 52,
+    "fullSwiftTestsSkipped": 0,
+    "lifecycleTestsFailed": 0,
+    "lifecycleTestsPassed": 8,
+    "releaseNativeProducerInputsUnchanged": 72,
+    "summary": {
+      "path": "build/release-alpha-01/local-full-swift-02/summary.json",
+      "sha256": "6b12fe701b611ac90c75e3ab897ed99f19debcc952125a659888472c8ff25b2c",
+      "sizeBytes": 2572
+    }
+  }
+}

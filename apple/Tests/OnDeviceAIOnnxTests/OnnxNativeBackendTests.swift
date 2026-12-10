@@ -13,7 +13,8 @@ final class OnnxNativeBackendTests: XCTestCase {
         })
         wait(for: [disposed], timeout: 10)
         let backend = OnnxNativeBackend()
-        XCTAssertNil(load(backend, model: model("tokens")))
+        // First native SDK initialization is a functional check, not a latency benchmark.
+        XCTAssertNil(load(backend, model: model("tokens"), timeout: 30))
         XCTAssertNil(unload(backend))
     }
 
@@ -180,11 +181,11 @@ final class OnnxNativeBackendTests: XCTestCase {
         XCTAssertNil(unload(backend))
     }
 
-    private func load(_ backend: OnnxNativeBackend, model: OnnxEmbeddingModel) -> FailureReason? {
+    private func load(_ backend: OnnxNativeBackend, model: OnnxEmbeddingModel, timeout: TimeInterval = 10) -> FailureReason? {
         let done = expectation(description: "load")
         var error: FailureReason?
         _ = backend.load(model: model, completion: Completion(success: { done.fulfill() }, failure: { error = $0; done.fulfill() }))
-        wait(for: [done], timeout: 10)
+        wait(for: [done], timeout: timeout)
         return error
     }
     private func unload(_ backend: OnnxNativeBackend) -> FailureReason? {

@@ -9,6 +9,14 @@ feed is applied. Final candidate CI, real-key signing, public package delivery
 and public-registry consumer checks remain pending. Earlier sections retain
 their historical evidence and scopes.
 
+The [first full public candidate run](https://github.com/sirKings/ondevice-ai/actions/runs/48647978585)
+passed tooling, Android/JVM and Apple Kotlin checks but timed out the Swift Xcode
+command after all 52 cases reported success; the whole command remains failed.
+A local reproduction also exposed a 10-second first-ONNX-load test deadline.
+The [targeted correction](../../validation/releases/results/2026-12-10/swift-cold-start-correction.json)
+preserves assertions and successful-exit requirements, passes all 52 Swift tests
+and eight lifecycle tests locally, and awaits a corrected hosted producer.
+
 Assessment and progress date: **8 December 2026**. Initial audited source baseline:
 `644be8cd11e9e3ba90817a642ad6b9636351cf2c`. This is a local preparation
 assessment, not publication approval or a complete security/license audit.

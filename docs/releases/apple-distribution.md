@@ -97,6 +97,11 @@ checks pins and the complete file inventory before testing synthetic streaming,
 cancellation, unavailability, public structured/session/retrieval entry points,
 three-product coexistence and notice access. It loads no trained model and makes
 no cloud request. Simulator ownership/cleanup and test deadlines are bounded.
+The SDK Xcode command has a 900-second wall-clock limit and an explicit result
+bundle; successful process exit remains required. The separate sample-app test
+limit stays at 1,200 seconds. Native coexistence testing allows 30 seconds for
+the first cold ONNX SDK initialization; this is not a model-load performance
+guarantee.
 
 ## App-owned KMP core
 
