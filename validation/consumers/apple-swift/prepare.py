@@ -85,6 +85,53 @@ def validate_file_inventory(package, metadata, verified):
         raise ValueError("prepared_package_file_inventory_mismatch")
 
 
+def runtime_notice_resources(package, metadata):
+    """Check delivered runtime resources without resolving the producer checkout."""
+    root = package / "Sources/OnDeviceAINotices/Resources/NoticeEvidence/Kotlin"
+    manifest_path, index = root / "manifest.json", root / "index.md"
+    digest = metadata.get("runtimeNoticeManifestSha256")
+    if (not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest) or
+            not manifest_path.is_file() or not index.is_file() or
+            not 0 < manifest_path.stat().st_size <= 2 * 1024 * 1024 or
+            not 0 < index.stat().st_size <= 2 * 1024 * 1024):
+        raise ValueError("prepared_package_missing_runtime_notices")
+    if sha256(manifest_path) != digest:
+        raise ValueError("prepared_package_runtime_notice_manifest_mismatch")
+    try:
+        manifest = json.loads(manifest_path.read_bytes())
+    except (ValueError, UnicodeError):
+        raise ValueError("prepared_package_invalid_runtime_notice_manifest") from None
+    if (not isinstance(manifest, dict) or type(manifest.get("schemaVersion")) is not int or
+            manifest["schemaVersion"] != 1 or manifest.get("kind") != "kotlin_native_runtime_attribution" or
+            not isinstance(manifest.get("records"), list) or not 0 < len(manifest["records"]) <= 512):
+        raise ValueError("prepared_package_invalid_runtime_notice_manifest")
+    expected = {}
+    for record in manifest["records"]:
+        if (not isinstance(record, dict) or not isinstance(record.get("objectPath"), str) or
+                not re.fullmatch(r"objects/[0-9a-f]{64}\.(?:txt|md)", record["objectPath"]) or
+                type(record.get("sizeBytes")) is not int or not 0 < record["sizeBytes"] <= 2 * 1024 * 1024 or
+                not isinstance(record.get("sha256"), str) or record["sha256"] != Path(record["objectPath"]).stem):
+            raise ValueError("prepared_package_invalid_runtime_notice_record")
+        identity = (record["sizeBytes"], record["sha256"])
+        if record["objectPath"] in expected and expected[record["objectPath"]] != identity:
+            raise ValueError("prepared_package_conflicting_runtime_notice_records")
+        expected[record["objectPath"]] = identity
+    objects = root / "objects"
+    if not objects.is_dir():
+        raise ValueError("prepared_package_missing_runtime_notice_objects")
+    names = list(objects.iterdir())
+    if not 0 < len(names) <= 256:
+        raise ValueError("prepared_package_invalid_runtime_notice_objects")
+    for path in names:
+        if (not path.is_file() or not re.fullmatch(r"[0-9a-f]{64}\.(?:txt|md)", path.name) or
+                not 0 < path.stat().st_size <= 2 * 1024 * 1024 or
+                expected.get("objects/" + path.name) != (path.stat().st_size, sha256(path))):
+            raise ValueError("prepared_package_runtime_notice_object_mismatch")
+    if {"objects/" + path.name for path in names} != set(expected):
+        raise ValueError("prepared_package_runtime_notice_inventory_mismatch")
+    return {"manifestSha256": digest, "objectCount": len(names)}
+
+
 def inspect_package(package):
     package = Path(package).resolve(strict=True)
     manifest_path = package / "Package.swift"
@@ -165,9 +212,16 @@ def inspect_package(package):
         binaries.append({"target": name, "path": target.as_posix(),
                          "sha256": size_digest[1], "bytes": size_digest[0]})
     validate_file_inventory(package, metadata, verified)
+    runtime_notices = runtime_notice_resources(package, metadata)
+    source_information = package / "Sources/OnDeviceAINotices/Resources/NoticeEvidence/Native/source-information.md"
+    if (not source_information.is_file() or not 0 < source_information.stat().st_size <= 128 * 1024 or
+            sha256(source_information) != metadata.get("nativeSourceInformationSha256")):
+        raise ValueError("prepared_package_native_source_information_mismatch")
     return package, {"classification": "artifact_smoke_not_device", "status": "prepared",
                      "packageManifestSha256": sha256(manifest_path),
-                     "distributionMetadataSha256": sha256(metadata_path), "binaryTargets": binaries}
+                     "distributionMetadataSha256": sha256(metadata_path), "binaryTargets": binaries,
+                     "runtimeNotices": runtime_notices,
+                     "nativeSourceInformationSha256": metadata["nativeSourceInformationSha256"]}
 
 
 def prepare(package, output):

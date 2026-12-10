@@ -71,7 +71,7 @@ if phase == "list-devices":
 
 
 class SimulatorLifecycleTests(unittest.TestCase):
-    def run_caller(self, caller, *, hang=(), failures=None, create_output=OWNED):
+    def run_caller(self, caller, *, hang=(), failures=None, create_output=OWNED, locked_resolution=False):
         with tempfile.TemporaryDirectory(prefix="simulator-lifecycle-test-") as temporary:
             root = Path(temporary)
             scripts = root / "apple/scripts"
@@ -98,7 +98,10 @@ class SimulatorLifecycleTests(unittest.TestCase):
                                EVENTS=str(events), OWNED=OWNED, OTHER=OTHER, RUNTIME=RUNTIME,
                                HANG_ACTIONS=",".join(hang), FAIL_ACTIONS=json.dumps(failures or {}),
                                CREATE_OUTPUT=create_output, TMPDIR=str(root))
-            result = subprocess.run(["/bin/sh", str(root / caller)], env=environment,
+            command = ["/bin/sh", str(root / caller)]
+            if locked_resolution:
+                command += [str(root / "apple"), "HostedConsumer-Package", "--locked-resolution"]
+            result = subprocess.run(command, env=environment,
                                     stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=15)
             records = [json.loads(line) for line in events.read_text().splitlines()] if events.exists() else []
             return result, records
@@ -121,6 +124,14 @@ class SimulatorLifecycleTests(unittest.TestCase):
                 test_budget = 600 if caller == "apple/scripts/test.sh" else 1200
                 self.assertEqual(budgets, {"create": 60, "boot": 60, "bootstatus": 180,
                                            "xcodebuild": test_budget, "shutdown": 30, "delete": 30})
+
+    def test_hosted_consumer_uses_locked_resolution_without_changing_simulator_ownership(self):
+        result, records = self.run_caller("apple/scripts/test.sh", locked_resolution=True)
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assert_owned_cleanup(records)
+        invocation = next(row["args"] for row in records if row["kind"] == "command" and row["phase"] == "xcodebuild")
+        for flag in ("-disableAutomaticPackageResolution", "-onlyUsePackageVersionsFromResolvedFile", "-skipPackageUpdates"):
+            self.assertIn(flag, invocation)
 
     def test_readiness_timeout_and_held_cleanup_preserve_timeout_and_sanitize_diagnostics(self):
         for caller in self.callers():

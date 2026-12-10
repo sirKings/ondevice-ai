@@ -140,7 +140,7 @@ def notice_archive(path):
             "scope": "upstream notice text archive; every occurrence inspected and bytes retained unchanged"}
 
 
-def classify_candidate_files(candidate, metadata, expected):
+def classify_candidate_files(candidate, metadata, expected, runtime_resources, source_information):
     bindings = metadata.get("sourceBindings")
     require(isinstance(bindings, list) and len(bindings) == len(expected), "source_binding_inventory_mismatch")
     supplied = {}
@@ -166,6 +166,12 @@ def classify_candidate_files(candidate, metadata, expected):
         elif relative == "Sources/OnDeviceAINotices/OnDeviceAINotices.swift":
             require(data == NOTICE_ACCESSOR, "generated_notice_accessor_mismatch")
             kind = "generated_notice_accessor"
+        elif relative in runtime_resources:
+            require(data == runtime_resources[relative], "runtime_notice_resource_mismatch")
+            kind = "runtime_notice_resource"
+        elif relative == NOTICE_ROOT + "Native/source-information.md":
+            require(data == source_information, "native_source_information_mismatch")
+            kind = "native_source_information"
         elif relative in {"Sources/OnDeviceAIOnnx/Resources/LICENSE", "Sources/OnDeviceAIOnnx/Resources/ThirdPartyNotices.txt",
                           NOTICE_ROOT + "FirstPartyLICENSE", NOTICE_ROOT + "Native/index.md", NOTICE_ROOT + "Native/manifest.json"}:
             kind = "notice_resource"
@@ -184,8 +190,10 @@ def classify_candidate_files(candidate, metadata, expected):
             raise FeedError("unexpected_candidate_payload")
         copied[relative] = (data, kind)
     require(set(expected) <= set(copied), "missing_candidate_source")
+    require(set(runtime_resources) <= set(copied), "missing_runtime_notice_resources")
     require({"Sources/OnDeviceAINotices/OnDeviceAINotices.swift", NOTICE_ROOT + "FirstPartyLICENSE",
              NOTICE_ROOT + "Native/manifest.json", NOTICE_ROOT + "Native/index.md",
+             NOTICE_ROOT + "Native/source-information.md",
              "Sources/OnDeviceAIOnnx/Resources/LICENSE", "Sources/OnDeviceAIOnnx/Resources/ThirdPartyNotices.txt"} <= set(copied),
             "missing_notice_resources")
     return copied, archives
@@ -234,7 +242,14 @@ def prepare(candidate, release_base_url, layout, output, repo=REPO):
     for key in DRAFT_CONTROLS:
         require(controls.get(key) is False, "candidate_approval_is_not_feed_authorization")
     expected = repository_sources(repo)
-    copied, archives = classify_candidate_files(candidate, metadata, expected)
+    runtime_plan = packager.runtime_resource_plan(repo)
+    runtime_resources = {NOTICE_ROOT + "Kotlin/" + str(safe_relative(name)): data for name, data in runtime_plan.items()}
+    source_information = regular_bytes(repo / "validation/notices/native-source-information.md", 128 * 1024)
+    require(metadata.get("runtimeNoticeManifestSha256") == identity(runtime_plan["manifest.json"])["sha256"],
+            "runtime_notice_manifest_binding_mismatch")
+    require(metadata.get("nativeSourceInformationSha256") == identity(source_information)["sha256"],
+            "native_source_information_binding_mismatch")
+    copied, archives = classify_candidate_files(candidate, metadata, expected, runtime_resources, source_information)
     require("LICENSE" in copied and copied["LICENSE"][0] == regular_bytes(repo / "LICENSE", 128 * 1024) and
             copied[NOTICE_ROOT + "FirstPartyLICENSE"][0] == copied["LICENSE"][0], "repository_license_mismatch")
     files = {"Package.swift": (remote_manifest(metadata["artifacts"], base, layout), "remote_manifest")}
@@ -250,6 +265,8 @@ def prepare(candidate, release_base_url, layout, output, repo=REPO):
             "approvals": {key: False for key in APPROVALS}, "actions": {key: False for key in ACTIONS},
             "candidateDistributionSha256": input_report["distributionMetadataSha256"],
             "candidateManifestSha256": input_report["packageManifestSha256"],
+            "runtimeNoticeManifestSha256": metadata["runtimeNoticeManifestSha256"],
+            "nativeSourceInformationSha256": metadata["nativeSourceInformationSha256"],
             "assets": [{**artifact, "fileName": PurePosixPath(artifact["path"]).name,
                         "url": base + "/" + PurePosixPath(artifact["path"]).name,
                         "uploaded": False, "availabilityVerified": False} for artifact in metadata["artifacts"]],
@@ -270,6 +287,9 @@ def prepare(candidate, release_base_url, layout, output, repo=REPO):
             path.write_bytes(data)
         (staged / "delivery-plan.json").write_text(json.dumps(plan, indent=2, sort_keys=True) + "\n")
         require(repository_sources(repo) == expected, "repository_sources_changed_during_preparation")
+        require(packager.runtime_resource_plan(repo) == runtime_plan, "runtime_notice_sources_changed_during_preparation")
+        require(regular_bytes(repo / "validation/notices/native-source-information.md", 128 * 1024) == source_information,
+                "native_source_information_changed_during_preparation")
         require(preflight.inspect_package(candidate)[1] == input_report, "candidate_changed_during_preparation")
         validate_candidate_tree(candidate, metadata)
         require(not output.exists() and not output.is_symlink(), "output_must_be_new")

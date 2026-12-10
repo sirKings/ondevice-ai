@@ -314,6 +314,29 @@ def notice_collector():
     return collector
 
 
+def runtime_notice_collector():
+    spec = importlib.util.spec_from_file_location("distribution_runtime_notices", REPO / "validation/notices/runtime.py")
+    collector = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(collector)
+    return collector
+
+
+def runtime_resource_plan(repo=None):
+    """Reconstruct original runtime attribution from pinned repository inputs."""
+    try:
+        return runtime_notice_collector().resource_plan(repo=Path(repo) if repo is not None else REPO)
+    except ValueError:
+        raise DistributionError("Kotlin runtime notice source validation failed") from None
+
+
+def runtime_evidence(directory):
+    """Require the exact current collector bundle before adding it to a package."""
+    try:
+        return runtime_notice_collector().verify_bundle(directory, repo=REPO)
+    except ValueError:
+        raise DistributionError("Kotlin runtime notice evidence validation failed") from None
+
+
 def native_evidence(directory, lite_handle, onnx_handle):
     """Reconstruct the trusted collector plan and compare every supplied object."""
     collector = notice_collector()
@@ -444,6 +467,16 @@ def package(args):
     files["LICENSE"] = license_data
     notices_root = "Sources/OnDeviceAINotices/Resources/NoticeEvidence/"
     files[notices_root + "FirstPartyLICENSE"] = license_data
+    kotlin_resources = runtime_evidence(args.kotlin_notices)
+    require(isinstance(kotlin_resources, dict) and {"manifest.json", "index.md"} <= kotlin_resources.keys(),
+            "missing Kotlin runtime notice resources")
+    require(0 < len(kotlin_resources) <= 256 and all(isinstance(data, bytes) and len(data) <= 2 * 1024 * 1024
+                                                  for data in kotlin_resources.values()),
+            "invalid Kotlin runtime notice resources")
+    require(sum(len(data) for data in kotlin_resources.values()) <= 16 * 1024 * 1024,
+            "Kotlin runtime notice resources exceed bounds")
+    for relative, data in kotlin_resources.items():
+        files[notices_root + "Kotlin/" + safe_path(relative)] = data
     files["Sources/OnDeviceAINotices/OnDeviceAINotices.swift"] = (
         'import Foundation\n\n/// Candidate notice evidence; component mapping and distribution review remain open.\n'
         'public enum OnDeviceAINotices {\n'
@@ -458,6 +491,9 @@ def package(args):
             evidence = native_evidence(args.native_notices, lite_handle, onnx_handle)
             for relative, data in evidence.items():
                 files[notices_root + "Native/" + relative] = data
+            source_information = regular_bytes(REPO / "validation/notices/native-source-information.md", 128 * 1024)
+            no_private_paths(source_information)
+            files[notices_root + "Native/source-information.md"] = source_information
             onnx_handle.seek(0)
             with zipfile.ZipFile(onnx_handle) as sdk:
                 inner = selected_member(sdk, ONNX_MEMBER, ONNX_INNER[0])
@@ -474,6 +510,7 @@ def package(args):
             (staged / "Artifacts").mkdir(exist_ok=True)
             write_framework_zip(framework, records, staged / "Artifacts/OnDeviceAI.xcframework.zip")
             require(framework_tree(framework)[1] == tree_digest, "framework changed during packaging")
+            require(runtime_evidence(args.kotlin_notices) == kotlin_resources, "runtime notice evidence changed during packaging")
             if lite_handle:
                 lite_handle.seek(0)
                 with (staged / "Artifacts/CLiteRTLM.xcframework.zip").open("wb") as destination:
@@ -500,6 +537,8 @@ def package(args):
                       "frameworkTreeSha256": tree_digest, "frameworkIdentity": identity,
                       "supportedPlatforms": PLATFORMS, "minimumIOS": "17.0", "artifacts": artifacts,
                       "sourceBindings": bindings, "resources": resources, "files": outputs,
+                      "runtimeNoticeManifestSha256": sha256(kotlin_resources["manifest.json"]),
+                      **({"nativeSourceInformationSha256": sha256(source_information)} if args.kind == "standalone" else {}),
                       "fileManifestScope": "all candidate files except this self-describing distribution.json",
                       "controls": {"publicationAuthorized": False, "legalClearance": False, "sourceMappingComplete": False,
                                    "securityComplete": False, "finalSignedAppVerified": False,
@@ -508,7 +547,7 @@ def package(args):
                       "limitations": ["Producer metadata binds the supplied tree; it is not an independent build attestation.",
                                       "No build, signing, upload, device execution or model inference is performed.",
                                       "Final app embedding and readable notice delivery need separate consumer verification.",
-                                      "Kotlin/native runtime component and corresponding-source review remains open."]}
+                                      "Runtime attribution follows the recorded iOS dependencies and source ancestry; it is not per-symbol dead-code attribution."]}
             put(staged, "distribution.json", json.dumps(report, indent=2, sort_keys=True).encode() + b"\n")
             require(not output.exists() and not output.is_symlink(), "output appeared during packaging")
             staged.rename(output)
@@ -520,7 +559,7 @@ def main():
     commands = parser.add_subparsers(dest="kind", required=True)
     for kind in ["standalone", "kmp-companion"]:
         command = commands.add_parser(kind)
-        for name in ["framework", "provenance", "output"]:
+        for name in ["framework", "provenance", "output", "kotlin-notices"]:
             command.add_argument("--" + name, type=Path, required=True)
         command.add_argument("--version", required=True)
         command.add_argument("--release-base-url")

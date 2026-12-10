@@ -124,6 +124,52 @@ final app/archive packaging and notice accessibility. Tool-only licenses, OS
 frameworks, optional model weights and hosted-service terms remain separate.
 See the [native review](../../docs/releases/native-dependency-review.md).
 
+The [recipient source information](native-source-information.md) supplies pinned
+vendor release/patch recipe links and immutable Eigen source archives. Both
+archives were publicly downloaded and matched their recipe digests; their
+original `COPYING.MPL2` members were inspected. Include this document with the
+retained native notice resources in each package. This is source-access information,
+not an independently reproduced vendor build or per-symbol license conclusion.
+
+## Kotlin/native runtime attribution
+
+The [runtime inputs](runtime/manifest.json) retain original version-bound terms
+for Kotlin/Native 2.4.21 and the native dependencies selected by the aggregate:
+coroutines 1.10.2, serialization core/JSON 1.13.0, atomicfu 0.26.1 and Okio 3.18.2.
+The original coroutines, serialization and atomicfu NOTICE texts are included.
+The cached native standard-library source archive identifies GWT, Guava,
+ThreeTenBP and Harmony ancestry; its Unicode data and selected iOS runtime
+bitcode inputs also motivate retaining the supplied Unicode/libbacktrace terms.
+The compiler-only NOTICE and host-only libffi/LLVM attribution are not labelled
+as iOS runtime components. Broader source-index entries remain context, not a
+claim that compiler/test data ships.
+
+After resolving the release inventory and compiling the aggregate, collect a
+new offline bundle:
+
+```sh
+python3 validation/notices/runtime.py \
+  --inventory build/release-dependencies/inventory.json \
+  --klib-manifest apple-bindings/build/classes/kotlin/iosArm64/main/klib/apple-bindings/default/manifest \
+  --klib-manifest apple-bindings/build/classes/kotlin/iosSimulatorArm64/main/klib/apple-bindings/default/manifest \
+  --output validation/notices/build/runtime-review-1
+```
+
+The collector verifies both selected native dependency graphs, artifact pins and
+aggregate KLIB dependency identities. It rejects changed catalog versions,
+unreviewed dependencies, missing targets, changed original texts, symlinks and
+unexpected files. The bundle contains 21 original-text records in 17 distinct
+objects, plus its manifest, readable index and input receipt. Package tooling
+copies the 19 notice resources, verifies their exact bytes and keeps the receipt
+as producer evidence. Original text paths and generated Apple notice mirrors
+disable Git text conversion so their upstream line endings remain intact.
+
+This establishes selected input coverage and notice delivery, not exact
+dead-code elimination, a reproduced vendor build, legal clearance or a statement
+that every retained source ancestry survives in each final binary. Separate
+LiteRT/ONNX source obligations and final application notice presentation remain
+distinct from the Kotlin input bundle.
+
 ## Dokka documentation notices
 
 The tracked [documentation bundle](documentation/index.md) retains **96 original

@@ -45,13 +45,18 @@ python3 apple/scripts/build_distribution_framework.py kmp --output validation/co
 Supply the helper's provenance JSON file to:
 
 ```sh
-validation/consumers/apple-kmp/verify_host.sh /absolute/path/to/app-owned-framework-provenance.json
+validation/consumers/apple-kmp/verify_host.sh \
+  /absolute/path/to/app-owned-framework-provenance.json \
+  /absolute/path/to/verified-kotlin-notice-bundle
 ```
 
 The script creates `build/companion` with the packager's `kmp-companion` mode and
 `--backends apple`. This package contains the application's framework plus the
 Foundation Models and constraint Swift sources; it has no remote Swift package
-or backend binary download. The output directory must be new. The host's local
+or backend binary download. Supply the exact bundle produced by the
+[runtime notice collector](../../notices/README.md); it is verified against
+the pinned original attribution inputs and copied unchanged. The output
+directory must be new. The host's local
 Swift package dependency points at that generated directory. The script builds
 the host for generic ARM64 iOS simulator and device destinations with signing
 disabled. It then uses the existing bounded harness to create one owned

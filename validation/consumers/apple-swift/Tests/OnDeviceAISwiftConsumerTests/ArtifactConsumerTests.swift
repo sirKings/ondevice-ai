@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 import OnDeviceAI
 import OnDeviceAIApple
@@ -133,10 +134,30 @@ final class ArtifactConsumerTests: XCTestCase {
         let manifest = try Data(contentsOf: native.appendingPathComponent("manifest.json"))
         _ = try JSONSerialization.jsonObject(with: manifest)
         XCTAssertFalse(try Data(contentsOf: native.appendingPathComponent("index.md")).isEmpty)
+        let sourceInformation = try Data(contentsOf: native.appendingPathComponent("source-information.md"))
+        XCTAssertEqual(
+            SHA256.hash(data: sourceInformation).map { String(format: "%02x", $0) }.joined(),
+            "013f7fed24d29f45532091c8e4c3a2dee1d5abc162665b4240014e08814597d2"
+        )
         let objects = try FileManager.default.contentsOfDirectory(
             at: native.appendingPathComponent("objects"), includingPropertiesForKeys: nil
         )
         XCTAssertFalse(objects.isEmpty)
+        let runtime = notices.appendingPathComponent("Kotlin")
+        let runtimeManifest = try Data(contentsOf: runtime.appendingPathComponent("manifest.json"))
+        let runtimeMetadata = try XCTUnwrap(JSONSerialization.jsonObject(with: runtimeManifest) as? [String: Any])
+        XCTAssertEqual(runtimeMetadata["schemaVersion"] as? Int, 1)
+        XCTAssertFalse(try Data(contentsOf: runtime.appendingPathComponent("index.md")).isEmpty)
+        let runtimeObjects = try FileManager.default.contentsOfDirectory(
+            at: runtime.appendingPathComponent("objects"), includingPropertiesForKeys: nil
+        )
+        XCTAssertFalse(runtimeObjects.isEmpty)
+        for object in runtimeObjects {
+            let original = try Data(contentsOf: object)
+            XCTAssertFalse(original.isEmpty)
+            let digest = SHA256.hash(data: original).map { String(format: "%02x", $0) }.joined()
+            XCTAssertEqual(digest, object.deletingPathExtension().lastPathComponent)
+        }
     }
 
     private func initialize(_ backend: ScriptedBackend) {

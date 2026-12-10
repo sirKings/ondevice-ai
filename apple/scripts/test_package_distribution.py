@@ -17,6 +17,7 @@ import package_distribution as distribution
 
 REAL_REPO = distribution.REPO
 COLLECTOR = distribution.notice_collector()
+RUNTIME_EVIDENCE = distribution.runtime_evidence
 
 
 def zipped(entries):
@@ -83,13 +84,24 @@ class DistributionTests(unittest.TestCase):
         (resources / "LICENSE").write_text("stale normalized notice\n")
         (resources / "ThirdPartyNotices.txt").write_text("stale normalized third parties\n")
         (self.repo / "LICENSE").write_text("First-party test license\n")
+        (self.repo / "validation/notices").mkdir(parents=True)
+        (self.repo / "validation/notices/native-source-information.md").write_bytes(b"Authored native source information\n")
         repository_patch = patch.object(distribution, "REPO", self.repo)
         repository_patch.start()
         self.addCleanup(repository_patch.stop)
         self.provenance_path = self.root / "provenance.json"
         self.args = argparse.Namespace(kind="kmp-companion", framework=self.framework, provenance=self.provenance_path,
                                        version=distribution.VERSION, output=self.root / "candidate", backends="apple",
-                                       release_base_url=None)
+                                       release_base_url=None, kotlin_notices=self.root / "kotlin-notices")
+        runtime_text = b"Authored runtime attribution fixture\r\n"
+        self.runtime_resources = {
+            "manifest.json": b'{"schemaVersion":1,"fixture":true}\n',
+            "index.md": b"Authored runtime notice index\n",
+            "objects/" + distribution.sha256(runtime_text) + ".txt": runtime_text,
+        }
+        runtime_patch = patch.object(distribution, "runtime_evidence", return_value=self.runtime_resources)
+        self.runtime_verifier = runtime_patch.start()
+        self.addCleanup(runtime_patch.stop)
         self.provenance = {"schemaVersion": 1, "buildType": "RELEASE", "role": "app-owned", "sourceRevision": "a" * 40,
                            "frameworkTreeSha256": distribution.framework_tree(self.framework)[1],
                            "producerTask": ":consumer:assembleOnDeviceAIReleaseXCFramework", "group": "example.application",
@@ -179,6 +191,10 @@ class DistributionTests(unittest.TestCase):
         self.assertNotIn(b"@", raw_report)
         self.assertFalse(report["controls"]["intrinsicReleaseAttested"])
         self.assertFalse(report["controls"]["publicationAuthorized"])
+        kotlin_root = output / "Sources/OnDeviceAINotices/Resources/NoticeEvidence/Kotlin"
+        for name, data in self.runtime_resources.items():
+            self.assertEqual(data, (kotlin_root / name).read_bytes())
+        self.assertEqual(distribution.sha256(self.runtime_resources["manifest.json"]), report["runtimeNoticeManifestSha256"])
         artifact = (output / report["artifacts"][0]["path"]).read_bytes()
         with zipfile.ZipFile(io.BytesIO(artifact)) as archive:
             self.assertTrue(all(x.startswith("OnDeviceAI.xcframework/") for x in archive.namelist()))
@@ -200,6 +216,31 @@ class DistributionTests(unittest.TestCase):
         self.assertEqual((copied / "manifest.json").read_bytes(), (self.evidence / "manifest.json").read_bytes())
         self.assertEqual({p.name for p in (copied / "objects").iterdir()}, {p.name for p in (self.evidence / "objects").iterdir()})
         self.assertEqual(len(report["artifacts"]), 3)
+        self.assertEqual((self.repo / "validation/notices/native-source-information.md").read_bytes(),
+                         (output / "Sources/OnDeviceAINotices/Resources/NoticeEvidence/Native/source-information.md").read_bytes())
+        self.assertEqual(self.runtime_resources["manifest.json"],
+                         (output / "Sources/OnDeviceAINotices/Resources/NoticeEvidence/Kotlin/manifest.json").read_bytes())
+
+    def test_runtime_evidence_change_during_packaging_leaves_no_candidate(self):
+        self.runtime_verifier.side_effect = [self.runtime_resources, {**self.runtime_resources, "index.md": b"changed"}]
+        with self.assertRaisesRegex(distribution.DistributionError, "runtime notice evidence changed"):
+            distribution.package(self.args)
+        self.assertFalse(self.args.output.exists())
+
+    def test_runtime_verification_uses_current_repo_and_sanitizes_rejections(self):
+        class Collector:
+            def verify_bundle(inner, directory, *, repo):
+                self.assertEqual(self.args.kotlin_notices, directory)
+                self.assertEqual(self.repo, repo)
+                return self.runtime_resources
+
+        with patch.object(distribution, "runtime_notice_collector", return_value=Collector()):
+            self.assertEqual(self.runtime_resources, RUNTIME_EVIDENCE(self.args.kotlin_notices))
+        with patch.object(distribution, "runtime_notice_collector") as collector:
+            collector.return_value.verify_bundle.side_effect = ValueError("private-fixture-rejection-detail")
+            with self.assertRaises(distribution.DistributionError) as caught:
+                RUNTIME_EVIDENCE(self.args.kotlin_notices)
+            self.assertEqual("Kotlin runtime notice evidence validation failed", str(caught.exception))
 
     def test_tampered_framework_is_rejected_before_output(self):
         (self.framework / "ios-arm64/OnDeviceAI.framework/Headers/OnDeviceAI.h").write_text("changed API")

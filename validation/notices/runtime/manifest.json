@@ -1,0 +1,527 @@
+{
+  "catalogVersions": {
+    "coroutines": "1.10.2",
+    "kotlin": "2.4.21",
+    "okio": "3.18.2",
+    "serialization": "1.13.0"
+  },
+  "components": [
+    {
+      "id": "kotlin-native",
+      "role": "standard library and runtime input attribution",
+      "version": "2.4.21"
+    },
+    {
+      "id": "coroutines",
+      "role": "resolved native runtime dependency",
+      "version": "1.10.2"
+    },
+    {
+      "id": "serialization",
+      "role": "resolved native core/json dependencies",
+      "version": "1.13.0"
+    },
+    {
+      "id": "atomicfu",
+      "role": "resolved native dependency and cinterop interop",
+      "version": "0.26.1"
+    },
+    {
+      "declaredPomScm": "https://github.com/lysine-dev/okio/",
+      "declaredScmTagAndSquareTagResolveToSameCommit": "9403a094ac98d5a6ba8bad4ec3301399796fad67",
+      "id": "okio",
+      "role": "resolved native dependency",
+      "version": "3.18.2"
+    }
+  ],
+  "controls": {
+    "completeBinarySourceAttestation": false,
+    "legalClearance": false,
+    "publicationAuthorizedByThisBundle": false
+  },
+  "graphSnapshot": {
+    "aggregateKlibManifests": [
+      {
+        "compilerVersion": "2.4.21",
+        "externalDependencies": [
+          "com.squareup.okio:okio",
+          "org.jetbrains.kotlinx:atomicfu",
+          "org.jetbrains.kotlinx:atomicfu-cinterop-interop",
+          "org.jetbrains.kotlinx:kotlinx-coroutines-core",
+          "org.jetbrains.kotlinx:kotlinx-serialization-core",
+          "org.jetbrains.kotlinx:kotlinx-serialization-json",
+          "stdlib"
+        ],
+        "sha256": "7f33d44ed25898e466af1e9a1a0b61c0f0db9625f2f760b488229c9330223c01",
+        "sizeBytes": 1041,
+        "target": "iosArm64"
+      },
+      {
+        "compilerVersion": "2.4.21",
+        "externalDependencies": [
+          "com.squareup.okio:okio",
+          "org.jetbrains.kotlinx:atomicfu",
+          "org.jetbrains.kotlinx:atomicfu-cinterop-interop",
+          "org.jetbrains.kotlinx:kotlinx-coroutines-core",
+          "org.jetbrains.kotlinx:kotlinx-serialization-core",
+          "org.jetbrains.kotlinx:kotlinx-serialization-json",
+          "stdlib"
+        ],
+        "sha256": "71121ff78f885ad217e62b91a1a1c5f327e072fa2dc1f993ff0609b1ee7ce06f",
+        "sizeBytes": 1051,
+        "target": "iosSimulatorArm64"
+      }
+    ],
+    "graphs": [
+      {
+        "artifacts": [
+          {
+            "componentId": "maven:com.squareup.okio:okio-iosarm64:3.18.2",
+            "sha256": "85ab866beb315df312ee256fea44d2f611db4667a77a3eaf86e10e2b436ce430",
+            "sizeBytes": 504973,
+            "type": "klib"
+          },
+          {
+            "componentId": "maven:org.jetbrains.kotlinx:atomicfu-iosarm64:0.26.1",
+            "sha256": "4f9fad07dd900e0b48f62b747ae510e524a1ab3c63501cab55d84a368af47e6f",
+            "sizeBytes": 3745,
+            "type": "klib"
+          },
+          {
+            "componentId": "maven:org.jetbrains.kotlinx:atomicfu-iosarm64:0.26.1",
+            "sha256": "b1b4615f6515a7ed6fe58ab9c129d0c5a66694d75a27dc2253f436ed4468e819",
+            "sizeBytes": 51156,
+            "type": "klib"
+          },
+          {
+            "componentId": "maven:org.jetbrains.kotlinx:kotlinx-coroutines-core-iosarm64:1.10.2",
+            "sha256": "ab366e02eafb48e7cfd94f3f57ba1e7c3593fcb8bd347d8f364e46efe84ba173",
+            "sizeBytes": 888174,
+            "type": "klib"
+          },
+          {
+            "componentId": "maven:org.jetbrains.kotlinx:kotlinx-serialization-core-iosarm64:1.13.0",
+            "sha256": "99925d6d6964f27800451d781c647e28d8acb02085cba3d433c32697f33f0e4d",
+            "sizeBytes": 361684,
+            "type": "klib"
+          },
+          {
+            "componentId": "maven:org.jetbrains.kotlinx:kotlinx-serialization-json-iosarm64:1.13.0",
+            "sha256": "1fd6d76de4e014a149714bc935b1bb840ce7a98994a9d2d0f8ab6b9bae2ae525",
+            "sizeBytes": 341276,
+            "type": "klib"
+          }
+        ],
+        "configuration": "iosArm64CompileKlibraries",
+        "externalCoordinates": [
+          "com.squareup.okio:okio-iosarm64:3.18.2",
+          "com.squareup.okio:okio:3.18.2",
+          "org.jetbrains.kotlin:kotlin-stdlib:2.4.21",
+          "org.jetbrains.kotlinx:atomicfu-iosarm64:0.26.1",
+          "org.jetbrains.kotlinx:atomicfu:0.26.1",
+          "org.jetbrains.kotlinx:kotlinx-coroutines-core-iosarm64:1.10.2",
+          "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2",
+          "org.jetbrains.kotlinx:kotlinx-serialization-core-iosarm64:1.13.0",
+          "org.jetbrains.kotlinx:kotlinx-serialization-core:1.13.0",
+          "org.jetbrains.kotlinx:kotlinx-serialization-json-iosarm64:1.13.0",
+          "org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0"
+        ],
+        "target": "iosArm64"
+      },
+      {
+        "artifacts": [
+          {
+            "componentId": "maven:com.squareup.okio:okio-iossimulatorarm64:3.18.2",
+            "sha256": "4afd69825b9cd1607b7a173ad7af2d059ca130fc01c6149cd8e1659823be2882",
+            "sizeBytes": 505038,
+            "type": "klib"
+          },
+          {
+            "componentId": "maven:org.jetbrains.kotlinx:atomicfu-iossimulatorarm64:0.26.1",
+            "sha256": "6af88eac3e6c92569bdc7cd2eb9d4a6e9fd83e288ad21461386e6e40fc8644cc",
+            "sizeBytes": 51240,
+            "type": "klib"
+          },
+          {
+            "componentId": "maven:org.jetbrains.kotlinx:atomicfu-iossimulatorarm64:0.26.1",
+            "sha256": "97b7bbfb050b0a1618386d0de30ab35e144b0077d6eeb5dbdfe212c4d320e61f",
+            "sizeBytes": 3821,
+            "type": "klib"
+          },
+          {
+            "componentId": "maven:org.jetbrains.kotlinx:kotlinx-coroutines-core-iossimulatorarm64:1.10.2",
+            "sha256": "d4d751fac309d442688b03ecf4bc7fe63cbb7c2d9f6eee42e468733837a98beb",
+            "sizeBytes": 888260,
+            "type": "klib"
+          },
+          {
+            "componentId": "maven:org.jetbrains.kotlinx:kotlinx-serialization-core-iossimulatorarm64:1.13.0",
+            "sha256": "61ab4ec165cd8c36e8d17d64aa0caad3a40999c1ee8059d47a14a4f0fd416c92",
+            "sizeBytes": 361750,
+            "type": "klib"
+          },
+          {
+            "componentId": "maven:org.jetbrains.kotlinx:kotlinx-serialization-json-iossimulatorarm64:1.13.0",
+            "sha256": "f91fd0ac74bd703fae4aa940dd7997c486342a9a26aaad39b1a3e6273e6e1026",
+            "sizeBytes": 341343,
+            "type": "klib"
+          }
+        ],
+        "configuration": "iosSimulatorArm64CompileKlibraries",
+        "externalCoordinates": [
+          "com.squareup.okio:okio-iossimulatorarm64:3.18.2",
+          "com.squareup.okio:okio:3.18.2",
+          "org.jetbrains.kotlin:kotlin-stdlib:2.4.21",
+          "org.jetbrains.kotlinx:atomicfu-iossimulatorarm64:0.26.1",
+          "org.jetbrains.kotlinx:atomicfu:0.26.1",
+          "org.jetbrains.kotlinx:kotlinx-coroutines-core-iossimulatorarm64:1.10.2",
+          "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2",
+          "org.jetbrains.kotlinx:kotlinx-serialization-core-iossimulatorarm64:1.13.0",
+          "org.jetbrains.kotlinx:kotlinx-serialization-core:1.13.0",
+          "org.jetbrains.kotlinx:kotlinx-serialization-json-iossimulatorarm64:1.13.0",
+          "org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0"
+        ],
+        "target": "iosSimulatorArm64"
+      }
+    ],
+    "inventorySha256": "2ade14f0e31bcf306d277825110e7307e962f560ee1e80d3587cbffb05b4f998",
+    "project": ":apple-bindings"
+  },
+  "kind": "kotlin_native_runtime_attribution",
+  "kotlinNative": {
+    "directoryVersionLabel": "2.4.21",
+    "excludedCompilerNotice": "Compiler-distribution NOTICE is not relabelled as runtime attribution.",
+    "excludedHostOnlyComponents": [
+      "libffi",
+      "LLVM compiler distribution"
+    ],
+    "platformLibraries": "Darwin/Foundation/CoreFoundation/zlib references are platform links, not separately redistributed platform binaries.",
+    "selectedRuntimeBitcodeNames": [
+      "runtime.bc",
+      "libbacktrace.bc",
+      "source_info_libbacktrace.bc"
+    ],
+    "sourceArchive": {
+      "name": "kotlin-stdlib-native-sources.zip",
+      "sha256": "10b80809a548bc0e8def867889c10428ff5cb03779b18d0d79593873d38d3efa",
+      "sizeBytes": 922245
+    },
+    "sourceCommit": "9180ce6a7a7d3627f88b424717583f28ddca052d",
+    "sourceEvidence": [
+      {
+        "member": "commonMain/kotlin/collections/AbstractList.kt",
+        "sha256": "f81916c3a94808ab1df9d853c1c63ef9fc9f7ca4b7d382509cc6e4b74b953a10",
+        "sizeBytes": 6440
+      },
+      {
+        "member": "nativeMain/kotlin/Unsigned.kt",
+        "sha256": "d28eaca985ce8ce32607a13aaadf13c432f15bd2d6af7b8b2a64ec0dbe9d8a6e",
+        "sizeBytes": 4910
+      },
+      {
+        "member": "commonMain/kotlin/time/Instant.kt",
+        "sha256": "e43a901782b623d25b30b2ba9f2d51be630977ac4d666a54eb6c74870d356ee9",
+        "sizeBytes": 38171
+      },
+      {
+        "member": "nativeWasmMain/kotlin/text/regex/MatchResultImpl.kt",
+        "sha256": "59d56f2b59e175256fe763d085ef9c06f6036b6a93faabf7312892343eedd35a",
+        "sizeBytes": 9371
+      },
+      {
+        "member": "nativeWasmWasiMain/kotlin/text/StringBuilder.kt",
+        "sha256": "1370be179e2b96a017011938609aebb19c5f902b1ddab184ff58d7c5700f22d1",
+        "sizeBytes": 47279
+      },
+      {
+        "member": "nativeWasmMain/generated/_CharCategories.kt",
+        "sha256": "81c2babd6d8683ba203bb275cc859168a814b1a1f40422f8225cd70512bf048d",
+        "sizeBytes": 23401
+      }
+    ],
+    "stdlibManifestObservedCompilerVersion": "2.4.20-dev-7885"
+  },
+  "limitations": [
+    "Library dependency and runtime input coverage does not assert every retained source ancestry survives dead-code elimination.",
+    "No Kotlin compiler/testdata dependency is asserted to ship merely because it appears in the original upstream license README.",
+    "This bundle does not replace separately retained LiteRT/ONNX notices or settle their native source obligations.",
+    "No private keys, services, model weights or complete toolchain archive are included."
+  ],
+  "records": [
+    {
+      "applicability": "JetBrains Kotlin runtime/stdlib Apache terms",
+      "componentId": "kotlin-native",
+      "objectPath": "objects/cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt",
+      "path": "licenses/kotlin-native/2.4.21/LICENSE.txt",
+      "role": "full_license",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "sizeBytes": 11358,
+      "sourceCommit": "9180ce6a7a7d3627f88b424717583f28ddca052d",
+      "sourcePath": "licenses/LICENSE.txt",
+      "sourceUrl": "https://github.com/JetBrains/kotlin/releases/download/v2.4.21/kotlin-native-prebuilt-macos-aarch64-2.4.21.tar.gz",
+      "version": "2.4.21"
+    },
+    {
+      "applicability": "Kotlin contributors copyright notice",
+      "componentId": "kotlin-native",
+      "objectPath": "objects/8f1a1700adb5490604c6094fb137bf73f6c28d3ee554b58f3ff8ef975a79672d.txt",
+      "path": "licenses/kotlin-native/2.4.21/COPYRIGHT.txt",
+      "role": "copyright_notice",
+      "sha256": "8f1a1700adb5490604c6094fb137bf73f6c28d3ee554b58f3ff8ef975a79672d",
+      "sizeBytes": 647,
+      "sourceCommit": "9180ce6a7a7d3627f88b424717583f28ddca052d",
+      "sourcePath": "licenses/COPYRIGHT.txt",
+      "sourceUrl": "https://github.com/JetBrains/kotlin/releases/download/v2.4.21/kotlin-native-prebuilt-macos-aarch64-2.4.21.tar.gz",
+      "version": "2.4.21"
+    },
+    {
+      "applicability": "Upstream index retained intact; its compiler/testdata portions do not imply those components ship",
+      "componentId": "kotlin-native",
+      "objectPath": "objects/d6967b20368eabd6d5a57f810543d6ed6941c28170eacd92c47f63dc6cae9afb.md",
+      "path": "licenses/kotlin-native/2.4.21/README.md",
+      "role": "source_attribution_index",
+      "sha256": "d6967b20368eabd6d5a57f810543d6ed6941c28170eacd92c47f63dc6cae9afb",
+      "sizeBytes": 20842,
+      "sourceCommit": "9180ce6a7a7d3627f88b424717583f28ddca052d",
+      "sourcePath": "licenses/README.md",
+      "sourceUrl": "https://github.com/JetBrains/kotlin/releases/download/v2.4.21/kotlin-native-prebuilt-macos-aarch64-2.4.21.tar.gz",
+      "version": "2.4.21"
+    },
+    {
+      "applicability": "Stdlib common/native collections ancestry named by upstream index and cached source",
+      "componentId": "kotlin-native",
+      "objectPath": "objects/cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt",
+      "path": "licenses/kotlin-native/2.4.21/third_party/gwt_license.txt",
+      "role": "full_license",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "sizeBytes": 11358,
+      "sourceCommit": "9180ce6a7a7d3627f88b424717583f28ddca052d",
+      "sourcePath": "licenses/third_party/gwt_license.txt",
+      "sourceUrl": "https://github.com/JetBrains/kotlin/releases/download/v2.4.21/kotlin-native-prebuilt-macos-aarch64-2.4.21.tar.gz",
+      "version": "2.4.21"
+    },
+    {
+      "applicability": "Native unsigned-number ancestry named by upstream index and cached source",
+      "componentId": "kotlin-native",
+      "objectPath": "objects/cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt",
+      "path": "licenses/kotlin-native/2.4.21/third_party/guava_license.txt",
+      "role": "full_license",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "sizeBytes": 11358,
+      "sourceCommit": "9180ce6a7a7d3627f88b424717583f28ddca052d",
+      "sourcePath": "licenses/third_party/guava_license.txt",
+      "sourceUrl": "https://github.com/JetBrains/kotlin/releases/download/v2.4.21/kotlin-native-prebuilt-macos-aarch64-2.4.21.tar.gz",
+      "version": "2.4.21"
+    },
+    {
+      "applicability": "Stdlib Instant source explicitly names ThreeTenBP; retained conservatively across DCE",
+      "componentId": "kotlin-native",
+      "objectPath": "objects/d1bc53b493a3ab387b42717ed5c4b1976a5048996f81154278100bff86d39331.txt",
+      "path": "licenses/kotlin-native/2.4.21/third_party/threetenbp_license.txt",
+      "role": "full_license_notice",
+      "sha256": "d1bc53b493a3ab387b42717ed5c4b1976a5048996f81154278100bff86d39331",
+      "sizeBytes": 1520,
+      "sourceCommit": "9180ce6a7a7d3627f88b424717583f28ddca052d",
+      "sourcePath": "licenses/third_party/threetenbp_license.txt",
+      "sourceUrl": "https://github.com/JetBrains/kotlin/releases/download/v2.4.21/kotlin-native-prebuilt-macos-aarch64-2.4.21.tar.gz",
+      "version": "2.4.21"
+    },
+    {
+      "applicability": "Native Utils source ancestry named by upstream index",
+      "componentId": "kotlin-native",
+      "objectPath": "objects/8d8291caf1cee26d23acf3eb67c9f9a2d58f1c681b16a4fbe8cbfb9e3c0b5a9b.txt",
+      "path": "licenses/kotlin-native/2.4.21/third_party/boost_LICENSE.txt",
+      "role": "full_license_notice",
+      "sha256": "8d8291caf1cee26d23acf3eb67c9f9a2d58f1c681b16a4fbe8cbfb9e3c0b5a9b",
+      "sizeBytes": 1337,
+      "sourceCommit": "9180ce6a7a7d3627f88b424717583f28ddca052d",
+      "sourcePath": "licenses/third_party/boost_LICENSE.txt",
+      "sourceUrl": "https://github.com/JetBrains/kotlin/releases/download/v2.4.21/kotlin-native-prebuilt-macos-aarch64-2.4.21.tar.gz",
+      "version": "2.4.21"
+    },
+    {
+      "applicability": "Native/Wasm regex source contains ASF notice referring to Harmony",
+      "componentId": "kotlin-native",
+      "objectPath": "objects/c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4.txt",
+      "path": "licenses/kotlin-native/2.4.21/third_party/harmony_LICENSE.txt",
+      "role": "full_license",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "sizeBytes": 11357,
+      "sourceCommit": "9180ce6a7a7d3627f88b424717583f28ddca052d",
+      "sourcePath": "licenses/third_party/harmony_LICENSE.txt",
+      "sourceUrl": "https://github.com/JetBrains/kotlin/releases/download/v2.4.21/kotlin-native-prebuilt-macos-aarch64-2.4.21.tar.gz",
+      "version": "2.4.21"
+    },
+    {
+      "applicability": "Original Harmony notice accompanying native regex/StringBuilder ancestry",
+      "componentId": "kotlin-native",
+      "objectPath": "objects/8a6725437c8f16af6322496d8e22169fdb8988ad43c5b300350ef867fd7d48e4.txt",
+      "path": "licenses/kotlin-native/2.4.21/third_party/harmony_NOTICE.txt",
+      "role": "attribution_notice",
+      "sha256": "8a6725437c8f16af6322496d8e22169fdb8988ad43c5b300350ef867fd7d48e4",
+      "sizeBytes": 563,
+      "sourceCommit": "9180ce6a7a7d3627f88b424717583f28ddca052d",
+      "sourcePath": "licenses/third_party/harmony_NOTICE.txt",
+      "sourceUrl": "https://github.com/JetBrains/kotlin/releases/download/v2.4.21/kotlin-native-prebuilt-macos-aarch64-2.4.21.tar.gz",
+      "version": "2.4.21"
+    },
+    {
+      "applicability": "Native stdlib includes generated Unicode character data",
+      "componentId": "kotlin-native",
+      "objectPath": "objects/1c3ddd6cc94ad4357e76a589325dd46520850348770536ef66bf8f2b56c77463.txt",
+      "path": "licenses/kotlin-native/2.4.21/third_party/unicode_LICENSE.txt",
+      "role": "full_license_notice",
+      "sha256": "1c3ddd6cc94ad4357e76a589325dd46520850348770536ef66bf8f2b56c77463",
+      "sizeBytes": 3397,
+      "sourceCommit": "9180ce6a7a7d3627f88b424717583f28ddca052d",
+      "sourcePath": "licenses/third_party/unicode_LICENSE.txt",
+      "sourceUrl": "https://github.com/JetBrains/kotlin/releases/download/v2.4.21/kotlin-native-prebuilt-macos-aarch64-2.4.21.tar.gz",
+      "version": "2.4.21"
+    },
+    {
+      "applicability": "Distribution supplies libbacktrace/source_info bitcode inputs for both selected iOS targets",
+      "componentId": "kotlin-native",
+      "objectPath": "objects/660729a7713d03d375b81ec8126f9c801b11d1eacefbe9685185d4c6a24e79cf.txt",
+      "path": "licenses/kotlin-native/2.4.21/third_party/libbacktrace_LICENSE.txt",
+      "role": "full_license_notice",
+      "sha256": "660729a7713d03d375b81ec8126f9c801b11d1eacefbe9685185d4c6a24e79cf",
+      "sizeBytes": 1470,
+      "sourceCommit": "9180ce6a7a7d3627f88b424717583f28ddca052d",
+      "sourcePath": "licenses/third_party/libbacktrace_LICENSE.txt",
+      "sourceUrl": "https://github.com/JetBrains/kotlin/releases/download/v2.4.21/kotlin-native-prebuilt-macos-aarch64-2.4.21.tar.gz",
+      "version": "2.4.21"
+    },
+    {
+      "applicability": "Conservative native-runtime queue attribution from selected distribution; exact symbol survival is not asserted",
+      "componentId": "kotlin-native",
+      "objectPath": "objects/bd41bc36bf821736a2ad3a2f081da9acc9c53ab96c9e375191003c7176d2ef96.txt",
+      "path": "licenses/kotlin-native/2.4.21/third_party/mpmc_queue_LICENSE.txt",
+      "role": "full_license_notice",
+      "sha256": "bd41bc36bf821736a2ad3a2f081da9acc9c53ab96c9e375191003c7176d2ef96",
+      "sizeBytes": 1537,
+      "sourceCommit": "9180ce6a7a7d3627f88b424717583f28ddca052d",
+      "sourcePath": "licenses/third_party/mpmc_queue_LICENSE.txt",
+      "sourceUrl": "https://github.com/JetBrains/kotlin/releases/download/v2.4.21/kotlin-native-prebuilt-macos-aarch64-2.4.21.tar.gz",
+      "version": "2.4.21"
+    },
+    {
+      "applicability": "Resolved native KLIB dependency; upstream release original retained without alteration",
+      "componentId": "coroutines",
+      "objectPath": "objects/b1febe6399dffb10d19d35e7663ab16300c93cb0476a94115df1cc0097a8ffd8.txt",
+      "path": "licenses/coroutines/1.10.2/LICENSE.txt",
+      "role": "full_license",
+      "sha256": "b1febe6399dffb10d19d35e7663ab16300c93cb0476a94115df1cc0097a8ffd8",
+      "sizeBytes": 11398,
+      "sourceCommit": "5f8900478a8e20c073145b1608fbc71fe3d7378b",
+      "sourcePath": "LICENSE.txt",
+      "sourceUrl": "https://raw.githubusercontent.com/Kotlin/kotlinx.coroutines/5f8900478a8e20c073145b1608fbc71fe3d7378b/LICENSE.txt",
+      "version": "1.10.2"
+    },
+    {
+      "applicability": "Resolved native KLIB dependency; upstream release original retained without alteration",
+      "componentId": "coroutines",
+      "objectPath": "objects/1ab6de67ef738bffae63f9aa6a8798a35e87341c83ea28d09c8dc8ca6993232a.txt",
+      "path": "licenses/coroutines/1.10.2/NOTICE.txt",
+      "role": "attribution_notice",
+      "sha256": "1ab6de67ef738bffae63f9aa6a8798a35e87341c83ea28d09c8dc8ca6993232a",
+      "sizeBytes": 452,
+      "sourceCommit": "5f8900478a8e20c073145b1608fbc71fe3d7378b",
+      "sourcePath": "license/NOTICE.txt",
+      "sourceUrl": "https://raw.githubusercontent.com/Kotlin/kotlinx.coroutines/5f8900478a8e20c073145b1608fbc71fe3d7378b/license/NOTICE.txt",
+      "version": "1.10.2"
+    },
+    {
+      "applicability": "Resolved native KLIB dependency; upstream release original retained without alteration",
+      "componentId": "serialization",
+      "objectPath": "objects/c5accbbd8546e94c34aed24afe689a617627d18eed5a6c48277e48db57c23851.txt",
+      "path": "licenses/serialization/1.13.0/LICENSE.txt",
+      "role": "full_license",
+      "sha256": "c5accbbd8546e94c34aed24afe689a617627d18eed5a6c48277e48db57c23851",
+      "sizeBytes": 11356,
+      "sourceCommit": "0cd830bb43a2073114cba458e717f500e0ec0851",
+      "sourcePath": "LICENSE.txt",
+      "sourceUrl": "https://raw.githubusercontent.com/Kotlin/kotlinx.serialization/0cd830bb43a2073114cba458e717f500e0ec0851/LICENSE.txt",
+      "version": "1.13.0"
+    },
+    {
+      "applicability": "Resolved native KLIB dependency; upstream release original retained without alteration",
+      "componentId": "serialization",
+      "objectPath": "objects/0eec219eba99cd8da85c3c781732a515fba284c55e9531739f11762c80a754b4.txt",
+      "path": "licenses/serialization/1.13.0/COPYRIGHT_HEADER.txt",
+      "role": "copyright_notice",
+      "sha256": "0eec219eba99cd8da85c3c781732a515fba284c55e9531739f11762c80a754b4",
+      "sizeBytes": 601,
+      "sourceCommit": "0cd830bb43a2073114cba458e717f500e0ec0851",
+      "sourcePath": "license/LICENSE.txt",
+      "sourceUrl": "https://raw.githubusercontent.com/Kotlin/kotlinx.serialization/0cd830bb43a2073114cba458e717f500e0ec0851/license/LICENSE.txt",
+      "version": "1.13.0"
+    },
+    {
+      "applicability": "Resolved native KLIB dependency; upstream release original retained without alteration",
+      "componentId": "serialization",
+      "objectPath": "objects/ec77bba5c852830abfdefcdefbf4a22577ff4df79ec323a898d5100ca1d6f8d6.txt",
+      "path": "licenses/serialization/1.13.0/NOTICE.txt",
+      "role": "attribution_notice",
+      "sha256": "ec77bba5c852830abfdefcdefbf4a22577ff4df79ec323a898d5100ca1d6f8d6",
+      "sizeBytes": 497,
+      "sourceCommit": "0cd830bb43a2073114cba458e717f500e0ec0851",
+      "sourcePath": "license/NOTICE.txt",
+      "sourceUrl": "https://raw.githubusercontent.com/Kotlin/kotlinx.serialization/0cd830bb43a2073114cba458e717f500e0ec0851/license/NOTICE.txt",
+      "version": "1.13.0"
+    },
+    {
+      "applicability": "Resolved native KLIB dependency; upstream release original retained without alteration",
+      "componentId": "atomicfu",
+      "objectPath": "objects/f4def61b03500df363b99b1781d37b345d335129d33e28d7193de2e6bdb33e96.txt",
+      "path": "licenses/atomicfu/0.26.1/LICENSE_HEADER.txt",
+      "role": "copyright_license_reference",
+      "sha256": "f4def61b03500df363b99b1781d37b345d335129d33e28d7193de2e6bdb33e96",
+      "sizeBytes": 596,
+      "sourceCommit": "07070f1a3a0b8b9f9334a327f9a60d393b2501bc",
+      "sourcePath": "LICENSE.txt",
+      "sourceUrl": "https://raw.githubusercontent.com/Kotlin/kotlinx-atomicfu/07070f1a3a0b8b9f9334a327f9a60d393b2501bc/LICENSE.txt",
+      "version": "0.26.1"
+    },
+    {
+      "applicability": "Resolved native KLIB dependency; upstream release original retained without alteration",
+      "componentId": "atomicfu",
+      "objectPath": "objects/2b1db3aa8302414ea2bb1be5391110268b4611a11c9c3d28e34bf3acfddc9ef4.txt",
+      "path": "licenses/atomicfu/0.26.1/NOTICE.txt",
+      "role": "attribution_notice",
+      "sha256": "2b1db3aa8302414ea2bb1be5391110268b4611a11c9c3d28e34bf3acfddc9ef4",
+      "sizeBytes": 487,
+      "sourceCommit": "07070f1a3a0b8b9f9334a327f9a60d393b2501bc",
+      "sourcePath": "license/NOTICE.txt",
+      "sourceUrl": "https://raw.githubusercontent.com/Kotlin/kotlinx-atomicfu/07070f1a3a0b8b9f9334a327f9a60d393b2501bc/license/NOTICE.txt",
+      "version": "0.26.1"
+    },
+    {
+      "applicability": "Resolved native KLIB dependency; upstream release original retained without alteration",
+      "componentId": "okio",
+      "objectPath": "objects/cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt",
+      "path": "licenses/okio/3.18.2/LICENSE.txt",
+      "role": "full_license",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "sizeBytes": 11358,
+      "sourceCommit": "9403a094ac98d5a6ba8bad4ec3301399796fad67",
+      "sourcePath": "LICENSE.txt",
+      "sourceUrl": "https://raw.githubusercontent.com/square/okio/9403a094ac98d5a6ba8bad4ec3301399796fad67/LICENSE.txt",
+      "version": "3.18.2"
+    },
+    {
+      "applicability": "Full Apache-2.0 text referenced by Atomicfu LICENSE header; original Kotlin Apache license text retained",
+      "componentId": "atomicfu",
+      "objectPath": "objects/cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt",
+      "path": "licenses/atomicfu/0.26.1/Apache-2.0.txt",
+      "role": "referenced_full_license",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "sizeBytes": 11358,
+      "sourceCommit": "9180ce6a7a7d3627f88b424717583f28ddca052d",
+      "sourcePath": "license/LICENSE.txt",
+      "sourceUrl": "https://raw.githubusercontent.com/JetBrains/kotlin/9180ce6a7a7d3627f88b424717583f28ddca052d/license/LICENSE.txt",
+      "version": "0.26.1"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "Original version-bound terms for Kotlin/native runtime and the selected aggregate native Kotlin dependency families. Resolved dependency/input coverage, not per-symbol DCE attestation or legal clearance."
+}

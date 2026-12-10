@@ -1,6 +1,7 @@
 """Consumer isolation checks using authored manifests, ZIPs, and header text only."""
 
 import contextlib
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -30,6 +31,19 @@ class PrepareTests(unittest.TestCase):
         (self.package / "Package.swift").write_text(self.manifest)
         for name in prepare.SDK_PRODUCTS:
             (self.package / "Sources" / name).mkdir(parents=True)
+        root = self.package / "Sources/OnDeviceAINotices/Resources/NoticeEvidence/Kotlin"
+        (root / "objects").mkdir(parents=True)
+        (root / "index.md").write_bytes(b"Authored runtime notice index\n")
+        text = b"Authored runtime attribution\r\n"
+        digest = hashlib.sha256(text).hexdigest()
+        (root / "objects" / (digest + ".txt")).write_bytes(text)
+        (root / "manifest.json").write_text(json.dumps({
+            "schemaVersion": 1, "kind": "kotlin_native_runtime_attribution",
+            "records": [{"objectPath": "objects/" + digest + ".txt", "sizeBytes": len(text), "sha256": digest}],
+        }))
+        native = root.parent / "Native"
+        native.mkdir()
+        (native / "source-information.md").write_bytes(b"Authored native source information\n")
         for name in prepare.SDK_TARGETS:
             self.archive(name)
         self.write_metadata()
@@ -54,6 +68,12 @@ class PrepareTests(unittest.TestCase):
                      for name in sorted(prepare.SDK_TARGETS)]
         (self.package / "distribution.json").write_text(json.dumps({
             "schemaVersion": 1, "kind": "standalone", "version": "0.1.0-alpha1",
+            "runtimeNoticeManifestSha256": prepare.sha256(
+                self.package / "Sources/OnDeviceAINotices/Resources/NoticeEvidence/Kotlin/manifest.json"
+            ),
+            "nativeSourceInformationSha256": prepare.sha256(
+                self.package / "Sources/OnDeviceAINotices/Resources/NoticeEvidence/Native/source-information.md"
+            ),
             "artifacts": artifacts, "files": files,
         }))
 
@@ -87,6 +107,38 @@ class PrepareTests(unittest.TestCase):
         self.assertTrue(all(len(item["sha256"]) == 64 for item in report["binaryTargets"]))
         self.assertEqual({"Package.swift", "Tests", "artifact-consumer-input.json"}, {item.name for item in output.iterdir()})
         self.assertNotIn("gradle", (output / "Package.swift").read_text().lower())
+        self.assertEqual(1, report["runtimeNotices"]["objectCount"])
+
+    def test_missing_runtime_notice_resource_is_not_hidden_by_complete_inventory(self):
+        (self.package / "Sources/OnDeviceAINotices/Resources/NoticeEvidence/Kotlin/index.md").unlink()
+        self.write_metadata()
+        with self.assertRaisesRegex(ValueError, "missing_runtime_notices"):
+            prepare.inspect_package(self.package)
+
+    def test_runtime_object_tamper_is_rejected_even_with_refreshed_file_inventory(self):
+        path = next((self.package / "Sources/OnDeviceAINotices/Resources/NoticeEvidence/Kotlin/objects").iterdir())
+        path.write_bytes(b"changed runtime attribution")
+        self.write_metadata()
+        with self.assertRaisesRegex(ValueError, "runtime_notice_object_mismatch"):
+            prepare.inspect_package(self.package)
+
+    def test_identical_original_runtime_text_may_have_multiple_provenance_records(self):
+        path = self.package / "Sources/OnDeviceAINotices/Resources/NoticeEvidence/Kotlin/manifest.json"
+        value = json.loads(path.read_text())
+        value["records"].append(dict(value["records"][0]))
+        path.write_text(json.dumps(value))
+        self.write_metadata()
+        _, report = prepare.inspect_package(self.package)
+        self.assertEqual(1, report["runtimeNotices"]["objectCount"])
+
+    def test_runtime_manifest_cannot_reference_a_file_outside_its_object_inventory(self):
+        path = self.package / "Sources/OnDeviceAINotices/Resources/NoticeEvidence/Kotlin/manifest.json"
+        value = json.loads(path.read_text())
+        value["records"][0]["objectPath"] = "../FirstPartyLICENSE"
+        path.write_text(json.dumps(value))
+        self.write_metadata()
+        with self.assertRaisesRegex(ValueError, "invalid_runtime_notice_record"):
+            prepare.inspect_package(self.package)
 
     def test_remote_binary_cannot_fall_back_to_a_public_download(self):
         (self.package / "Package.swift").write_text(self.manifest.replace(

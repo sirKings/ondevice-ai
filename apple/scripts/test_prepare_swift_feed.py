@@ -50,8 +50,25 @@ class FeedTests(unittest.TestCase):
         self.put(self.candidate, feed.NOTICE_ROOT + "FirstPartyLICENSE", self.repo.joinpath("LICENSE").read_bytes())
         self.put(self.candidate, feed.NOTICE_ROOT + "Native/index.md", b"Authored notice index\n")
         self.put(self.candidate, feed.NOTICE_ROOT + "Native/manifest.json", b'{"fixture":true}\n')
+        self.source_information = b"Authored native source information\n"
+        self.put(self.repo, "validation/notices/native-source-information.md", self.source_information)
+        self.put(self.candidate, feed.NOTICE_ROOT + "Native/source-information.md", self.source_information)
         self.put_notice_object(b"authored notice text\n", ".txt")
         self.notice_archive = self.put_notice_object(zipped({"Fixture.html": b"<p>Authored notice</p>"}), ".zip")
+        runtime_text = b"Authored Kotlin runtime license\r\n"
+        runtime_digest = hashlib.sha256(runtime_text).hexdigest()
+        self.runtime_resources = {
+            "manifest.json": json.dumps({"schemaVersion": 1, "kind": "kotlin_native_runtime_attribution",
+                                         "records": [{"objectPath": "objects/" + runtime_digest + ".txt",
+                                                      "sizeBytes": len(runtime_text), "sha256": runtime_digest}]}).encode(),
+            "index.md": b"Authored runtime notice index\n",
+            "objects/" + runtime_digest + ".txt": runtime_text,
+        }
+        for name, data in self.runtime_resources.items():
+            self.put(self.candidate, feed.NOTICE_ROOT + "Kotlin/" + name, data)
+        runtime_patch = mock.patch.object(feed.packager, "runtime_resource_plan", return_value=self.runtime_resources)
+        runtime_patch.start()
+        self.addCleanup(runtime_patch.stop)
         for name in ("LICENSE", "ThirdPartyNotices.txt"):
             self.put(self.candidate, "Sources/OnDeviceAIOnnx/Resources/" + name, b"authored upstream bytes\r\n")
         for target in feed.preflight.SDK_TARGETS:
@@ -94,6 +111,8 @@ class FeedTests(unittest.TestCase):
                  if path.is_file() and path != self.candidate / "distribution.json"]
         self.metadata = {"schemaVersion": 1, "kind": "standalone", "version": "0.1.0-alpha1",
                          "artifacts": artifacts, "files": files, "sourceBindings": self.bindings,
+                         "runtimeNoticeManifestSha256": hashlib.sha256(self.runtime_resources["manifest.json"]).hexdigest(),
+                         "nativeSourceInformationSha256": hashlib.sha256(self.source_information).hexdigest(),
                          "controls": self.controls}
         self.save_metadata()
 
@@ -117,6 +136,8 @@ class FeedTests(unittest.TestCase):
             self.assertFalse(asset["availabilityVerified"])
         self.assertFalse((self.output / "Artifacts").exists())
         self.assertFalse(any(path.name == ".git" for path in self.output.rglob("*")))
+        for name, data in self.runtime_resources.items():
+            self.assertEqual(data, (self.output / "apple" / (feed.NOTICE_ROOT + "Kotlin/" + name)).read_bytes())
         self.assertEqual(1, len(list(self.output.rglob("*.zip"))), "Only the authored notice archive may be copied")
         for binding in plan["sourceBindings"]:
             self.assertEqual(before[binding["source"]], (self.output / binding["overlay"]).read_bytes())
@@ -161,6 +182,27 @@ class FeedTests(unittest.TestCase):
         with (self.candidate / "Artifacts/OnDeviceAI.xcframework.zip").open("ab") as artifact:
             artifact.write(b"authored changed bytes")
         with self.assertRaisesRegex(ValueError, "artifact_inventory_mismatch"):
+            self.prepare()
+
+    def test_self_consistent_runtime_notice_tamper_does_not_override_repository_inputs(self):
+        self.put(self.candidate, feed.NOTICE_ROOT + "Kotlin/index.md", b"altered runtime index\n")
+        self.refresh()
+        with self.assertRaisesRegex(feed.FeedError, "runtime_notice_resource_mismatch"):
+            self.prepare()
+
+    def test_missing_runtime_notice_cannot_be_hidden_by_refreshing_inventory(self):
+        (self.candidate / (feed.NOTICE_ROOT + "Kotlin/index.md")).unlink()
+        self.refresh()
+        with self.assertRaisesRegex(ValueError, "missing_runtime_notices"):
+            self.prepare()
+
+    def test_source_information_cannot_diverge_from_reviewed_repository_document(self):
+        changed = b"changed source references\n"
+        self.put(self.candidate, feed.NOTICE_ROOT + "Native/source-information.md", changed)
+        self.refresh()
+        self.metadata["nativeSourceInformationSha256"] = hashlib.sha256(changed).hexdigest()
+        self.save_metadata()
+        with self.assertRaisesRegex(feed.FeedError, "native_source_information_binding_mismatch"):
             self.prepare()
 
     def test_candidate_source_cannot_diverge_from_repository_even_with_updated_file_hash(self):

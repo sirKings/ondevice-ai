@@ -5,6 +5,8 @@
 # Retain downloaded licence/notice bytes, including original line endings.
 /validation/notices/documentation/licenses/** -text whitespace=-blank-at-eof,-trailing-space
 /validation/notices/supplemental/reactive-streams/** -text whitespace=-blank-at-eof,-trailing-space
+/validation/notices/runtime/licenses/** -text whitespace=-blank-at-eof,-trailing-space
+/apple/Sources/OnDeviceAINotices/Resources/NoticeEvidence/** -text whitespace=-blank-at-eof,-trailing-space
 # The pinned ONNX SDK supplies these retained notices with CRLF line endings.
 /apple/Sources/OnDeviceAIOnnx/Resources/LICENSE -text whitespace=-blank-at-eof,-trailing-space
 /apple/Sources/OnDeviceAIOnnx/Resources/ThirdPartyNotices.txt -text whitespace=-blank-at-eof,-trailing-space

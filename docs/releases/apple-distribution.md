@@ -37,6 +37,7 @@ python3 apple/scripts/package_distribution.py standalone \
   --onnx-archive /path/to/Microsoft.ML.OnnxRuntime.1.24.3.nupkg \
   --litert-archive /path/to/CLiteRTLM.xcframework.zip \
   --native-notices validation/notices/build/native-review-1 \
+  --kotlin-notices validation/notices/build/runtime-review-1 \
   --version 0.1.0-alpha1 \
   --output build/apple-distribution/standalone-review-1
 
@@ -92,7 +93,8 @@ python3 apple/scripts/build_distribution_framework.py kmp \
   --output validation/consumers/apple-kmp/build/producer-review-1
 
 validation/consumers/apple-kmp/verify_host.sh \
-  validation/consumers/apple-kmp/build/producer-review-1/provenance.json
+  validation/consumers/apple-kmp/build/producer-review-1/provenance.json \
+  validation/notices/build/runtime-review-1
 ```
 
 The producer's `kmp` mode builds the maintained fixture, not an arbitrary app.

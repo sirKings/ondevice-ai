@@ -11,11 +11,24 @@ case "$#" in
         sdk_package_dir=$(CDPATH= cd -- "$1" && pwd)
         sdk_scheme=$2
         ;;
+    3)
+        if [ "$3" != "--locked-resolution" ]; then
+            echo "Expected --locked-resolution as the third argument" >&2
+            exit 2
+        fi
+        sdk_package_dir=$(CDPATH= cd -- "$1" && pwd)
+        sdk_scheme=$2
+        ;;
     *)
-        echo "Usage: $0 [package-directory scheme]" >&2
+        echo "Usage: $0 [package-directory scheme [--locked-resolution]]" >&2
         exit 2
         ;;
 esac
+if [ "$#" -eq 3 ]; then
+    set -- -disableAutomaticPackageResolution -onlyUsePackageVersionsFromResolvedFile -skipPackageUpdates
+else
+    set --
+fi
 if [ ! -f "$sdk_package_dir/Package.swift" ] || [ -z "$sdk_scheme" ]; then
     echo "A Swift package directory and scheme are required" >&2
     exit 2
@@ -101,5 +114,6 @@ python3 "$sdk_script_dir/run_with_timeout.py" --timeout-seconds 600 -- \
     -destination "platform=iOS Simulator,id=$sdk_simulator_id" \
     -destination-timeout 60 -parallel-testing-enabled NO \
     -derivedDataPath "$sdk_derived_dir" \
+    "$@" \
     ARCHS=arm64 ONLY_ACTIVE_ARCH=YES \
     CODE_SIGNING_ALLOWED=NO test

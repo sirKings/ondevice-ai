@@ -1,0 +1,108 @@
+{
+  "checks": {
+    "localSdkFallbackAllowedByHostedConsumer": false,
+    "nativeArtifactBuildOrHostedConsumerExecutionClaimed": false,
+    "newHostedConsumerUsesExactVersionAndTagCommit": true,
+    "noticeUnitTestsPassed": 127,
+    "simulatorLifecycleTestsPassed": 8,
+    "swiftConsumerPreparationUnitTestsPassed": 34,
+    "swiftFeedUnitTestsPassed": 25,
+    "swiftPackageUnitTestsPassed": 22,
+    "swiftToolingProof": {
+      "path": "build/release-now-swift-audit-01/report-02.json",
+      "sha256": "ddad93b32de160594f2c7ee43f0b852e7c38fa1457a9a652b2140eb28a819306",
+      "sizeBytes": 6650
+    }
+  },
+  "controls": {
+    "completeBinarySourceAttestation": false,
+    "deviceQualificationExpanded": false,
+    "legalClearance": false,
+    "notificationPreferencesChanged": false,
+    "packageUploaded": false,
+    "privateKeyAccessed": false,
+    "realReleaseSigningPerformed": false,
+    "releaseTagCreated": false
+  },
+  "nativeSourceInformation": {
+    "recipientCopyAndHashChecksImplemented": true,
+    "scope": "Pinned upstream release/patch recipes and source availability, not vendor binary reconstruction.",
+    "source": {
+      "path": "validation/notices/native-source-information.md",
+      "sha256": "013f7fed24d29f45532091c8e4c3a2dee1d5abc162665b4240014e08814597d2",
+      "sizeBytes": 3094
+    }
+  },
+  "recordedAtUtc": "2026-12-10T20:50:50.610859+00:00",
+  "runtimeAttribution": {
+    "aggregateKlibManifestsVerified": 2,
+    "bundleResources": 19,
+    "componentFamilies": 5,
+    "distributionVersion": "2.4.21",
+    "nativeGraphsVerified": 2,
+    "originalTextRecords": 21,
+    "proof": {
+      "path": "build/release-gate-audit-01/closure-proof.json",
+      "sha256": "4a37ae2eb643cdf3bd6b7510be2e86c37521e4471c460ca04db051ed5fe47171",
+      "sizeBytes": 7320
+    },
+    "resourceSetSha256": "f0ca5a54ef2175544fc80b07f0516ea32f1a21373ba3373b2462c1cdbdca24c4",
+    "scope": "Selected dependency/runtime input attribution, not exact optimized symbol survival or legal clearance.",
+    "stdlibObservedCompilerVersion": "2.4.20-dev-7885",
+    "uniqueOriginalObjects": 17
+  },
+  "schemaVersion": 1,
+  "sourceFiles": [
+    {
+      "path": "validation/notices/runtime.py",
+      "sha256": "65dda7e9fc21f4bd6a58370318b18d1009d196036e8982bbc847f3fe1b2ec951",
+      "sizeBytes": 13405
+    },
+    {
+      "path": "validation/notices/test_runtime.py",
+      "sha256": "937c3a62c5929adf2071c5ca84c41109c8655481c706f9e3aa16837c40dc5f99",
+      "sizeBytes": 10256
+    },
+    {
+      "path": "validation/notices/runtime/manifest.json",
+      "sha256": "44401afadc5d292b315f6114973511edabccd97f55facd904e67ec6e073283d0",
+      "sizeBytes": 25975
+    },
+    {
+      "path": "validation/notices/native-source-information.md",
+      "sha256": "013f7fed24d29f45532091c8e4c3a2dee1d5abc162665b4240014e08814597d2",
+      "sizeBytes": 3094
+    },
+    {
+      "path": "apple/scripts/package_distribution.py",
+      "sha256": "870ed2a79b4b6624b24cfe8a82883e16c9f54702319862d6487593683898ca60",
+      "sizeBytes": 34116
+    },
+    {
+      "path": "apple/scripts/prepare_swift_feed.py",
+      "sha256": "ffa69c83bbabe436b1423da881f9235971916646e050b2732b880fe7d3a87e81",
+      "sizeBytes": 17284
+    },
+    {
+      "path": "validation/consumers/apple-swift/prepare.py",
+      "sha256": "499c3a11f5e444141bf5155088450f217e89ef3b037be78f5bda19c32b16a92a",
+      "sizeBytes": 14720
+    },
+    {
+      "path": "validation/consumers/apple-swift/prepare_hosted.py",
+      "sha256": "a62ee2852619a5a5e07a93134dd0dc09c68a31aeb1be099ec4beb2445cbf2876",
+      "sizeBytes": 7981
+    },
+    {
+      "path": "validation/consumers/apple-swift/run-hosted.sh",
+      "sha256": "eca7f29087985e2cf49e2c066bdde1f479ce587e9914bbe0e1277bfd9a45fdc7",
+      "sizeBytes": 1374
+    },
+    {
+      "path": "apple/scripts/test.sh",
+      "sha256": "e96daf170580825608654bad69fbe7d6d846676c886c46ae7e48f763735c473e",
+      "sizeBytes": 4965
+    }
+  ],
+  "status": "runtime_terms_and_swift_distribution_tooling_prepared_fresh_artifact_acceptance_pending"
+}

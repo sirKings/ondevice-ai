@@ -4,19 +4,25 @@ set -eu
 consumer_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 repo_dir=$(CDPATH= cd -- "$consumer_dir/../../.." && pwd)
 
-if [ "$#" -ne 1 ]; then
-    echo "Usage: $0 app-owned-framework-provenance.json" >&2
+if [ "$#" -ne 2 ]; then
+    echo "Usage: $0 app-owned-framework-provenance.json verified-kotlin-notice-bundle" >&2
     exit 2
 fi
 provenance_path=$1
+kotlin_notices=$2
 case "$provenance_path" in
     /*) ;;
     *) provenance_path="$PWD/$provenance_path" ;;
+esac
+case "$kotlin_notices" in
+    /*) ;;
+    *) kotlin_notices="$PWD/$kotlin_notices" ;;
 esac
 
 python3 "$repo_dir/apple/scripts/package_distribution.py" kmp-companion \
     --framework "$consumer_dir/build/XCFrameworks/release/OnDeviceAI.xcframework" \
     --provenance "$provenance_path" \
+    --kotlin-notices "$kotlin_notices" \
     --version 0.1.0-alpha1 \
     --output "$consumer_dir/build/companion" \
     --backends apple

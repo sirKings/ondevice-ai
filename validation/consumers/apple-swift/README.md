@@ -5,8 +5,9 @@ distribution through its three SDK products and its notices product. It contains
 no Gradle build and has no dependency on this checkout's `apple/` source package.
 `ONDEVICEAI_SWIFT_PACKAGE_PATH` is mandatory; there is no fallback.
 
-First prepare the private standalone release using
-`apple/scripts/package_distribution.py`. Give this consumer the generated local
+First prepare the standalone candidate using
+`apple/scripts/package_distribution.py`, including its required verified
+`--kotlin-notices` bundle. Give this consumer the generated local
 package root containing `Package.swift`, `distribution.json`, `Sources/`, and
 `Artifacts/{OnDeviceAI,onnxruntime,CLiteRTLM}.xcframework.zip`. These must be the
 verified local archives produced by the packager. Public repository, tag, release,
@@ -38,8 +39,12 @@ The XCTest target proves the following against those exact prepared artifacts:
 - An explicitly unavailable local provider fails without starting inference.
 - Native JSON constraint/request, structured-generation options, session
   snapshot mutation, Unicode chunking, and embedding profile public APIs work.
-- First-party and native notice resources can be located through the generated
-  public `OnDeviceAINotices.directoryURL` API.
+- First-party, native and Kotlin/runtime notice resources can be located through
+  the generated public `OnDeviceAINotices.directoryURL` API. Kotlin notice
+  objects are checked against their content-addressed names; preflight checks
+  also bind their manifest references and full candidate inventory. The native
+  source-information document retains reviewed immutable Eigen source access
+  references and is checked byte for byte in the Swift host.
 
 The typed Kotlin `structuredSchema<T>` serializer workflow is not represented as
 a native Swift schema builder. The Swift fixture uses the public closed JSON
@@ -58,3 +63,26 @@ python3 -m unittest discover -s validation/consumers/apple-swift -p 'test_*.py'
 
 Source definition alone is not a passed consumer gate. Keep the actual simulator
 test result and the generated input hash report before marking the gate passed.
+
+## Hosted SwiftPM acceptance
+
+After the exact `0.1.0-alpha1` tag and its three checksum-matched assets are
+public, run this separate consumer with the reviewed **tag commit SHA**:
+
+```sh
+sh validation/consumers/apple-swift/run-hosted.sh FULL_40_CHARACTER_TAG_COMMIT_SHA
+```
+
+The hosted preparer writes a new Swift-only package with an exact dependency on
+`https://github.com/sirKings/ondevice-ai.git` and all four public products. It
+does not reference local binary artifacts, an SDK checkout or a Gradle task.
+The runner bounds Xcode resolution, checks the resolved repository, version and
+revision against the supplied tag commit before testing, and uses locked
+resolution during the existing owned-simulator tests. It verifies the resolution
+again afterward and retains its hashes alongside the consumer input record.
+
+Preparation/unit checks make no network call. An actual hosted run resolves the
+public package and may download its binary targets; it must not be counted as
+passed before the tagged package and assets exist. The same tests exercise
+streaming, cancellation, unavailable providers, all three backend products and
+notice-resource access without trained weights or cloud inference.
