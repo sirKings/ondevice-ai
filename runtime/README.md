@@ -3,7 +3,8 @@
 Initialize `OnDeviceAi` once, then generate or stream from a caller-owned
 coroutine. Register an existing `InferenceProvider`; model availability,
 downloads, and native loading remain explicit adapter operations. The
-[root quick start](../README.md#quick-start) has a complete scripted fixture.
+[root quick start](../README.md#quick-start) links native Android, native Swift
+and shared Kotlin setup with usage examples.
 
 ```kotlin
 import dev.ondevice.ai.runtime.OnDeviceAi

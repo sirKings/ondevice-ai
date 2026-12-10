@@ -1,201 +1,380 @@
 # OnDevice AI
 
-An experimental Kotlin Multiplatform library for mobile inference, structured
-output, local sessions and retrieval, licensed under Apache-2.0.
+Build AI features for **native Android**, **native iOS**, and **Kotlin
+Multiplatform** apps. Use local models, explicitly allow cloud fallback, generate
+Kotlin objects, keep conversation context, and answer questions from local notes.
 
-The selected first alpha is `io.github.sirkings.ondeviceai:*:0.1.0-alpha1`.
-No Maven Central or public SwiftPM package has been published. Build from the
-checkout and its examples; local build defaults remain
-`dev.ondevice.ai:*:0.1.0-SNAPSHOT`. See the
-[draft alpha release notes](docs/releases/alpha-release-notes.md) and
-[experimental support scope](docs/support.md) for tested configurations and
-remaining limitations.
+- **Offline assistants:** summarize notes or explain study material with an OS
+  model or an explicitly loaded LiteRT model.
+- **Hybrid chat:** prefer local inference and allow a specific Gemini or Apple
+  Private Cloud Compute provider when local inference cannot serve a request.
+- **Typed features:** turn model output into validated `@Serializable` Kotlin
+  objects, such as study cards or extracted tasks.
+- **Conversation memory:** fit multi-turn chats into a model's context window,
+  with optional SQLite persistence and explicit local summarization.
+- **Ask your documents:** index app-owned text with local embeddings, retrieve
+  relevant passages, and generate an answer with source references.
+
+**Experimental, Apache-2.0, source checkout only.** Maven Central and hosted
+SwiftPM packages are not published yet. The examples below use the modules in
+this repository. See [support and limitations](docs/support.md) and the
+[draft alpha notes](docs/releases/alpha-release-notes.md) before integrating.
 
 ## Quick start
 
-Initialize once with your provider, then call `OnDeviceAi` from a coroutine.
-This runnable fixture uses fixed synthetic output; add `runtime` and `testkit`
-as project dependencies when trying it inside this checkout:
+Choose your integration:
 
-```kotlin
-import dev.ondevice.ai.core.ExecutionLocation
-import dev.ondevice.ai.core.InferenceResult
-import dev.ondevice.ai.core.ProviderDescriptor
-import dev.ondevice.ai.core.ProviderEvent
-import dev.ondevice.ai.core.ProviderId
-import dev.ondevice.ai.runtime.OnDeviceAi
-import dev.ondevice.ai.testkit.ScriptedProvider
-import kotlinx.coroutines.flow.flowOf
+- [Native Android](#native-android): ML Kit local generation, with optional Gemini.
+- [Native iOS / Swift](#native-ios--swift): Apple models and cancellable streaming.
+- [Kotlin Multiplatform](#kotlin-multiplatform): shared Kotlin for native or Compose UI.
+- [More use cases](#more-use-cases): cloud fallback, typed output, sessions and RAG.
 
-val local = ScriptedProvider(
-    descriptor = ProviderDescriptor(ProviderId("demo-local"), ExecutionLocation.ON_DEVICE),
-    streamBehavior = {
-        flowOf(ProviderEvent.TextDelta("Hello"), ProviderEvent.Completed())
-    },
-)
-OnDeviceAi.initialize(local)
-
-// Inside a caller-owned coroutine:
-when (val result = OnDeviceAi.generate("Say hello")) {
-    is InferenceResult.Success -> println(result.value.text)
-    is InferenceResult.Failure -> handleFailure(result.error)
-}
-```
-
-`handleFailure` is application error handling. Use `OnDeviceAi.stream(prompt)`
-for a cold `Flow<InferenceEvent>` with cumulative text updates. Initialization
-registers providers; it does not download weights, load native models, or check
-availability. Configure and load a real provider explicitly before using it.
-The default policy is `localOnly()`.
-
-The [sample applications](samples/README.md) show global initialization and
-streaming with Android Compose, native SwiftUI, and Compose Multiplatform.
-See the [runtime guide](runtime/README.md)
-for configuration and lifecycle, or use `HybridAi` directly for instance-owned
-dependency injection.
-
-## Implemented
-
-- Shared provider capabilities, availability, token budgets, typed results, and errors.
-- Local-first routing with explicit remote-provider allowlists and fresh preflight checks.
-- Cold coroutine streams with request/attempt identities and cumulative text updates.
-- Bounded provider fallback before visible output, cancellation propagation, and protocol checks.
-- Deterministic scripted providers and finite-stream conformance helpers.
-- JVM, Android API 24+, iOS ARM64, and iOS ARM64 simulator build targets.
-- Explicit API mode, checked-in ABI snapshots, ktlint, a JVM coverage gate, and CI.
-- An Apple Foundation Models callback bridge and Swift companion for on-device AI and PCC.
-- A Gemini cloud adapter with authenticated HTTPS proxy transport and bounded SSE decoding.
-- An Android ML Kit system-model adapter with lifecycle guards and explicit OS-managed downloads.
-- Verified, resumable app-managed model downloads with atomic installation.
-- Shared estimated-memory admission and cancellable execution limits for local workloads.
-- Explicit downloaded-model load/unload and bounded LiteRT-LM CPU inference bindings.
-- Typed prompt generation, descriptor-derived schemas, strict validation, and bounded syntax repair/correction.
-- Explicit native schema negotiation and constrained decoding paths for LiteRT, Gemini, and Apple.
-- Versioned chat sessions, bounded rolling context, and explicit local-only memory compression.
-- Transactional SQLDelight session persistence with complete source turns and summary provenance.
-- Unicode-safe document chunking, local embedding contracts, and versioned exact vector retrieval.
-- Atomic SQLite vector indexing and per-provider budgeted RAG generation with source citations.
-- Native ONNX CPU embeddings with exact ASCII WordPiece budgets and shared resource admission.
-
-The [Apple companion](apple/README.md) compiles against the real SDK, with simulator
-tests for the bridge and eligibility/error handling. Live inference on eligible
-hardware and entitled PCC access remain device-validation requirements. The
-[Gemini adapter](adapter-gemini/README.md) uses an application-owned proxy that
-keeps Google credentials off mobile devices; its protocol is tested with synthetic
-responses. The [Android system adapter](adapter-mlkit/README.md) compiles against
-the real ML Kit SDK and has host tests for its protocol and lifecycle behavior.
-Actual model inference still requires supported-device validation. The
-[optional Firebase adapter](adapter-gemini-firebase/README.md) adds managed Gemini
-access on Android without an application-owned proxy. It needs Firebase project
-configuration and App Check; live cloud validation requires that configuration.
-The [downloaded-model adapter](adapter-litert/README.md) provides Android and iOS native
-bindings with explicit lifecycle and shared resource limits; its supported
-model/device envelope remains a production-release validation requirement.
-The [model store](model-management/README.md) manages trusted manifests and model
-files independently of runtime ownership. The [structured-output module](structured-output/README.md)
-validates completed JSON before Kotlin deserialization and pins bounded corrections
-to their original provider. Its native-required mode uses a documented bounded
-schema profile and never silently downgrades unsupported schemas. The
-[sessions module](sessions/README.md) persists complete turns through a store
-boundary, fits context per backend, and commits derived local summaries with
-version checks. The optional [SQLDelight store](session-storage-sqldelight/README.md)
-provides durable SQLite persistence; applications own drivers, encryption, backups,
-and lifecycle scheduling. Session behavior and storage have synthetic tests;
-device lifecycle, recovery, and performance acceptance remain release requirements.
-The [retrieval engine](retrieval/README.md) provides incremental local indexing,
-exact search, and budgeted RAG generation, with optional
-[SQLite persistence](retrieval-storage-sqldelight/README.md). The
-[native embedding adapter](adapter-onnx/README.md) provides Android and iOS CPU
-bindings with an explicit [ASCII tokenizer profile](embedding-tokenizer/README.md).
-An opt-in [trained-model compatibility harness](validation/embeddings/README.md)
-pins MiniLM assets and an independent tokenizer/vector reference. Unicode profiles,
-broader model/corpus quality, and measured device acceptance remain release work.
-The first [physical Android result](validation/embeddings/results/pixel-8-android17-2026-12-06.md)
-records passing Pixel 8 checks and scoped timing/memory observations.
-Production telemetry remains subsequent work.
-
-The runnable [Android example](samples/android/README.md) starts with a basic
-global chat screen and offers advanced examples for persistent chat, typed study
-cards, and local note retrieval. Its isolated automation flavor exercises the
-same user interfaces and SDK workflows. Scripted responses are explicitly
-labelled; real local models are optional and imported separately.
-Open the repository root in Android Studio, let Gradle sync finish, and expand
-`sample-android` in the Android view. Select its `demoDebug` variant and
-`sample-android` run configuration to launch the example. The sample is an
-ordinary root Gradle module and is excluded from SDK publication.
-
-The [native iOS example](samples/ios/README.md) uses SwiftUI and Apple's on-device
-provider. The [Compose Multiplatform example](samples/cmp/README.md) shares its
-chat UI and request lifecycle between Android and iOS, with explicitly labelled
-scripted output for offline learning and tests. Each application has its own
-package identity and visible initialization entry point.
-
-## Runtime configuration
-
-Use the initialization DSL when configuring more than one option:
-
-```kotlin
-OnDeviceAi.initialize {
-    provider(local)
-    maxOutputTokens = 128
-}
-```
-
-Choose one initialization form; initializing an already initialized global
-runtime throws rather than replacing its configuration. `OnDeviceAi.isInitialized`
-reports whether it is configured. Cancel and join caller-owned requests before
-calling `OnDeviceAi.shutdown()`; shutdown requires an idle runtime and leaves
-provider ownership with the application. A stream created under an earlier
-initialization cannot be collected after shutdown and reinitialization. Use
-`HybridAi(providers = listOf(local))` for independent, instance-owned clients.
-
-Every stream collection performs a new execution. `TextUpdated` contains the
-complete current text, including revisions from snapshot-based backends.
-Cancellation propagates as coroutine cancellation, not an inference failure.
-
-The default policy is `localOnly()`. Use
-`preferLocal(allowedCloudProviders = setOf(registeredRemoteProvider.descriptor.id))`
-to authorize specific remote destinations. PCC must be declared `REMOTE`, and
-permission to use it never grants permission to use Gemini. Authorization happens
-before provider status probes and token counting, not just generation.
-
-Providers are trusted integrations: the router cannot prevent a dishonest adapter
-from misreporting its destination. Applications supply model weights, cloud
-authentication, initialized database drivers, and lifecycle policies. Optional
-storage modules depend on SQLDelight. These modules enable no library telemetry.
-
-## Building
-
-Requirements: an installed JDK 17, Android SDK 36, and the Gradle wrapper. Set `ANDROID_HOME`
-or an ignored `local.properties` containing `sdk.dir`. Apple compilation and tests
-also require macOS, compatible Xcode, and an installed ARM64 iOS simulator runtime.
-Versions are pinned in `gradle/libs.versions.toml` and the wrapper properties.
-The Compose Multiplatform sample additionally compiles against Android SDK 37.1.
-Gradle's daemon criteria and the Kotlin compiler toolchain both select JDK 17.
-The LiteRT-LM Android host tests additionally need JDK 25 because its upstream AAR
-contains Java 25 class files. Gradle discovers installed toolchains; set `JDK25_HOME`
-to an existing JDK 25 installation if it is outside the usual installation paths.
+Start from a checkout:
 
 ```sh
-./gradlew jvmTest testAndroidHostTest ktlintCheck koverVerify
-./gradlew iosSimulatorArm64Test compileKotlinIosArm64 checkKotlinAbi
-./gradlew check
+git clone https://github.com/sirKings/ondevice-ai.git
+cd ondevice-ai
 ```
 
-The second command requires macOS. The full `check` includes ABI and locally
-supported native checks. JVM coverage is measured with Kover and has a 90% line
-coverage floor; it does not measure native device behavior or model quality.
-Generate the detailed report with `./gradlew koverHtmlReport`.
+Use the [development setup](CONTRIBUTING.md#development) for the pinned JDK,
+Android SDK and Apple toolchain. `project(":...")` dependencies below refer to
+modules inside this checkout, not published Maven coordinates. The
+[publication plan](docs/releases/publication-proposal.md) tracks package delivery.
 
-The Apple Swift companion additionally needs Xcode 27 and an iOS 27 simulator for
-its SDK-level tests. Prepare the pinned embedding SDK with
-`python3 apple/scripts/prepare-onnx.py`, run
-`./gradlew :adapter-apple:syncAppleFramework`, followed by
-`apple/scripts/test.sh`. The script creates and removes its own test simulator.
+## Native Android
 
-## Design and contribution
+Use the ML Kit adapter for an eligible Android system model. For app-managed
+model files instead, follow the [LiteRT setup](adapter-litert/README.md).
 
-See [architecture and guarantees](docs/architecture.md), the
-[implementation roadmap](docs/roadmap.md), [contribution guide](CONTRIBUTING.md),
-and [security policy](SECURITY.md). Provider adapters must pass shared contract
-tests and their own native integration tests before being described as supported.
+Add these dependencies to an Android module in this checkout:
+
+```kotlin
+// build.gradle.kts
+dependencies {
+    implementation(project(":runtime"))
+    implementation(project(":adapter-mlkit"))
+}
+```
+
+Initialize once from your application startup or application-owned DI container:
+
+```kotlin
+import dev.ondevice.ai.mlkit.MlKitProvider
+import dev.ondevice.ai.runtime.OnDeviceAi
+
+fun initializeLocalAi(isAppTopForeground: () -> Boolean): MlKitProvider {
+    val local = MlKitProvider.create(executionAllowed = isAppTopForeground)
+    OnDeviceAi.initialize(local, maxOutputTokens = 128)
+    return local // The application retains and owns this provider.
+}
+```
+
+`isAppTopForeground` is your application's lifecycle callback. It must report
+whether the app is the top foreground application; do not replace it with
+`{ true }`. The sample's [foreground tracker](samples/android/app/src/main/kotlin/dev/ondevice/ai/sample/ForegroundTracker.kt)
+shows the wiring. ML Kit requires API 26+ and actual device/model eligibility.
+Initialization does not download a model. Check readiness and collect an
+explicit `local.download()` after user action when needed; see the
+[ML Kit guide](adapter-mlkit/README.md).
+
+Generate a note summary from a lifecycle-owned coroutine:
+
+```kotlin
+import dev.ondevice.ai.core.InferenceResult
+import dev.ondevice.ai.runtime.OnDeviceAi
+
+suspend fun summarizeNote(note: String) {
+    when (val result = OnDeviceAi.generate("Summarize this note in three bullets:\n$note")) {
+        is InferenceResult.Success -> println(result.value.text)
+        is InferenceResult.Failure -> println("Summary unavailable: ${result.error}")
+    }
+}
+```
+
+Replace the console output with application UI state. Cancel requests when the
+screen leaves the foreground. The runnable [Android app](samples/android/README.md)
+includes global initialization, Gemini chat, and advanced local examples. Open
+the repository in Android Studio and run `sample-android` with `demoDebug`.
+
+## Native iOS / Swift
+
+Use Apple's on-device Foundation Models provider from SwiftUI or UIKit. For
+app-managed weights, the separate [LiteRT Swift product](apple/README.md#downloaded-models)
+provides the native backend.
+
+Prepare the local framework and open the SwiftUI example:
+
+```sh
+python3 apple/scripts/prepare-onnx.py
+./gradlew :apple-bindings:syncAppleFramework
+open samples/ios/OnDeviceAiIos.xcodeproj
+```
+
+For an existing Swift app, add the local `apple` package and its
+`OnDeviceAIApple` product using the [Apple setup guide](apple/README.md#build-the-bridge-first).
+This checkout produces a Debug Kotlin XCFramework; see the
+[distribution guide](docs/releases/apple-distribution.md) for release packaging.
+
+Initialize once in your SwiftUI `App.init` or equivalent application startup:
+
+```swift
+import OnDeviceAI
+import OnDeviceAIApple
+
+OnDeviceAi.shared.initialize(
+    provider: AppleProviders.onDevice(),
+    maxOutputTokens: 128,
+    policy: RoutingPolicyKt.localOnly(maxAttempts: 2, safetyMarginTokens: 64)
+)
+```
+
+Stream a summary into a retained view model using the cancellable callback bridge:
+
+```swift
+import Foundation
+import OnDeviceAI
+import SwiftUI
+
+@MainActor
+final class NoteSummary: NSObject, ObservableObject, AppleStreamObserver {
+    @Published private(set) var text = ""
+    private let streams = AppleAiStream()
+    private var operation: AppleStreamOperation?
+
+    func summarize(_ note: String) {
+        guard operation == nil else { return }
+        text = ""
+        operation = streams.stream(
+            prompt: "Summarize this note in three sentences:\n\(note)",
+            observer: self
+        )
+    }
+
+    func stop() { operation?.cancel() }
+
+    nonisolated func onEvent(event: InferenceEvent) {
+        MainActor.assumeIsolated {
+            if let update = event as? InferenceEventTextUpdated { text = update.text }
+            if let complete = event as? InferenceEventCompleted { text = complete.response.text }
+            if event is InferenceEventFailed { text = "" }
+        }
+    }
+
+    nonisolated func onFinished(outcome: AppleStreamOutcome) {
+        MainActor.assumeIsolated {
+            operation = nil
+            switch outcome {
+            case .completed: break
+            default: text = ""
+            }
+        }
+    }
+}
+```
+
+Call `stop()` when the screen leaves the foreground. Keep the model, bridge and
+operation alive until `onFinished`; cancellation cleanup is asynchronous. The
+[native iOS sample](samples/ios/README.md) adds user-facing notices and lifecycle
+handling. Real Foundation Models generation needs iOS 26+, eligible hardware and
+settings, and ready Apple Intelligence models; the app deployment minimum alone
+does not establish eligibility.
+
+## Kotlin Multiplatform
+
+Keep feature logic in `commonMain`, with native Android/iOS screens or a shared
+Compose Multiplatform UI. The platform application supplies its configured model
+provider; the same shared code can use ML Kit, Apple or loaded LiteRT providers.
+
+```kotlin
+// Shared module build.gradle.kts, inside kotlin { sourceSets { ... } }
+commonMain.dependencies {
+    implementation(project(":runtime"))
+}
+```
+
+```kotlin
+import dev.ondevice.ai.core.InferenceProvider
+import dev.ondevice.ai.core.InferenceResult
+import dev.ondevice.ai.core.TextResponse
+import dev.ondevice.ai.runtime.OnDeviceAi
+
+// Called once by the platform application during startup.
+fun initializeSharedAi(local: InferenceProvider) {
+    OnDeviceAi.initialize(local, maxOutputTokens = 128)
+}
+
+suspend fun summarizeNotes(notes: String): InferenceResult<TextResponse> =
+    OnDeviceAi.generate("Summarize these notes in three bullets:\n$notes")
+```
+
+On Android, construct the provider as shown above. On iOS, pass the Apple Swift
+backend into your app's shared framework following the
+[KMP Apple integration](docs/releases/apple-distribution.md). Use one app-owned
+Kotlin framework/runtime; do not embed the standalone aggregate alongside a
+second independent Kotlin runtime.
+
+For live UI updates, collect the stream in your screen's coroutine:
+
+```kotlin
+import dev.ondevice.ai.core.InferenceEvent
+import dev.ondevice.ai.runtime.OnDeviceAi
+import kotlinx.coroutines.flow.collect
+
+// Inside a caller-owned coroutine; preview and showFailure belong to your UI.
+OnDeviceAi.stream("Explain photosynthesis simply.").collect { event ->
+    when (event) {
+        is InferenceEvent.TextUpdated -> preview = event.text
+        is InferenceEvent.Completed -> preview = event.response.text
+        is InferenceEvent.Failed -> showFailure(event.error)
+        else -> Unit
+    }
+}
+```
+
+Text updates are cumulative: **replace** the preview instead of appending. Each
+collection starts a fresh request; cancelling the collecting coroutine cancels
+that request. Treat previews as provisional until completion.
+
+The [CMP app](samples/cmp/README.md) demonstrates shared chat UI, request state and
+cancellation on Android and iOS. It deliberately uses a labelled scripted
+provider on both platforms so it can run without models or accounts; it does not
+silently substitute that provider for a failed real model.
+
+## More use cases
+
+These examples use the Kotlin APIs on Android or in shared KMP code. Native Swift
+can call your shared feature wrappers; the exported types do not provide a
+complete Swift Codable/async façade for these advanced workflows.
+
+### Prefer local inference, allow Gemini fallback
+
+Choose this initialization **instead of** the single-provider initializer above.
+Add `project(":adapter-gemini-firebase")` to the Android dependencies and configure
+Firebase AI Logic and App Check using the [Firebase guide](adapter-gemini-firebase/README.md).
+
+```kotlin
+import com.google.firebase.FirebaseApp
+import dev.ondevice.ai.gemini.firebase.FirebaseGeminiProvider
+import dev.ondevice.ai.routing.preferLocal
+import dev.ondevice.ai.runtime.OnDeviceAi
+
+// local is your configured, application-owned local provider.
+val cloud = FirebaseGeminiProvider(firebaseApp = FirebaseApp.getInstance())
+OnDeviceAi.initialize {
+    provider(local)
+    provider(cloud)
+    maxOutputTokens = 128
+    policy = preferLocal(allowedCloudProviders = setOf(cloud.descriptor.id))
+}
+```
+
+KMP apps can use the [portable Gemini adapter](adapter-gemini/README.md) through
+an application-owned authenticated HTTPS proxy. Firebase integration is Android
+only. Apple [Private Cloud Compute](apple/README.md#native-entry-point) is another
+remote destination and requires its own explicit authorization and entitlement.
+Fallback is bounded and stops after visible output; permission for Gemini never
+authorizes PCC. The SDK does not supply PII redaction or automatic battery/thermal
+policies.
+
+### Generate a typed study card
+
+Add `project(":structured-output")` and apply the Kotlin serialization compiler
+plugin to the consuming module:
+
+```kotlin
+import dev.ondevice.ai.core.InferenceProvider
+import dev.ondevice.ai.structured.StructuredAi
+import dev.ondevice.ai.structured.StructuredResult
+import kotlinx.serialization.Serializable
+
+@Serializable
+data class StudyCard(val question: String, val answer: String)
+
+suspend fun createStudyCard(local: InferenceProvider): StructuredResult<StudyCard> =
+    StructuredAi(listOf(local))
+        .generate<StudyCard>("Create a study card about photosynthesis.")
+```
+
+On success, use `result.response.value`. Completed output is validated before
+deserialization, with bounded syntax repair/correction. Explicit native-required
+mode is available for compatible providers; see [structured output](structured-output/README.md).
+
+### Keep a multi-turn tutor conversation
+
+Add `project(":sessions")`. Construct a `ChatSession` with your providers and a
+store, then inspect `create(...)` or `resume()` before sending. Given an opened
+session:
+
+```kotlin
+import dev.ondevice.ai.sessions.ChatResponse
+import dev.ondevice.ai.sessions.ChatSession
+import dev.ondevice.ai.sessions.ChatTurnId
+import dev.ondevice.ai.sessions.SessionResult
+
+suspend fun askTutor(
+    session: ChatSession,
+    turnId: ChatTurnId,
+    question: String,
+): SessionResult<ChatResponse> = session.send(userText = question, turnId = turnId)
+```
+
+Keep a stable, unique turn ID per logical message for retry recovery. Use an
+application-initialized [SQLDelight store](session-storage-sqldelight/README.md)
+for persistence; `MemorySessionStore` is ephemeral. Context is fitted per backend.
+[Local compression](sessions/README.md#explicit-local-compression) is an explicit
+suspending operation, not an automatically scheduled background job.
+
+### Answer questions from local notes
+
+Add `project(":retrieval")`. Configure a local embedding provider, create or
+resume an `OfflineRetriever`, and inspect its indexing results before asking:
+
+```kotlin
+import dev.ondevice.ai.core.InferenceProvider
+import dev.ondevice.ai.retrieval.OfflineRetriever
+import dev.ondevice.ai.retrieval.RagAi
+import dev.ondevice.ai.retrieval.RagResponse
+import dev.ondevice.ai.retrieval.RagResult
+
+suspend fun answerFromNotes(
+    indexedNotes: OfflineRetriever,
+    local: InferenceProvider,
+    question: String,
+): RagResult<RagResponse> = RagAi(indexedNotes, listOf(local)).generate(question)
+```
+
+On success, `result.value.response.text` contains the answer and
+`result.value.context.citations` identifies passages supplied as context. See
+[chunking, indexing and retrieval setup](retrieval/README.md), the
+[ONNX embedding adapter](adapter-onnx/README.md), and optional
+[SQLite vector persistence](retrieval-storage-sqldelight/README.md). Text-generation
+providers do not automatically supply embeddings; applications provide compatible
+models and tokenizers. Citations identify context, not proof of a model's claims.
+
+## Lifecycle and configuration
+
+Initialize the global runtime once. Initialization registers providers; it does
+not authenticate, probe readiness, download weights or load native models. Remote
+processing defaults to denied through `localOnly()`.
+
+Applications own providers and request jobs. Cancel and drain active requests
+before `OnDeviceAi.shutdown()`, then explicitly close or unload owned providers.
+For Swift, wait for active `onFinished` callbacks. The [runtime guide](runtime/README.md)
+and [Swift bridge guide](apple-bindings/README.md) cover these lifetimes.
+
+`StructuredAi`, `ChatSession` and `RagAi` own their configurations and do not inherit
+the global runtime's providers or cloud policy. Use `HybridAi` directly when you
+need independent text clients instead of a process-wide singleton.
+
+## Examples and documentation
+
+- [Native Android example](samples/android/README.md): Gemini launcher, local chat,
+  typed cards, persistent conversations and local note retrieval.
+- [Native iOS example](samples/ios/README.md): Apple on-device summaries/chat,
+  SwiftUI streaming and cancellation.
+- [Compose Multiplatform example](samples/cmp/README.md): shared Android/iOS chat UI
+  with an explicit offline fixture.
+- [Provider and device support](docs/support.md), [security policy](SECURITY.md),
+  and [recorded device checks](validation/device/README.md).
+- [Contributing and local checks](CONTRIBUTING.md), [architecture](docs/architecture.md),
+  [roadmap](docs/roadmap.md), and [changelog](CHANGELOG.md).
