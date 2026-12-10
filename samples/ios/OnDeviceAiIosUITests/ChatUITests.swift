@@ -1,7 +1,18 @@
 import XCTest
 
 final class ChatUITests: XCTestCase {
+    private var launchedApplication: XCUIApplication?
+
     override func setUpWithError() throws { continueAfterFailure = false }
+
+    override func tearDown() {
+        if let app = launchedApplication {
+            if app.state != .notRunning { app.terminate() }
+            XCTAssertTrue(app.wait(for: .notRunning, timeout: 15), "The owned sample process must stop before the next test")
+        }
+        launchedApplication = nil
+        super.tearDown()
+    }
 
     func testScriptedCompletionUsesGlobalSdkStream() {
         let app = launch(["--scripted"])
@@ -31,6 +42,7 @@ final class ChatUITests: XCTestCase {
         send("Explain a comet.", in: app)
         XCUIDevice.shared.press(.home)
         app.activate()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10))
         expectStatus("Stopped", in: app)
         XCTAssertTrue(app.buttons["send-button"].isEnabled)
     }
@@ -45,6 +57,7 @@ final class ChatUITests: XCTestCase {
 
     private func launch(_ arguments: [String]) -> XCUIApplication {
         let app = XCUIApplication()
+        launchedApplication = app
         app.launchArguments = arguments
         app.launch()
         XCTAssertTrue(app.textViews["prompt-input"].waitForExistence(timeout: 10))

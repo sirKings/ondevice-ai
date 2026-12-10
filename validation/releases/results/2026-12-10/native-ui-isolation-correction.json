@@ -1,0 +1,66 @@
+{
+  "controls": {
+    "newHostedRunPerformedByThisReceipt": false,
+    "notificationPreferencesChanged": false,
+    "packageUploaded": false,
+    "privateKeyAccessed": false,
+    "realReleaseSigningPerformed": false,
+    "releaseTagCreated": false,
+    "spendingCapChanged": false
+  },
+  "correction": {
+    "explicitPerTestTermination": true,
+    "foregroundStateObservationWaitSeconds": 10,
+    "functionalAssertionsRetained": true,
+    "notRunningObservationWaitSeconds": 15,
+    "notRunningWaitBeginsAfterXCTestTerminateReturns": true,
+    "productionApiOrImplementationChanged": false,
+    "retainsOwnedApplicationBeforeLaunch": true,
+    "sampleCommandOuterWallClockSeconds": 1200
+  },
+  "limitation": "Local acceptance verifies the correction; a fresh hosted producer must still pass before signing.",
+  "priorHostedProducer": {
+    "appleKotlinTestsAndDeviceCompilation": "success",
+    "attempt": 1,
+    "conclusion": "failure",
+    "failureBoundary": "XCTest implicit termination/relaunch after the foreground-cancellation case",
+    "failureLog": {
+      "path": "build/release-alpha-01/producer-48654190406-failed.log",
+      "sha256": "07d160154bdc6d69b46c7de2dfcf7afc10571d3baa7ece9e694c516a9a296517",
+      "sizeBytes": 476932
+    },
+    "nativeSampleUiTestsFailed": 3,
+    "nativeSampleUiTestsPassed": 1,
+    "nativeSampleUnitTestsPassed": 8,
+    "ownedSimulatorCleanupCompleted": true,
+    "runId": 48654190406,
+    "sampleProcessExitCode": 65,
+    "sdkSwiftTestCommand": "success",
+    "sharedTestsJob": "success",
+    "signedOrPublishableCandidateProduced": false,
+    "sourceRevision": "9d991dc1279607a8916b110bc208e530442af563",
+    "url": "https://github.com/sirKings/ondevice-ai/actions/runs/48654190406",
+    "validationJob": "success"
+  },
+  "recordedAtUtc": "2026-12-10T22:36:09.757697+00:00",
+  "schemaVersion": 1,
+  "status": "native_sample_isolation_fix_passes_local_unit_and_ui_suite_hosted_reverification_pending",
+  "verification": {
+    "failed": 0,
+    "nativeSampleProcessExitCode": 0,
+    "releaseNativeProducerInputsUnchanged": 72,
+    "skipped": 0,
+    "source": {
+      "path": "samples/ios/OnDeviceAiIosUITests/ChatUITests.swift",
+      "sha256": "458f8a0adeef0f54a9b4e0fb94ed775cacde0d7f61fe02aa21aaca5b2d91ac24",
+      "sizeBytes": 4545
+    },
+    "summary": {
+      "path": "build/release-alpha-01/local-native-sample-isolation-01/summary.json",
+      "sha256": "33a3b5ce2d22e0b67847f88fc7c0c2e7446e052aa0ef50be38f3a2dbddb81fd3",
+      "sizeBytes": 1019
+    },
+    "uiTestsPassed": 4,
+    "unitTestsPassed": 8
+  }
+}

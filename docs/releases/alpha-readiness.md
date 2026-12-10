@@ -17,6 +17,15 @@ The [targeted correction](../../validation/releases/results/2026-12-10/swift-col
 preserves assertions and successful-exit requirements, passes all 52 Swift tests
 and eight lifecycle tests locally, and awaits a corrected hosted producer.
 
+The [corrected producer](https://github.com/sirKings/ondevice-ai/actions/runs/48654190406)
+passed the SDK Swift command, then failed native sample UI relaunches after its
+first foreground-cancellation case. Its eight sample unit tests passed; three
+UI cases failed before new inference. The
+[sample isolation correction](../../validation/releases/results/2026-12-10/native-ui-isolation-correction.json)
+adds explicit per-test application cleanup and foreground-state verification.
+All eight unit and four UI cases pass locally; final hosted acceptance remains
+pending. Production code and the release framework inputs are unchanged.
+
 Assessment and progress date: **8 December 2026**. Initial audited source baseline:
 `644be8cd11e9e3ba90817a642ad6b9636351cf2c`. This is a local preparation
 assessment, not publication approval or a complete security/license audit.
