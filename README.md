@@ -15,10 +15,11 @@ Kotlin objects, keep conversation context, and answer questions from local notes
 - **Ask your documents:** index app-owned text with local embeddings, retrieve
   relevant passages, and generate an answer with source references.
 
-**Experimental, Apache-2.0, source checkout only.** Maven Central and hosted
-SwiftPM packages are not published yet. The examples below use the modules in
-this repository. See [support and limitations](docs/support.md) and the
-[draft alpha notes](docs/releases/alpha-release-notes.md) before integrating.
+**Release preparation:** `0.1.0-alpha1` is not published yet. The Maven Central
+and Swift Package Manager declarations below describe the planned first-alpha
+installation and will resolve after publication. The SDK is experimental and
+Apache-2.0 licensed; see [support and limitations](docs/support.md) and the
+[draft alpha notes](docs/releases/alpha-release-notes.md).
 
 ## Quick start
 
@@ -29,30 +30,36 @@ Choose your integration:
 - [Kotlin Multiplatform](#kotlin-multiplatform): shared Kotlin for native or Compose UI.
 - [More use cases](#more-use-cases): cloud fallback, typed output, sessions and RAG.
 
-Start from a checkout:
+Kotlin consumers use **Maven Central**. Add the repositories in your Gradle
+settings; `google()` resolves the optional ML Kit/Firebase dependencies:
 
-```sh
-git clone https://github.com/sirKings/ondevice-ai.git
-cd ondevice-ai
+```kotlin
+// settings.gradle.kts
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
 ```
 
-Use the [development setup](CONTRIBUTING.md#development) for the pinned JDK,
-Android SDK and Apple toolchain. `project(":...")` dependencies below refer to
-modules inside this checkout, not published Maven coordinates. The
-[publication plan](docs/releases/publication-proposal.md) tracks package delivery.
+Native Swift apps use **Swift Package Manager**, which will deliver prebuilt
+XCFrameworks and the Swift companion sources. Kotlin imports remain
+`dev.ondevice.ai.*`; the Maven group is `io.github.sirkings.ondeviceai`.
+The [publication plan](docs/releases/publication-proposal.md) tracks delivery.
 
 ## Native Android
 
 Use the ML Kit adapter for an eligible Android system model. For app-managed
 model files instead, follow the [LiteRT setup](adapter-litert/README.md).
 
-Add these dependencies to an Android module in this checkout:
+Declare the first-alpha dependencies in your Android app:
 
 ```kotlin
 // build.gradle.kts
 dependencies {
-    implementation(project(":runtime"))
-    implementation(project(":adapter-mlkit"))
+    implementation("io.github.sirkings.ondeviceai:runtime:0.1.0-alpha1")
+    implementation("io.github.sirkings.ondeviceai:adapter-mlkit:0.1.0-alpha1")
 }
 ```
 
@@ -93,8 +100,8 @@ suspend fun summarizeNote(note: String) {
 
 Replace the console output with application UI state. Cancel requests when the
 screen leaves the foreground. The runnable [Android app](samples/android/README.md)
-includes global initialization, Gemini chat, and advanced local examples. Open
-the repository in Android Studio and run `sample-android` with `demoDebug`.
+includes global initialization, Gemini chat, and advanced local examples to
+explore alongside these APIs.
 
 ## Native iOS / Swift
 
@@ -102,18 +109,27 @@ Use Apple's on-device Foundation Models provider from SwiftUI or UIKit. For
 app-managed weights, the separate [LiteRT Swift product](apple/README.md#downloaded-models)
 provides the native backend.
 
-Prepare the local framework and open the SwiftUI example:
+For the planned first alpha, add the package in Xcode:
 
-```sh
-python3 apple/scripts/prepare-onnx.py
-./gradlew :apple-bindings:syncAppleFramework
-open samples/ios/OnDeviceAiIos.xcodeproj
+1. Choose **File → Add Package Dependencies**.
+2. Enter `https://github.com/sirKings/ondevice-ai.git`.
+3. Select **Exact Version → `0.1.0-alpha1`**.
+4. Add **OnDeviceAIApple** to your app target. The optional products are
+   **OnDeviceAILiteRT**, **OnDeviceAIOnnx**, and **OnDeviceAINotices**.
+
+For a Swift package, the dependency declaration will be:
+
+```swift
+.package(
+    url: "https://github.com/sirKings/ondevice-ai.git",
+    exact: "0.1.0-alpha1"
+)
 ```
 
-For an existing Swift app, add the local `apple` package and its
-`OnDeviceAIApple` product using the [Apple setup guide](apple/README.md#build-the-bridge-first).
-This checkout produces a Debug Kotlin XCFramework; see the
-[distribution guide](docs/releases/apple-distribution.md) for release packaging.
+Add `.product(name: "OnDeviceAIApple", package: "ondevice-ai")` to the consuming
+target's dependencies. SwiftPM will download the prebuilt framework assets and
+companion sources as part of package resolution. No SDK framework build is part
+of this consumer setup. This version remains unpublished, as noted above.
 
 Initialize once in your SwiftUI `App.init` or equivalent application startup:
 
@@ -186,9 +202,13 @@ Compose Multiplatform UI. The platform application supplies its configured model
 provider; the same shared code can use ML Kit, Apple or loaded LiteRT providers.
 
 ```kotlin
-// Shared module build.gradle.kts, inside kotlin { sourceSets { ... } }
-commonMain.dependencies {
-    implementation(project(":runtime"))
+// Shared module build.gradle.kts
+kotlin {
+    sourceSets {
+        commonMain.dependencies {
+            implementation("io.github.sirkings.ondeviceai:runtime:0.1.0-alpha1")
+        }
+    }
 }
 ```
 
@@ -207,11 +227,12 @@ suspend fun summarizeNotes(notes: String): InferenceResult<TextResponse> =
     OnDeviceAi.generate("Summarize these notes in three bullets:\n$notes")
 ```
 
-On Android, construct the provider as shown above. On iOS, pass the Apple Swift
-backend into your app's shared framework following the
-[KMP Apple integration](docs/releases/apple-distribution.md). Use one app-owned
-Kotlin framework/runtime; do not embed the standalone aggregate alongside a
-second independent Kotlin runtime.
+On Android, construct the provider as shown above. KMP core modules will resolve from
+Maven Central using Gradle's platform variants. Apple backend packaging for a
+KMP app-owned core remains pending: the standalone SwiftPM package above contains
+its own Kotlin core and must not be added beside a KMP app's independent core.
+A consumer-ready app-owned Apple companion is a separate distribution requirement;
+see the [KMP support scope](docs/support.md).
 
 For live UI updates, collect the stream in your screen's coroutine:
 
@@ -249,7 +270,8 @@ complete Swift Codable/async façade for these advanced workflows.
 ### Prefer local inference, allow Gemini fallback
 
 Choose this initialization **instead of** the single-provider initializer above.
-Add `project(":adapter-gemini-firebase")` to the Android dependencies and configure
+Add `implementation("io.github.sirkings.ondeviceai:adapter-gemini-firebase:0.1.0-alpha1")`
+to the Android dependencies and configure
 Firebase AI Logic and App Check using the [Firebase guide](adapter-gemini-firebase/README.md).
 
 ```kotlin
@@ -278,8 +300,8 @@ policies.
 
 ### Generate a typed study card
 
-Add `project(":structured-output")` and apply the Kotlin serialization compiler
-plugin to the consuming module:
+Add `implementation("io.github.sirkings.ondeviceai:structured-output:0.1.0-alpha1")`
+and apply the Kotlin serialization compiler plugin to the consuming module:
 
 ```kotlin
 import dev.ondevice.ai.core.InferenceProvider
@@ -301,9 +323,9 @@ mode is available for compatible providers; see [structured output](structured-o
 
 ### Keep a multi-turn tutor conversation
 
-Add `project(":sessions")`. Construct a `ChatSession` with your providers and a
-store, then inspect `create(...)` or `resume()` before sending. Given an opened
-session:
+Add `implementation("io.github.sirkings.ondeviceai:sessions:0.1.0-alpha1")`.
+Construct a `ChatSession` with your providers and a store, then inspect
+`create(...)` or `resume()` before sending. Given an opened session:
 
 ```kotlin
 import dev.ondevice.ai.sessions.ChatResponse
@@ -326,8 +348,9 @@ suspending operation, not an automatically scheduled background job.
 
 ### Answer questions from local notes
 
-Add `project(":retrieval")`. Configure a local embedding provider, create or
-resume an `OfflineRetriever`, and inspect its indexing results before asking:
+Add `implementation("io.github.sirkings.ondeviceai:retrieval:0.1.0-alpha1")`.
+Configure a local embedding provider, create or resume an `OfflineRetriever`, and
+inspect its indexing results before asking:
 
 ```kotlin
 import dev.ondevice.ai.core.InferenceProvider
