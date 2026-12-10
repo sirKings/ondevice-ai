@@ -1,0 +1,60 @@
+{
+  "controls": {
+    "mavenArtifactUploaded": false,
+    "notificationPreferencesChanged": false,
+    "privateKeyAccessed": false,
+    "publisherTokenCreated": false,
+    "realArtifactSigningPerformed": false,
+    "releaseTagCreated": false,
+    "secretExportPerformed": false,
+    "swiftArtifactUploaded": false
+  },
+  "group": "io.github.sirkings.ondeviceai",
+  "publicCertificate": {
+    "independentRetrievalHttpStatus": 200,
+    "keyserver": "hkps://keyserver.ubuntu.com",
+    "path": "validation/releases/keys/sirkings.asc",
+    "primaryFingerprint": "0D8D02AEC66DDFAE6FC4555AA6D356AE5677F8F8",
+    "proof": {
+      "path": "build/release-alpha-01/public-keyserver-02/report.json",
+      "sha256": "ef007b17f0d7e7db36ffd763b30a615c721fdaf7be87a8950715ed26f32249ce",
+      "sizeBytes": 526
+    },
+    "retrievedCertificate": {
+      "path": "build/release-alpha-01/public-keyserver-02/retrieved-public-certificate.asc",
+      "sha256": "70f06fdab3038d8d88f27f7cfacfebfb70aeebf7d1cdd7730438b0359dd0cb9c",
+      "sizeBytes": 1358
+    },
+    "retrievedFingerprintAndProfileVerified": true,
+    "sha256": "de5dab68fcd25e9d81456e3e50f7cd120a5270c9b0041e5e0e98e0c5197aa2f3",
+    "uploaded": true
+  },
+  "recordedAtUtc": "2026-12-10T20:17:20.368131+00:00",
+  "schemaVersion": 1,
+  "scope": "Local signed ZIP assembler tested with disposable keys; public release certificate published/retrieved; no real signed release bundle or Maven deployment produced.",
+  "sourceFiles": [
+    {
+      "path": "validation/releases/signed_bundle.py",
+      "sha256": "d5f1d127053e838b14ff5f9054ebc7842a687e376a556a932314fe8acea39517",
+      "sizeBytes": 11976
+    },
+    {
+      "path": "validation/releases/test_signed_bundle.py",
+      "sha256": "b3c1dee8b2e419e2462d5130c7a753cf29a1531f77770d1628b3189b8cba0303",
+      "sizeBytes": 15181
+    }
+  ],
+  "status": "signed_bundle_tooling_and_public_certificate_prepared_real_release_pending",
+  "tests": {
+    "focusedTestsPassed": 14,
+    "proof": {
+      "path": "build/release-signing/signed-bundle-tooling-tests-01/report.json",
+      "sha256": "1f04cf1ed3e88b61b088080890dd658f6cfc9d1c6d4fd773a9a7344567758a02",
+      "sizeBytes": 1202
+    },
+    "realDisposableTestKeyIntegration": true,
+    "realReleaseKeySigningTested": false,
+    "skipped": 0
+  },
+  "version": "0.1.0-alpha1"
+}

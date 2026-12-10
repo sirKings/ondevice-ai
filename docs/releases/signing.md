@@ -91,6 +91,16 @@ In CI, the signing job will receive credentials through the protected secret
 mechanism. Local creation continues to use Pinentry. No CI secrets, private-key
 export, keyserver upload or release publication occurred in this check.
 
+## Public certificate distribution — 10 December 2026
+
+The committed public certificate was uploaded to `keyserver.ubuntu.com`, then
+retrieved independently over HTTPS and checked against the full pinned primary
+fingerprint. The
+[preparation receipt](../../validation/releases/results/2026-12-10/central-upload-preparation.json)
+records the certificate and tool bindings. Only the already-public certificate
+was handled; no private key or passphrase was accessed. This establishes public
+key discovery on that server, not real artifact signing or Central acceptance.
+
 ## Freeze the signing inputs
 
 Start with the previously checked [unsigned review](unsigned-review.md), and
@@ -164,6 +174,38 @@ GPG status records and full fingerprints matter: a successful exit code or a
 human-readable “good signature” line alone is insufficient. In particular,
 [GPG documents that `gpgv` does not check expired or revoked keys](https://www.gnupg.org/documentation/manuals/gnupg/gpgv.html).
 The local verifier therefore uses GPG's key and signature status checks as well.
+
+## Assemble the signed Central deployment ZIP
+
+After the protected signer has produced the real candidate, prepare a separate
+upload review directory:
+
+```sh
+python3 validation/releases/signed_bundle.py prepare \
+  --workspace build/release-signing-output/workspace \
+  --public-key validation/releases/keys/sirkings.asc \
+  --expected-primary-fingerprint 0D8D02AEC66DDFAE6FC4555AA6D356AE5677F8F8 \
+  --output build/central-upload-review-01
+
+python3 validation/releases/signed_bundle.py check \
+  --directory build/central-upload-review-01 \
+  --workspace build/release-signing-output/workspace \
+  --public-key validation/releases/keys/sirkings.asc \
+  --expected-primary-fingerprint 0D8D02AEC66DDFAE6FC4555AA6D356AE5677F8F8
+```
+
+Both operations verify every expected signature and the unchanged workspace.
+`central-upload.zip` contains only the exact Maven-layout payloads, checksum
+sidecars and detached signatures, without a `repository/` prefix. Evidence,
+workspace metadata, candidate plans and credentials stay outside the upload ZIP.
+The separate `plan.json` binds every member and the complete archive digest.
+
+The tool creates new local output only. It neither signs nor uploads, and its
+publication controls remain false. Upload the reviewed ZIP through the
+[Central Portal](https://central.sonatype.org/publish/publish-portal-upload/),
+inspect validation results, and publish only the approved exact deployment.
+The API alternative uses `USER_MANAGED` validation before publication; it needs
+separate publisher credentials and is not configured by this assembler.
 
 All expected payload signatures must pass against unchanged workspace inputs.
 That result would establish local signature consistency, not legal clearance,
