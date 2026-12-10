@@ -215,6 +215,14 @@ attribution. See the
 [review receipt](../releases/results/2026-12-09/documentation-frontend.json)
 for the exact tooling and input scope.
 
+The subsequent [exact-source stage](../releases/results/2026-12-10/documentation-frontend-stage.json)
+passed from commit `c5e5eb6`, clean before and after the offline build. All 88
+actual documentation publication archives contain the updated 103-resource
+bundle. Only those archives and their 352 checksum sidecars changed; the other
+493 selected payloads match the previously tested alpha byte for byte. The
+earlier consumer checks retain their original execution scope. No paid hosted
+run, real-key signing, device work or publication was performed.
+
 ## Verification and release use
 
 ```sh

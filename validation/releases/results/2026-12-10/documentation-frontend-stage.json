@@ -1,0 +1,93 @@
+{
+  "comparison": {
+    "associatedChecksumSidecarsChanged": 352,
+    "consumerChecksRerun": false,
+    "consumerEvidenceScope": "Earlier JVM, Android, KMP and Apple KMP checks retain their original source and execution scope; every non-documentation selected payload remains byte-identical.",
+    "documentationPayloadsChanged": 88,
+    "onlyDocumentationAndItsChecksumsChanged": true,
+    "previousConsumerProof": {
+      "path": "build/release-signing/local-unsigned-alpha-consumers-01/report.json",
+      "sha256": "caef0f212e7f6d9f9a6bf136cb0f605bb93bda7496819a119253a3e14f1823d3",
+      "sizeBytes": 12262
+    },
+    "previousPlanSha256": "5c8bc4a7c14d022999e3e1977778d2f301821aae2ba48a63e3c5fddf81a76f9a",
+    "previousStagedSourceSha": "4bf68175c3e008994837f4e51c554a26f291804f",
+    "unchangedOtherPayloadCount": 493
+  },
+  "controls": {
+    "completeDependencyAttribution": false,
+    "legalClearance": false,
+    "paidGitHubRunsStarted": false,
+    "physicalDeviceWork": false,
+    "privateKeyAccessed": false,
+    "providerCalls": false,
+    "publicVisibilityChanged": false,
+    "publicationAuthorized": false,
+    "publicationPerformed": false,
+    "realSigningPerformed": false,
+    "uploadReady": false
+  },
+  "coordinates": {
+    "group": "io.github.sirkings.ondeviceai",
+    "version": "0.1.0-alpha1"
+  },
+  "delivery": {
+    "allActualArchiveBytesVerified": true,
+    "componentRecords": 91,
+    "documentationArchiveCount": 88,
+    "noticeResourcesPerArchive": 103,
+    "originalLicenseNoticeFiles": 96,
+    "proof": {
+      "path": "build/release-signing/notice-stage-delivery-01/reviewed-report.json",
+      "sha256": "220659d1bd3fdd00ae790401dd38ea74d19643b7477f53e6f7dabac233d7c32a",
+      "sizeBytes": 38755
+    },
+    "staticAssetCount": 52
+  },
+  "recordedAtUtc": "2026-12-10T17:52:23.414018+00:00",
+  "remaining": [
+    "Exact released-native component/source/build-flag correspondence and Kotlin aggregate runtime attribution.",
+    "Applicable upstream terms, source sufficiency and final recipient accessibility review.",
+    "Successful complete candidate CI, protected real-key signing and public-signature verification.",
+    "Publisher/hosted SwiftPM delivery and separate public release authorization."
+  ],
+  "schemaVersion": 1,
+  "sourceSha": "c5e5eb681fb1ea00ed39eb30cf68515a67cc4630",
+  "staging": {
+    "cleanBeforeAndAfter": true,
+    "libraryCount": 19,
+    "offlineGradle": true,
+    "payloadCount": 581,
+    "planSha256": "0b4bd7a6147a1ca9b402a528adef8d859e8746ee02d6793669a01c21e67bb3d1",
+    "proof": {
+      "path": "build/release-signing/local-alpha-notice-stage-01/report.json",
+      "sha256": "8e7e5c60129275991db06d1a39552d8a8eb3f0b0cace193ae7de87fb9c1e0a9b",
+      "sizeBytes": 2242
+    },
+    "publicationCount": 88,
+    "selectedRecordCount": 2905,
+    "unsignedReviewChecked": true
+  },
+  "status": "updated_documentation_notices_verified_in_all_alpha_archives",
+  "targetedTests": {
+    "passedTests": 183,
+    "proof": {
+      "path": "build/release-signing/attribution-tests-01/report.json",
+      "sha256": "dd1c92aa73006b88d257b9f25a49ae7f150f32efd5edf6c7275a92e458f46a22",
+      "sizeBytes": 4128
+    },
+    "skippedTests": 0
+  },
+  "technicalReview": {
+    "frontend": {
+      "path": "validation/releases/results/2026-12-09/documentation-frontend.json",
+      "sha256": "cfa69a63a65d27dc6cc993dab3e7694b3d729c5be365b699fe692fc4e226b398",
+      "sizeBytes": 3782
+    },
+    "nativeAndMaven": {
+      "path": "validation/releases/results/2026-12-09/native-maven-attribution.json",
+      "sha256": "8d32cb12fe3978cbcc6359265093f1cc7d998f35d7c7ca588bc825263ccc2ab3",
+      "sizeBytes": 6503
+    }
+  }
+}

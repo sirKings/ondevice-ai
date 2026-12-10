@@ -51,6 +51,13 @@ runtime notice records. Their original texts are retained in the updated
 the Kotlin aggregate's linked-runtime attribution and legal clearance remain
 open; these engineering checks do not complete the license review.
 
+The [subsequent local stage](../../validation/releases/results/2026-12-10/documentation-frontend-stage.json)
+on exact source `c5e5eb6` passed staging, metadata and unsigned-bundle checks.
+All 88 documentation archives deliver the updated notices. The 493 remaining
+payloads are byte-identical to the earlier consumer-tested alpha; only the
+documentation archives and their checksums changed. The 183 targeted offline
+checks passed. Paid hosted runs remain stopped and real-key signing is deferred.
+
 `PASS` below means the named evidence exists within its stated scope.
 `NOT_RUN` means the check has not been established for the release candidate.
 `PENDING` identifies work underway; `BLOCKED` identifies a missing prerequisite
