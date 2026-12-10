@@ -1,8 +1,15 @@
 # OnDevice AI
 
-A Kotlin-first, Kotlin Multiplatform foundation for policy-driven mobile inference.
-This is an unreleased open-source SDK under development, licensed under Apache-2.0.
-Publication coordinates (`dev.ondevice.ai`) are provisional; nothing is published.
+An experimental Kotlin Multiplatform library for mobile inference, structured
+output, local sessions and retrieval, licensed under Apache-2.0.
+
+The selected first alpha is `io.github.sirkings.ondeviceai:*:0.1.0-alpha1`.
+No Maven Central or public SwiftPM package has been published. Build from the
+checkout and its examples; local build defaults remain
+`dev.ondevice.ai:*:0.1.0-SNAPSHOT`. See the
+[draft alpha release notes](docs/releases/alpha-release-notes.md) and
+[experimental support scope](docs/support.md) for tested configurations and
+remaining limitations.
 
 ## Quick start
 

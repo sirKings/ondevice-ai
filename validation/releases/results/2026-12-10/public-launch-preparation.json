@@ -1,0 +1,157 @@
+{
+  "controls": {
+    "advisoryOrMessageSent": false,
+    "credentialScopesExpanded": false,
+    "historyRewritePerformed": false,
+    "notificationsChanged": false,
+    "packageUploaded": false,
+    "paidGitHubRunsStarted": false,
+    "privateKeyAccessed": false,
+    "publicVisibilityChanged": false,
+    "publicationAuthorized": false,
+    "realSigningPerformed": false,
+    "releaseTagCreated": false
+  },
+  "documents": [
+    {
+      "path": "README.md",
+      "sha256": "a4d02c5e2760f44425235c52fee49d4a43e105e37751fa98ed469dc55d71ad02",
+      "sizeBytes": 11556
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "072fcccf3b797c3c8a39142f829b26ed161c2024750b576ed3e64ec19e303ee0",
+      "sizeBytes": 29126
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "d5ebf71ddaba182056bc0a2b70283d78c2a5ceac2aa8f971057b6569cbea89c0",
+      "sizeBytes": 4717
+    },
+    {
+      "path": "docs/support.md",
+      "sha256": "5e45a1fcbc8ed84a18bff5b20289988833467abd7fcd58e151b3f55d82b57607",
+      "sizeBytes": 6845
+    },
+    {
+      "path": "docs/releases/alpha-release-notes.md",
+      "sha256": "d4223b8f2c179795cbbfce6ed83d419e8b577aa35ab6a6381da4ef82d858ceed",
+      "sizeBytes": 5152
+    },
+    {
+      "path": "docs/releases/security-reporting-transition.md",
+      "sha256": "974a77cd99d1801da8ea1cc353e4594e2c12870e3d5e8fa4abec1af50751523d",
+      "sizeBytes": 5633
+    },
+    {
+      "path": "docs/releases/public-launch.md",
+      "sha256": "4233435c1eb61ba0743b7abf8031cbdb2cd0ee5dcb806c8e3810367a82d5f407",
+      "sizeBytes": 3465
+    }
+  ],
+  "gitReview": {
+    "capturedBranchHeads": 5,
+    "capturedPrHeads": 9,
+    "capturedPrMergeRefs": 4,
+    "combinedBlobCount": 1108,
+    "combinedReachableCommits": 142,
+    "isolatedReviewRefs": 28,
+    "localBaselineCommitCount": 129,
+    "localHistory": {
+      "path": "build/public-launch-review-01/history/review-summary.json",
+      "sha256": "64dffdeaa126430674dfbe83f3a2d945b75c43e96c7327a9804821b02b6f1f94",
+      "sizeBytes": 5111
+    },
+    "localTrackedFileCount": 729,
+    "originalHistoryRewritten": false,
+    "originalRefsChangedByReview": false,
+    "personalAuthorshipMetadataPresent": true,
+    "personalAuthorshipValuesIncludedInThisReceipt": false,
+    "pinnedPrBases": 9,
+    "remoteGraph": {
+      "path": "build/public-launch-review-01/history/remote-review-summary.json",
+      "sha256": "140e8c346db1dd6c7cf9c64fffe3a71f4630c4afce3a1fd2382c44a2434d8feb",
+      "sizeBytes": 5965
+    },
+    "secretGuardReviewedFindings": 4,
+    "secretGuardUnreviewedFindings": 0,
+    "unmergedDependencyChangesBuiltOrMerged": false,
+    "unresolvedContentCandidates": 0
+  },
+  "packageReleaseStillPending": [
+    "Complete declared candidate CI and protected real-key signing/public verification.",
+    "Native/runtime source and terms review, publisher setup, hosted SwiftPM and final-app acceptance."
+  ],
+  "recordedAtUtc": "2026-12-10T18:38:10.909064+00:00",
+  "remainingBeforeVisibilityChange": [
+    "Approve public exposure of the existing personal author/committer name and email and reviewed GitHub history/logs.",
+    "Freeze final reviewed documentation commit, recheck source/history and private remote main, then review any changed remote refs/content.",
+    "Enable and verify the selected private reporting transition immediately after the separately approved public visibility change."
+  ],
+  "remoteContent": {
+    "artifactsObserved": 0,
+    "attemptArchivesAccountedFor": 53,
+    "contentIndex": {
+      "path": "build/public-launch-review-01/remote/content-index.json",
+      "sha256": "db856f6826250a439f1113fc4842e137f2e22c6b9752d8d05d880d76dca650c4",
+      "sizeBytes": 14583
+    },
+    "distinctHistoricalSignedPublicDownloadUrls": 3,
+    "gitleaksCandidatesClassifiedAsBuildProgress": 92,
+    "graphQlScopesExpanded": false,
+    "historicalSignedPublicDownloadReferences": 6,
+    "inventory": {
+      "path": "build/public-launch-review-01/remote/run-index.json",
+      "sha256": "be48550dc5696b5141d81ef620f8b5dcbadea39d48c326735b68b66b2e0901b2",
+      "sizeBytes": 49504
+    },
+    "issueCommentBodiesReviewed": 5,
+    "linkedProjectsObservedByOwnerUi": 0,
+    "logMembersReviewed": 182,
+    "maskedAuthorizationValuesRecoveredOrAssumedSafe": false,
+    "nonemptyLogArchivesReviewed": 50,
+    "prBodiesReviewed": 9,
+    "prReviewCollectionsChecked": 9,
+    "projectUiProof": {
+      "path": "build/public-launch-review-01/remote/projects-browser-observation.json",
+      "sha256": "5c1fc3ab0e1912062564e535d55d98beb4cecec16bc8e8f6a016711f83d5d351",
+      "sizeBytes": 718
+    },
+    "releasesObserved": 0,
+    "review": {
+      "path": "build/public-launch-review-01/retained-logs/reviewed-report.json",
+      "sha256": "4ab84148b358fad3533025ff347913e27b8ff889776ff98a4d849027a42eec94",
+      "sizeBytes": 5125
+    },
+    "reviewBodiesFound": 0,
+    "runs": 51,
+    "tagsObserved": 0,
+    "unresolvedStandingCredentialCandidates": 0,
+    "urlClaimedExpiryPredatesReview": true,
+    "urlSignaturesValidatedOrRedeemed": false,
+    "validEmptyArchives": 3,
+    "wikiPagesDiscussionsFlagsEnabled": false
+  },
+  "reporting": {
+    "contactEmailPublished": false,
+    "currentPrivateStatusHttp": 404,
+    "enabledOrDeliveryVerified": false,
+    "notificationsVerified": false,
+    "observed": {
+      "path": "build/public-launch-review-01/security/observed-state.json",
+      "sha256": "153bdac521c0fa3a2777f54c502b9d9cb3af89dfdaabda6c46e0bdd27bc86afa",
+      "sizeBytes": 1811
+    },
+    "plan": {
+      "path": "build/public-launch-review-01/security/plan.json",
+      "sha256": "c1f30527684b40d484fe07c3d6a37569853f80a370d9215630cf39371a47166f",
+      "sizeBytes": 3998
+    },
+    "selectedRoute": "GitHub private vulnerability reporting",
+    "syntheticReportSubmitted": false
+  },
+  "schemaVersion": 1,
+  "scope": "Prepared public documentation and scoped source/remote-content exposure review; no visibility change or package release.",
+  "sourceBaselineSha": "138399f3aee5d2dc896d42ebbd180ac5600b26f6",
+  "status": "public_source_launch_preparation_complete_exposure_approval_pending"
+}

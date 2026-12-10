@@ -27,6 +27,36 @@ remain open. See the [publication record](docs/releases/publication-proposal.md)
   inspectable local artifacts and does not enable a public repository, signing
   or release upload.
 
+### Public launch preparation — 10 December 2026
+
+- Added [draft alpha release notes](docs/releases/alpha-release-notes.md) and an
+  [experimental support scope](docs/support.md), distinguishing implemented
+  features, build targets, observed device/model tests and remaining acceptance.
+  Maven and hosted SwiftPM packages remain unpublished.
+- Prepared the selected GitHub private vulnerability reporting transition,
+  including setting readback, reporter-view and notification checks. The
+  repository remains private; reporting is not yet verified as operational.
+  No personal disclosure email or response SLA is introduced.
+- Public exposure of repository history and existing GitHub surfaces remains a
+  separate maintainer decision. Paid Actions runs remain stopped.
+
+### Attribution evidence and notice correction — 9–10 December 2026
+
+- Inspected all 26 auxiliary archives recorded by the Maven notice collector,
+  retained version-specific Reactive Streams terms and rechecked native notice
+  bytes. Tagged native recipes identify source candidates without attesting
+  the released binaries' exact source or build flags.
+- Reproduced the documentation JavaScript and CSS assets byte for byte, then
+  decoded actual source-map references. Added missing original notices for
+  css-loader 6.11.0, style-loader 3.3.4 and webpack 5.94.0. The bundle now retains
+  96 original texts across 91 component/candidate records and 103 resources.
+- All 183 targeted checks passed. A fresh local alpha stage verified the updated
+  bundle in all 88 documentation archives. Only those archives and their 352
+  checksum sidecars changed; the other 493 payloads match the earlier tested
+  alpha. The [delivery receipt](validation/releases/results/2026-12-10/documentation-frontend-stage.json)
+  preserves the exact source and prior consumer-test scope. Native/source and
+  terms review, real-key signing and publication remain pending.
+
 ### Manual CI signing preparation — 8 December 2026
 
 - Added optional unsigned-candidate preparation to manual CI and a separate

@@ -1,6 +1,6 @@
 # Security policy
 
-This is an unreleased foundation, not a production-certified inference SDK.
+This is an unpublished experimental SDK.
 Only the current development branch receives fixes until a release policy exists.
 
 Do not disclose exploitable vulnerabilities or private data in public issues or
@@ -8,10 +8,12 @@ pull requests. This repository is currently private on GitHub. GitHub's
 [private vulnerability reporting is available only for public repositories](https://docs.github.com/en/code-security/concepts/vulnerability-reporting-and-management/repository-security-advisories),
 so that reporting route is unavailable here while the repository remains private.
 
-Before the first public release, the maintainer must approve a disclosure contact
-and monitored private reporting route, and verify delivery. Neither is established
-by this policy file. Do not reuse personal email obtained through account lookup
-as a published disclosure contact.
+The selected private reporting route is GitHub private vulnerability reporting,
+maintained by `sirKings`. Its setting, reporter view and notification readiness
+still require live verification at public launch. The
+[transition plan](docs/releases/security-reporting-transition.md) records the
+enablement/readback steps and proposed public policy. No personal email or
+response-time SLA is published by this policy.
 
 Reports should identify the affected version, prerequisites, minimal reproduction,
 and impact using synthetic data. Never include real API keys, private documents,
@@ -66,7 +68,8 @@ and scoped debug device receipts do not establish security or regulatory
 compliance. The project remains experimental; only the current development
 branch is supported, and no published-version support window is promised yet.
 
-Private reporting is **not verified or enabled by this policy file**. Until a
-maintainer-approved private reporting route is configured and tested, first
-public release remains blocked. Do not post exploit details or personal data
-to public issues to work around the missing route.
+Private reporting is **not verified or enabled by this policy file**. Publishing
+this text does not activate GitHub's setting. The first public release requires
+a configured and verified private reporting route. If that route is unavailable,
+request a contact route without including vulnerability details or private data
+in public issues.
