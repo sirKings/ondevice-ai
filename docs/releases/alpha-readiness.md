@@ -290,17 +290,19 @@ historical `e18bb629` review above and does not establish complete security.
   unchanged. Publisher credentials, transport, signatures and package acceptance
   are not established by namespace verification. Public authorship/privacy and
   disclosure decisions remain separate.
-- [ ] **BLOCKED — verified private security reporting.**
-  [SECURITY.md](../../SECURITY.md) explicitly requires a verified disclosure
-  contact and configured private reporting before first public release.
-  Neither a working disclosure contact nor a verified reporting route is established here.
-  GitHub private vulnerability reporting is available only for public repositories;
-  the current authenticated repository GET succeeds while the reporting-status
-  GET returns 404. This is a capability constraint, not evidence that the private
-  repository is missing. GitHub private reporting is the selected public-launch
-  route; verify it and notification delivery before release. It requires a separately approved
-  public-visibility change first. Do not publish private reports, account-lookup
-  contact details or tokens, or send a test report without authorization.
+- [x] **PASS within setting/entry-point scope — private disclosure route.**
+  The [10 December source launch](../../validation/releases/results/2026-12-10/public-source-launch.json)
+  made the repository public with explicit approval, enabled GitHub private
+  vulnerability reporting (HTTP 204), and read it back (HTTP 200, `enabled: true`).
+  The signed-out reporting entry point was observed and led to sign-in.
+  [GitHub documents](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository)
+  private disclosure separately from Watch/email notification preferences.
+  The current alpha policy requires an enabled route and verified public entry
+  point, without claiming tested delivery. Authenticated non-admin submission
+  and end-to-end notifications remain **NOT_RUN**. Existing preferences were
+  preserved at the maintainer's request; no SLA or monitored email is promised.
+  Earlier private-repository/404 observations remain historical evidence.
+  No test report is authorized or required by this setting/entry-point check.
 - [x] **PASS — 7 December local Maven staging and bounded artifact inspection.** The
   [publication convention](local-publishing.md) staged **19 libraries / 88
   publications**. The [artifact audit](staged-artifact-review.md) passed for

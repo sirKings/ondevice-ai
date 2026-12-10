@@ -72,6 +72,8 @@ compliance. The project remains experimental; only the current development
 branch is supported, and no published-version support window is promised yet.
 
 Publishing this policy file does not activate GitHub's reporting setting or prove
-notification delivery. The first public package release still requires a
-configured and verified private reporting route, including maintainer notification
-readiness. Public source availability does not satisfy that release gate by itself.
+notification delivery. The alpha requires an enabled private disclosure route
+with a verified public entry point. GitHub private vulnerability reporting is
+enabled and its public entry point has been observed. Authenticated non-admin
+submission and end-to-end notification delivery remain untested; the maintainer
+chose to preserve existing notification preferences. No response SLA is promised.

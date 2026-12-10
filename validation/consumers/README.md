@@ -54,3 +54,43 @@ toolchains. They do not replace ABI, coverage, device criteria, release metadata
 license/security review or a separately verified public distribution. No execution
 result is claimed by this source definition; retain actual run evidence before
 marking the consumer gate passed.
+
+## Public Maven Central consumers
+
+Prepare separate consumers of the selected release without changing the local
+snapshot fixtures above:
+
+```sh
+python3 validation/consumers/prepare_central.py prepare \
+  --policy validation/releases/signing-policy.json \
+  --output build/central-consumers-01
+python3 validation/consumers/prepare_central.py check \
+  --directory build/central-consumers-01
+```
+
+Preparation copies the existing JVM, Android and KMP source/build fixtures,
+substitutes the policy's immutable group/version, and gives each project its own
+pinned Gradle wrapper and copied version catalog. Generated settings exclusively
+resolve that SDK group from `https://repo.maven.apache.org/maven2`; there is no
+SDK source project, composite build, staging repository or Maven Local fallback.
+Android's independent Guava adapter checks use the same selected group/version.
+The input plan binds original and copied file hashes, the policy snapshot and
+public origin. `check --expected-plan-sha256 FULL_DIGEST` can pin a reviewed plan;
+checking prepared inputs does not reread the original fixture or catalog files.
+
+These commands prepare/check files only: no dependency resolution, Gradle build,
+model operation or public artifact acceptance is performed. Wait until the
+selected version is published before running the prepared consumers:
+
+```sh
+build/central-consumers-01/jvm/gradlew -p build/central-consumers-01/jvm run
+build/central-consumers-01/android/gradlew -p build/central-consumers-01/android assembleDebug verifyPatchedGuava
+build/central-consumers-01/kmp/gradlew -p build/central-consumers-01/kmp compileCommonMainKotlinMetadata compileKotlinJvm compileKotlinIosArm64 compileKotlinIosSimulatorArm64
+```
+
+The generated projects can be moved together or individually: their Gradle
+settings do not depend on the SDK checkout. Usual JDK, Android SDK and Apple
+toolchains still apply. Repository configuration and copied-input checks do not
+prove a fresh network download; retain the actual published-artifact resolution
+and build results separately. The JVM smoke remains scripted; Android/KMP checks
+do not run models or establish device support.
