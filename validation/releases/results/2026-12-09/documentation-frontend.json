@@ -1,0 +1,115 @@
+{
+  "controls": {
+    "completeDependencyAttribution": false,
+    "freshAlphaStagingVerified": false,
+    "legalClearance": false,
+    "paidGitHubRunsStarted": false,
+    "privateKeysAccessed": false,
+    "publicationAuthorized": false,
+    "publicationPerformed": false,
+    "realSigningPerformed": false,
+    "sourceMappingComplete": false
+  },
+  "mappedReferences": {
+    "componentVersionRecords": 81,
+    "mappedComponentsWithoutRetainedNoticeRecord": 0,
+    "sourceContentsMatchingOriginalFileBytes": 507,
+    "sourceEntries": 555,
+    "transformedNonmatchingSourceContents": 41,
+    "unclassifiedMappedSources": 0,
+    "universalOptimizedModuleSurvivalEstablished": false,
+    "virtualWebpackEntries": 7
+  },
+  "nextStep": "Commit reviewed fix, then stage the exact new commit and verify delivery in all documentation publication aliases.",
+  "noticeFix": {
+    "componentRecordCount": 91,
+    "manifest": {
+      "path": "validation/notices/documentation/manifest.json",
+      "sha256": "c547875d8bc1f35f51878533a6e775d3ac84078ff98532fd3c7bbbc3dbd0b97c",
+      "sizeBytes": 80180
+    },
+    "noticeResourceCount": 103,
+    "olderConservativeCandidatesRemoved": false,
+    "originalLicenseFilesAdded": 3,
+    "packages": [
+      "css-loader:6.11.0",
+      "style-loader:3.3.4",
+      "webpack:5.94.0"
+    ],
+    "retainedOriginalLicenseNoticeFileCount": 96,
+    "staticAssetBytesUnchanged": true,
+    "staticAssetCount": 52
+  },
+  "operatorReconstruction": {
+    "bothProductionAssetBytesMatch": true,
+    "distinctInstalledTarballsIntegrityVerified": 1253,
+    "independentAttestation": false,
+    "installedPackageCount": 1394,
+    "lifecycleScriptsEnabled": false,
+    "originalLockEntries": 1407,
+    "osNetworkSandboxApplied": false,
+    "proof": {
+      "path": "build/documentation-notices/compiled-frontend-01/operator-build-proof.json",
+      "sha256": "1f716c31e9a4c580e9d2db43dc37c693144ee563ed1989dba07f6ef3af55549c",
+      "sizeBytes": 3967
+    },
+    "reviewedProofSha256": "1f716c31e9a4c580e9d2db43dc37c693144ee563ed1989dba07f6ef3af55549c",
+    "toolVersions": {
+      "dokkaSourceExpectedNode": "20.16.0",
+      "nodeObserved": "v20.10.0",
+      "npmObserved": "10.2.3",
+      "webpack": "5.94.0"
+    },
+    "versionOnlyRowsSupplemented": 9
+  },
+  "provenance": {
+    "path": "validation/notices/frontend-correspondence.json",
+    "sha256": "a96bffc8fa75a30855bcc5980ebf8266938fec0510452bfed98c81999a139f75",
+    "sizeBytes": 516139
+  },
+  "recordedOn": "2026-12-09",
+  "schemaVersion": 1,
+  "sourceBaselineCommit": "b1fab1d",
+  "status": "frontend_notice_gap_corrected_with_scoped_reference_evidence",
+  "tests": {
+    "earlierDocumentationArtifactRejected": {
+      "path": "build/documentation-notices/previous-artifact-rejection-02/report.json",
+      "sha256": "3c7d227e5bcfca44de6d0bb6d989219976b47e1ae0db4044ad6b00571e8e092c",
+      "sizeBytes": 1003
+    },
+    "focusedFrontendTests": 31,
+    "passedTests": 183,
+    "proof": {
+      "path": "build/release-signing/attribution-tests-01/report.json",
+      "sha256": "dd1c92aa73006b88d257b9f25a49ae7f150f32efd5edf6c7275a92e458f46a22",
+      "sizeBytes": 4128
+    },
+    "skippedTests": 0,
+    "suites": [
+      {
+        "passedTests": 112,
+        "suite": "notices"
+      },
+      {
+        "passedTests": 48,
+        "suite": "consumers"
+      },
+      {
+        "passedTests": 23,
+        "suite": "unsigned-bundle"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "path": "validation/notices/frontend.py",
+      "sha256": "dfe2c9a29bcd1515ceee4e669e84d9e8e94b76daa5fc64b85e7e31f2797de9e9",
+      "sizeBytes": 22094
+    },
+    {
+      "path": "validation/notices/test_frontend.py",
+      "sha256": "255f4c4a36483743a393480eadea657d6ab8e31e01e25ab6a1e81989a3283c19",
+      "sizeBytes": 15709
+    }
+  ]
+}

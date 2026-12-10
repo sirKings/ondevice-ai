@@ -69,6 +69,10 @@ The self-contained third-party-notices.html page is also copied to the documenta
 
 - [licenses/javascript/core-js/3.42.0/LICENSE](licenses/javascript/core-js/3.42.0/LICENSE)
 
+## css-loader 6.11.0
+
+- [licenses/javascript/css-loader/6.11.0/LICENSE](licenses/javascript/css-loader/6.11.0/LICENSE)
+
 ## csstype 3.1.3
 
 - [licenses/javascript/csstype/3.1.3/LICENSE](licenses/javascript/csstype/3.1.3/LICENSE)
@@ -349,9 +353,17 @@ The self-contained third-party-notices.html page is also copied to the documenta
 
 - [licenses/javascript/stop-iteration-iterator/1.1.0/LICENSE](licenses/javascript/stop-iteration-iterator/1.1.0/LICENSE)
 
+## style-loader 3.3.4
+
+- [licenses/javascript/style-loader/3.3.4/LICENSE](licenses/javascript/style-loader/3.3.4/LICENSE)
+
 ## util-deprecate 1.0.2
 
 - [licenses/javascript/util-deprecate/1.0.2/LICENSE](licenses/javascript/util-deprecate/1.0.2/LICENSE)
+
+## webpack 5.94.0
+
+- [licenses/javascript/webpack/5.94.0/LICENSE](licenses/javascript/webpack/5.94.0/LICENSE)
 
 ## which-boxed-primitive 1.1.1
 

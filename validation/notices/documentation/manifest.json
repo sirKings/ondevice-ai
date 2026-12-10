@@ -324,6 +324,7 @@
         "npm-column-resizer-core-1.4.0",
         "npm-combokeys-3.0.1",
         "npm-core-js-3.42.0",
+        "npm-css-loader-6.11.0",
         "npm-csstype-3.1.3",
         "npm-deep-equal-2.2.3",
         "npm-define-data-property-1.1.4",
@@ -394,12 +395,14 @@
         "npm-side-channel-weakmap-1.0.2",
         "npm-sniffr-1.3.2",
         "npm-stop-iteration-iterator-1.1.0",
+        "npm-style-loader-3.3.4",
         "npm-util-deprecate-1.0.2",
+        "npm-webpack-5.94.0",
         "npm-which-boxed-primitive-1.1.1",
         "npm-which-collection-1.0.2",
         "npm-which-typed-array-1.1.19"
       ],
-      "correspondence": "Conservative pinned runtime/static-import candidates; compiled dependency graph is not proven complete",
+      "correspondence": "Conservative pinned runtime candidates plus mapped css-loader/style-loader/webpack contributors from exact-byte production-bundle reproduction; no universal surviving-module or legal-clearance claim.",
       "path": "scripts/main.js",
       "sha256": "f67b38f8e9805d566f137a37a95e2622aa7eb018ae24ddafdf3c7e05f9eed84e",
       "sizeBytes": 692091,
@@ -842,6 +845,15 @@
         "licenses/javascript/core-js/3.42.0/LICENSE"
       ],
       "version": "3.42.0"
+    },
+    {
+      "correspondence": "Mapped package runtime sources in an exact-byte reconstructed main.js; original source-file comparisons remain separately recorded.",
+      "id": "npm-css-loader-6.11.0",
+      "name": "css-loader",
+      "noticePaths": [
+        "licenses/javascript/css-loader/6.11.0/LICENSE"
+      ],
+      "version": "6.11.0"
     },
     {
       "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
@@ -1474,6 +1486,15 @@
       "version": "1.1.0"
     },
     {
+      "correspondence": "Mapped package runtime sources in an exact-byte reconstructed main.js; original source-file comparisons remain separately recorded.",
+      "id": "npm-style-loader-3.3.4",
+      "name": "style-loader",
+      "noticePaths": [
+        "licenses/javascript/style-loader/3.3.4/LICENSE"
+      ],
+      "version": "3.3.4"
+    },
+    {
       "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
       "id": "npm-util-deprecate-1.0.2",
       "name": "util-deprecate",
@@ -1481,6 +1502,15 @@
         "licenses/javascript/util-deprecate/1.0.2/LICENSE"
       ],
       "version": "1.0.2"
+    },
+    {
+      "correspondence": "Mapped generated webpack runtime contributor in an exact-byte reconstructed main.js; not a legal applicability conclusion.",
+      "id": "npm-webpack-5.94.0",
+      "name": "webpack",
+      "noticePaths": [
+        "licenses/javascript/webpack/5.94.0/LICENSE"
+      ],
+      "version": "5.94.0"
     },
     {
       "correspondence": "Pinned frontend/header/static-import runtime candidate; survival in compiled output is not universally proven",
@@ -1521,8 +1551,8 @@
   "files": [
     {
       "path": "index.md",
-      "sha256": "aa014efaa130c7b5abedb9f55d0938037e373e023a92ea2c39bf1818a9b8dff6",
-      "sizeBytes": 12358
+      "sha256": "e2b0337bf74fb154da718a343e46a6cd89391c300e22a348a8641dfefb3fff4e",
+      "sizeBytes": 12712
     },
     {
       "path": "licenses/fonts/inter/fontsource-5.2.5-LICENSE.txt",
@@ -1608,6 +1638,11 @@
       "path": "licenses/javascript/core-js/3.42.0/LICENSE",
       "sha256": "83ed88fba5135357a011243ac1d518ddd3f0a2815ff0faabdd2fd7a85ba4aa98",
       "sizeBytes": 1064
+    },
+    {
+      "path": "licenses/javascript/css-loader/6.11.0/LICENSE",
+      "sha256": "9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e",
+      "sizeBytes": 1071
     },
     {
       "path": "licenses/javascript/csstype/3.1.3/LICENSE",
@@ -1970,9 +2005,19 @@
       "sizeBytes": 1071
     },
     {
+      "path": "licenses/javascript/style-loader/3.3.4/LICENSE",
+      "sha256": "9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e",
+      "sizeBytes": 1071
+    },
+    {
       "path": "licenses/javascript/util-deprecate/1.0.2/LICENSE",
       "sha256": "0154425673db15cdfa80ecba2c9b1f1a867f7197a006764712849bfc3a93cbb7",
       "sizeBytes": 1102
+    },
+    {
+      "path": "licenses/javascript/webpack/5.94.0/LICENSE",
+      "sha256": "9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e",
+      "sizeBytes": 1071
     },
     {
       "path": "licenses/javascript/which-boxed-primitive/1.1.1/LICENSE",
@@ -2006,13 +2051,13 @@
     },
     {
       "path": "provenance/notice-origins.json",
-      "sha256": "9bdf395da58fcafa6daae0cb55cc13084013334fe861450eba78c15819025db6",
-      "sizeBytes": 59850
+      "sha256": "ee080c0c821140adb76144f8ebd8a498230cefe70caad718008fdba2a426c8ed",
+      "sizeBytes": 62230
     },
     {
       "path": "third-party-notices.html",
-      "sha256": "d5b9027756f83392a4d474a9a5e2699d30caf7a4b96ea8ce2057e4914a3d54ec",
-      "sizeBytes": 161574
+      "sha256": "4f0faa90e86180844cdcf267ae7fca8118cd86b96e865e95a528d2954bde260f",
+      "sizeBytes": 165185
     }
   ],
   "generatedMetadata": [
@@ -2023,8 +2068,8 @@
   "scope": "Pinned asset-byte and retained notice delivery evidence; not complete compiled-component/source mapping, legal clearance or publication approval.",
   "unresolved": {
     "compiledFrontend": [
-      "Complete surviving-module/source correspondence for compiled main.js and main.css remains unproven; no JavaScript/webpack frontend build or downloaded frontend/npm code was executed.",
-      "Source-map/bundler output proof, classification of optimized-away/type-only candidates, and any applicable notices outside the recorded selected closure remain review work.",
+      "Two production assets were reproduced byte for byte locally; mapped source entries are recorded separately. This does not prove universal optimized-module survival or legal sufficiency.",
+      "Source-map contents include transformed source and seven explicit virtual webpack bootstrap/runtime entries; these are not all original-source byte matches.",
       "Exact original license text retention is not a determination of license compatibility, trademark permission, final recipient accessibility or legal sufficiency."
     ],
     "fontAttributionVariants": [

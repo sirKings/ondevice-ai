@@ -1385,5 +1385,56 @@
       "sizeBytes": 4399,
       "sourceUrl": "https://raw.githubusercontent.com/JetBrains/JetBrainsMono/bb91b14fbbf0c5295165d993983571b9e70eaca8/OFL.txt"
     }
+  },
+  {
+    "resourcePath": "licenses/javascript/css-loader/6.11.0/LICENSE",
+    "source": {
+      "archiveIntegrityVerified": true,
+      "archiveSha256": "04d7406af8f76ddb0b11bf3a674573f8513379c87a70ac8e09b91ea2b39b130f",
+      "archiveSizeBytes": 30047,
+      "component": "css-loader",
+      "integrity": "sha512-CTJ+AEQJjq5NzLga5pE39qdiSV56F8ywCIsqNIRF0r7BDgWsN25aazToqAFg7ZrtA/U016xudB3ffgweORxX7g==",
+      "lockPath": "node_modules/@jetbrains/ring-ui/node_modules/css-loader",
+      "sha256": "9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e",
+      "sizeBytes": 1071,
+      "sourceMember": "package/LICENSE",
+      "sourceUrl": "https://registry.npmjs.org/css-loader/-/css-loader-6.11.0.tgz",
+      "upstreamLockIntegrityOriginallyPresent": false,
+      "version": "6.11.0"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/style-loader/3.3.4/LICENSE",
+    "source": {
+      "archiveIntegrityVerified": true,
+      "archiveSha256": "7681d6e7c5832272f3eeaed6a77cd241f6add2e48bc63308c84c4ceff43033dc",
+      "archiveSizeBytes": 18968,
+      "component": "style-loader",
+      "integrity": "sha512-0WqXzrsMTyb8yjZJHDqwmnwRJvhALK9LfRtRc6B4UTWe8AijYLZYZ9thuJTZc2VfQWINADW/j+LiJnfy2RoC1w==",
+      "lockPath": "node_modules/@jetbrains/ring-ui/node_modules/style-loader",
+      "sha256": "9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e",
+      "sizeBytes": 1071,
+      "sourceMember": "package/LICENSE",
+      "sourceUrl": "https://registry.npmjs.org/style-loader/-/style-loader-3.3.4.tgz",
+      "upstreamLockIntegrityOriginallyPresent": true,
+      "version": "3.3.4"
+    }
+  },
+  {
+    "resourcePath": "licenses/javascript/webpack/5.94.0/LICENSE",
+    "source": {
+      "archiveIntegrityVerified": true,
+      "archiveSha256": "5dcc6331cc48e04b8540ed076d086cc22f3b544448bb2495f9dc94e6c0328bd5",
+      "archiveSizeBytes": 994110,
+      "component": "webpack",
+      "integrity": "sha512-KcsGn50VT+06JH/iunZJedYGUJS5FGjow8wb9c0v5n1Om8O1g4L6LjtfxwlXIATopoQu+vOXXa7gYisWxCoPyg==",
+      "lockPath": "node_modules/webpack",
+      "sha256": "9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e",
+      "sizeBytes": 1071,
+      "sourceMember": "package/LICENSE",
+      "sourceUrl": "https://registry.npmjs.org/webpack/-/webpack-5.94.0.tgz",
+      "upstreamLockIntegrityOriginallyPresent": true,
+      "version": "5.94.0"
+    }
   }
 ]

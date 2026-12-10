@@ -41,6 +41,16 @@ the unused temporary runner and its private working directories were removed.
 Paid hosted runs are stopped. Complete candidate CI, real-key signing and public
 publication remain unverified; local checks do not close those gates.
 
+The later [native/Maven attribution review](../../validation/releases/results/2026-12-09/native-maven-attribution.json)
+inspected the 26 remaining auxiliary AAR archives, retained exact-version
+Reactive Streams terms and rechecked native notice delivery. The separate
+[frontend review](../../validation/releases/results/2026-12-09/documentation-frontend.json)
+reproduced the JavaScript and CSS assets byte for byte and identified three missing
+runtime notice records. Their original texts are retained in the updated
+103-resource documentation bundle. Exact native binary/source correspondence,
+the Kotlin aggregate's linked-runtime attribution and legal clearance remain
+open; these engineering checks do not complete the license review.
+
 `PASS` below means the named evidence exists within its stated scope.
 `NOT_RUN` means the check has not been established for the release candidate.
 `PENDING` identifies work underway; `BLOCKED` identifies a missing prerequisite
