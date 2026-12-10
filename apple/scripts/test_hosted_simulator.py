@@ -64,7 +64,7 @@ class HostedSimulatorTests(unittest.TestCase):
 
     def assert_owned_cleanup(self, events):
         cleanup = [(phase, arguments, seconds) for phase, arguments, seconds in events if phase in {"shutdown", "delete"}]
-        self.assertEqual(cleanup, [("shutdown", ["xcrun", "simctl", "shutdown", OWNED], 30),
+        self.assertEqual(cleanup, [("shutdown", ["xcrun", "simctl", "shutdown", OWNED], 90),
                                    ("delete", ["xcrun", "simctl", "delete", OWNED], 30)])
 
     def test_host_guard_blocks_every_command_for_local_self_hosted_wrong_os_and_missing_flags(self):
@@ -94,6 +94,7 @@ class HostedSimulatorTests(unittest.TestCase):
         self.assertEqual(report["inventory"], {"runtimeCount": 2, "availableRuntimeCount": 1, "deviceCount": 1,
                                                "deviceStateCounts": {"Shutdown": 1, "Booted": 0, "Booting": 0, "Shutting Down": 0}})
         self.assertFalse(report["ownedDeviceCreated"])
+        self.assertFalse(report["ownedDeviceBootReady"])
         self.assertEqual([], report["cleanup"])
         for private in (OWNED, OTHER, RUNTIME, "PRIVATE-"):
             self.assertNotIn(private, json.dumps(report))
@@ -145,14 +146,15 @@ class HostedSimulatorTests(unittest.TestCase):
                 self.assertEqual(0, report["inventory"]["availableRuntimeCount"])
                 self.assertEqual("device-inventory", events[-1][0])
 
-    def test_probe_keeps_existing_lifecycle_bounds_and_cleans_only_owned_uuid(self):
+    def test_probe_has_bounded_lifecycle_and_cleans_only_owned_uuid(self):
         report, events = self.run_mode()
         self.assertEqual(("passed", "complete", 0), (report["status"], report["phase"], report["exitCode"]))
         self.assertTrue(report["ownedDeviceCreated"])
+        self.assertTrue(report["ownedDeviceBootReady"])
         self.assertEqual([(phase, seconds) for phase, _, seconds in events],
                          [("shutdown-all", 60), ("runtime-inventory", 15), ("device-inventory", 15),
                           ("selection", 60), ("create", 60), ("boot", 60), ("bootstatus", 180),
-                          ("shutdown", 30), ("delete", 30)])
+                          ("shutdown", 90), ("delete", 30)])
         self.assertEqual(events[3][1], [sys.executable, str(health.SCRIPTS / "select_simulator.py")])
         self.assertEqual(events[4][1], ["xcrun", "simctl", "create", "OnDeviceAI Hosted Simulator Probe", DEVICE, RUNTIME])
         self.assertEqual(events[6][1], ["xcrun", "simctl", "bootstatus", OWNED, "-b"])
@@ -163,6 +165,7 @@ class HostedSimulatorTests(unittest.TestCase):
     def test_readiness_failure_keeps_original_error_and_still_attempts_both_owned_cleanups(self):
         report, events = self.run_mode(failures={"bootstatus": 124, "shutdown": 11, "delete": 12})
         self.assertEqual(("bootstatus", 124), (report["phase"], report["exitCode"]))
+        self.assertFalse(report["ownedDeviceBootReady"])
         self.assert_owned_cleanup(events)
         self.assertEqual([11, 12], [entry["exitCode"] for entry in report["cleanup"]])
         self.assertEqual(1, sum(phase == "shutdown-all" for phase, _, _ in events))
@@ -208,6 +211,7 @@ class HostedSimulatorTests(unittest.TestCase):
             with self.subTest(phase=phase):
                 report, events = self.run_mode(failures={phase: 23})
                 self.assertEqual(("failed", phase, 23), (report["status"], report["phase"], report["exitCode"]))
+                self.assertTrue(report["ownedDeviceBootReady"])
                 self.assert_owned_cleanup(events)
 
     def test_command_exceptions_are_sanitized_and_cleanup_is_retained(self):

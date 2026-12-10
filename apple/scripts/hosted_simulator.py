@@ -112,7 +112,8 @@ def run(mode, runner=None):
     runner = command if runner is None else runner
     report = {"schemaVersion": 1, "kind": "github-hosted-simulator-health", "mode": mode,
               "hostedRunnerVerified": False, "status": "failed", "phase": "not-started",
-              "exitCode": 2, "ownedDeviceCreated": False, "cleanup": []}
+              "exitCode": 2, "ownedDeviceCreated": False, "ownedDeviceBootReady": False,
+              "cleanup": []}
     owned = failure = None
     try:
         require_hosted()
@@ -140,13 +141,16 @@ def run(mode, runner=None):
             report["ownedDeviceCreated"] = True
             invoke(runner, ["xcrun", "simctl", "boot", owned], 60, "boot")
             invoke(runner, ["xcrun", "simctl", "bootstatus", owned, "-b"], 180, "bootstatus")
+            report["ownedDeviceBootReady"] = True
     except HealthError as error:
         failure = error
     finally:
         if owned is not None:
-            for phase in ("shutdown", "delete"):
+            # A cold hosted simulator can finish booting yet take over 30 seconds
+            # to shut down. Keep both cleanup operations mandatory and bounded.
+            for phase, seconds in (("shutdown", 90), ("delete", 30)):
                 try:
-                    invoke(runner, ["xcrun", "simctl", phase, owned], 30, phase)
+                    invoke(runner, ["xcrun", "simctl", phase, owned], seconds, phase)
                     report["cleanup"].append({"phase": phase, "exitCode": 0})
                 except HealthError as error:
                     report["cleanup"].append({"phase": phase, "exitCode": error.exit_code})
