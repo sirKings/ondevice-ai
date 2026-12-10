@@ -15,11 +15,11 @@ Kotlin objects, keep conversation context, and answer questions from local notes
 - **Ask your documents:** index app-owned text with local embeddings, retrieve
   relevant passages, and generate an answer with source references.
 
-**Release preparation:** `0.1.0-alpha1` is not published yet. The Maven Central
-and Swift Package Manager declarations below describe the planned first-alpha
-installation and will resolve after publication. The SDK is experimental and
-Apache-2.0 licensed; see [support and limitations](docs/support.md) and the
-[draft alpha notes](docs/releases/alpha-release-notes.md).
+**Experimental alpha:** the examples below target `0.1.0-alpha1`. Check
+[Releases](https://github.com/sirKings/ondevice-ai/releases) for published version
+availability. The SDK is Apache-2.0 licensed; see
+[support and limitations](docs/support.md) and the
+[alpha notes](docs/releases/alpha-release-notes.md).
 
 ## Quick start
 
@@ -43,7 +43,7 @@ dependencyResolutionManagement {
 }
 ```
 
-Native Swift apps use **Swift Package Manager**, which will deliver prebuilt
+Native Swift apps use **Swift Package Manager**, which delivers prebuilt
 XCFrameworks and the Swift companion sources. Kotlin imports remain
 `dev.ondevice.ai.*`; the Maven group is `io.github.sirkings.ondeviceai`.
 The [publication plan](docs/releases/publication-proposal.md) tracks delivery.
@@ -109,7 +109,7 @@ Use Apple's on-device Foundation Models provider from SwiftUI or UIKit. For
 app-managed weights, the separate [LiteRT Swift product](apple/README.md#downloaded-models)
 provides the native backend.
 
-For the planned first alpha, add the package in Xcode:
+Add the package in Xcode:
 
 1. Choose **File → Add Package Dependencies**.
 2. Enter `https://github.com/sirKings/ondevice-ai.git`.
@@ -117,7 +117,7 @@ For the planned first alpha, add the package in Xcode:
 4. Add **OnDeviceAIApple** to your app target. The optional products are
    **OnDeviceAILiteRT**, **OnDeviceAIOnnx**, and **OnDeviceAINotices**.
 
-For a Swift package, the dependency declaration will be:
+For a Swift package, declare:
 
 ```swift
 .package(
@@ -127,9 +127,9 @@ For a Swift package, the dependency declaration will be:
 ```
 
 Add `.product(name: "OnDeviceAIApple", package: "ondevice-ai")` to the consuming
-target's dependencies. SwiftPM will download the prebuilt framework assets and
+target's dependencies. SwiftPM downloads the prebuilt framework assets and
 companion sources as part of package resolution. No SDK framework build is part
-of this consumer setup. This version remains unpublished, as noted above.
+of this consumer setup. Published versions are listed on the Releases page above.
 
 Initialize once in your SwiftUI `App.init` or equivalent application startup:
 
@@ -227,7 +227,7 @@ suspend fun summarizeNotes(notes: String): InferenceResult<TextResponse> =
     OnDeviceAi.generate("Summarize these notes in three bullets:\n$notes")
 ```
 
-On Android, construct the provider as shown above. KMP core modules will resolve from
+On Android, construct the provider as shown above. KMP core modules resolve from
 Maven Central using Gradle's platform variants. Apple backend packaging for a
 KMP app-owned core remains pending: the standalone SwiftPM package above contains
 its own Kotlin core and must not be added beside a KMP app's independent core.
