@@ -2,8 +2,13 @@
 
 The selected first alpha is `io.github.sirkings.ondeviceai:*:0.1.0-alpha1`,
 maintained as `sirKings` without a personal POM email. Native Swift installation
-will use the existing `sirKings/ondevice-ai` repository. The repository remains
-private; these preparation steps do not create a public package or release.
+will use the existing `sirKings/ondevice-ai` repository, whose source became
+public on 10 December 2026. The
+[source-launch record](../../validation/releases/results/2026-12-10/public-source-launch.json)
+is separate from package publication. A fresh standalone Swift candidate has
+passed local consumption and its root feed is applied to the checkout. Release
+tag creation, binary upload, URL reachability and hosted installation acceptance
+remain pending; packages are not public merely because their source is public.
 
 ## Maven namespace and publisher access
 
@@ -19,13 +24,13 @@ On 8 December 2026 the maintainer signed in, then authorized a temporary empty
 public GitHub repository for the portal's ownership challenge. The namespace
 request was registered, ownership verification submitted, and the signed-in
 portal subsequently showed **`io.github.sirkings` — Verified**. The library
-repository remains private. The empty verification repository is retained;
+repository was still private during that 8 December check. The empty verification repository is retained;
 no source or release artifact was uploaded to it.
 
 This permits the explicit local candidate to declare
 `release.namespaceConfirmed=true`; defaults remain unset. It does not establish
-that Central has accepted any package. No publisher token or signing key was
-created, and no terms were accepted by the agent. Never put portal tokens,
+that Central has accepted any package. That namespace-verification operation
+created no publisher token or signing key, and accepted no terms. Never put portal tokens,
 private keys or passphrases in this repository or a chat reply.
 
 The existing metadata gate checks syntax and approval declarations; it cannot
@@ -75,9 +80,9 @@ when a required archive is missing or contains only a landing page. Inspect the
 generated API reference before release; archive checks do not establish API
 coverage, correctness, legal clearance or Central acceptance.
 
-## Verified notice delivery and unsigned review
+## Historical notice delivery and unsigned review — 8 December
 
-The final local notice stage, `build/maven-staging-alpha-notices-02`, passed
+The earlier local notice stage, `build/maven-staging-alpha-notices-02`, passed
 `stageLibraries`, `validateReleaseMetadata` and ktlint. The
 [receipt](../../validation/releases/results/2026-12-08/documentation-notice-delivery.json)
 records actual-byte verification of all **88 staged javadoc aliases**. Each
@@ -105,18 +110,37 @@ The corrected source passed **649 Python tests across twelve suites**, including
 The initial 645-test run and prototype receipt remain historical.
 No new model/cloud inference, device, simulator or ABI
 test ran, and the SDK public API is unchanged. This stage made no GitHub push,
-Actions run or account change; the library remains private and its namespace
-remains verified. Earlier receipts and counts retain their original scope.
+Actions run or account change; the library was private then and its namespace
+was verified. Earlier receipts and counts retain their original scope.
+The [10 December frontend stage](../../validation/releases/results/2026-12-10/documentation-frontend-stage.json)
+records the later notice correction and byte delivery; the 100-resource counts
+above do not describe the updated 103-resource documentation bundle.
 
 ## Swift root-manifest candidate
 
-The [local Apple distribution](apple-distribution.md) already has consumer proof.
-Public SwiftPM delivery needs a root `Package.swift` whose source targets use
-`apple/Sources`, including the generated notice resources. Its three binary
-targets must identify versioned ZIP assets with the exact tested checksums.
+The fresh [Apple distribution candidate](apple-distribution.md),
+`standalone-release-01`, passed six local Swift consumer tests with zero failures
+on 10 December. It contains 167 file records and 152 resource records, including
+the verified Kotlin/runtime attribution bundle and native source-access
+information. This consumer uses packaged SDK archives with no source-checkout
+fallback; it does not establish public download availability or final app signing.
+
+The generated root `Package.swift` now uses `apple/Sources`, including the
+notice resources, and binds its three versioned ZIP targets to the candidate's
+exact checksums. The refreshed first-party ZIP is 6,996,482 bytes with SHA-256
+`5eba9da85409fa148a1d6153bb7be21dbe2acab408de3783521b0ec7d6b8e2b4`;
+the unchanged vendor ZIPs retain their official pins.
 [Apple documents this binary-package format](https://developer.apple.com/documentation/xcode/distributing-binary-frameworks-as-swift-packages).
 
-Prepare and inspect an overlay in a new ignored build directory. It includes
+The `monorepo-release-01` overlay has 164 bound files and three remote asset
+references. It has been applied: 152 files were added and 12 existing files
+were already byte-identical. The tool's delivery plan records its initial
+unapplied state; applying the overlay does not upload the three binary assets.
+Native Swift apps use this standalone feed. Existing KMP apps continue to own
+their single Kotlin framework and use the separate app-owned companion described
+in the [distribution guide](apple-distribution.md#app-owned-kmp-core).
+
+For another preparation, inspect an overlay in a new ignored directory. It includes
 source/notice resources, a remote manifest and a delivery plan; it does not copy
 the three SDK binaries into Git, apply files to the checkout, tag a commit or
 upload an asset. Upstream notice/source-evidence archives remain notice
@@ -124,19 +148,22 @@ resources; they are distinct from the SDK XCFramework ZIPs.
 
 ```sh
 python3 apple/scripts/prepare_swift_feed.py \
-  --candidate build/apple-distribution/standalone-02 \
+  --candidate build/apple-distribution/standalone-release-01 \
   --release-base-url https://github.com/sirKings/ondevice-ai/releases/download/0.1.0-alpha1 \
   --layout monorepo --output build/swift-feed/monorepo-review-1
 
 swift package --package-path build/swift-feed/monorepo-review-1 dump-package
 ```
 
-The proposed release-asset prefix is
+The selected release-asset prefix is
 `https://github.com/sirKings/ondevice-ai/releases/download/0.1.0-alpha1`.
-It is a plan, not a verified download location. Parsing the manifest locally
+Its reachability, upload and release tag are still pending. Parsing the manifest locally
 does not establish that assets are public, reachable or installable from a
-remote SwiftPM URL. Keep the existing source-checkout package separate until
-the public candidate is frozen and the actual hosted consumer passes.
+remote SwiftPM URL. Keep the maintainer source-checkout path separate from
+consumer installation. After publishing the reviewed tag and checksum-matched
+assets, the [hosted SwiftPM consumer](../../validation/consumers/apple-swift/README.md#hosted-swiftpm-acceptance)
+must verify the resolved repository, version and tag commit and pass its tests
+without a local SDK fallback.
 
 ## Final delivery gates
 
@@ -155,13 +182,19 @@ unique-library-name header substitutions for the new group. Every declaration,
 target and remaining byte matched; tracked ABI references were not edited.
 
 Preserve the local candidate receipts and verify the exact final source,
-binary, POM and documentation bytes after the remaining changes. Complete
-notice/corresponding-source review, final signed-app checks, publisher credentials
-and upload configuration, public authorship review and verified private
-vulnerability reporting remain open. Selected JS package/root/Prism and font
-package/project notices are now delivered and byte-verified, as recorded above.
-The full surviving-module graph of compiled `main.js`/`main.css` and overall
-native/Maven source and legal review remain open. The earlier
+binary, POM and documentation bytes after the remaining changes. The approved
+public source/history transition and private-reporting setting checks are now
+recorded in the [source-launch receipt](../../validation/releases/results/2026-12-10/public-source-launch.json);
+notification delivery remains unverified. The current Swift candidate retains
+the original Kotlin/runtime attribution and reviewed native source-access
+information, while final app notice presentation/signing and broader platform
+qualification remain separate checks. Publisher credentials, signatures, upload
+configuration, immutable tag/source binding and actual hosted consumers remain
+publication work.
+
+The later frontend review records mapped source correspondence and the three
+missing notice corrections. It does not claim universal optimized-module
+survival or complete native/Maven legal compliance. The earlier
 [asset inventory](../../validation/releases/results/2026-12-08/documentation-assets.json)
 retains its historical exact resource hashes and review gaps; the new
 notice-delivery receipt records the later retained-text delivery. Enable remote publishing

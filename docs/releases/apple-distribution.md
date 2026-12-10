@@ -1,4 +1,4 @@
-# Local Swift and KMP iOS distribution candidates
+# SwiftPM and KMP iOS distribution candidates
 
 The selected alpha is `io.github.sirkings.ondeviceai` / `0.1.0-alpha1`.
 The two consumer paths have different Kotlin framework owners:
@@ -8,10 +8,14 @@ The two consumer paths have different Kotlin framework owners:
 - A KMP app consumes Maven KLIBs, exports them through its own `OnDeviceAI`
   umbrella and compiles the Swift companion against that single core.
 
-These are local candidates, not public packages. The parent Central namespace is
-verified, while publisher setup, complete notices/source mapping, final signed-app
-embedding and broader device acceptance remain separate gates. No artifact is
-uploaded, signed or tagged by this workflow.
+The source repository has been public since 10 December 2026. The refreshed
+standalone candidate has passed local Swift consumption, and its root SwiftPM
+manifest and notice resources are now applied to the checkout. Public asset
+availability, release-tag creation and hosted SwiftPM acceptance remain pending;
+the applied manifest does not yet establish an installable public package.
+Maven publisher setup, final signed-app embedding and broader device acceptance
+remain separate checks. The preparation tools themselves do not upload, sign or
+tag artifacts.
 
 ## Matrix and inputs
 
@@ -26,6 +30,20 @@ cached dependencies. The producer uses Gradle offline. SDK archives and
 packaging downloads neither SDKs nor weights.
 
 ## Standalone Swift candidate
+
+On 10 December, `producer-release-01` produced a fresh Release framework and
+`standalone-release-01` packaged it with the verified native and Kotlin notice
+bundles. Its independent Swift-only consumer passed **six tests with zero
+failures**, using those packaged archives with no SDK checkout fallback.
+The candidate contains **167 file records and 152 resource records**. Its new
+`OnDeviceAI.xcframework.zip` is **6,996,482 bytes**, SHA-256
+`5eba9da85409fa148a1d6153bb7be21dbe2acab408de3783521b0ec7d6b8e2b4`.
+The ONNX and LiteRT ZIPs retain their official pins. Producer provenance,
+source-input records and the candidate manifest remain in the corresponding
+ignored `build/apple-distribution/` directories; this is local candidate evidence,
+not a claim of publication or final signed-app acceptance.
+
+For another preparation, choose new output directories:
 
 ```sh
 python3 apple/scripts/build_distribution_framework.py standalone \
@@ -63,11 +81,16 @@ ONNX/LiteRT archives retain their exact pins. The first-party ZIP is determinist
 Swift users add this prepared directory as a local Xcode package. The native
 [sample](../../samples/ios/README.md) shows global initialization and streaming.
 
-`OnDeviceAINotices.directoryURL` exposes the supplied evidence. Its presence does
-not establish complete Kotlin/native attribution, corresponding source or app
-compliance. All three archives are included; product selection does not prove
-lazy downloads. Exporting session/structured types does not automatically provide
-ergonomic Swift Codable/async façades for Kotlin generics and lifecycle APIs.
+`OnDeviceAINotices.directoryURL` exposes the supplied evidence. The current
+candidate includes **21 original Kotlin/runtime attribution records**, stored as
+17 content-addressed objects plus their manifest and index, and reviewed
+[native source-access information](../../validation/notices/native-source-information.md).
+The local Swift consumer checked these resources, including the exact native
+source-information bytes. This does not establish per-symbol vendor attribution
+or downstream app compliance. All three archives are included; product selection
+does not prove lazy downloads. Exporting session/structured types does not
+automatically provide ergonomic Swift Codable/async façades for Kotlin generics
+and lifecycle APIs.
 
 The [isolated Swift consumer](../../validation/consumers/apple-swift/README.md)
 checks pins and the complete file inventory before testing synthetic streaming,
@@ -119,12 +142,20 @@ Optional `--release-base-url` emits a draft remote manifest with final checksums
 it uploads nothing and does not verify reachable URLs. It uses the prepared
 package's source layout, not this monorepo's root layout.
 
-The maintainer selected the existing repository root for the native Swift feed.
-Prepare its separate overlay without applying files to the checkout:
+The existing repository root is the native Swift feed location. The current
+`monorepo-release-01` overlay was generated from `standalone-release-01` and
+contains **164 bound files, six explicit `apple/Sources` targets, three remote
+binary/checksum references and zero package dependencies**. Applying it added
+152 files; the other 12 existing files were already byte-identical. The root
+`Package.swift` and generated notice resources are now present in the checkout.
+The generator's saved plan retains its original `prepared_not_applied` status;
+the subsequent application is a separate operation.
+
+To reproduce preparation in a new ignored directory:
 
 ```sh
 python3 apple/scripts/prepare_swift_feed.py \
-  --candidate build/apple-distribution/standalone-02 \
+  --candidate build/apple-distribution/standalone-release-01 \
   --release-base-url https://github.com/sirKings/ondevice-ai/releases/download/0.1.0-alpha1 \
   --layout monorepo --output build/swift-feed/monorepo-review-1
 
@@ -132,32 +163,36 @@ swift package --package-path build/swift-feed/monorepo-review-1 dump-package \
   > build/swift-feed/monorepo-review-1-dump.json
 ```
 
-The real overlay contains 144 bound files, six explicit `apple/Sources` targets,
-three remote binary/checksum references and zero package dependencies.
-`monorepo-02` is byte-identical to the `monorepo-01` overlay that passed
-`dump-package`; all 22 focused feed tests pass. Ordinary sources match repository
-originals. Hash-bound upstream notice text ZIP resources remain unchanged, while
-the three SDK XCFramework ZIPs are not copied into the feed. Raw manifest dumps
-stay in ignored local output; share the sanitized
-[delivery receipt](../../validation/releases/results/2026-12-08/public-delivery.json).
+The earlier 8 December `monorepo-01`/`monorepo-02` overlays contained 144 bound
+files and had separate local manifest/fixture-test proof. Those counts and the
+older `standalone-02` package remain historical. The refreshed overlay adds the
+Kotlin attribution resources and native source-information document. Ordinary
+Swift sources still match repository originals. Hash-bound upstream notice text
+ZIP resources remain unchanged, while the three SDK XCFramework ZIPs are not
+copied into Git. Raw manifest dumps stay in ignored local output. The historical
+[delivery receipt](../../validation/releases/results/2026-12-08/public-delivery.json)
+retains the earlier preparation proof.
 
-The root manifest and generated notice resources remain unapplied in the working
-checkout. URLs are planned, not checked or uploaded. Local manifest parsing
-performs no dependency resolution or binary download and does not establish
-public reachability. See [public delivery](public-delivery.md) for the remaining
-asset, tag, publisher and signed-app gates.
+The release URLs are still planned, with reachability, asset upload and tag
+creation pending. Local manifest parsing performs no dependency resolution or
+binary download and does not establish public reachability. After publication,
+the [hosted consumer](../../validation/consumers/apple-swift/README.md#hosted-swiftpm-acceptance)
+must resolve the exact version and reviewed tag commit before its tests can
+establish hosted consumption. See [public delivery](public-delivery.md) for the
+remaining asset, tag, publisher and signed-app checks.
 
 POM metadata and namespace declarations remain separate from staging. The
 signed-in portal now verifies `io.github.sirkings`; the explicit candidate may
 declare `release.namespaceConfirmed=true`, while defaults remain unset. The
-earlier namespace-negative check remains historical. The later documented Maven
+earlier namespace-negative check remains historical. The 8 December Maven
 selection `build/maven-staging-alpha-docs-04` passed staging, required-documentation
 audit, metadata validation and full ktlint: all 88 documentation archives have
 verified module identity, and all 88 POMs match the selected public fields with
-personal email absent. It is separate from the earlier Apple consumer selection.
-Generated documentation asset attribution remains open, including seven
-JavaScript files and ten fonts in core; the documentation shape pass is not
-clearance or a new ABI pass. No remote destination or signing flow is enabled
-by coordinate overrides. See
+personal email absent. It is separate from the refreshed Apple consumer selection.
+The [10 December notice stage](../../validation/releases/results/2026-12-10/documentation-frontend-stage.json)
+records the later frontend notice correction and delivery checks; the older
+stage does not describe that updated bundle. Neither documentation shape checks
+nor retained notices establish universal source correspondence or a new ABI
+pass. No remote destination or signing flow is enabled by coordinate overrides. See
 [alpha readiness](alpha-readiness.md) for final source/history, notices, consumers,
 signing and device gates.

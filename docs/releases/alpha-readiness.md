@@ -1,5 +1,14 @@
 # Experimental alpha readiness
 
+Current release preparation: **10 December 2026**. The repository is public and
+the maintainer has requested the first alpha release. The corrected hosted
+[simulator preflight](https://github.com/sirKings/ondevice-ai/actions/runs/48637398779)
+passed. The [fresh Swift package candidate](../../validation/releases/results/2026-12-10/swift-package-candidate.json)
+passed all six isolated local consumer tests, and its checksum-bound root SwiftPM
+feed is applied. Final candidate CI, real-key signing, public package delivery
+and public-registry consumer checks remain pending. Earlier sections retain
+their historical evidence and scopes.
+
 Assessment and progress date: **8 December 2026**. Initial audited source baseline:
 `644be8cd11e9e3ba90817a642ad6b9636351cf2c`. This is a local preparation
 assessment, not publication approval or a complete security/license audit.
@@ -659,5 +668,6 @@ the later private repository creation, reviewed-history push and hosted CI were
 explicitly authorized as recorded above. This documentation update performed no
 device operations or source/artifact uploads. The later empty public namespace
 challenge repository and portal submission had their own explicit approval.
-The library repository remains private; tags, package signing and public package
-publication require their own delivery gates.
+The repository became public with explicit approval on 10 December. The later
+release request authorizes publication work; tags, package signing and public
+package acceptance still require their concrete artifact checks.
