@@ -8,7 +8,8 @@ struct OnDeviceAiCmpApp: App {
     init() {
         // This Kotlin entry point calls OnDeviceAi.initialize(...) exactly once.
         let slowScriptedTestMode = ProcessInfo.processInfo.arguments.contains("--sample-slow-stream")
-        MainViewControllerKt.initializeCmpSample(slowScriptedTestMode: slowScriptedTestMode)
+        let useScriptedDemo = ProcessInfo.processInfo.arguments.contains("--sample-scripted")
+        MainViewControllerKt.initializeCmpSample(useScriptedDemo: useScriptedDemo, slowScriptedTestMode: slowScriptedTestMode)
     }
 
     var body: some Scene {

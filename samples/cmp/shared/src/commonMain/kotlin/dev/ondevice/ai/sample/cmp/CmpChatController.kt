@@ -17,6 +17,7 @@ data class CmpChatState(
     val preview: String = "",
     val reply: String = "",
     val notice: String? = null,
+    val providerStatus: String? = null,
 )
 
 /**
@@ -25,6 +26,7 @@ data class CmpChatState(
  */
 class CmpChatController(
     private val scope: CoroutineScope,
+    private val completionNotice: String = "Scripted response complete.",
 ) {
     private val mutableState = MutableStateFlow(CmpChatState())
     val state = mutableState.asStateFlow()
@@ -36,7 +38,7 @@ class CmpChatController(
             mutableState.update { it.copy(notice = "Enter a message of up to 2,000 characters.") }
             return
         }
-        mutableState.value = CmpChatState(busy = true)
+        mutableState.value = CmpChatState(busy = true, providerStatus = mutableState.value.providerStatus)
         val request =
             scope.launch(start = CoroutineStart.LAZY) {
                 var completed = false
@@ -50,7 +52,7 @@ class CmpChatController(
                                 mutableState.update {
                                     it.copy(
                                         reply = event.response.text,
-                                        notice = if (completed) "Scripted response complete." else "No complete response was returned.",
+                                        notice = if (completed) completionNotice else "No complete response was returned.",
                                     )
                                 }
                             }
@@ -91,5 +93,9 @@ class CmpChatController(
 
     fun stop() {
         active?.cancel()
+    }
+
+    fun showProviderStatus(message: String) {
+        mutableState.update { it.copy(providerStatus = message) }
     }
 }

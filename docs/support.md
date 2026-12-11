@@ -9,6 +9,13 @@ The [device checklist](../validation/device/checklist.json) records the current
 acceptance status; `BLOCKED` and `OBSERVED_UNAVAILABLE` do not count as successful
 provider inference.
 
+The development branch adds separate Gradle-only native iOS modules for Apple,
+ONNX and LiteRT. They are **not included in `0.1.0-alpha1`**. See the
+[Gradle iOS guide](ios-gradle.md) for the app-owned dynamic-framework requirement
+and the distinction between these KMP artifacts and native Swift's SwiftPM
+products. Their new native packaging requires its own acceptance evidence;
+earlier companion-package hardware results do not qualify it automatically.
+
 ## Platform and provider boundaries
 
 - **Shared Kotlin:** JVM, Android API 24+, ARM64 iOS device and ARM64 iOS

@@ -25,6 +25,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.FlowCollector
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -56,6 +57,53 @@ class CmpChatControllerTest {
             assertEquals("Scripted response complete.", chat.state.value.notice)
             assertEquals("", chat.state.value.preview)
             assertFalse(chat.state.value.busy)
+        }
+
+    @Test
+    fun stopFixtureWaitsForCancellationAndCanStartAnotherRequest() =
+        runTest {
+            OnDeviceAi.initialize(
+                ScriptedDemoProvider(chunkDelayMillis = 0, waitForCancellationAfterFirstChunk = true),
+                maxOutputTokens = 128,
+            )
+            val chat = CmpChatController(this)
+            try {
+                repeat(2) {
+                    chat.send("A request to stop")
+                    runCurrent()
+                    assertEquals(SCRIPTED_REPLY.take(8), chat.state.value.preview)
+                    assertTrue(chat.state.value.busy)
+                    advanceTimeBy(600_000)
+                    runCurrent()
+                    assertEquals(SCRIPTED_REPLY.take(8), chat.state.value.preview)
+                    assertEquals("", chat.state.value.reply)
+                    assertTrue(chat.state.value.busy)
+                    chat.stop()
+                    advanceUntilIdle()
+                    assertFalse(chat.state.value.busy)
+                    assertEquals("", chat.state.value.preview)
+                    assertEquals("", chat.state.value.reply)
+                    assertEquals("Stopped. Partial text was discarded.", chat.state.value.notice)
+                }
+            } finally {
+                chat.stop()
+                advanceUntilIdle()
+            }
+        }
+
+    @Test
+    fun nativeModeKeepsItsAvailabilityAndCompletionLabelAcrossMessages() =
+        runTest {
+            OnDeviceAi.initialize(ScriptedDemoProvider(chunkDelayMillis = 10), maxOutputTokens = 128)
+            val chat = CmpChatController(this, completionNotice = "On-device response complete.")
+            chat.showProviderStatus("Apple model ready.")
+            repeat(2) {
+                chat.send("A sample prompt")
+                assertEquals("Apple model ready.", chat.state.value.providerStatus)
+                advanceUntilIdle()
+                assertEquals("On-device response complete.", chat.state.value.notice)
+                assertEquals("Apple model ready.", chat.state.value.providerStatus)
+            }
         }
 
     @Test

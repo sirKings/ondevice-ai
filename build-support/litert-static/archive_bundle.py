@@ -49,7 +49,7 @@ def archive_bundle(source, output, expected_manifest_sha256=FROZEN_MANIFEST_SHA2
         bundle.inspect_zip(archive, expected)
         lock = {
             "schemaVersion": 1, "kind": "ondevice-ai-native-bundle-lock", "id": bundle.IDENTITY,
-            "availability": "intended-release-asset-not-yet-published", "url": bundle.URL,
+            "url": bundle.URL,
             "archive": {"fileName": archive.name, "compression": "stored", **archive_pin},
             "manifest": {"path": "manifest.json", **manifest_pin},
             "memberCount": len(expected), "expandedSizeBytes": sum(row["sizeBytes"] for row in expected.values()),

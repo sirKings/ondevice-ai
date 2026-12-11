@@ -42,7 +42,11 @@ import androidx.compose.ui.unit.dp
 
 /** The same screen and controller run on Android and iOS. */
 @Composable
-fun CmpApp(controller: CmpChatController) {
+fun CmpApp(
+    controller: CmpChatController,
+    sourceTitle: String = "Scripted offline demo",
+    sourceDescription: String = "Fixed responses. No model runs and no network is used.",
+) {
     val state by controller.state.collectAsState()
     var prompt by rememberSaveable { mutableStateOf("") }
     val focusManager = LocalFocusManager.current
@@ -75,8 +79,9 @@ fun CmpApp(controller: CmpChatController) {
                     Text("Compose Multiplatform example", style = MaterialTheme.typography.titleMedium)
                     Card(Modifier.fillMaxWidth().testTag("cmp_demo_label")) {
                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("Scripted offline demo", style = MaterialTheme.typography.titleSmall)
-                            Text("Fixed responses. No model runs and no network is used.")
+                            Text(sourceTitle, style = MaterialTheme.typography.titleSmall)
+                            Text(sourceDescription)
+                            state.providerStatus?.let { Text(it, Modifier.testTag("cmp_provider_status")) }
                         }
                     }
                     Text("One shared chat screen for Android and iOS.", style = MaterialTheme.typography.bodyLarge)

@@ -22,7 +22,8 @@ kotlin {
     listOf(iosArm64(), iosSimulatorArm64()).forEach { target ->
         target.binaries.framework {
             baseName = "CmpSample"
-            isStatic = true
+            // Native iOS adapters carry their system linkage in this app-owned framework.
+            isStatic = false
             binaryOption("bundleId", "dev.ondevice.ai.sample.cmp.shared")
         }
     }
@@ -38,6 +39,9 @@ kotlin {
         commonTest.dependencies {
             implementation(kotlin("test"))
             implementation(libs.coroutines.test)
+        }
+        iosMain.dependencies {
+            implementation(project(":adapter-apple-ios"))
         }
     }
 }

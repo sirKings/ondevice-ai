@@ -228,11 +228,12 @@ suspend fun summarizeNotes(notes: String): InferenceResult<TextResponse> =
 ```
 
 On Android, construct the provider as shown above. KMP core modules resolve from
-Maven Central using Gradle's platform variants. Apple backend packaging for a
-KMP app-owned core remains pending: the standalone SwiftPM package above contains
-its own Kotlin core and must not be added beside a KMP app's independent core.
-A consumer-ready app-owned Apple companion is a separate distribution requirement;
-see the [KMP support scope](docs/support.md).
+Maven Central using Gradle's platform variants. The published `0.1.0-alpha1` does
+not include the new Gradle-only Apple backend. The implementation on `main` uses
+`iosMain` dependencies and the application's own dynamic framework; see the
+[Gradle iOS guide](docs/ios-gradle.md) and [CMP example](samples/cmp/README.md).
+It requires no SwiftPM dependency or app-written Swift backend. The standalone
+SwiftPM package above owns a separate Kotlin core and is for native Swift apps.
 
 For live UI updates, collect the stream in your screen's coroutine:
 

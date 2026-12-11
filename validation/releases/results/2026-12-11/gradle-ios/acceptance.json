@@ -1,0 +1,854 @@
+{
+  "checks": {
+    "appleCombined": {
+      "components": {
+        "adapter-apple": {
+          "evidence": [
+            "adapter-appleSuite1",
+            "adapter-appleSuite2"
+          ],
+          "failures": 0,
+          "skipped": 0,
+          "tests": 34
+        },
+        "adapter-apple-ios": {
+          "evidence": [
+            "adapter-apple-iosSuite1"
+          ],
+          "failures": 0,
+          "skipped": 0,
+          "tests": 11
+        }
+      },
+      "evidence": [
+        "postSplitNativeModules"
+      ],
+      "scope": "34 shared Apple contract cases plus 11 native Kotlin bridge cases after module isolation.",
+      "status": "passed",
+      "testCount": 45
+    },
+    "cacheLocationFixUnitAndCompile": {
+      "backendCases": 15,
+      "cacheCases": 3,
+      "cachePolicy": "app Caches, not beside installed model",
+      "deviceCompilation": "passed",
+      "evidence": [
+        "liteRtCacheFixTests",
+        "liteRtCacheFixSuite1",
+        "liteRtCacheFixSuite2"
+      ],
+      "failures": 0,
+      "nativeArchivePinsUnchanged": true,
+      "publicAbiUnchanged": true,
+      "scope": "Final06 real-model acceptance remains pending.",
+      "status": "passed",
+      "style": "passed",
+      "tests": 18
+    },
+    "canonicalAppleBridge": {
+      "allFoundationModelsReferencesWeak": true,
+      "bothTargetsCompileAndCLink": true,
+      "canonicalParser": "apple/Sources/OnDeviceAIConstraints/ConstraintSchema.swift",
+      "canonicalParserSha256": "dcfd412ce0bdbf41da647a604c49fed607296ce2ef975d5f3a8877c4f1baa42f",
+      "evidence": [
+        "canonicalBridge",
+        "canonicalBridgeTestResult",
+        "canonicalBridgeInputs",
+        "canonicalBridgeTests"
+      ],
+      "failureCount": 0,
+      "foundationModelsLoadCommand": "LC_LOAD_WEAK_DYLIB",
+      "scope": "Synthetic canonical schema/ABI tests and device/simulator compilation/linking; no positive Foundation Models inference, PCC request or minimum-OS runtime qualification.",
+      "status": "passed",
+      "testCount": 26,
+      "unchangedPreparedInputs": true
+    },
+    "ciWorkflowRegression": {
+      "evidence": [
+        "ciWorkflowRegression"
+      ],
+      "scope": "Local unit tests, not hosted CI.",
+      "secondsReported": 2.554,
+      "status": "passed",
+      "tests": 93
+    },
+    "developmentContentStage": {
+      "checksumSidecars": 2212,
+      "evidence": [
+        "developmentContentAudit",
+        "sharedChecksAndStage"
+      ],
+      "findings": 0,
+      "klibFiles": 46,
+      "payloadFiles": 553,
+      "publicationCount": 97,
+      "scope": "Historical stage02 content-only audit; later documented stages supersede documentation scope.",
+      "status": "passed"
+    },
+    "distributionTestsAfterAvailabilityCleanup": {
+      "evidence": [
+        "distributionRerun"
+      ],
+      "pinsUnchanged": true,
+      "secondsReported": 1.824,
+      "status": "passed",
+      "tests": 25
+    },
+    "documentedDevelopmentStage": {
+      "declarationHtmlPages": 1411,
+      "durationSecondsReported": 513,
+      "evidence": [
+        "documentedStageBuild",
+        "documentedStageAudit",
+        "documentedStageConsumerBinding"
+      ],
+      "executed": 1062,
+      "findings": 0,
+      "fromCache": 112,
+      "group": "dev.ondevice.ai",
+      "identityVerifiedDokkaArchives": 97,
+      "klibs": 46,
+      "libraries": 22,
+      "payloads": 650,
+      "publicAnchorPages": 107,
+      "publications": 97,
+      "requiredDokkaArchives": 97,
+      "scope": "Cache-location SDK changes need new staging/acceptance.",
+      "selectionManifestSha256": "0bb3120db58390b82d4cad455e888e5bb619eb03cb035935ece563247e6fb5aa",
+      "sidecars": 2600,
+      "stage": "03",
+      "status": "passed",
+      "tasks": 1521,
+      "testConsumedKlibsByteIdentical": 30,
+      "upToDate": 347,
+      "version": "0.1.0-SNAPSHOT"
+    },
+    "finalCmpUi": {
+      "changedInputs": 0,
+      "evidence": [
+        "cmpUi",
+        "cmpUiLog",
+        "cmpFixture",
+        "cmpFixtureLog"
+      ],
+      "exitCode": 0,
+      "failed": 0,
+      "frameworkLink": "passed",
+      "frameworkSha256": "b07d3eabf37be2dea7ae203c4b56594c76ab0ae29d60fbd8a7a1a37921429c69",
+      "frameworkUnchanged": true,
+      "hostBuildSecondsReported": 25,
+      "hostFailures": 0,
+      "hostTests": 9,
+      "ktlint": "passed",
+      "ownedShutdownDeletionAndAbsenceConfirmed": true,
+      "passed": 3,
+      "passedCases": [
+        "Gradle-linked startup",
+        "scripted completion",
+        "Stop clears preview/allows next request"
+      ],
+      "scope": "Scripted Stop fixture waits for cancellation after preview; finite fixture race corrected, no production cancellation defect established.",
+      "skip": "Native Apple unavailable; no positive generation qualification.",
+      "skipped": 1,
+      "started": 4,
+      "status": "passed_expected_native_unavailable_skip",
+      "unfinished": 0
+    },
+    "finalConsumerFixtureTests": {
+      "evidence": [
+        "finalConsumerFixtureTests"
+      ],
+      "preparerCases": 8,
+      "runnerCases": 5,
+      "status": "passed",
+      "tests": 13
+    },
+    "finalDocumentedSdkStage": {
+      "declarationHtmlPages": 1411,
+      "evidence": [
+        "finalStageBuild",
+        "finalStageAudit"
+      ],
+      "executed": 388,
+      "findings": 0,
+      "fromCache": 8,
+      "identityVerifiedDokkaArchives": 97,
+      "klibs": 46,
+      "libraries": 22,
+      "nativeArchivePinsUnchanged": true,
+      "payloads": 650,
+      "publicAnchorPages": 107,
+      "publications": 97,
+      "requiredDokkaArchives": 97,
+      "secondsReported": 33,
+      "selectionManifestSha256": "6ec2556d2095a794e4aae04772469d3b80c5c9e2ac3532782a5300e8b94e61a7",
+      "sidecars": 2600,
+      "stage": "04",
+      "status": "passed",
+      "tasks": 1443,
+      "upToDate": 1047
+    },
+    "liteRtNative": {
+      "cApiVersion": "1.1.0",
+      "components": {
+        "evidence": [
+          "liteRtAcceptance",
+          "liteRtDeviceAndSimulator",
+          "liteRtStyleAndAbi"
+        ],
+        "failures": 0,
+        "skipped": 0,
+        "tests": 15
+      },
+      "deviceCompilation": "passed",
+      "evidence": [
+        "liteRtAcceptance",
+        "liteRtDeviceAndSimulator",
+        "liteRtStyleAndAbi"
+      ],
+      "nativeSdkVersion": "0.20.0",
+      "retainedNoticeLogicalFiles": 132,
+      "retainedNoticeUniqueObjects": 131,
+      "scope": "Historical pre-cache-fix 15 cases/device compile, bound by frozen report/logs. Mutable XML intentionally unbound before 18-case rerun.",
+      "status": "passed",
+      "testCount": 15
+    },
+    "onnxCombined": {
+      "components": {
+        "adapter-onnx": {
+          "evidence": [
+            "adapter-onnxSuite1"
+          ],
+          "failures": 0,
+          "skipped": 0,
+          "tests": 16
+        },
+        "adapter-onnx-ios": {
+          "evidence": [
+            "adapter-onnx-iosSuite1"
+          ],
+          "failures": 0,
+          "skipped": 0,
+          "tests": 13
+        }
+      },
+      "evidence": [
+        "postSplitNativeModules"
+      ],
+      "scope": "16 shared provider cases plus 13 native iOS cases, including real authored graph execution, shape/ownership/cancellation checks; no trained-model quality claim.",
+      "status": "passed",
+      "testCount": 29
+    },
+    "postCacheFixTrainedConsumer": {
+      "adjacentModelCachesUnchanged": true,
+      "cleanup": {
+        "deleteExit": 0,
+        "ownedSimulatorConfirmedAbsent": true,
+        "shutdownExit": 0
+      },
+      "consumerPlanSha256": "9ea316ad30006642da01878d66c8a4a688ba3bc3a82127920ddc55a62c662740",
+      "declaredConsumerInputsUnchanged": 15,
+      "elapsedSeconds": 96.574,
+      "evidence": [
+        "finalConsumerSummary",
+        "finalConsumerEvidence1",
+        "finalConsumerEvidence2",
+        "finalConsumerEvidence3",
+        "finalConsumerEvidence4",
+        "finalConsumerEvidence5",
+        "finalConsumerEvidence6",
+        "finalConsumerStageByteBinding"
+      ],
+      "frameworkTargets": [
+        "iosArm64",
+        "iosSimulatorArm64"
+      ],
+      "limits": [
+        "No physical-device inference",
+        "No positive eligible Apple Intelligence generation",
+        "No PCC service request or access",
+        "No live Gemini/cloud inference",
+        "No minimum-OS performance or energy qualification"
+      ],
+      "markers": [
+        "KMP_IOS_NATIVE_CONSUMER_PASS",
+        "TRAINED_QWEN_SIZE_PASS",
+        "TRAINED_LITERT_OWNED_CACHE_PASS",
+        "TRAINED_LITERT_NORMAL_PASS",
+        "TRAINED_LITERT_NATIVE_JSON_PASS",
+        "TRAINED_LITERT_CANCEL_DRAIN_ONNX_PASS",
+        "TRAINED_LITERT_RELOAD_PASS",
+        "TRAINED_LITERT_OWNED_CACHE_CLEANUP_PASS",
+        "KMP_IOS_TRAINED_LITERT_ONNX_PASS"
+      ],
+      "modelHashesBeforeAndAfterMatch": {
+        "sha256": "c4a9b7289365ab80fe599b844b77ad253eb3c53fb0e5d963d699146a6f01255e",
+        "sizeBytes": 1597922856
+      },
+      "ordinarySwiftAppLinkTargets": [
+        "iosArm64",
+        "iosSimulatorArm64"
+      ],
+      "ownedCacheCreatedAndRemovedAfterUnload": true,
+      "processExit": 0,
+      "resolvedSdkKlibs": 30,
+      "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-2",
+      "sdkGroup": "dev.ondevice.ai",
+      "sdkRepository": "build/maven-staging-kmp-ios-04",
+      "sdkSpecificConsumerFlags": [],
+      "sdkVersion": "0.1.0-SNAPSHOT",
+      "status": "PASS",
+      "transitiveNativeBridgeKlibs": 6
+    },
+    "producerAndConsumerHelpers": {
+      "consumerPreparerTests": 8,
+      "evidence": [
+        "liteRtAcceptance"
+      ],
+      "evidenceScope": "Counts retained in the native acceptance report; no new test invocation performed while drafting this receipt.",
+      "producerHelperTests": 20,
+      "status": "passed"
+    },
+    "producerDistribution": {
+      "archiveEvidence": "producerArchive",
+      "bundleManifestSha256": "c3eed0b04cfdd25ae353b63c775b35f5516f9bc83207ee2ee48db0c1a7463c5c",
+      "compression": "stored",
+      "evidence": [
+        "bundleManifest",
+        "bundleIntegrity",
+        "distributionProof",
+        "distributionLock",
+        "producerArchive",
+        "historicalDistributionLock"
+      ],
+      "expandedSizeBytes": 91865119,
+      "firstDefaultPreparation": "prepared",
+      "fixedZipMetadata": true,
+      "historicalProofScope": "Original proof describes pre-publication source/lock/status. Current lock removes only temporal availability; archive, manifest and member pins unchanged.",
+      "memberCount": 153,
+      "offlineTestCount": 25,
+      "scope": "Deterministic ZIP, 25 offline safety tests, verified preparation/reuse. Public availability is independently bound below.",
+      "secondDefaultPreparation": "already_prepared",
+      "sourceAndInstalledMembersByteIdentical": true,
+      "status": "passed"
+    },
+    "publicNativeProducerAsset": {
+      "archiveSha256": "595a7ac723911cbb6352bc71bbb5e0203bacc736ae6b2f1c05647bfcca166268",
+      "archiveSizeBytes": 91899115,
+      "assetId": 864775429,
+      "assetUrl": "https://github.com/sirKings/ondevice-ai/releases/download/native-litertlm-0.20.0-ios-cpu1/litertlm-0.20.0-ios-cpu1.zip",
+      "evidence": [
+        "publicNativeFetch",
+        "publicNativeRelease",
+        "distributionLock",
+        "producerArchive"
+      ],
+      "freshFetchAuthentication": false,
+      "installed": "prepared",
+      "manifestSha256": "c3eed0b04cfdd25ae353b63c775b35f5516f9bc83207ee2ee48db0c1a7463c5c",
+      "members": 153,
+      "prerelease": true,
+      "releaseId": 477983776,
+      "releaseUrl": "https://github.com/sirKings/ondevice-ai/releases/tag/native-litertlm-0.20.0-ios-cpu1",
+      "scope": "Producer asset only; no SDK Maven publication/alpha1 change.",
+      "secondsReported": 4.566,
+      "sourceFallback": false,
+      "status": "published_and_public_fetch_verified",
+      "tag": "native-litertlm-0.20.0-ios-cpu1",
+      "targetCommit": "e09e4d2140cef8fd93110778de6c07f3674fb862"
+    },
+    "sharedChecks": {
+      "actionableTasks": 1942,
+      "coverage": [
+        "shared JVM tests",
+        "Android host tests",
+        "ktlint",
+        "Kotlin ABI",
+        "Kover verification",
+        "SQLDelight migration verification",
+        "development local staging"
+      ],
+      "durationSecondsReported": 34,
+      "evidence": [
+        "sharedChecksAndStage"
+      ],
+      "executed": 482,
+      "fromCache": 12,
+      "scope": "Includes reused task outputs as reported by Gradle; not 1,942 fresh test executions.",
+      "status": "passed",
+      "upToDate": 1448
+    },
+    "sourceAndHistoryGuard": {
+      "candidateArchiveSha256": "51cffe8651357642af48e97c852514c765053d77d8a98aafac684a86189139a8",
+      "candidateCommit": "30decbe38e380c24bba5a967bc82c3487be53238",
+      "candidateTree": "2f377595239769bc6545e37c96d9c7a0f879f09e",
+      "evidence": [
+        "sourceHistoryGuard"
+      ],
+      "reviewedFindings": 4,
+      "scope": "Source/history scan of the native implementation commit; final producer/draft receipt scan belongs to finalization.",
+      "securityComplete": false,
+      "status": "passed",
+      "unreviewedFindings": 0
+    },
+    "stagedConsumerBuildAndLinks": {
+      "appOwnedDynamicFramework": true,
+      "consumerSdkSpecificFlags": [],
+      "evidence": [
+        "trainedConsumerInputs",
+        "trainedConsumerBuild",
+        "trainedConsumerResolvedInputs",
+        "trainedConsumerFinalLinks"
+      ],
+      "nativeBridgeInputs": 6,
+      "ordinarySwiftFinalLinksPassed": true,
+      "scope": "Copied fixture resolves staged artifacts without SDK source fallback and links ordinary Swift apps on both targets; trained execution recorded separately.",
+      "sdkKlibInputs": 30,
+      "status": "passed_build_and_links_only",
+      "targets": [
+        "iosArm64",
+        "iosSimulatorArm64"
+      ],
+      "weakFoundationModelsInConsumerFramework": true
+    },
+    "stagedQwenConsumer": {
+      "cacheCleanup": {
+        "afterUnloadAndSimulatorDeletion": true,
+        "modelUnchanged": true,
+        "removedBytes": 1553141640,
+        "sha256": "63a6e86751fde7f1324af71089f077a648f5507f2d155c8f8a280e14e018bf1c"
+      },
+      "checks": [
+        "baseline Apple/PCC guards and authored ONNX graph",
+        "Qwen normal generation",
+        "native JSON",
+        "cancellation/drain followed by ONNX",
+        "unload/reload"
+      ],
+      "deleteExit": 0,
+      "documentedStage03KlibsIdentical": true,
+      "eachMarkerExactlyOnce": true,
+      "evidence": [
+        "trainedConsumerAcceptance",
+        "trainedConsumerOriginalRecorder",
+        "trainedConsumerRuntimeLog",
+        "trainedConsumerCacheCleanup",
+        "trainedConsumerInputs",
+        "documentedStageConsumerBinding"
+      ],
+      "exitCode": 0,
+      "implementationCommit": "30decbe38e380c24bba5a967bc82c3487be53238",
+      "model": {
+        "id": "qwen2.5-1.5b-int8",
+        "metadataUnchanged": true,
+        "sha256": "c4a9b7289365ab80fe599b844b77ad253eb3c53fb0e5d963d699146a6f01255e",
+        "sizeBytes": 1597922856
+      },
+      "nativeBridgeKlibs": 6,
+      "planSha256": "c17bada8df324e2eed176e8d1e86eebffcfe3edcb6ddc2e0ffecf5f149119841",
+      "recorderCorrection": "Original host falsely required cross-runtime stdout order. Swift buffering delayed its baseline marker; exit 0, all 7 markers exactly once, source order and app assertions establish success. Original recorder/log preserved.",
+      "requiredMarkers": 7,
+      "runtime": "iOS 18.5 ARM64 simulator CPU",
+      "scope": "Old passing staged bytes do not qualify new cache-location SDK changes.",
+      "sdkKlibs": 30,
+      "secondsReported": 328.813,
+      "shutdownExit": 0,
+      "stage": "02",
+      "status": "passed_pre_cache_location_fix",
+      "unchangedDeclaredInputs": 14
+    },
+    "stagingAuditRegression": {
+      "durationSecondsReported": 50.817,
+      "evidence": [
+        "stagingAuditRegression"
+      ],
+      "status": "passed",
+      "testCount": 67
+    },
+    "standaloneCoreIsolation": {
+      "evidence": [
+        "standaloneCoreIsolation"
+      ],
+      "nativeRuntimeSymbolCountBySlice": {
+        "ios-arm64": 0,
+        "ios-arm64-simulator": 0
+      },
+      "scope": "Static Swift Kotlin core contains no native SDK runtime symbols; SwiftPM facades retain their separate runtime linkage.",
+      "status": "passed"
+    },
+    "standaloneSwiftRegression": {
+      "evidence": [
+        "standaloneSwift"
+      ],
+      "failureCount": 0,
+      "scope": "Existing standalone Swift package test suites after iOS native code moved into separate Gradle modules; does not establish physical Apple or entitled PCC inference.",
+      "status": "passed",
+      "suiteCounts": [
+        11,
+        22,
+        19
+      ],
+      "testCount": 52
+    }
+  },
+  "controls": {
+    "cloudInferencePerformed": false,
+    "hostedCiExecutedForThisChange": false,
+    "implementationAndProducerCommitsPushed": true,
+    "nativeProducerGitHubReleasePublished": true,
+    "notificationPreferencesChanged": false,
+    "paidResourcesAdded": false,
+    "physicalDeviceInferencePerformed": false,
+    "promptsOrModelRepliesIncluded": false,
+    "signingKeysReadOrChanged": false,
+    "spendingControlsChanged": false,
+    "userHomePathsOrDeviceIdentifiersIncluded": false
+  },
+  "evidence": {
+    "adapter-apple-iosSuite1": {
+      "path": "adapter-apple-ios/build/test-results/iosSimulatorArm64Test/TEST-iosSimulatorArm64Test.dev.ondevice.ai.apple.IosAppleBackendTest.xml",
+      "sha256": "a7488f66b748471c4994d2a38c193e78c3b46537dd63864423e499141b3aaa2a",
+      "sizeBytes": 2324
+    },
+    "adapter-appleSuite1": {
+      "path": "adapter-apple/build/test-results/iosSimulatorArm64Test/TEST-iosSimulatorArm64Test.dev.ondevice.ai.apple.AppleConstraintsTest.xml",
+      "sha256": "0608a742a32586cb0fc6e0085e6549d2a9065b358a5dde6eeba139ec26f6e5bb",
+      "sizeBytes": 1871
+    },
+    "adapter-appleSuite2": {
+      "path": "adapter-apple/build/test-results/iosSimulatorArm64Test/TEST-iosSimulatorArm64Test.dev.ondevice.ai.apple.AppleProviderTest.xml",
+      "sha256": "e14104c1cf13f3a156c53b0c1ad78523ea3791f95ecea7883e1cb1ab0244abf9",
+      "sizeBytes": 4631
+    },
+    "adapter-onnx-iosSuite1": {
+      "path": "adapter-onnx-ios/build/test-results/iosSimulatorArm64Test/TEST-iosSimulatorArm64Test.dev.ondevice.ai.onnx.IosOnnxEmbeddingBackendTest.xml",
+      "sha256": "6f7a8e7d4317081b1a70739daf9813ec147e4f469bd25c1f27ff848a09784389",
+      "sizeBytes": 2825
+    },
+    "adapter-onnxSuite1": {
+      "path": "adapter-onnx/build/test-results/iosSimulatorArm64Test/TEST-iosSimulatorArm64Test.dev.ondevice.ai.onnx.OnnxEmbeddingProviderTest.xml",
+      "sha256": "6f72479b55919f28d2e4c2cfb504b43e843e79ac1e5fe82b668fc7782c308d19",
+      "sizeBytes": 3483
+    },
+    "bundleIntegrity": {
+      "path": "build/litert-static/bundle-integrity-02.json",
+      "sha256": "f0a2b884c6fcc458fa76d28fb9dbbc00240b60eb6599c912f676db2d64439d89",
+      "sizeBytes": 1234
+    },
+    "bundleManifest": {
+      "path": "build/litert-static/bundle-02/manifest.json",
+      "sha256": "c3eed0b04cfdd25ae353b63c775b35f5516f9bc83207ee2ee48db0c1a7463c5c",
+      "sizeBytes": 69568
+    },
+    "canonicalBridge": {
+      "path": "apple-bridge/build/canonical-bridge-proof.json",
+      "sha256": "e39091426b6567585b05fd41aabcd66e9f49e7e074956dff93c98007dffa5728",
+      "sizeBytes": 3528
+    },
+    "canonicalBridgeInputs": {
+      "path": "apple-bridge/build/canonical-tests-03/prepared-inputs.json",
+      "sha256": "097d8246643a5a4787aa98ccb74e28b98ef968e3e01169c8b811305117ab8829",
+      "sizeBytes": 2432
+    },
+    "canonicalBridgeTestResult": {
+      "path": "apple-bridge/build/canonical-tests-03/test-result.json",
+      "sha256": "00ad693958a87b26df647320afa3bf8e7ed9c382d6bb326c47002d4a427490ed",
+      "sizeBytes": 355
+    },
+    "canonicalBridgeTests": {
+      "path": "apple-bridge/build/canonical-tests-03/test.log",
+      "sha256": "e83f3218726fe3fe446877a482b63ca4590424c58b9d1b42db5700e4c1420406",
+      "sizeBytes": 8798
+    },
+    "ciWorkflowRegression": {
+      "path": "build/kmp-ios-native-workflow-checks-02.log",
+      "sha256": "4899583dd58f2d8e59ae9d0277d1147daa78b98c543fbd3344894f44e3b1cd69",
+      "sizeBytes": 192
+    },
+    "cmpFixture": {
+      "path": "build/kmp-ios-native-cmp-fixture-04.json",
+      "sha256": "46468b525b4826fce36d0c91aae987b5b45acd715b840ef730b7bd189fd84a15",
+      "sizeBytes": 2125
+    },
+    "cmpFixtureLog": {
+      "path": "build/kmp-ios-native-cmp-fixture-04-gradle.log",
+      "sha256": "9f8bca7ccd387de65e0ec33fcaa3be7761bbc84ef1313ee25ba469fbe58130fa",
+      "sizeBytes": 93863
+    },
+    "cmpUi": {
+      "path": "build/kmp-ios-native-cmp-ui-04.json",
+      "sha256": "78d8516fb9fa2e03147de1dd5c7f13f9043736b5aad697ea612b2bd8877a5558",
+      "sizeBytes": 3254
+    },
+    "cmpUiLog": {
+      "path": "build/kmp-ios-native-cmp-ui-04.log",
+      "sha256": "d63169be6a0e11bb2f66f7fac32a477e32dd6ef2790f2613df3bd20066ef3729",
+      "sizeBytes": 193912
+    },
+    "developmentContentAudit": {
+      "path": "build/kmp-ios-native-staging-audit-03.json",
+      "sha256": "c150c57cf052814e2793d2b4205bc6822889463b2d6421a447a362f57fc0937b",
+      "sizeBytes": 129337
+    },
+    "distributionLock": {
+      "path": "build-support/litert-static/native-bundle.lock.json",
+      "sha256": "2fb75fd977e61bc51a25fc3a3cf8a8753307ebec2576a97ce228869295eced02",
+      "sizeBytes": 33153
+    },
+    "distributionProof": {
+      "path": "build/litert-static/distribution-01/preparation-proof.json",
+      "sha256": "db92b40beb2a19fb638203deedff8b1f4df6162a1851f2328f13bf185a2b7f92",
+      "sizeBytes": 2023
+    },
+    "distributionRerun": {
+      "path": "build/kmp-ios-native-static-distribution-tests-02.log",
+      "sha256": "c50c3ef8e303f7e608a7d4be5c4634c6161dff71b1f174f4c9da56cedfcd0eb9",
+      "sizeBytes": 124
+    },
+    "documentedStageAudit": {
+      "path": "build/kmp-ios-native-staging-audit-04.json",
+      "sha256": "4f64d7ea188d368184768ed8cb5cf8dd6cba0c317b3d2d6c50d5de8d929ea52d",
+      "sizeBytes": 159704
+    },
+    "documentedStageBuild": {
+      "path": "build/kmp-ios-native-documented-stage-02.log",
+      "sha256": "a4527b35cc3c678cde6a7ce13839f4b952588d05cf57de54e8df577af58a0e32",
+      "sizeBytes": 128675
+    },
+    "documentedStageConsumerBinding": {
+      "path": "build/kmp-ios-native-documented-stage-consumer-binding-01.json",
+      "sha256": "07c6b170d9774fca217aed72774893c3b2ff68234c988887f8d56de77d619e8b",
+      "sizeBytes": 7256
+    },
+    "finalConsumerEvidence1": {
+      "path": "build/kmp-ios-trained-consumer-06/consumer-inputs.json",
+      "sha256": "9ea316ad30006642da01878d66c8a4a688ba3bc3a82127920ddc55a62c662740",
+      "sizeBytes": 7916
+    },
+    "finalConsumerEvidence2": {
+      "path": "build/kmp-ios-trained-consumer-06-build.log",
+      "sha256": "4ec604e2228167bc3f161298c4a7dc7bc4fbcf96cf44c23906c3a8214ffd74fa",
+      "sizeBytes": 150869
+    },
+    "finalConsumerEvidence3": {
+      "path": "build/kmp-ios-trained-consumer-06/build/acceptance/trained-cache-run-01.json",
+      "sha256": "2c085d3b76c98a1e01754afe23bb03958ee181b05ce2d0ba08193b84a7b05efe",
+      "sizeBytes": 6609
+    },
+    "finalConsumerEvidence4": {
+      "path": "build/kmp-ios-trained-consumer-06/build/acceptance/trained-cache-run-01.log",
+      "sha256": "f8f4f562d807dc1386ceb4d093e4d8d1a3d6654f9dbfbda7d19c6e5036233d20",
+      "sizeBytes": 7537
+    },
+    "finalConsumerEvidence5": {
+      "path": "build/kmp-ios-trained-consumer-06/build/acceptance/resolved-sdk-inputs.json",
+      "sha256": "098aff873fed21d47e03cf026e6f887ee6ca39844bc5a1eb86bed4ed3137a7bd",
+      "sizeBytes": 11842
+    },
+    "finalConsumerEvidence6": {
+      "path": "build/kmp-ios-trained-consumer-06/build/acceptance/final-swift-links.json",
+      "sha256": "46f8d41c47012964d6974c8234d45998e3333be8e793e0b77225611e3a274491",
+      "sizeBytes": 1017
+    },
+    "finalConsumerFixtureTests": {
+      "path": "build-support/ios-interop/build/consumer-cache-runner-tests-02.log",
+      "sha256": "ffe835ae52eb50da49b9abd532ef36f4b26ce3f6415a368870d73cb2965cae03",
+      "sizeBytes": 1440
+    },
+    "finalConsumerStageByteBinding": {
+      "path": "build/kmp-ios-native-final-consumer-binding-01.json",
+      "sha256": "9052ecc6e65f016a2e914fa31de4142124deba247930f7d38ec60f607d454449",
+      "sizeBytes": 6370
+    },
+    "finalConsumerSummary": {
+      "path": "build/kmp-ios-trained-consumer-06/build/acceptance/post-cachefix-acceptance-summary.json",
+      "sha256": "d0d3d0265264d02d168a869f5dfe7ad9c7798b8c0e36a31ab98ffc96f991faa6",
+      "sizeBytes": 2924
+    },
+    "finalStageAudit": {
+      "path": "build/kmp-ios-native-staging-audit-05.json",
+      "sha256": "ceb7d9bb0a1a81da430b13d79a47ddd0d778bffa036493c69baecb0d1a433b72",
+      "sizeBytes": 160196
+    },
+    "finalStageBuild": {
+      "path": "build/kmp-ios-native-final-stage-01.log",
+      "sha256": "a86b32e059874c9d654c72dba1eecb688ab4133b6a503c5e11b3894d34764c23",
+      "sizeBytes": 128080
+    },
+    "historicalDistributionLock": {
+      "path": "build/litert-static/distribution-01/native-bundle.lock.json",
+      "sha256": "408bb881651ff95d0ebe1ed7adc4185417e3dd155f537be935c4137ff6321152",
+      "sizeBytes": 33215
+    },
+    "liteRtAcceptance": {
+      "path": "build-support/ios-interop/build/litert-native-acceptance-02.json",
+      "sha256": "44b91e745e55a876b7f75476e156a7147511bef8eb53e9735c349ee372b85b73",
+      "sizeBytes": 1550
+    },
+    "liteRtCacheFixSuite1": {
+      "path": "adapter-litert-ios/build/test-results/iosSimulatorArm64Test/TEST-iosSimulatorArm64Test.dev.ondevice.ai.litert.IosLiteRtBackendTest.xml",
+      "sha256": "0193ad9517c636e036ef3c6e10132001dd4d6e32ca1a230f13c27bd0548ca06f",
+      "sizeBytes": 3207
+    },
+    "liteRtCacheFixSuite2": {
+      "path": "adapter-litert-ios/build/test-results/iosSimulatorArm64Test/TEST-iosSimulatorArm64Test.dev.ondevice.ai.litert.IosLiteRtCacheTest.xml",
+      "sha256": "fad694702e205accfda8a333541bcfe45e7eb54cc57c06eb58dd1d2a1cff9f8e",
+      "sizeBytes": 925
+    },
+    "liteRtCacheFixTests": {
+      "path": "build-support/ios-interop/build/litert-cache-fix-tests-02.log",
+      "sha256": "d2c7484fe4acc8434b856bed261edd2746a20f36fc7a4c203160f712f94c52d8",
+      "sizeBytes": 88302
+    },
+    "liteRtDeviceAndSimulator": {
+      "path": "build-support/ios-interop/build/litert-native-tests-03.log",
+      "sha256": "cd17fa9697059843eefc54a86222b712d53fe602d356f18aa3db6a6c1872fe79",
+      "sizeBytes": 87961
+    },
+    "liteRtStyleAndAbi": {
+      "path": "build-support/ios-interop/build/litert-style-abi-03.log",
+      "sha256": "65f85c0928a583e886c8e47b5eb8d8310357eb94a13013bb65abdf901577082a",
+      "sizeBytes": 89870
+    },
+    "postSplitNativeModules": {
+      "path": "build-support/ios-interop/build/module-migration-01.log",
+      "sha256": "72a3aeace42aa85c7eea3dee74b398b5f314ef88b178431d11daf0f52faaa7e8",
+      "sizeBytes": 254294
+    },
+    "producerArchive": {
+      "path": "build/litert-static/distribution-01/litertlm-0.20.0-ios-cpu1.zip",
+      "sha256": "595a7ac723911cbb6352bc71bbb5e0203bacc736ae6b2f1c05647bfcca166268",
+      "sizeBytes": 91899115
+    },
+    "publicNativeFetch": {
+      "path": "build/litert-static/distribution-01/public-fetch-verification.json",
+      "sha256": "c3ff3befe58606658f919bc8e6291e14e2edea689a12779ecedae25e288d8232",
+      "sizeBytes": 1001
+    },
+    "publicNativeRelease": {
+      "path": "build/litert-static/distribution-01/published-release.json",
+      "sha256": "3696da53fd22c258525149f0d8973cdc1ab952312a043ed78323d73077bad91b",
+      "sizeBytes": 563
+    },
+    "sharedChecksAndStage": {
+      "path": "build/kmp-ios-native-shared-stage-03.log",
+      "sha256": "a1acfd8dfd3b74db56f338de7d877f3ce20fe15c79073cf609ac87dc6237cf53",
+      "sizeBytes": 201384
+    },
+    "sourceHistoryGuard": {
+      "path": "build/security-guard/kmp-ios-native-stage2-01/report.json",
+      "sha256": "02bb620659ee254f1c842bb0b335a4eed0c04887c106fffebed4c1463648063b",
+      "sizeBytes": 3849
+    },
+    "stagingAuditRegression": {
+      "path": "build/kmp-ios-native-audit-tests-03.log",
+      "sha256": "7acc7df9e35ab63e8cc508a9ac43f71f9f3abd3d57bd2cadc3f13542edf3ccf4",
+      "sizeBytes": 167
+    },
+    "standaloneCoreIsolation": {
+      "path": "build/kmp-ios-native-standalone-core-isolation-01.json",
+      "sha256": "464616cbcdaefbaec2043dc2d7a69026d561bc5194e9b341450afe7ad619e5f3",
+      "sizeBytes": 272
+    },
+    "standaloneSwift": {
+      "path": "build/kmp-ios-native-standalone-swift-regression-01.log",
+      "sha256": "0da89433a1c41439538053e30c36ecdc4fa37c167272b916672bca1c83de1943",
+      "sizeBytes": 348667
+    },
+    "trainedConsumerAcceptance": {
+      "path": "build/kmp-ios-trained-consumer-04/build/acceptance/trained-acceptance-verified-02.json",
+      "sha256": "df97194b4f28e75d07bd5b8240c1ad15f7625502a9a40a1e28e127d0ba8c5b5f",
+      "sizeBytes": 5737
+    },
+    "trainedConsumerBuild": {
+      "path": "build/kmp-ios-trained-consumer-04-build.log",
+      "sha256": "0a75484a2521fd8143503d0e10194954f91b7937d87cbc5e6452071892e98bad",
+      "sizeBytes": 150869
+    },
+    "trainedConsumerCacheCleanup": {
+      "path": "build/kmp-ios-trained-consumer-04/build/acceptance/xnnpack-cache-cleanup.json",
+      "sha256": "8838d737e538e2c6e578e264249c1d80415fc183708e19fc37583daf3df990df",
+      "sizeBytes": 494
+    },
+    "trainedConsumerFinalLinks": {
+      "path": "build/kmp-ios-trained-consumer-04/build/acceptance/final-swift-links.json",
+      "sha256": "cc3fc810580b3bf44984f86206ee27b7963153b8299bc0e6f9ae7a7f08f9e1e3",
+      "sizeBytes": 1017
+    },
+    "trainedConsumerInputs": {
+      "path": "build/kmp-ios-trained-consumer-04/consumer-inputs.json",
+      "sha256": "c17bada8df324e2eed176e8d1e86eebffcfe3edcb6ddc2e0ffecf5f149119841",
+      "sizeBytes": 7443
+    },
+    "trainedConsumerOriginalRecorder": {
+      "path": "build/kmp-ios-trained-consumer-04/build/acceptance/trained-run-02.json",
+      "sha256": "9ad92c3a13dee0f79e9e2460766d891370a32b2c8ca78f52031110bae7884297",
+      "sizeBytes": 1158
+    },
+    "trainedConsumerResolvedInputs": {
+      "path": "build/kmp-ios-trained-consumer-04/build/acceptance/resolved-sdk-inputs.json",
+      "sha256": "e14e38ce66ec0da8c79c025ae10656c65fe69ab3144212a0a628d3f745ce4762",
+      "sizeBytes": 11842
+    },
+    "trainedConsumerRuntimeLog": {
+      "path": "build/kmp-ios-trained-consumer-04/build/acceptance/trained-run-02.log",
+      "sha256": "9ae0dca9eede9577fd145e014120e4c06ceabef4a3f13ca74e7f5cdebed96c0e",
+      "sizeBytes": 7482
+    }
+  },
+  "evidenceDate": "2026-12-11",
+  "integration": {
+    "applicationFramework": "application-owned dynamic Kotlin framework",
+    "artifacts": [
+      "adapter-apple-ios",
+      "adapter-onnx-ios",
+      "adapter-litert-ios"
+    ],
+    "manualSwiftBackendRequired": false,
+    "scope": "Local development Maven artifacts; public release availability is separate.",
+    "sdkSpecificAppLinkerFlagsRequired": false,
+    "standaloneSwiftUsesNativeFreeKotlinCore": true,
+    "swiftPmRequired": false,
+    "targets": [
+      "iosArm64",
+      "iosSimulatorArm64"
+    ]
+  },
+  "kind": "gradle-only-ios-local-acceptance",
+  "legalClearanceClaimed": false,
+  "limitations": [
+    "No physical Apple Intelligence/PCC/live Gemini qualification.",
+    "Simulator/device compilation does not qualify minimum OS, hardware, energy, peak memory or16KiB execution.",
+    "LiteRT is a pinned source-built LLGuidance CPU derivative; ORT bytes exact upstream. No per-symbol reconstruction/legal clearance.",
+    "Raw logs, home paths, device identifiers and model prompts/replies excluded."
+  ],
+  "pending": {},
+  "publication": {
+    "existingAlphaChanged": false,
+    "existingAlphaVersion": "0.1.0-alpha1",
+    "implementationAndProducerCommitsPushed": true,
+    "nativeProducerAsset": "published_and_public_fetch_verified",
+    "newIosMavenArtifacts": "not_published",
+    "nextSdkReleaseScope": "A new SDK version must be prepared, signed and published separately; immutable alpha1 does not include these modules.",
+    "releaseReady": false,
+    "skipCiCommitMarkersUsed": true
+  },
+  "schemaVersion": 1,
+  "scopeCorrections": [
+    "Fixture Native caches disabled after disk-capacity failure; no consumer SDK linker requirement.",
+    "Completed required-Dokka audit uses original Kotlin namespaces and supersedes initial content-only documentation scope.",
+    "Boot-only timeout established no app result; later iOS 18.5 run passed with owned cleanup.",
+    "Original host stdout-order false failure corrected by fixed-marker counts, exit 0 and unchanged inputs.",
+    "CMP finite Stop fixture now awaits cancellation; no production cancellation defect established."
+  ],
+  "securityComplete": false,
+  "source": {
+    "bindingScope": "Committed native/producer identities plus exact local result hashes; staged work, not a hermetic clean checkout. Cache-fix final commit pending.",
+    "cacheLocationFixCommit": "43e04fdbb4018be26ae2434a552dfc46c87220bd",
+    "nativeImplementationCommit": "30decbe38e380c24bba5a967bc82c3487be53238",
+    "producerDistributionCommit": "e09e4d2140cef8fd93110778de6c07f3674fb862",
+    "repository": "https://github.com/sirKings/ondevice-ai",
+    "sampleAndConsumerBinding": "The final CMP and prepared-consumer evidence records bind their source inputs; this receipt is committed with the remaining sample, consumer and documentation changes."
+  },
+  "status": "local_implementation_acceptance_passed_new_sdk_publication_separate"
+}

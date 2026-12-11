@@ -2,7 +2,22 @@
 
 ## Unreleased
 
-No changes yet.
+- Added Gradle-only native iOS modules `adapter-apple-ios`, `adapter-onnx-ios`
+  and `adapter-litert-ios`. Their KLIBs carry native static code and linker
+  metadata; KMP apps use their own dynamic framework without an SDK SwiftPM
+  package or app-written backend. These modules are not in `0.1.0-alpha1`.
+- Added Kotlin factories, explicit downloaded-model lifecycle, portable runtime
+  notice accessors and native cancellation/drain tests. Apple system frameworks
+  remain availability-checked and weak-linked; PCC authorization stays explicit.
+- Updated the CMP iOS example to initialize the native Apple provider from Kotlin,
+  with actual availability reporting and explicitly selected scripted UI tests.
+- Added independent staged Gradle/Swift consumer validation and pinned native
+  producer tooling. The standalone Swift products retain their existing native
+  dependencies separately from the new KMP modules.
+- Kept native LiteRT weight caches under the application's Caches directory,
+  independent of installed model files, with stable per-model directories and
+  explicit disk-budget documentation. Real Qwen/ONNX simulator acceptance and
+  the CMP sample's native startup/stream/Stop checks are recorded separately.
 
 ## 0.1.0-alpha1 — 11 December 2026
 

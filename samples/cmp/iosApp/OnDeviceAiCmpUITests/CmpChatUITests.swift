@@ -10,12 +10,16 @@ final class CmpChatUITests: XCTestCase {
     }
 
     override func tearDown() {
-        app.terminate()
+        if let app, app.state != .notRunning {
+            app.terminate()
+            XCTAssertTrue(app.wait(for: .notRunning, timeout: 15), "CMP application did not finish termination")
+        }
         app = nil
         super.tearDown()
     }
 
     func testSharedComposeScreenCompletesAnExplicitScriptedResponse() {
+        app.launchArguments = ["--sample-scripted"]
         app.launch()
         enterPrompt("Show the shared example.")
         element("cmp_send").tap()
@@ -31,7 +35,7 @@ final class CmpChatUITests: XCTestCase {
     }
 
     func testStopDiscardsThePreviewAndAllowsAnotherMessage() {
-        app.launchArguments = ["--sample-slow-stream"]
+        app.launchArguments = ["--sample-scripted", "--sample-slow-stream"]
         app.launch()
         enterPrompt("Stop while streaming.")
         element("cmp_send").tap()
@@ -44,6 +48,34 @@ final class CmpChatUITests: XCTestCase {
         XCTAssertFalse(element("cmp_preview").exists)
         XCTAssertFalse(element("cmp_reply").exists)
         XCTAssertTrue(element("cmp_prompt").isEnabled)
+    }
+
+    func testDefaultIosAppUsesTheGradleLinkedAppleBackend() {
+        app.launch()
+        XCTAssertTrue(app.staticTexts["Apple on-device model"].waitForExistence(timeout: 20))
+        let status = element("cmp_provider_status")
+        XCTAssertTrue(status.waitForExistence(timeout: 10))
+        let completed = NSPredicate(format: "label == %@ OR label BEGINSWITH %@", "Apple model ready.", "Apple model unavailable.")
+        expectation(for: completed, evaluatedWith: status)
+        waitForExpectations(timeout: 15)
+        XCTAssertFalse(app.staticTexts["Scripted offline demo"].exists)
+    }
+
+    func testNativeAppleGenerationWhenModelIsAvailable() throws {
+        app.launch()
+        let status = element("cmp_provider_status")
+        XCTAssertTrue(status.waitForExistence(timeout: 20))
+        let checked = NSPredicate(format: "label == %@ OR label BEGINSWITH %@", "Apple model ready.", "Apple model unavailable.")
+        expectation(for: checked, evaluatedWith: status)
+        waitForExpectations(timeout: 15)
+        guard status.label == "Apple model ready." else {
+            throw XCTSkip("Apple's native model is unavailable in this simulator environment")
+        }
+        enterPrompt("Name one colour in one short sentence.")
+        element("cmp_send").tap()
+        XCTAssertTrue(element("cmp_reply").waitForExistence(timeout: 90))
+        XCTAssertEqual(element("cmp_notice").label, "On-device response complete.")
+        XCTAssertFalse(app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "This is a scripted response shared by Android and iOS.")).firstMatch.exists)
     }
 
     private func enterPrompt(_ text: String) {

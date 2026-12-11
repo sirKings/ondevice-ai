@@ -22,11 +22,14 @@ RAW = re.compile(rb":([0-7]{6}) ([0-7]{6}) ([0-9a-f]{40}|[0-9a-f]{64}) ([0-9a-f]
 DOCUMENTS = {
     "README.md", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md",
     *{name + "/README.md" for name in (
-        "adapter-apple", "adapter-gemini", "adapter-gemini-firebase", "adapter-litert", "adapter-mlkit",
-        "adapter-onnx", "apple-bindings", "apple", "embedding-tokenizer", "local-resources", "model-management",
+        "adapter-apple", "adapter-apple-ios", "adapter-gemini", "adapter-gemini-firebase", "adapter-litert",
+        "adapter-litert-ios", "adapter-mlkit", "adapter-onnx", "adapter-onnx-ios", "apple-bindings", "apple",
+        "apple-bridge", "build-support/ios-interop", "build-support/litert-static",
+        "embedding-tokenizer", "local-resources", "model-management",
         "retrieval-storage-sqldelight", "retrieval", "runtime", "sessions", "session-storage-sqldelight",
         "structured-output", "native-test-fixtures/onnx", "samples", "samples/android", "samples/cmp", "samples/ios",
         "validation/ci", "validation/consumers", "validation/consumers/apple-swift", "validation/consumers/apple-kmp",
+        "validation/consumers/kmp-ios-native",
         "validation/dependencies", "validation/device", "validation/device/ios",
         "validation/device/swift", "validation/embeddings", "validation/embeddings/android", "validation/performance",
         "validation/security", "validation/text-models", "validation/notices",

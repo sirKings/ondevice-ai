@@ -160,6 +160,7 @@ class WorkflowPolicyTests(unittest.TestCase):
         ]
         apple = [
             "iosSimulatorArm64Test compileKotlinIosArm64 checkKotlinAbi", "python3 apple/scripts/prepare-onnx.py",
+            "python3 build-support/litert-static/prepare_bundle.py", "python3 apple-bridge/scripts/run_tests.py",
             ":adapter-apple:syncAppleFramework", "apple/scripts/test.sh",
             ":sample-cmp-shared:linkDebugFrameworkIosSimulatorArm64", "samples/scripts/test-apple-samples.sh",
             "-scheme OnDeviceAIEmbeddingValidation-Package", "generic/platform=iOS Simulator",
@@ -174,6 +175,24 @@ class WorkflowPolicyTests(unittest.TestCase):
                     self.assertIn(command, commands[name])
         self.assertTrue(self.workflow["jobs"]["apple-tests"]["env"]["DEVELOPER_DIR"].endswith(
             "|| '/Applications/Xcode_27.2.app/Contents/Developer' }}"))
+
+    def test_native_producer_inputs_are_prepared_before_mandatory_native_checks(self):
+        steps = self.workflow["jobs"]["apple-tests"]["steps"]
+        native = next(i for i, step in enumerate(steps) if step.get("id") == "native_checks")
+        for command in ("apple/scripts/prepare-onnx.py", "build-support/litert-static/prepare_bundle.py"):
+            matching = [(i, step) for i, step in enumerate(steps) if command in step.get("run", "")]
+            self.assertEqual(len(matching), 1)
+            index, step = matching[0]
+            self.assertLess(index, native)
+            self.assertNotIn("continue-on-error", step)
+            self.assertNotIn("if", step)
+        commands = " ".join(step.get("run", "") for step in steps)
+        self.assertNotIn("bazel build", commands)
+
+    def test_native_packaging_helpers_and_consumer_have_cheap_offline_checks(self):
+        commands = " ".join(step.get("run", "") for step in self.workflow["jobs"]["validation"]["steps"])
+        for directory in ("build-support/litert-static", "build-support/ios-interop", "validation/consumers/kmp-ios-native"):
+            self.assertIn(f"unittest discover -s {directory}", commands)
 
     def test_shell_commands_and_embedded_python_parse_without_execution(self):
         for job in self.workflow["jobs"].values():

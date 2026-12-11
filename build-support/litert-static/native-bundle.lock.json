@@ -5,7 +5,6 @@
     "sha256": "595a7ac723911cbb6352bc71bbb5e0203bacc736ae6b2f1c05647bfcca166268",
     "sizeBytes": 91899115
   },
-  "availability": "intended-release-asset-not-yet-published",
   "expandedSizeBytes": 91865119,
   "id": "litertlm-0.20.0-ios-cpu1",
   "kind": "ondevice-ai-native-bundle-lock",

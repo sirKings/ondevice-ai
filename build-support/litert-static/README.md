@@ -139,10 +139,10 @@ reported instead of being silently replaced. Symlinks, path traversal,
 duplicates, unexpected members, prefixes/tails and oversized inputs are rejected.
 
 Without `--archive`, the maintainer/CI script fetches only the locked HTTPS
-[intended release asset](https://github.com/sirKings/ondevice-ai/releases/download/native-litertlm-0.20.0-ios-cpu1/litertlm-0.20.0-ios-cpu1.zip).
-That asset has **not yet been published**. The URL is the selected distribution
-destination, not evidence of public availability. No upload or tag is performed
-by either script. Gradle library consumers receive the native payload through
+[versioned release asset](https://github.com/sirKings/ondevice-ai/releases/download/native-litertlm-0.20.0-ios-cpu1/litertlm-0.20.0-ios-cpu1.zip).
+The asset is published; a fresh anonymous download through this preparer passed
+the outer, manifest and all member pins. No upload or tag is performed by either
+script. Gradle library consumers receive the native payload through
 the iOS artifact and do not run these producer scripts.
 
 Run the small authored offline tamper/idempotency suite with:

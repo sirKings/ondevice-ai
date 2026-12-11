@@ -64,6 +64,9 @@ jobs:
           python3 -m unittest discover -s validation/text-models -p 'test_*.py'
           python3 -m unittest discover -s validation/consumers -p 'test_*.py'
           python3 -m unittest discover -s validation/consumers/apple-swift -p 'test_*.py'
+          python3 -m unittest discover -s validation/consumers/kmp-ios-native -p 'test_*.py'
+          python3 -m unittest discover -s build-support/ios-interop -p 'test_*.py'
+          python3 -m unittest discover -s build-support/litert-static -p 'test_*.py'
           python3 -m unittest discover -s validation/security -p 'test_*.py'
           python3 -m unittest discover -s validation/dependencies -p 'test_*.py'
           python3 -m unittest discover -s validation/notices -p 'test_*.py'
@@ -242,6 +245,12 @@ jobs:
           KONAN_CACHE_HIT: ${{ steps.konan_cache.outputs.cache-hit }}
         run: |
           printf 'Kotlin/Native cache hit: %s\n' "$KONAN_CACHE_HIT"
+      - name: Prepare pinned ONNX archives for native iOS libraries
+        run: python3 apple/scripts/prepare-onnx.py --cache-inner-archive build/native-ios-cache/onnxruntime.xcframework.zip
+      - name: Prepare pinned static LiteRT runtime for native iOS libraries
+        run: python3 build-support/litert-static/prepare_bundle.py
+      - name: Test the Apple C ABI bridge and canonical constraint parser
+        run: python3 apple-bridge/scripts/run_tests.py
       - name: Test Apple simulator and compile device libraries
         id: native_checks
         run: ./gradlew iosSimulatorArm64Test compileKotlinIosArm64 checkKotlinAbi --console=plain
@@ -257,7 +266,6 @@ jobs:
       - name: Build the Swift companions and run simulator tests
         id: swift_checks
         run: |
-          python3 apple/scripts/prepare-onnx.py
           ./gradlew :adapter-apple:syncAppleFramework --console=plain
           ./gradlew --stop
           if [ "$CI_APPLE_RUNNER_MODE" = hosted ]; then

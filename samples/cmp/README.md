@@ -4,12 +4,17 @@ One Kotlin chat screen and controller run on Android and iOS. This example shows
 the library's global initialization, cumulative streaming, cancellation and UI
 lifecycle ownership without requiring a cloud account or model download.
 
-The provider is an **explicitly labelled scripted offline demo**. It returns the
-same fixed response to every prompt. No language model runs, no network is used,
-and it never substitutes its output for a failed real provider. For actual Apple
-Foundation Models inference, use the [native iOS example](../ios/README.md); the
-[Android example](../android/README.md) includes Firebase Gemini and advanced local
-model workflows.
+The iOS application initializes **Apple's actual on-device provider from Kotlin**,
+using the SDK's Gradle dependency. The app includes no Swift package or custom
+Swift backend. The [Gradle iOS guide](../../docs/ios-gradle.md) explains the native
+packaging and dynamic-framework requirement. This implementation is on `main`
+and is not included in the published `0.1.0-alpha1` artifacts.
+
+The Android application uses an explicitly labelled scripted offline provider.
+iOS UI tests select that same deterministic fixture with `--sample-scripted`.
+It never substitutes scripted output after a real provider fails. The
+[Android lab](../android/README.md) has Firebase Gemini and downloaded-model
+workflows; the [native SwiftUI example](../ios/README.md) is the standalone Swift path.
 
 ## Modules and entry points
 
@@ -25,7 +30,17 @@ as an SDK artifact.
   [CmpChatController](shared/src/commonMain/kotlin/dev/ondevice/ai/sample/cmp/CmpChatController.kt)
   are shared by both applications.
 
-The initialization in both platform entry points is deliberately small:
+The iOS Kotlin entry point initializes the library once:
+
+```kotlin
+import dev.ondevice.ai.apple.AppleProvider
+import dev.ondevice.ai.apple.onDevice
+import dev.ondevice.ai.runtime.OnDeviceAi
+
+OnDeviceAi.initialize(AppleProvider.onDevice(), maxOutputTokens = 128)
+```
+
+Android's scripted entry point uses:
 
 ```kotlin
 OnDeviceAi.initialize(ScriptedDemoProvider(), maxOutputTokens = 128)
@@ -37,9 +52,10 @@ commits only a complete response. Stop/background/disposal cancels collection;
 another request remains disabled until provider cleanup finishes. Application
 state survives screen recreation. Prompts and replies are held in memory only.
 
-Replace `ScriptedDemoProvider()` at initialization with an application-owned real
-provider when extending the example. Configure that adapter's native backend,
-model availability/loading and any remote allowlist separately. The
+Replace Android's `ScriptedDemoProvider()` with a configured provider when
+extending the example. Model installation/loading and any remote allowlist are
+explicit. The iOS screen checks content-free Apple model availability; unsupported
+devices and OS versions are reported as unavailable. The
 [runtime guide](../../runtime/README.md) explains provider ownership and explicit
 cloud authorization. This sample does not configure Gemini, PCC, downloaded
 models, persistent sessions, structured output or RAG.
@@ -73,15 +89,17 @@ user installation whose saved state must be preserved:
 
 Open [OnDeviceAiCmp.xcodeproj](iosApp/OnDeviceAiCmp.xcodeproj) and select the shared
 **OnDeviceAiCmp** scheme. Choose an ARM64 iOS simulator, or configure your own
-development team for a physical device. Minimum iOS version is 17. No Apple
-Intelligence entitlement or Firebase configuration is needed for this scripted
-sample.
+development team for a physical device. The application deployment target is
+iOS 17. Apple on-device generation needs iOS 26+ and eligible hardware/settings
+and ready models. PCC and cloud fallback are not enabled. No Firebase
+configuration or managed PCC entitlement is required.
 
 Xcode's **Build Kotlin framework** phase invokes the root Gradle task
 `:sample-cmp-shared:embedAndSignAppleFrameworkForXcode`. Set a working `JAVA_HOME`
 for your installed JDK if Xcode cannot find Java. The app links one generated
-static `CmpSample` framework containing the SDK and shared Compose screen. It
-does not link the standalone `OnDeviceAI` companion framework alongside it.
+dynamic `CmpSample` framework containing the SDK and shared Compose screen.
+The native bridge is carried by the KLIB dependency; no standalone `OnDeviceAI`
+framework or app-written Swift backend is added.
 
 For a command-line simulator build without an Xcode-triggered Gradle process:
 
@@ -95,7 +113,8 @@ xcodebuild -project samples/cmp/iosApp/OnDeviceAiCmp.xcodeproj \
 ```
 
 `SKIP_KOTLIN_BUILD=YES` requires the matching framework to have been built first;
-it does not supply a stub or skip linking. The Xcode project also supports the
+the test build phase embeds that app-owned dynamic framework. It does not supply
+a stub or skip linking. The Xcode project also supports the
 device/release framework paths. Generated frameworks and derived data remain
 ignored build outputs.
 
@@ -113,13 +132,19 @@ These common tests can run on Android host and ARM64 iOS simulator targets:
 ```
 
 Android UI tests check full streaming and Activity recreation. The checked-in
-Xcode UI tests check the shared screen's completion and Stop behavior using
-Compose accessibility/test identifiers. The Stop test launches an explicitly
-slower scripted fixture with `--sample-slow-stream`; ordinary execution keeps
-the normal response cadence. Tests dismiss the visible first-keyboard iOS
-tutorial when it appears on a fresh simulator. These establish sample integration,
-not model accuracy or real local/cloud inference. Use the repository's Apple
+Xcode UI tests check default Gradle-linked native provider startup and the shared
+screen's deterministic completion and Stop behavior. The two streaming tests
+explicitly pass `--sample-scripted`; the Stop case also passes
+`--sample-slow-stream`. Tests dismiss the visible first-keyboard iOS
+tutorial when it appears on a fresh simulator. A separate native-generation test
+uses the real Apple provider when available and explicitly skips when it is
+unavailable. The scripted checks establish sample integration; they do not
+establish model accuracy or real local/cloud inference. Use the repository's Apple
 sample test runner for bounded simulator execution.
+
+The explicit `--sample-slow-stream` fixture emits one preview chunk and waits for
+cancellation, so Stop can be tested without racing a finite response. Ordinary
+scripted mode still streams the complete response.
 
 The Compose Multiplatform plugin is pinned in the root version catalog, with the
 Compose compiler plugin aligned to the repository's Kotlin version. See

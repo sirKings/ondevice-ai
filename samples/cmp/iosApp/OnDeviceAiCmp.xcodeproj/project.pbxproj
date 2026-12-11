@@ -137,7 +137,7 @@
 			);
 			"runOnlyForDeploymentPostprocessing" = 0;
 			"shellPath" = "/bin/sh";
-			"shellScript" = "set -eu\nif [ \"${SKIP_KOTLIN_BUILD:-NO}\" = \"YES\" ]; then\n  echo \"Using the prebuilt CmpSample framework\"\n  exit 0\nfi\n\"$SRCROOT/../../../gradlew\" -p \"$SRCROOT/../../..\" :sample-cmp-shared:embedAndSignAppleFrameworkForXcode\n";
+			"shellScript" = "set -eu\nif [ \"${SKIP_KOTLIN_BUILD:-NO}\" = \"YES\" ]; then\n  case \"$PLATFORM_NAME\" in\n    iphonesimulator) kotlin_target=iosSimulatorArm64 ;;\n    iphoneos) kotlin_target=iosArm64 ;;\n    *) echo \"Unsupported Kotlin framework platform\" >&2; exit 1 ;;\n  esac\n  framework=\"$SRCROOT/../shared/build/bin/$kotlin_target/${KOTLIN_FRAMEWORK_TYPE}Framework/CmpSample.framework\"\n  test -d \"$framework\"\n  destination=\"$TARGET_BUILD_DIR/$FRAMEWORKS_FOLDER_PATH/CmpSample.framework\"\n  mkdir -p \"$TARGET_BUILD_DIR/$FRAMEWORKS_FOLDER_PATH\"\n  /usr/bin/ditto \"$framework\" \"$destination\"\n  if [ \"${CODE_SIGNING_ALLOWED:-NO}\" = \"YES\" ] && [ -n \"${EXPANDED_CODE_SIGN_IDENTITY:-}\" ]; then\n    /usr/bin/codesign --force --sign \"$EXPANDED_CODE_SIGN_IDENTITY\" --preserve-metadata=identifier,entitlements \"$destination\"\n  fi\n  echo \"Embedded the prebuilt app-owned CmpSample framework\"\n  exit 0\nfi\n\"$SRCROOT/../../../gradlew\" -p \"$SRCROOT/../../..\" :sample-cmp-shared:embedAndSignAppleFrameworkForXcode\n";
 		};
 		"2FF5EA32F75749F59327D2DE" = {
 			"isa" = "XCBuildConfiguration";

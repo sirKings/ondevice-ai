@@ -1,0 +1,156 @@
+# Native iOS providers from Gradle
+
+This guide describes the implementation on `main`, intended for the next alpha.
+These factories are **not included in `0.1.0-alpha1`**. Use the repository sample
+or a separately staged development version until a release containing them is
+published. Native Swift applications continue to use the standalone SwiftPM
+package; KMP applications use the Gradle artifacts below.
+
+## Application setup
+
+Your application owns its ordinary Kotlin framework. Its name is unrestricted,
+and it does not need to export SDK modules or import an SDK Swift package.
+Use a **dynamic framework** for native Apple providers: a static framework loses
+the system weak-link settings before the final Xcode application link.
+
+```kotlin
+// Shared module build.gradle.kts
+val onDeviceAiVersion: String by project
+
+kotlin {
+    listOf(iosArm64(), iosSimulatorArm64()).forEach { target ->
+        target.binaries.framework {
+            baseName = "Shared" // Your application's framework.
+            isStatic = false
+        }
+    }
+    sourceSets {
+        commonMain.dependencies {
+            implementation("io.github.sirkings.ondeviceai:runtime:$onDeviceAiVersion")
+        }
+        iosMain.dependencies {
+            implementation("io.github.sirkings.ondeviceai:adapter-apple-ios:$onDeviceAiVersion")
+            // Optional local embeddings:
+            implementation("io.github.sirkings.ondeviceai:adapter-onnx-ios:$onDeviceAiVersion")
+            // Optional downloaded text models:
+            implementation("io.github.sirkings.ondeviceai:adapter-litert-ios:$onDeviceAiVersion")
+        }
+    }
+}
+```
+
+Use `mavenCentral()` in the application's Gradle repositories. Continue using
+the normal KMP framework integration with Xcode, such as
+`embedAndSignAppleFrameworkForXcode`. The library requires no SwiftPM dependency,
+Swift backend implementation, framework search paths or SDK-specific app linker
+flags. The published iOS KLIBs carry the native code and its linker metadata.
+The app still embeds/signs its own dynamic Kotlin framework as usual.
+
+## Apple models
+
+Initialize once in the application's iOS Kotlin startup code:
+
+```kotlin
+// iosMain
+import dev.ondevice.ai.apple.AppleProvider
+import dev.ondevice.ai.apple.onDevice
+import dev.ondevice.ai.runtime.OnDeviceAi
+
+fun initializeIosAi() {
+    OnDeviceAi.initialize(AppleProvider.onDevice(), maxOutputTokens = 128)
+}
+```
+
+Shared features then use the same `OnDeviceAi.generate(...)` and
+`OnDeviceAi.stream(...)` APIs as Android. Your application owns its coroutines.
+The [CMP example](../samples/cmp/README.md) uses this initialization directly and
+displays actual model availability. Its scripted UI-test mode is explicit.
+
+Construction does not download weights or perform inference. Foundation Models
+needs iOS 26+ and actual Apple Intelligence eligibility/settings/model readiness;
+an unavailable OS or device produces an unavailable status. The native bridge
+targets iOS 17+ and weak-links the system framework. Compilation targets and
+availability guards do not establish minimum-OS or hardware qualification.
+
+PCC has its own factory:
+
+```kotlin
+import dev.ondevice.ai.apple.AppleProvider
+import dev.ondevice.ai.apple.privateCloudCompute
+
+val pcc = AppleProvider.privateCloudCompute(entitlementGranted = false)
+```
+
+Pass `true` only after configuring Apple's assigned managed entitlement. PCC
+also requires iOS 27+ and actual eligibility. This provider is always remote;
+selecting it grants no router permission. Configure an explicit provider
+allowlist using the [runtime guide](../runtime/README.md#configure-once). PCC permission does
+not authorize Gemini.
+
+## Local embeddings
+
+Create the iOS backend entirely from Kotlin:
+
+```kotlin
+import dev.ondevice.ai.onnx.OnnxEmbeddingModel
+import dev.ondevice.ai.onnx.createIosOnnxEmbeddingProvider
+import dev.ondevice.ai.resources.LocalInferenceResources
+import dev.ondevice.ai.tokenizer.BertWordPieceTokenizer
+
+fun createEmbeddings(
+    installedModel: OnnxEmbeddingModel,
+    tokenizer: BertWordPieceTokenizer,
+    resources: LocalInferenceResources,
+) = createIosOnnxEmbeddingProvider(installedModel, tokenizer, resources)
+```
+
+Call `load()` explicitly from an application-owned coroutine, handle its result,
+and call `unload()` when finished. The model and vocabulary must be trusted,
+compatible and already installed. The provider retains the same closed BERT
+tensor contract, ASCII WordPiece profile, pooling and resource ownership as the
+[ONNX adapter](../adapter-onnx/README.md). No model weights are bundled.
+
+The embedded runtime's original notices and applicable source information are
+available through `OnnxIosRuntimeNotices.license`, `.thirdPartyNotices` and
+`.nativeSourceInformation`, with corresponding SHA-256 values. Make required
+notices available in the application's legal/about view.
+
+## Downloaded text models
+
+The LiteRT iOS factory also uses Kotlin only:
+
+```kotlin
+import dev.ondevice.ai.litert.LiteRtModel
+import dev.ondevice.ai.litert.createIosLiteRtProvider
+import dev.ondevice.ai.resources.LocalInferenceResources
+
+fun createLocalTextModel(
+    installedModel: LiteRtModel,
+    resources: LocalInferenceResources,
+) = createIosLiteRtProvider(installedModel, resources)
+```
+
+Retain the provider, call `load()` from an application-owned coroutine and
+initialize `OnDeviceAi` after a successful load. Cancel and join active requests,
+shut down the global facade and call `unload()` when finished. The application
+installs a trusted, compatible `.litertlm` file and supplies its token limits and
+memory estimates. No weights are included or downloaded automatically.
+
+This module embeds a source-built LiteRT-LM 0.20.0 CPU runtime with LLGuidance
+constraints. Consumers receive it through the KLIB dependency. Building the SDK
+itself uses a separate pinned producer bundle; applications never prepare that
+bundle. See the [LiteRT iOS guide](../adapter-litert-ios/README.md) for lifecycle
+and `LiteRtIosRuntimeNotices`, including byte-preserving original notices and
+source information for the derivative runtime.
+
+## Verification boundaries
+
+The native adapter suites, independent staged Gradle consumer and CMP application
+are separate checks. The consumer uses an arbitrarily named app framework and
+exercises Apple status, missing PCC entitlement and authored ONNX inference.
+Its explicit trained-model profile also checks real Qwen generation, native JSON,
+cancellation/reload and embeddings in the same app image. See the
+[dated acceptance record](../validation/releases/results/2026-12-11/gradle-ios/README.md).
+Those checks do not establish positive physical Apple model inference, entitled
+PCC, live Gemini, trained-model quality or general performance. Retain the
+[experimental support scope](support.md) and each dated acceptance receipt.

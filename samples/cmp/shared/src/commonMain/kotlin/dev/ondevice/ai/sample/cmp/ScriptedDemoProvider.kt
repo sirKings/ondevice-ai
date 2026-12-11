@@ -14,6 +14,7 @@ import dev.ondevice.ai.core.ProviderId
 import dev.ondevice.ai.core.ProviderStatus
 import dev.ondevice.ai.core.TokenAccuracy
 import dev.ondevice.ai.core.TokenCount
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
@@ -23,6 +24,7 @@ import kotlinx.coroutines.flow.flow
 /** Fixed offline output for learning and UI tests. This provider performs no model inference. */
 class ScriptedDemoProvider(
     private val chunkDelayMillis: Long = 90,
+    private val waitForCancellationAfterFirstChunk: Boolean = false,
 ) : InferenceProvider {
     override val descriptor = ProviderDescriptor(ProviderId("cmp-scripted-demo"), ExecutionLocation.ON_DEVICE)
 
@@ -48,6 +50,8 @@ class ScriptedDemoProvider(
             for (chunk in SCRIPTED_REPLY.take(request.maxOutputTokens * 4).chunked(8)) {
                 delay(chunkDelayMillis)
                 emit(ProviderEvent.TextDelta(chunk))
+                // The explicit Stop-test fixture must remain active until its UI tap arrives.
+                if (waitForCancellationAfterFirstChunk) awaitCancellation()
             }
             emit(ProviderEvent.Completed())
         }
