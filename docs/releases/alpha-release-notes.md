@@ -2,8 +2,9 @@
 
 **`0.1.0-alpha2` is available from Maven Central and Swift Package Manager.**
 The [GitHub release](https://github.com/sirKings/ondevice-ai/releases/tag/0.1.0-alpha2)
-provides the versioned Swift binary assets. Independent public Maven/SwiftPM
-consumer checks are pending; their results will be recorded separately.
+provides the versioned Swift binary assets. [Public package checks](../../validation/releases/results/2026-12-11/alpha2-package-release.json)
+passed for JVM execution, Android assembly and dependency verification, shared
+KMP compilation, native iOS framework linking and six exact-tag SwiftPM tests.
 The [alpha1 release](https://github.com/sirKings/ondevice-ai/releases/tag/0.1.0-alpha1),
 [versioned instructions](https://github.com/sirKings/ondevice-ai/blob/0.1.0-alpha1/README.md)
 and [publication receipt](../../validation/releases/results/2026-12-11/public-package-release.json)
@@ -206,9 +207,10 @@ environments; they are not cold-start, latency or eligible physical-device
 qualification. Earlier failed readiness probes remain in the historical evidence.
 
 These pre-release implementation checks do not establish alpha2 artifact-byte
-verification. Independent public Maven/SwiftPM consumer verification is
-pending. Alpha1's public consumer and signing results do not establish alpha2
-results; alpha2 publication evidence is recorded separately.
+verification. The separate [alpha2 publication record](../../validation/releases/results/2026-12-11/alpha2-package-release.json)
+binds 150 public-file comparisons, fresh Central-only JVM/Android/KMP/native
+consumer builds and six exact-tag SwiftPM tests with no skips or failures.
+Alpha1's public consumer and signing results retain their original scope.
 Existing [physical-device records](../../validation/device/results/2026-12-07/README.md)
 retain their own older artifact, source, model and device scope.
 

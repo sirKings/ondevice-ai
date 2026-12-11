@@ -17,8 +17,9 @@ Kotlin objects, keep conversation context, and answer questions from local notes
 
 **`0.1.0-alpha2` is available from Maven Central and Swift Package Manager.**
 See the [release notes](docs/releases/alpha-release-notes.md) for the new KMP iOS
-adapters and migration from alpha1. Independent public package-consumer checks
-are pending; recorded model checks retain their pre-release source scope.
+adapters and migration from alpha1. Public Android, JVM, KMP and SwiftPM consumer
+checks passed; see the [publication record](validation/releases/results/2026-12-11/alpha2-package-release.json).
+Recorded model checks retain their pre-release source scope.
 The SDK is Apache-2.0 licensed; see
 [support and limitations](docs/support.md) and the
 [alpha notes](docs/releases/alpha-release-notes.md).

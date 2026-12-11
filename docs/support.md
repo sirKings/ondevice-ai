@@ -1,8 +1,9 @@
 # Experimental support scope
 
 OnDevice AI **`0.1.0-alpha2` is available from Maven Central and Swift Package
-Manager**. The versioned instructions target that release. Independent public
-package-consumer checks are pending; earlier evidence retains its original scope.
+Manager**. [Public package checks](../validation/releases/results/2026-12-11/alpha2-package-release.json)
+passed for JVM, Android, KMP and native Swift. Earlier model and device evidence
+retains its original scope.
 Implemented APIs, compiled targets and a successful test on one device are
 different evidence. See the [release notes](releases/alpha-release-notes.md).
 The [device checklist](../validation/device/checklist.json) records the current

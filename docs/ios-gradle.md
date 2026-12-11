@@ -173,6 +173,9 @@ and 27.2 in an independent UIKit app, plus real generation in the CMP app.
 These are warm-environment simulator checks of the pre-release SDK, including
 local `dev.ondevice.ai:0.1.0-SNAPSHOT` stage05 Apple artifacts. They do not
 establish alpha2 artifact-byte or public package-consumer verification.
-Independent public package-consumer checks are pending. They do not
-qualify eligible physical Apple hardware, entitled PCC, live Gemini, model
-quality or general performance. See the [support scope](support.md).
+Separate [public alpha2 consumers](../validation/releases/results/2026-12-11/alpha2-package-release.json)
+resolved all 30 SDK KLIBs from Central, matched them to the signed release and
+linked both device and simulator frameworks using all three native providers.
+The standalone SwiftPM consumer also passed six exact-tag tests. These checks
+do not qualify eligible physical Apple hardware, entitled PCC, live Gemini,
+model quality or general performance. See the [support scope](support.md).

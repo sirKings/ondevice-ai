@@ -1,10 +1,11 @@
 # Changelog
 
-## 0.1.0-alpha2
+## 0.1.0-alpha2 — 11 December 2026
 
 Available from Maven Central and Swift Package Manager. Consumer instructions
-use `0.1.0-alpha2`; the published alpha1 remains unchanged. Independent public
-package-consumer checks are pending and will be recorded separately.
+use `0.1.0-alpha2`; the published alpha1 remains unchanged. [Public consumer
+checks](validation/releases/results/2026-12-11/alpha2-package-release.json) passed
+for JVM, Android, KMP/native iOS and six exact-tag SwiftPM tests.
 
 - Fixed false Apple model unavailability when the OS reports `AVAILABLE` before
   initializing context metadata. Both Apple backends now prepare local resources
