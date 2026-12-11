@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Fixed false Apple model unavailability when the OS reports `AVAILABLE` before
+  initializing context metadata. Both Apple backends now prepare local resources
+  without generating text and wait for the actual capacity within a cooperative
+  deadline. Added shared readiness, cancellation and lifetime regression tests.
+- Updated CMP startup to tolerate transient model readiness and added strict
+  staged-consumer Apple inference checks using an ordinary iOS app lifecycle.
+
 - Added Gradle-only native iOS modules `adapter-apple-ios`, `adapter-onnx-ios`
   and `adapter-litert-ios`. Their KLIBs carry native static code and linker
   metadata; KMP apps use their own dynamic framework without an SDK SwiftPM

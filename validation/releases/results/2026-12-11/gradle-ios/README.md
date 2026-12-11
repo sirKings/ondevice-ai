@@ -21,3 +21,8 @@ New SDK Maven artifacts remain unpublished; `0.1.0-alpha1` is unchanged.
 These checks establish the recorded integration cases, without general physical
 hardware, performance, minimum-OS, security or legal clearance. No hosted CI,
 physical/cloud inference, signing-key, notification or spending changes occurred.
+
+Compiler-cache correction: `kotlin.native.cacheKind` was unsupported/ignored by
+Kotlin 2.4.21 (removed in 2.3.20); the earlier cache-disabling claim was not
+established. Successful runs used compiler defaults. Historical pass results
+and the separate runtime XNNPACK cache-location evidence remain unchanged.

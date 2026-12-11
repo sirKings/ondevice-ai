@@ -71,6 +71,16 @@ generation. It does not substitute for positive acceptance on eligible physical
 Apple hardware. Missing PCC entitlement handling is negative-path evidence;
 successful entitled PCC generation remains open.
 
+The development branch's [Apple model checks](../validation/releases/results/2026-12-11/apple-model/README.md)
+also include real generation in the Gradle-only CMP app on iOS 27.2, with no
+skipped generation test. An independent UIKit app consuming the staged Maven
+artifacts also passed streaming, runtime reuse, native JSON generation and
+shutdown on iOS 27.0 and 27.2. This exposed and fixed a status bug: Apple could
+report an available model before initializing its context capacity. The adapter
+now prepares resources without generating text and reads the actual capacity.
+These simulator observations used a host with Apple Intelligence available;
+they do not qualify cold startup or eligible physical iPhone hardware.
+
 The later [Qwen functional checks](../validation/device/results/2026-12-07/larger-model/README.md),
 [workflow checks](../validation/device/results/2026-12-07/qwen-workflows/README.md)
 and [five-minute CPU experiment](../validation/device/results/2026-12-07/qwen-benchmark/README.md)

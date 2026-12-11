@@ -1,0 +1,553 @@
+{
+  "acceptanceCompleteForRecordedScope": true,
+  "completed": {
+    "compilerPropertyCleanup": {
+      "actualEarlierRuns": "normal compiler defaults; no disabled-cache qualification",
+      "bothFrameworkTargets": "PASS",
+      "evidence": [
+        "compilerPropertyCorrection"
+      ],
+      "extraInferenceForThisCleanup": false,
+      "kotlinSwiftInputsIdentical": true,
+      "onlyCopiedInputChanged": "gradle.properties",
+      "sdkKlibsIdentical": 24,
+      "secondsReported": 16,
+      "status": "PASS",
+      "unsupportedPropertyWarningAbsent": true
+    },
+    "consumerSourceGuard": {
+      "archiveSha256": "29e5d5068a125705e943e6f22c478b0c0c097d66a5dd534881c1ce5800460fc3",
+      "evidence": [
+        "consumerSourceGuard"
+      ],
+      "files": 1134,
+      "historyScanPerformed": false,
+      "reviewed": 2,
+      "scope": "tracked_and_nonignored_untracked_worktree_tar_only",
+      "securityComplete": false,
+      "status": "PASS",
+      "unreviewed": 0
+    },
+    "fixedCmp27_2": {
+      "cloudConfigured": false,
+      "evidence": [
+        "fixedCmpAcceptance",
+        "fixedCmpRunLog",
+        "fixedCmpOriginalHarness"
+      ],
+      "failed": 0,
+      "frameworkSha256": "8ab081b246ed7a9c5b35b23223f890f9e67a49b61de2696de7163b69748a871d",
+      "hostClassificationCorrection": {
+        "actualTestExit": 0,
+        "marker": "TEST EXECUTE SUCCEEDED",
+        "modelOrTestRerun": false,
+        "oldHarnessExit": 1,
+        "reason": "test-without-building success marker differed from build-and-test marker"
+      },
+      "ownedAbsent": true,
+      "ownedDeleteExit": 0,
+      "ownedShutdownExit": 0,
+      "passed": 1,
+      "preparedArtifactsAndXctestrunUnchanged": true,
+      "runtime": "iOS27.2 ARM64 simulator",
+      "scope": "Actual fixed Gradle-linked CMP text completion; UI-test duration is not inference latency. Independent UIKit app remains separate.",
+      "scriptedFlags": false,
+      "skipped": 0,
+      "sourceInputsUnchanged": true,
+      "started": 1,
+      "status": "PASS_REAL_GENERATION",
+      "testSeconds": 48.167,
+      "totalSeconds": 133.76,
+      "xcodebuildExit": 0
+    },
+    "fixedStage05": {
+      "appleIosTests": 11,
+      "cmpFrameworkLink": "PASS",
+      "deviceCompile": "PASS",
+      "evidence": [
+        "fixedStageLog",
+        "inventoryProjection",
+        "fixedStageAudit",
+        "fixedCmpFramework"
+      ],
+      "executed": 455,
+      "findings": 0,
+      "fromCache": 3,
+      "initialAuditIssue": "Only original inventory log304901 bytes exceeded262144 input bound.",
+      "klibs": 46,
+      "libraries": 22,
+      "payloads": 650,
+      "publicAbi": "unchanged",
+      "publications": 97,
+      "requiredDokkaArchives": 97,
+      "resolution": "Exact all22 inventory-line projection retained97 publications and original-log hash; audit bounds unchanged.",
+      "secondsReported": 44,
+      "selectionManifestSha256": "a0765a9c75a4b05a7de449b4c7c38ffa8a678052482c9c01b60852032aed6a2e",
+      "sidecars": 2600,
+      "status": "PASS",
+      "tasks": 1567,
+      "upToDate": 1109
+    },
+    "independentUIKitModelAcceptance": {
+      "all24StagedBytesRechecked": true,
+      "declaredInputs": 15,
+      "deviceAndSimulatorOrdinaryAppLinks": "PASS",
+      "evidence": [
+        "finalUIKitSummary",
+        "finalUIKitPlan",
+        "finalUIKitSdkByteMatch",
+        "finalUIKitSdkRecheck",
+        "finalUIKitFrameworkReuse",
+        "finalUIKitAppLinks",
+        "finalUIKitFixtureTests"
+      ],
+      "fixture": "04",
+      "fixtureTests": 24,
+      "foundationModelsWeakImportsBothTargets": true,
+      "framework": "application-owned dynamic ConsumerCore",
+      "manualSwiftBackend": false,
+      "nativeBridgeKlibs": 4,
+      "onlyOwnFrameworkEmbedded": true,
+      "planSha256": "7360331a84c58294e55e2078abe982882ae02f998e0665ed7987ea4540152719",
+      "runs": [
+        {
+          "actualReadyContext": 4096,
+          "evidence": [
+            "finalUIKit27_2Report",
+            "finalUIKit27_2Log"
+          ],
+          "explicitFailures": 0,
+          "localAttempts": 1,
+          "nativeJsonCharacters": 19,
+          "ownedAbsent": true,
+          "ownedDeleteExit": 0,
+          "ownedShutdownExit": 0,
+          "packagedAppInventoryUnchanged": true,
+          "processExit": 0,
+          "providerReuseCharacters": 36,
+          "readyElapsedMillis": 12716,
+          "requiredMarkers": 7,
+          "runtime": "iOS 27.2",
+          "status": "PASS",
+          "streamCharacters": 54,
+          "totalRunSeconds": 98.564,
+          "unchangedDeclaredInputs": 15,
+          "updates": 2
+        },
+        {
+          "actualReadyContext": 4096,
+          "evidence": [
+            "finalUIKit27_0Report",
+            "finalUIKit27_0Log"
+          ],
+          "explicitFailures": 0,
+          "localAttempts": 1,
+          "nativeJsonCharacters": 19,
+          "ownedAbsent": true,
+          "ownedDeleteExit": 0,
+          "ownedShutdownExit": 0,
+          "packagedAppInventoryUnchanged": true,
+          "processExit": 0,
+          "providerReuseCharacters": 68,
+          "readyElapsedMillis": 48,
+          "requiredMarkers": 7,
+          "runtime": "iOS 27.0",
+          "status": "PASS",
+          "streamCharacters": 30,
+          "totalRunSeconds": 76.992,
+          "unchangedDeclaredInputs": 15,
+          "updates": 7
+        }
+      ],
+      "sameSignedApplicationAcrossRuntimes": true,
+      "sdkExportsOrSpecialSdkLinkerFlagsRequired": false,
+      "sdkGroup": "dev.ondevice.ai",
+      "sdkKlibs": 24,
+      "sdkSourceFallback": false,
+      "sdkStage": "05",
+      "sdkVersion": "0.1.0-SNAPSHOT",
+      "signing": "Ad-hoc signed embedded copies for simulator; original frameworks unchanged; no identity/team/key change.",
+      "sourceFrameworkBytesUnchanged": true,
+      "status": "PASS",
+      "swiftPm": false
+    },
+    "modelFreeUnits": {
+      "bridgeTests": 40,
+      "canonicalReadinessCases": 14,
+      "evidence": [
+        "sharedFixProof"
+      ],
+      "existingBridgeCases": 26,
+      "failures": 0,
+      "independentReview": "No concrete ownership/cancellation/deadline/availability/wiring/weak-link regression found.",
+      "legacyCanonicalCases": 14,
+      "legacyTests": 23,
+      "legacyWrapperCases": 9,
+      "producerTests": 20,
+      "realModelInference": false,
+      "status": "PASS"
+    },
+    "sourceGuard": {
+      "archiveSha256": "be023d6910d8f83518797c6440c1073c37fa5c890f850f7304e5c0cfb2a46f3b",
+      "evidence": [
+        "sourceGuard"
+      ],
+      "files": 1133,
+      "historyScanPerformed": false,
+      "reviewed": 2,
+      "scope": "tracked_and_nonignored_untracked_worktree_tar_only",
+      "securityComplete": false,
+      "status": "PASS",
+      "unreviewed": 0
+    }
+  },
+  "confirmedCause": {
+    "nativeOnly27_2": {
+      "bypassesKotlinSdkSwiftPm": true,
+      "capacityAfter": 4096,
+      "characters": 33,
+      "evidence": [
+        "nativeDirect"
+      ],
+      "initialAvailability": "AVAILABLE",
+      "initialCapacity": 0,
+      "ownedCleanupAndAbsence": true,
+      "respondSucceeded": true,
+      "respondTokenLimit": 32
+    },
+    "scope": "Direct-native repro/remedy prove the cause and resource-only preparation, not fixed KMP acceptance or cold-start behavior.",
+    "sdkBug": "Both SDK wrappers treated native AVAILABLE with context capacity0 as MODEL_NOT_READY. Status polling alone did not prepare resources.",
+    "separateNativePrewarm27_2": {
+      "actualCapacityAfter": 4096,
+      "availabilityStayed": "AVAILABLE",
+      "capacityReadyMillis": 7640,
+      "evidence": [
+        "nativePrewarm"
+      ],
+      "initialAvailability": "AVAILABLE",
+      "initialCapacity": 0,
+      "ownedCleanupAndAbsence": true,
+      "prewarmNilCalls": 1,
+      "respondStreamTokenCountOrTextGenerationUsed": false,
+      "retainedSession": true
+    }
+  },
+  "controls": {
+    "adHocSimulatorEmbedCopiesSigned": true,
+    "cloudOrPcc": false,
+    "hostedCi": false,
+    "keysSettingsPreferencesBudgetChanged": false,
+    "modelContentOrDeviceIdentifiersIncluded": false,
+    "physicalDevice": false,
+    "signingIdentityTeamOrKeyChanged": false
+  },
+  "date": "2026-12-11",
+  "environment": {
+    "coldStartQualified": false,
+    "evidence": [
+      "preFix_hostPreflight"
+    ],
+    "preceding": "Host AVAILABLE and earlier CMP/strict/direct-native generation; prewarm diagnostic loads resources without text.",
+    "warm": true
+  },
+  "evidence": {
+    "compilerPropertyCorrection": {
+      "path": "build/apple-model-acceptance-20261211-01/compiler-property-correction.json",
+      "sha256": "fc71a07b5d197e5b276c7fce6acd55d7b968e8f3c64b22d41be1d959bfab35f8",
+      "sizeBytes": 638
+    },
+    "consoleFrameworkReuse": {
+      "path": "build/kmp-ios-apple-model-consumer-03/build/acceptance/kotlin-framework-reuse.json",
+      "sha256": "07a45eab249d293ebdf56a6e335a0c41f75c4e89f17ae3d3465541311b205d30",
+      "sizeBytes": 2365
+    },
+    "consumerSourceGuard": {
+      "path": "validation/security/build/apple-model-consumer-source-01/report.json",
+      "sha256": "ae865ed5801824b01a96c3cfb9bbe45a86a8a3de14435330f7e2b1a9e68939e2",
+      "sizeBytes": 267139
+    },
+    "finalUIKit27_0Log": {
+      "path": "build/kmp-ios-apple-model-consumer-04/build/acceptance/fixed-uikit-apple-27-0-01.log",
+      "sha256": "ca89bae5c43edcc94afc14f5804a9b316d77cecbf33d87763599b99bb64cb83f",
+      "sizeBytes": 640
+    },
+    "finalUIKit27_0Report": {
+      "path": "build/kmp-ios-apple-model-consumer-04/build/acceptance/fixed-uikit-apple-27-0-01.json",
+      "sha256": "93f522c0a13f78c758314084e60cf2730b6d50537ea8b2b06d0779d63c382aa7",
+      "sizeBytes": 14421
+    },
+    "finalUIKit27_2Log": {
+      "path": "build/kmp-ios-apple-model-consumer-04/build/acceptance/fixed-uikit-apple-27-2-01.log",
+      "sha256": "e2f561df69b1c1976872e7f7531ee070682d344a221b5a33abc67890f2a0e461",
+      "sizeBytes": 747
+    },
+    "finalUIKit27_2Report": {
+      "path": "build/kmp-ios-apple-model-consumer-04/build/acceptance/fixed-uikit-apple-27-2-01.json",
+      "sha256": "c95c610d7a5a9594a7a47e4ecf9ad0f11b9845e1eb58fa6b2124a3a089f764b4",
+      "sizeBytes": 14562
+    },
+    "finalUIKitAppLinks": {
+      "path": "build/kmp-ios-apple-model-consumer-04/build/acceptance/uikit-app-links.json",
+      "sha256": "e76e154dac8439f253e158992910f916bdb7292af63324ee574f7f72d77fac7a",
+      "sizeBytes": 890
+    },
+    "finalUIKitFixtureTests": {
+      "path": "build-support/ios-interop/build/apple-uikit-harness-unit-01.log",
+      "sha256": "f347492c79060fc973e3aaa2b415d3eee942b349d9b3802871e9d41545b1faa4",
+      "sizeBytes": 3729
+    },
+    "finalUIKitFrameworkReuse": {
+      "path": "build/kmp-ios-apple-model-consumer-04/build/acceptance/kotlin-framework-reuse.json",
+      "sha256": "7b57b46fab1a6dbf4d0768cae821d9fc594006d432a8412b66ace262c69a21bf",
+      "sizeBytes": 2401
+    },
+    "finalUIKitPlan": {
+      "path": "build/kmp-ios-apple-model-consumer-04/consumer-inputs.json",
+      "sha256": "7360331a84c58294e55e2078abe982882ae02f998e0665ed7987ea4540152719",
+      "sizeBytes": 7988
+    },
+    "finalUIKitSdkByteMatch": {
+      "path": "build/kmp-ios-apple-model-consumer-04/build/acceptance/stage05-byte-match.json",
+      "sha256": "3f27bb4d410ffd6db3c1978110138e1adab069ccf0bcce34c3275ca8c636d010",
+      "sizeBytes": 9114
+    },
+    "finalUIKitSdkRecheck": {
+      "path": "build/kmp-ios-apple-model-consumer-04/build/acceptance/uikit-stage05-recheck.json",
+      "sha256": "d1bdd77b0785c184af183267c4e30808424bac98976dde7b8aa7ef0440751b56",
+      "sizeBytes": 249
+    },
+    "finalUIKitSummary": {
+      "path": "build/kmp-ios-apple-model-consumer-04/build/acceptance/fixed-uikit-apple-summary.json",
+      "sha256": "55df906eb09b6eba58ea824a1aec78b089b3bba18ca238515954dbb7df957dd0",
+      "sizeBytes": 11026
+    },
+    "fixedAsyncConsole03": {
+      "path": "build/kmp-ios-apple-model-consumer-03/build/acceptance/fixed-async-apple-27-2-01.json",
+      "sha256": "c6b53367945dd1b05143b1d5814785a72e9b6d521035841aa34450d5520e7194",
+      "sizeBytes": 15118
+    },
+    "fixedCmpAcceptance": {
+      "path": "build/apple-model-acceptance-20261211-01/cmp-native-fixed-27-2-01/acceptance-report.json",
+      "sha256": "71b5885a55ffdab05c8115f40dc8d9039cf50e578c5aa1d704d3d957b0aa1609",
+      "sizeBytes": 6809
+    },
+    "fixedCmpFramework": {
+      "path": "samples/cmp/shared/build/bin/iosSimulatorArm64/debugFramework/CmpSample.framework/CmpSample",
+      "sha256": "8ab081b246ed7a9c5b35b23223f890f9e67a49b61de2696de7163b69748a871d",
+      "sizeBytes": 52840344
+    },
+    "fixedCmpOriginalHarness": {
+      "path": "build/apple-model-acceptance-20261211-01/cmp-native-fixed-27-2-01/test-report.json",
+      "sha256": "432f1ad30cb1b6c0d90f9890eda9a72522acde775f7a6f187aa8189949a6cbfb",
+      "sizeBytes": 5426
+    },
+    "fixedCmpRunLog": {
+      "path": "build/apple-model-acceptance-20261211-01/cmp-native-fixed-27-2-01/test-run.log",
+      "sha256": "2a9fc55bfa8cf8108ffa2400a9d3ef4a035a42390dbe0b43087efbf48b2d2819",
+      "sizeBytes": 16635
+    },
+    "fixedConsole02": {
+      "path": "build/kmp-ios-apple-model-consumer-02/build/acceptance/fixed-apple-model-27-2-01.json",
+      "sha256": "c07b344e14ac7459e1799ed6d08624f4adf07cbb89b7a2d1c6f8a306b4249041",
+      "sizeBytes": 6707
+    },
+    "fixedStageAudit": {
+      "path": "build/apple-model-acceptance-20261211-01/fixed-sdk-audit-05b.json",
+      "sha256": "cec18dd5620941e13374643ff1485c62212a5718d3fd9b60469188fa2c0356a6",
+      "sizeBytes": 160196
+    },
+    "fixedStageLog": {
+      "path": "build/apple-model-acceptance-20261211-01/fixed-sdk-stage-05.log",
+      "sha256": "94b425b1ad36401eefd29f2cf8cda6f4b21a83c77485da50ece04f57fc5b1351",
+      "sizeBytes": 304901
+    },
+    "inventoryProjection": {
+      "path": "build/apple-model-acceptance-20261211-01/fixed-sdk-inventory-projection-05.json",
+      "sha256": "8a7f4f7c737bc04d839cb2ffaa185bf182f5fc3bbc597d61bf7db680ab1b5a7a",
+      "sizeBytes": 611
+    },
+    "nativeDirect": {
+      "path": "build/apple-model-acceptance-20261211-01/native-direct-27-2-01/summary.json",
+      "sha256": "35ede1b1d9d2e042fa94291dc9757598b32dfb4aa5e43120501ecb4f91fbb9a2",
+      "sizeBytes": 2305
+    },
+    "nativePrewarm": {
+      "path": "build/apple-model-acceptance-20261211-01/native-prewarm-27-2-01/summary.json",
+      "sha256": "b8b0cad2eda6cd322c6a2b3e5fa68d0afaecd45de182c3a115078ce2a693ee73",
+      "sizeBytes": 3293
+    },
+    "preFix_fixtureTests": {
+      "path": "build-support/ios-interop/build/apple-positive-profile-unit-01.log",
+      "sha256": "6f70a6b27730a20d91dd05d5558edbc50ca39e8c5f41d75eb748c7492063043d",
+      "sizeBytes": 3238
+    },
+    "preFix_hostPreflight": {
+      "path": "build/apple-model-acceptance-20261211-01/host-preflight.json",
+      "sha256": "3e274b4cb54f9fb94473b4ca77e28e824e884a962baf358bc214f71f0714e2c4",
+      "sizeBytes": 855
+    },
+    "preFix_positiveCmpReport": {
+      "path": "build/apple-model-acceptance-20261211-01/cmp-native-27-0-01/report.json",
+      "sha256": "ff992e835ea15116266402bfed54345fef6978c0ac0425ce9cf359ac854f7741",
+      "sizeBytes": 4539
+    },
+    "preFix_strictSummary": {
+      "path": "build/kmp-ios-apple-model-consumer-01/build/acceptance/apple-model-qualification-summary.json",
+      "sha256": "6ad6cf33b2ebcc50f9b45ea56e588eef6aef9401edd26a21ac3074c1b7001a71",
+      "sizeBytes": 5315
+    },
+    "sharedFixProof": {
+      "path": "build/apple-capacity-readiness-source-proof-01.json",
+      "sha256": "773e993421c87bd5a7dbc424c3e932b40ec18b9ba1595953044c68fa5f07feb8",
+      "sizeBytes": 4002
+    },
+    "sourceGuard": {
+      "path": "validation/security/build/apple-model-capacity-source-01/report.json",
+      "sha256": "6e099f15566b7ec37e493d842085c71ae22be4d8f579bf2d7d25e23832463aee",
+      "sizeBytes": 266908
+    }
+  },
+  "historicalConsoleStage05": {
+    "asyncConsole03": {
+      "deadlineMillis": 30000,
+      "evidence": [
+        "fixedAsyncConsole03",
+        "consoleFrameworkReuse"
+      ],
+      "exit": 1,
+      "frameworkReused": true,
+      "generationAttempted": false,
+      "kotlinGradleCatalogAssetInputsIdentical": 13,
+      "onlyChangedInput": "swift/main.swift",
+      "ownedShutdownDeleteExit": 0,
+      "ready": false,
+      "reportedNativeProbes": 60,
+      "runtime": "iOS27.2",
+      "status": "FAIL_READINESS"
+    },
+    "console02": {
+      "deadlineMillis": 30000,
+      "evidence": [
+        "fixedConsole02"
+      ],
+      "exit": 1,
+      "generationAttempted": false,
+      "ownedShutdownDeleteExit": 0,
+      "ready": false,
+      "reportedNativeProbes": 1,
+      "runtime": "iOS27.2",
+      "status": "FAIL_READINESS"
+    },
+    "scope": "Console02 and async03 readiness failures preserved. Async main alone did not resolve them. Same staged Kotlin framework passed in an ordinary UIKit app; console results are not general OS-unavailability or representative UIKit acceptance."
+  },
+  "historicalPreFix": {
+    "cmp27_0": {
+      "evidence": [
+        "preFix_positiveCmpReport"
+      ],
+      "exit": 0,
+      "failed": 0,
+      "passed": 1,
+      "skipped": 0,
+      "sourceFrameworkUnchanged": true
+    },
+    "evidence": [
+      "preFix_fixtureTests"
+    ],
+    "oldFixtureTests": 21,
+    "originalEarlierCmpSkipCause": "Still unknown; no retroactive exact cause inferred.",
+    "scope": "Old positives/failure remain historical; they do not qualify changed stage05 SDK.",
+    "sdkStage": "04",
+    "strict27_0": {
+      "bridges": 4,
+      "characters": 35,
+      "evidence": [
+        "preFix_strictSummary"
+      ],
+      "inputsUnchanged": 14,
+      "markers": 7,
+      "nativeJsonCharacters": 19,
+      "ownedCleanup": true,
+      "readinessMillis": [
+        2076,
+        4592,
+        5201
+      ],
+      "readyCapacity": 4096,
+      "reuseCharacters": 57,
+      "sdkKlibs": 24,
+      "status": "PASS",
+      "streamAttempts": 1,
+      "updates": 2
+    },
+    "strict27_2": {
+      "deadlineMillis": 30000,
+      "evidence": [
+        "preFix_strictSummary"
+      ],
+      "generationAttempted": false,
+      "inputsUnchanged": 14,
+      "notReadyProbes": 59,
+      "nowExplainedBy": "SDK capacity-zero guard; not established OS unavailability.",
+      "ownedCleanup": true,
+      "skipped": false,
+      "status": "FAIL_READINESS"
+    }
+  },
+  "implementedFix": {
+    "action": "Retain a LanguageModelSession; prewarm(promptPrefix:nil) once; poll actual capacity/reason under cooperative30s deadline.",
+    "cancellation": "cooperative; no forced interruption of synchronous OS getters/prewarm claimed",
+    "capacity": "Use actual validated capacity; no guesses.",
+    "entry": "Only actual AVAILABLE with nonpositive capacity.",
+    "evidence": [
+      "sharedFixProof"
+    ],
+    "factoryOrPccChanges": false,
+    "generationCallsAdded": false,
+    "noPreparationFor": [
+      "native unavailable",
+      "known positive capacity"
+    ],
+    "state": "Committed; actual fixed CMP and independent UIKit model acceptance passed on the tested runtimes.",
+    "wrappers": [
+      "Gradle C ABI backend",
+      "legacy Swift companion"
+    ]
+  },
+  "kind": "kmp-apple-capacity-readiness-fix-acceptance",
+  "legalClearanceClaimed": false,
+  "limits": [
+    "Actual fixed CMP iOS27.2 and independent UIKit iOS27.2/iOS27.0 passes qualify only these warm-environment simulator scenarios.",
+    "Native-only diagnostics are causal evidence, not substitutes for the completed fixed KMP runs.",
+    "Pre-fix positives/failure and fixed-console failures remain historical; original earlier CMP skip cause remains unknown.",
+    "No physical/all-OS/minimum-OS/accuracy/energy/thermals/memory/sustained qualification.",
+    "Only safe stats, hashes and cleanup booleans copied; model content, raw private identifiers and home paths excluded.",
+    "Recorded source guards cover their explicit worktree snapshots, not a final history guard. No overall security/legal clearance."
+  ],
+  "publication": {
+    "alpha1": "unchanged",
+    "newSdkMaven": "not published"
+  },
+  "remainingScope": [
+    "Publication of new SDK Maven artifacts; stage05 is local SNAPSHOT only.",
+    "Eligible physical Apple hardware and broader OS/device coverage remain unqualified.",
+    "No cold-start, energy, thermals, peak-memory, accuracy or sustained-production qualification."
+  ],
+  "schemaVersion": 1,
+  "securityComplete": false,
+  "source": {
+    "baseSdkCommit": "c1b9ccae21ecda37dcdaafbcd189049f821e93fd",
+    "consumerFixtureCommit": "6960185c37365f81852d0e6b82109d24cb798b5e",
+    "currentSdkStage": "05",
+    "fixCommit": "0d44b00001e16320ec51ab6140e2d3ea8e8ecabd",
+    "publicApiUnchanged": true,
+    "sampleWarmupCommit": "523cf4224951164ad1545b95448c391a26533bd9",
+    "sharedHelper": {
+      "path": "apple/Sources/OnDeviceAIConstraints/AppleModelReadiness.swift",
+      "sha256": "14ab3cfef5e52fa2fae1107a221c3d2f86c9a312b299b8d8147442e9f2f2acc8",
+      "sizeBytes": 2564
+    },
+    "sourceAndWiringInputsVerifiedUnchanged": 9
+  },
+  "status": "fixed_sdk_local_apple_model_acceptance_pass"
+}

@@ -491,6 +491,20 @@
       "testCount": 52
     }
   },
+  "compilerCacheClaimCorrection": {
+    "cacheDisablingEstablished": false,
+    "correction": "Earlier claims that this property disabled compiler caches were not established; successful runs used effective compiler defaults.",
+    "evidence": {
+      "path": "build/kmp-ios-apple-model-consumer-01-build.log",
+      "sha256": "2d8585fe94a0d57ab64bfc641628a6e6199541c99e1ed4873664f0106d38cbf5",
+      "sizeBytes": 150876
+    },
+    "historicalPassResultsUnchanged": true,
+    "kotlin": "2.4.21",
+    "property": "kotlin.native.cacheKind",
+    "removedSince": "2.3.20",
+    "runtimeXnnpackCacheFixUnaffected": true
+  },
   "controls": {
     "cloudInferencePerformed": false,
     "hostedCiExecutedForThisChange": false,

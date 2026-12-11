@@ -66,6 +66,13 @@ Shared features then use the same `OnDeviceAi.generate(...)` and
 The [CMP example](../samples/cmp/README.md) uses this initialization directly and
 displays actual model availability. Its scripted UI-test mode is explicit.
 
+Status checks can prepare local resources when Apple reports an available model
+whose context metadata is still uninitialized. The adapter prewarms without a
+prompt and waits cooperatively for the actual capacity; it does not generate a
+dummy response. Keep the main event loop available by calling suspend APIs from
+coroutines rather than blocking the UI thread. Construction and global
+initialization do not perform this preparation.
+
 Construction does not download weights or perform inference. Foundation Models
 needs iOS 26+ and actual Apple Intelligence eligibility/settings/model readiness;
 an unavailable OS or device produces an unavailable status. The native bridge
