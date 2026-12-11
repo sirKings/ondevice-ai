@@ -1,4 +1,4 @@
-# SwiftPM and KMP iOS distribution candidates
+# SwiftPM release and KMP iOS distribution
 
 The selected alpha is `io.github.sirkings.ondeviceai` / `0.1.0-alpha1`.
 The two consumer paths have different Kotlin framework owners:
@@ -8,28 +8,40 @@ The two consumer paths have different Kotlin framework owners:
 - A KMP app consumes Maven KLIBs, exports them through its own `OnDeviceAI`
   umbrella and compiles the Swift companion against that single core.
 
-The source repository has been public since 10 December 2026. The refreshed
-standalone candidate has passed local Swift consumption, and its root SwiftPM
-manifest and notice resources are now applied to the checkout. Public asset
-availability, release-tag creation and hosted SwiftPM acceptance remain pending;
-the applied manifest does not yet establish an installable public package.
-Maven publisher setup, final signed-app embedding and broader device acceptance
-remain separate checks. The preparation tools themselves do not upload, sign or
-tag artifacts.
+The source repository has been public since 10 December 2026. The native SwiftPM
+[`0.1.0-alpha1` prerelease](https://github.com/sirKings/ondevice-ai/releases/tag/0.1.0-alpha1)
+was published on **11 December 2026 at 05:45:59 UTC**, with all three binary assets.
+Its tag resolves to the frozen source commit
+`b61a3a27fd22a889ca1f7d9c0eab4b9da6af780a`. An independent Swift-only consumer
+resolved the public exact version and passed **six tests with zero failures**,
+with normal process exit and owned-simulator cleanup. The
+[public package receipt](../../validation/releases/results/2026-12-11/public-package-release.json)
+records the release, asset checks and consumer evidence. See the
+[Apple installation guide](../../apple/README.md#install-with-swift-package-manager)
+for the consumer path.
+
+The KMP app-owned companion remains a separate preparation path. This experimental
+alpha's hosted Swift acceptance establishes package consumption; final signed-app
+embedding, minimum-OS qualification, real model generation and broader hardware
+acceptance remain separate checks. Maven consumption has its own release evidence.
+The preparation tools themselves do not upload, sign or tag artifacts.
 
 ## Matrix and inputs
 
 The package declares iOS 17+ and contains ARM64 device/simulator slices. Tests
 use iPhone 17 / iOS 27.2 simulators. Minimum-OS, Intel simulator, Catalyst, macOS
 and physical-hardware qualification are not established. Extra ONNX slices do
-not expand the first-party matrix.
+not expand the first-party matrix. Real Foundation Models generation needs iOS
+26+, eligible Apple Intelligence hardware/settings and ready models. PCC needs
+iOS 27+, eligible hardware/region and Apple's assigned managed entitlement;
+simulator package acceptance does not establish that access.
 
 Maintainers need macOS, JDK 17, Xcode 27.2, the pinned Kotlin/Gradle toolchain and
 cached dependencies. The producer uses Gradle offline. SDK archives and
 [notice evidence](../../validation/notices/README.md) must already exist;
 packaging downloads neither SDKs nor weights.
 
-## Standalone Swift candidate
+## Standalone Swift release
 
 On 10 December, `producer-release-01` produced a fresh Release framework and
 `standalone-release-01` packaged it with the verified native and Kotlin notice
@@ -40,8 +52,20 @@ The candidate contains **167 file records and 152 resource records**. Its new
 `5eba9da85409fa148a1d6153bb7be21dbe2acab408de3783521b0ec7d6b8e2b4`.
 The ONNX and LiteRT ZIPs retain their official pins. Producer provenance,
 source-input records and the candidate manifest remain in the corresponding
-ignored `build/apple-distribution/` directories; this is local candidate evidence,
-not a claim of publication or final signed-app acceptance.
+ignored `build/apple-distribution/` directories. This 10 December result is the
+local candidate check; the public-package acceptance on 11 December is recorded
+below. Neither establishes final signed-app acceptance.
+
+The published [release assets](https://github.com/sirKings/ondevice-ai/releases/tag/0.1.0-alpha1)
+have server-reported sizes matching `standalone-release-01`. Their SHA-256 digests
+match both that candidate and the root manifest:
+
+- `OnDeviceAI.xcframework.zip`: **6,996,482 bytes**, SHA-256
+  `5eba9da85409fa148a1d6153bb7be21dbe2acab408de3783521b0ec7d6b8e2b4`.
+- `onnxruntime.xcframework.zip`: **50,209,008 bytes**, SHA-256
+  `c0be787ef509d06261f0e5232a381de577f38a5ea60d7d9810ed014c99e90142`.
+- `CLiteRTLM.xcframework.zip`: **94,534,683 bytes**, SHA-256
+  `ae6b2b2ea3e46964152110ad5bd64b754f39273add2eb4cc417bbbbd72c5e6e7`.
 
 For another preparation, choose new output directories:
 
@@ -78,15 +102,16 @@ a private-path exception is used.
 Output contains `Package.swift`, local `Artifacts/*.xcframework.zip` targets,
 Swift sources, resource-backed native notices, `LICENSE` and `distribution.json`.
 ONNX/LiteRT archives retain their exact pins. The first-party ZIP is deterministic.
-Swift users add this prepared directory as a local Xcode package. The native
+Maintainers can add this prepared directory as a local Xcode package. Native
+Swift consumers use the published root package. The native
 [sample](../../samples/ios/README.md) shows global initialization and streaming.
 
 `OnDeviceAINotices.directoryURL` exposes the supplied evidence. The current
 candidate includes **21 original Kotlin/runtime attribution records**, stored as
 17 content-addressed objects plus their manifest and index, and reviewed
 [native source-access information](../../validation/notices/native-source-information.md).
-The local Swift consumer checked these resources, including the exact native
-source-information bytes. This does not establish per-symbol vendor attribution
+The local and public Swift consumers checked these resources, including the exact
+native source-information bytes. This does not establish per-symbol vendor attribution
 or downstream app compliance. All three archives are included; product selection
 does not prove lazy downloads. Exporting session/structured types does not
 automatically provide ergonomic Swift Codable/async façades for Kotlin generics
@@ -132,6 +157,7 @@ Arbitrary framework-module aliases are not supported by this generator.
 
 Its fingerprint also covers the selected staged SDK bytes. The generated
 Apple-only companion has one app-owned Kotlin binary and no LiteRT/ONNX resolver.
+It is not an independently installable hosted SwiftPM product for KMP apps.
 Do not combine it with the standalone aggregate. Its runtime test checks provider
 identity, shared Swift/Kotlin global initialization and idle shutdown without
 inference. Generic simulator/device builds are compile/link evidence.
@@ -147,12 +173,12 @@ Optional `--release-base-url` emits a draft remote manifest with final checksums
 it uploads nothing and does not verify reachable URLs. It uses the prepared
 package's source layout, not this monorepo's root layout.
 
-The existing repository root is the native Swift feed location. The current
+The existing repository root is the published native Swift feed location. The
 `monorepo-release-01` overlay was generated from `standalone-release-01` and
 contains **164 bound files, six explicit `apple/Sources` targets, three remote
 binary/checksum references and zero package dependencies**. Applying it added
 152 files; the other 12 existing files were already byte-identical. The root
-`Package.swift` and generated notice resources are now present in the checkout.
+`Package.swift` and generated notice resources are included in the published tag.
 The generator's saved plan retains its original `prepared_not_applied` status;
 the subsequent application is a separate operation.
 
@@ -178,13 +204,25 @@ copied into Git. Raw manifest dumps stay in ignored local output. The historical
 [delivery receipt](../../validation/releases/results/2026-12-08/public-delivery.json)
 retains the earlier preparation proof.
 
-The release URLs are still planned, with reachability, asset upload and tag
-creation pending. Local manifest parsing performs no dependency resolution or
-binary download and does not establish public reachability. After publication,
-the [hosted consumer](../../validation/consumers/apple-swift/README.md#hosted-swiftpm-acceptance)
-must resolve the exact version and reviewed tag commit before its tests can
-establish hosted consumption. See [public delivery](public-delivery.md) for the
-remaining asset, tag, publisher and signed-app checks.
+On 11 December, the
+[hosted consumer](../../validation/consumers/apple-swift/README.md#hosted-swiftpm-acceptance)
+resolved `https://github.com/sirKings/ondevice-ai.git` at exact version
+`0.1.0-alpha1`, with no local binary or SDK source-checkout fallback. Its
+`Package.resolved` revision matched F3 before and after testing and remained
+unchanged. The public manifest's three asset URLs and checksum pins matched the
+reviewed release inputs. All **six tests passed**, with zero failures or
+unfinished tests, successful `xcodebuild` exit and successful owned-simulator
+cleanup on iPhone 17 / iOS 27.2.
+
+This check exercised synthetic streaming, cancellation, unavailability, public
+contract access, native-product coexistence and notice resources. It loaded no
+trained model, made no cloud request and used no physical device. It does not
+establish Foundation Models/PCC eligibility, model quality, minimum-OS behavior
+or signed-app framework embedding. The
+[public package receipt](../../validation/releases/results/2026-12-11/public-package-release.json)
+binds the release and acceptance results; [public delivery](public-delivery.md)
+tracks the remaining application and release checks. Earlier local manifest
+parsing and candidate results above remain dated preparation evidence.
 
 POM metadata and namespace declarations remain separate from staging. The
 signed-in portal now verifies `io.github.sirkings`; the explicit candidate may

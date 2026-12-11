@@ -7,14 +7,16 @@ on reviewed commit `52c6e3a755108a1953d63a88834cf50f365765ac`. The
 [launch receipt](../../validation/releases/results/2026-12-10/public-source-launch.json)
 records the transition and its verification scope. This was a public source
 launch; it did not publish an alpha package or tag, upload Maven/SwiftPM binaries
-or resume paid CI.
+or resume paid CI. The later **11 December** package release is recorded in the
+[publication receipt](../../validation/releases/results/2026-12-11/public-package-release.json).
 
 The public-facing candidate includes the [README](../../README.md),
-[draft alpha release notes](alpha-release-notes.md),
+[alpha release notes](alpha-release-notes.md),
 [experimental support scope](../support.md), [changelog](../../CHANGELOG.md)
 and [security policy](../../SECURITY.md). Native Swift and KMP integrations remain
 part of the intended scope. Unverified providers, hardware conditions and
-missing production features are stated explicitly; packages remain unpublished.
+missing production features are stated explicitly. Packages were unpublished at
+the source launch; `0.1.0-alpha1` is now available through Maven Central and SwiftPM.
 
 ## Exposure review and decision
 
@@ -35,7 +37,7 @@ coverage limits recorded separately. See GitHub's
 [visibility consequences](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility).
 Making the repository private again cannot recall copies already obtained by
 other people. The launch approval concerned source/history exposure; package
-publication remains a separate step.
+publication had separate authorization and acceptance.
 
 ## Recorded transition and remaining checks
 
@@ -59,7 +61,7 @@ observation showed `main` unprotected; no protection rule was added by this
 transition. Keep release-signing credentials restricted to their existing
 manual workflow.
 
-Remaining native/source and terms review, protected-key signing, final candidate
-CI and hosted package-consumer acceptance stay visible in
-[alpha readiness](alpha-readiness.md). Versioned packages remain unpublished,
-and package publication requires its separate delivery gates.
+The later final candidate CI, protected-key signing and public package-consumer
+checks passed within the scope of the 11 December receipt. Remaining
+native/source, terms, security and broader platform qualification stay visible
+in [alpha readiness](alpha-readiness.md).

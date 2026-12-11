@@ -1,14 +1,18 @@
-# Preparing public package delivery
+# Public package delivery
 
 The selected first alpha is `io.github.sirkings.ondeviceai:*:0.1.0-alpha1`,
-maintained as `sirKings` without a personal POM email. Native Swift installation
-will use the existing `sirKings/ondevice-ai` repository, whose source became
-public on 10 December 2026. The
+maintained as `sirKings` without a personal POM email. The release is available
+from Maven Central and the root SwiftPM feed in `sirKings/ondevice-ai`. The source
+became public on 10 December 2026. The
 [source-launch record](../../validation/releases/results/2026-12-10/public-source-launch.json)
-is separate from package publication. A fresh standalone Swift candidate has
-passed local consumption and its root feed is applied to the checkout. Release
-tag creation, binary upload, URL reachability and hosted installation acceptance
-remain pending; packages are not public merely because their source is public.
+is separate from the 11 December package publication. The immutable tag
+`0.1.0-alpha1` points to `b61a3a27fd22a889ca1f7d9c0eab4b9da6af780a`.
+The public SwiftPM package passed six consumer tests with the resolved commit
+checked before and after execution. All 88 public Maven POMs and selected runtime
+payloads, metadata and detached signatures match the signed candidate. The
+[publication receipt](../../validation/releases/results/2026-12-11/public-package-release.json)
+binds the final producer, protected signer, uploaded archive and public consumers.
+Earlier preparation records below retain their dated local-only scope.
 
 ## Maven namespace and publisher access
 
@@ -27,15 +31,15 @@ portal subsequently showed **`io.github.sirkings` — Verified**. The library
 repository was still private during that 8 December check. The empty verification repository is retained;
 no source or release artifact was uploaded to it.
 
-This permits the explicit local candidate to declare
+This permits an explicit local candidate to declare
 `release.namespaceConfirmed=true`; defaults remain unset. It does not establish
-that Central has accepted any package. That namespace-verification operation
+that Central has accepted a package. That namespace-verification operation
 created no publisher token or signing key, and accepted no terms. Never put portal tokens,
 private keys or passphrases in this repository or a chat reply.
 
-The existing metadata gate checks syntax and approval declarations; it cannot
-verify account ownership. Selecting public metadata does not authorize a
-publication, release tag, public repository or exposure of historical authorship.
+The metadata gate checks syntax and approval declarations; it cannot verify
+account ownership. The later source-launch and release requests separately
+authorized publication and the release tag.
 
 ## Maven documentation candidate
 
@@ -157,13 +161,12 @@ swift package --package-path build/swift-feed/monorepo-review-1 dump-package
 
 The selected release-asset prefix is
 `https://github.com/sirKings/ondevice-ai/releases/download/0.1.0-alpha1`.
-Its reachability, upload and release tag are still pending. Parsing the manifest locally
-does not establish that assets are public, reachable or installable from a
-remote SwiftPM URL. Keep the maintainer source-checkout path separate from
-consumer installation. After publishing the reviewed tag and checksum-matched
-assets, the [hosted SwiftPM consumer](../../validation/consumers/apple-swift/README.md#hosted-swiftpm-acceptance)
-must verify the resolved repository, version and tag commit and pass its tests
-without a local SDK fallback.
+Its three assets are public and their GitHub-reported sizes and SHA-256 digests
+match the tested candidate. The
+[hosted SwiftPM consumer](../../validation/consumers/apple-swift/README.md#hosted-swiftpm-acceptance)
+resolved the public repository at the exact version and commit and passed all
+six simulator tests without an SDK checkout or local binary fallback. These
+checks do not establish real-model inference or downstream app signing.
 
 ## Final delivery gates
 
@@ -188,9 +191,14 @@ recorded in the [source-launch receipt](../../validation/releases/results/2026-1
 notification delivery remains unverified. The current Swift candidate retains
 the original Kotlin/runtime attribution and reviewed native source-access
 information, while final app notice presentation/signing and broader platform
-qualification remain separate checks. Publisher credentials, signatures, upload
-configuration, immutable tag/source binding and actual hosted consumers remain
-publication work.
+qualification remain separate checks. The final
+[producer](https://github.com/sirKings/ondevice-ai/actions/runs/48664251154/attempts/2)
+passed on the frozen tag source. The
+[protected signer](https://github.com/sirKings/ondevice-ai/actions/runs/48719555936)
+created all 581 detached signatures, also verified locally before the signed
+archive was submitted to Central. Central validated all 140 reported components.
+Publication identity and actual consumer results belong to the 11 December
+receipt, rather than retroactively changing the earlier local receipts.
 
 The later frontend review records mapped source correspondence and the three
 missing notice corrections. It does not claim universal optimized-module
@@ -198,5 +206,16 @@ survival or complete native/Maven legal compliance. The earlier
 [asset inventory](../../validation/releases/results/2026-12-08/documentation-assets.json)
 retains its historical exact resource hashes and review gaps; the new
 notice-delivery receipt records the later retained-text delivery. Enable remote publishing
-only for a reviewed candidate with those gates
-satisfied; do not infer approval from a successful local build or checksum.
+only for a reviewed candidate with the declared gates satisfied; do not infer
+approval from a successful local build or checksum.
+
+## Central usage for later releases
+
+The account displayed monthly thresholds of 80 MB, 1,000 files and seven release
+events before publication. This release's upload contains 3,486 files including
+checksums and signatures. Sonatype's
+[current limits guidance](https://central.sonatype.org/publish/maven-central-publishing-limits/)
+describes a 30-day grace period after a first threshold exceedance and a route
+for community projects to request higher limits. Review actual usage and that
+route before another full multiplatform release. No paid plan was selected,
+support message sent or spending cap changed during this release.

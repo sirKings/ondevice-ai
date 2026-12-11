@@ -1,0 +1,394 @@
+{
+  "central": {
+    "checksumCount": 2324,
+    "countScope": "Portal validation reported 140 components; the selected Maven inventory has 88 coordinate publications across 19 libraries. These are distinct counters.",
+    "deploymentId": "65223a04-1a68-4de5-afd5-89d6707f2ebd",
+    "namespaceObservedVerified": true,
+    "observedStatus": "PUBLISHED",
+    "payloadCount": 581,
+    "portalObservationEvidence": {
+      "path": "build/release-alpha-01/release-handoff.json",
+      "sha256": "0589375364a938b1efcc1b722d6fda132d251e352a827e053146c579b05f7646",
+      "sizeBytes": 3252
+    },
+    "privateCredentialsOrEvidenceIncludedInUpload": false,
+    "publicRepository": "https://repo.maven.apache.org/maven2",
+    "publicationRequested": true,
+    "publishedStatusObservedAtUtc": "2026-12-11T05:58:09.708179+00:00",
+    "selectedMavenPublicationCount": 88,
+    "signatureCount": 581,
+    "signedPlan": {
+      "path": "build/release-alpha-01/central-upload-review-01/plan.json",
+      "sha256": "8d668c5bc135e1afce449193d7535fc70c370c41f17130ac38fe4f3cb41b6710",
+      "sizeBytes": 1011692
+    },
+    "signedUploadZip": {
+      "path": "build/release-alpha-01/central-upload-review-01/central-upload.zip",
+      "sha256": "68d5b450bcffb74ab5e309208c1cddc765bff262983879eb79a6a10f5c43bea7",
+      "sizeBytes": 77583520
+    },
+    "uploaded": true,
+    "validated": true,
+    "validatedComponentCount": 140,
+    "zipFileCount": 3486,
+    "zipMemberNamesMatchSignedPlan": true
+  },
+  "centralUsageFollowup": {
+    "accountingConfirmedForThisRelease": false,
+    "documentation": "https://central.sonatype.org/publish/maven-central-publishing-limits/",
+    "documentedThresholds": {
+      "fileCount": 1000,
+      "firstThresholdExceedanceGraceDays": 30,
+      "publishingEvents": 7,
+      "sizeDisplayed": "80 MB"
+    },
+    "followup": "Confirm post-publication usage accounting and the documented first-exceedance grace period before further publication events. Observed zero counters do not prove this 3,486-file release is within allowance.",
+    "paidPlanChosen": false,
+    "portalCountersAtObservation": {
+      "bytes": 0,
+      "events": 0,
+      "files": 0
+    },
+    "supportEmailSent": false
+  },
+  "controls": {
+    "existingGithubActionsSpendingCapUsd": 20,
+    "legalClearanceComplete": false,
+    "newCiRunForPostReleaseDocumentation": false,
+    "newDeviceInferencePerformed": false,
+    "newLiveCloudInferencePerformed": false,
+    "notificationPreferencesChanged": false,
+    "paidPlanChosen": false,
+    "realPrivateKeyReadLocally": false,
+    "receiptPreparationOnly": true,
+    "securityComplete": false,
+    "spendingCapChanged": false
+  },
+  "githubRelease": {
+    "binaryAssets": [
+      {
+        "candidate": {
+          "path": "build/apple-distribution/standalone-release-01/Artifacts/CLiteRTLM.xcframework.zip",
+          "sha256": "ae6b2b2ea3e46964152110ad5bd64b754f39273add2eb4cc417bbbbd72c5e6e7",
+          "sizeBytes": 94534683
+        },
+        "name": "CLiteRTLM.xcframework.zip",
+        "serverDigestMatchesLocalCandidate": true,
+        "sha256": "ae6b2b2ea3e46964152110ad5bd64b754f39273add2eb4cc417bbbbd72c5e6e7",
+        "sizeBytes": 94534683,
+        "url": "https://github.com/sirKings/ondevice-ai/releases/download/0.1.0-alpha1/CLiteRTLM.xcframework.zip"
+      },
+      {
+        "candidate": {
+          "path": "build/apple-distribution/standalone-release-01/Artifacts/OnDeviceAI.xcframework.zip",
+          "sha256": "5eba9da85409fa148a1d6153bb7be21dbe2acab408de3783521b0ec7d6b8e2b4",
+          "sizeBytes": 6996482
+        },
+        "name": "OnDeviceAI.xcframework.zip",
+        "serverDigestMatchesLocalCandidate": true,
+        "sha256": "5eba9da85409fa148a1d6153bb7be21dbe2acab408de3783521b0ec7d6b8e2b4",
+        "sizeBytes": 6996482,
+        "url": "https://github.com/sirKings/ondevice-ai/releases/download/0.1.0-alpha1/OnDeviceAI.xcframework.zip"
+      },
+      {
+        "candidate": {
+          "path": "build/apple-distribution/standalone-release-01/Artifacts/onnxruntime.xcframework.zip",
+          "sha256": "c0be787ef509d06261f0e5232a381de577f38a5ea60d7d9810ed014c99e90142",
+          "sizeBytes": 50209008
+        },
+        "name": "onnxruntime.xcframework.zip",
+        "serverDigestMatchesLocalCandidate": true,
+        "sha256": "c0be787ef509d06261f0e5232a381de577f38a5ea60d7d9810ed014c99e90142",
+        "sizeBytes": 50209008,
+        "url": "https://github.com/sirKings/ondevice-ai/releases/download/0.1.0-alpha1/onnxruntime.xcframework.zip"
+      }
+    ],
+    "isDraft": false,
+    "isPrerelease": true,
+    "localTagRequiredOrUsed": false,
+    "publishedAt": "2026-12-11T05:45:59Z",
+    "releaseMetadata": {
+      "path": "build/release-alpha-01/github-public-release-01.json",
+      "sha256": "516d9e4011604fcdaae8097d1c6738b9a2c32eead91846d8b0d7d15eac104dfb",
+      "sizeBytes": 1766
+    },
+    "tagEvidence": {
+      "path": "build/release-alpha-01/github-tag-01.json",
+      "sha256": "062d2c19ed3da924cc8900dc3cd92b003a7c1b4ac54138deeef2967899594530",
+      "sizeBytes": 361
+    },
+    "tagName": "0.1.0-alpha1",
+    "tagRevision": "b61a3a27fd22a889ca1f7d9c0eab4b9da6af780a",
+    "tagVerifiedFromPublicGitHubRef": true,
+    "url": "https://github.com/sirKings/ondevice-ai/releases/tag/0.1.0-alpha1"
+  },
+  "group": "io.github.sirkings.ondeviceai",
+  "kind": "public-alpha-package-release",
+  "nativeProvenance": {
+    "allDeclaredInputBytesMatchGitBlobsAtReleaseRevision": true,
+    "comparedGitRevision": "b61a3a27fd22a889ca1f7d9c0eab4b9da6af780a",
+    "declaredSourceInputCount": 72,
+    "frameworkTreeSha256": "3d73eea0de4b36314b2632551d29f730b0f75c7cfbbb55c7f5bb6549bb53143f",
+    "originalBaseRevision": "83d3b765528978f3bafb2b9b9e013277087ff60f",
+    "provenance": {
+      "path": "build/apple-distribution/producer-release-01/provenance.json",
+      "sha256": "2d87aad0889089311e6e8828f4e542242559e5033428a7a4e8bbee14a791b4df",
+      "sizeBytes": 766
+    },
+    "scope": "Locally built worktree candidate over the recorded base revision. All 72 declared input records match release-commit Git blobs. This is not a hermetic rebuild at F3 or an exhaustive host/toolchain input attestation.",
+    "sourceInputs": {
+      "path": "build/apple-distribution/producer-release-01/source-inputs.json",
+      "sha256": "f134edab798e2f777ae5687dcf946a0b13c22fa7daead8e0d06a08052df51bae",
+      "sizeBytes": 13531
+    },
+    "sourceState": "worktree_candidate_over_revision"
+  },
+  "producer": {
+    "artifactId": 16470900859,
+    "artifactName": "ondevice-ai-unsigned-48664251154-2",
+    "attempt": 2,
+    "conclusion": "success",
+    "libraryCount": 19,
+    "runEvidence": {
+      "path": "build/release-alpha-01/producer-48664251154-attempt-2/run-after.json",
+      "sha256": "ad7b21e6415a51500903e1383f217e20d1471361034b9034a97b9004ed3c9372",
+      "sizeBytes": 12383
+    },
+    "runId": 48664251154,
+    "selectedMavenPublicationCount": 88,
+    "transport": {
+      "path": "build/release-alpha-01/producer-48664251154-attempt-2/transport-complete.zip",
+      "sha256": "3d89389a182b4fcbb9105d400fede58c60191b2b7a19edff5df707beee2b9157",
+      "sizeBytes": 78245214
+    },
+    "transportDigestRecomputedAndMatchesGitHub": true,
+    "unsignedAudit": {
+      "path": "build/release-alpha-01/producer-48664251154-attempt-2/received/review/audit.json",
+      "sha256": "c00cc00ed28dca02ab744bb97d498fc550fe268a7d4d28a28d474d888655aa13",
+      "sizeBytes": 143214
+    },
+    "unsignedPlan": {
+      "path": "build/release-alpha-01/producer-48664251154-attempt-2/received/review/plan.json",
+      "sha256": "0b4bd7a6147a1ca9b402a528adef8d859e8746ee02d6793669a01c21e67bb3d1",
+      "sizeBytes": 983644
+    },
+    "url": "https://github.com/sirKings/ondevice-ai/actions/runs/48664251154/attempts/2"
+  },
+  "publicAcceptance": {
+    "all14OriginalSourceBindingsStillMatchFrozenPlan": true,
+    "all26DeclaredPreparedFilesStillMatchFrozenPlan": true,
+    "jvmAndAndroid": {
+      "beforeAfterInputsUnchanged": true,
+      "declaredInputCount": 26,
+      "freshGradleHomeInitiallyEmpty": true,
+      "report": {
+        "path": "build/release-alpha-01/central-jvm-android-acceptance-01/report.json",
+        "sha256": "ae721e5996c652e2900569592aa98eefd656b26e83b2436855d91430548f4468",
+        "sizeBytes": 12224
+      },
+      "scope": "JVM workflow execution; Android assembleDebug and patched Guava verification. No device installation or model inference.",
+      "status": "passed",
+      "steps": [
+        {
+          "exitCode": 0,
+          "log": {
+            "path": "build/release-alpha-01/central-jvm-android-acceptance-01/jvm.log",
+            "sha256": "cdc1e083ff96674e21b521da9ae17f4368ff56ee9c1f5758cadd5dc6c096db79",
+            "sizeBytes": 1181
+          },
+          "project": "jvm",
+          "tasks": [
+            "run"
+          ]
+        },
+        {
+          "exitCode": 0,
+          "log": {
+            "path": "build/release-alpha-01/central-jvm-android-acceptance-01/android.log",
+            "sha256": "7d1ad3f3534892c5e91558e4982908cbb15691fec0f36cb2044c4134762e5133",
+            "sizeBytes": 3004
+          },
+          "project": "android",
+          "tasks": [
+            "assembleDebug",
+            "verifyPatchedGuava"
+          ]
+        }
+      ]
+    },
+    "kmp": {
+      "beforeAfterInputsUnchanged": true,
+      "declaredInputAndOriginalSourceBindingCount": 23,
+      "exitCode": 0,
+      "freshSeparateGradleHomeInitiallyEmpty": true,
+      "javaMajor": 17,
+      "log": {
+        "path": "build/release-alpha-01/central-kmp-build-01.log",
+        "sha256": "7a01d49a59a76501f0282d79a7a7f989969ad712b47acdc428a1b933da4d0bf6",
+        "sizeBytes": 1214
+      },
+      "report": {
+        "path": "build/release-alpha-01/central-kmp-result-01.json",
+        "sha256": "b7294be221e42025b1355b7e520217183138c929734f760ba0c0c386d1431aa8",
+        "sizeBytes": 11909
+      },
+      "scope": "Shared metadata, JVM, iOS device and iOS simulator compilation against published variants; not native inference.",
+      "status": "passed",
+      "tasks": [
+        "compileCommonMainKotlinMetadata",
+        "compileKotlinJvm",
+        "compileKotlinIosArm64",
+        "compileKotlinIosSimulatorArm64"
+      ]
+    },
+    "preparedCentralInputs": {
+      "path": "build/release-alpha-01/central-consumers-01/central-consumer-inputs.json",
+      "sha256": "8710ab43fc8b8d53f5241e15469637e1a4238726da50bbcf0dfb3303a529c3b1",
+      "sizeBytes": 9967
+    },
+    "publicBytes": {
+      "allMatched": true,
+      "anonymousHttp200Count": 113,
+      "matchesSignedPlanRecords": true,
+      "pomCount": 88,
+      "report": {
+        "path": "build/release-alpha-01/public-central-bytes-01/report.json",
+        "sha256": "794e31169c3d37e512e3e21bf785c0cde02386886dbdd491c41369607203b274",
+        "sizeBytes": 59595
+      },
+      "scope": "All 88 public POMs and selected runtime metadata, JVM/Android/iOS payloads and detached signatures compared to the already verified signed candidate; not a redownload of every payload.",
+      "selectedCount": 113
+    },
+    "sdkRepositoryRestrictedToPublicCentral": true,
+    "sdkSourceFallback": false,
+    "swift": {
+      "consumerManifest": {
+        "path": "build/release-alpha-01/hosted-swift-consumer-f3-01/Package.swift",
+        "sha256": "e6e0c495c3ba4285d3c33c334d51b86956d0590929cda3140dcd02dd7592d21e",
+        "sizeBytes": 730
+      },
+      "failedCount": 0,
+      "gradleInvoked": false,
+      "logs": [
+        {
+          "path": "build/release-alpha-01/hosted-swift-f3-acceptance-01/resolve-public-package.log",
+          "sha256": "577b84c8b7d50330ba8ccf96807f677dc513d8184ae56db2ff282c12b1633b0a",
+          "sizeBytes": 1067
+        },
+        {
+          "path": "build/release-alpha-01/hosted-swift-f3-acceptance-01/verify-resolution-before-tests.log",
+          "sha256": "8638d3b7d929c39d49147bafcd292cfe43c97870fae518776d4f544d7a8418d3",
+          "sizeBytes": 88
+        },
+        {
+          "path": "build/release-alpha-01/hosted-swift-f3-acceptance-01/owned-simulator-tests.log",
+          "sha256": "fc344890346f32f0d35384437830cf2534b5ef260d358b3b4e5169f80471aa11",
+          "sizeBytes": 305668
+        },
+        {
+          "path": "build/release-alpha-01/hosted-swift-f3-acceptance-01/verify-resolution-after-tests.log",
+          "sha256": "8638d3b7d929c39d49147bafcd292cfe43c97870fae518776d4f544d7a8418d3",
+          "sizeBytes": 88
+        }
+      ],
+      "normalSuccessMarker": true,
+      "ownedSimulatorCleanupObserved": true,
+      "passedCount": 6,
+      "preparedInput": {
+        "path": "build/release-alpha-01/hosted-swift-consumer-f3-01/hosted-consumer-input.json",
+        "sha256": "2a11a9cd21556e56ca844760083ce93524ff995f4d76bae52ae52d0627a2def9",
+        "sizeBytes": 716
+      },
+      "releaseManifestSha256": "3002ced3aa1f7546db4956ce6b10973554766869a5174891f5d0e8b5415bdc93",
+      "report": {
+        "path": "build/release-alpha-01/hosted-swift-f3-acceptance-01/report.json",
+        "sha256": "9e43cde44a7707333d520f1aef8582c875f9863b828a6b480b09f11c41cce33c",
+        "sizeBytes": 4614
+      },
+      "repository": "https://github.com/sirKings/ondevice-ai.git",
+      "resolutionProof": {
+        "path": "build/release-alpha-01/hosted-swift-consumer-f3-01/resolved-package-proof.json",
+        "sha256": "92437a65cc290a218039850cdaac96c195289792ce1e21d9b5cde8ca53f32654",
+        "sizeBytes": 775
+      },
+      "resolutionProofBeforeAndAfterUnchanged": true,
+      "resolvedPublicManifestCheck": {
+        "path": "build/release-alpha-01/hosted-swift-f3-acceptance-01/resolved-release-manifest-check.json",
+        "sha256": "ff3e7cba3679009e37cf5b287921b08c9c3a05b4648bcb0d0b14d66171a286af",
+        "sizeBytes": 1373
+      },
+      "resolvedRevision": "b61a3a27fd22a889ca1f7d9c0eab4b9da6af780a",
+      "scope": "Remote exact-tag resolution, prebuilt binary consumption and six Swift simulator contract/resource tests. No models loaded, cloud inference or physical Apple acceptance.",
+      "status": "passed",
+      "unfinishedCount": 0,
+      "version": "0.1.0-alpha1",
+      "xcresultFileProof": {
+        "path": "build/release-alpha-01/hosted-swift-f3-acceptance-01/xcresult-files.json",
+        "sha256": "d0a08911858bd79e96bc85a834d79839df52e695c4389c7933bdef92616e71fe",
+        "sizeBytes": 13282
+      },
+      "xcresultTreeSha256": "45e8917393e03c6b402654e455e448edf7b4cea59a2bd6d8a761e3e7e231d9ca"
+    }
+  },
+  "recordedAtUtc": "2026-12-11T06:08:02.823586+00:00",
+  "remainingAlphaLimitations": [
+    "Consumer-ready remote Apple companion packaging for a KMP app-owned Kotlin core remains pending; do not combine the standalone Swift aggregate with a separate app core.",
+    "Positive Foundation Models generation on eligible physical Apple hardware remains unverified in release evidence.",
+    "Successful entitled Apple Private Cloud Compute requests remain unverified.",
+    "Configured live Gemini and Firebase App Check acceptance remain unverified.",
+    "Broad minimum-OS, constrained-device, Android 16 KiB page-size, sustained workload and energy qualification remain open.",
+    "API and storage compatibility may change during the experimental alpha."
+  ],
+  "repository": "https://github.com/sirKings/ondevice-ai",
+  "schemaVersion": 1,
+  "signer": {
+    "all581VerifiedInCiAndLocally": true,
+    "artifactId": 16489711796,
+    "artifactName": "ondevice-ai-signed-48719555936-1",
+    "attempt": 1,
+    "conclusion": "success",
+    "onlineCertificateFreshnessVerified": false,
+    "primaryFingerprint": "0D8D02AEC66DDFAE6FC4555AA6D356AE5677F8F8",
+    "publicCertificateSha256": "de5dab68fcd25e9d81456e3e50f7cd120a5270c9b0041e5e0e98e0c5197aa2f3",
+    "requiredSignatures": 581,
+    "revocationScope": "supplied-public-certificate-only",
+    "runEvidence": {
+      "path": "build/release-alpha-01/signing-48719555936/run-after.json",
+      "sha256": "a4ac11abd9362d79f906e74ab6d6df451090863dc82aa271251f90f0962448bb",
+      "sizeBytes": 12356
+    },
+    "runId": 48719555936,
+    "transport": {
+      "path": "build/release-alpha-01/signing-48719555936/transport.zip",
+      "sha256": "2a0cc2d116879ef1d5f4f461e8b8416970d67092ed57f42b2196c7d4b7bc9784",
+      "sizeBytes": 168647533
+    },
+    "transportDigestRecomputedAndMatchesGitHub": true,
+    "url": "https://github.com/sirKings/ondevice-ai/actions/runs/48719555936",
+    "verificationEvidence": {
+      "path": "build/release-alpha-01/signing-48719555936/received/verification.json",
+      "sha256": "7c13f7dadfa0cb4089e3c385b3e5c80be79fb3ad7ecdf81f38e374dac6afcdca",
+      "sizeBytes": 1338
+    },
+    "verifiedSignaturesSha256": "03c03dcc066b263a5a591fd20b1116c969e4c4dce1b98bcb86207a38c6e2171e"
+  },
+  "sourceGuard": {
+    "report": {
+      "path": "build/security-guard/alpha-sample-corrected-candidate-01/report.json",
+      "sha256": "da67b6002b9f341d6ce8b4ebd51dd61192edfcc5c15a157cda1a43359280ff67",
+      "sizeBytes": 3848
+    },
+    "reviewedFindingCount": 4,
+    "revision": "b61a3a27fd22a889ca1f7d9c0eab4b9da6af780a",
+    "scopes": [
+      "all_locally_reachable_refs_git_patches",
+      "exact_selected_commit_tracked_tree_archive_depth_1"
+    ],
+    "securityComplete": false,
+    "status": "passed",
+    "unreviewedFindingCount": 0
+  },
+  "sourceRevision": "b61a3a27fd22a889ca1f7d9c0eab4b9da6af780a",
+  "status": "published_public_maven_and_exact_tag_swift_consumers_passed",
+  "version": "0.1.0-alpha1"
+}

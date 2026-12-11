@@ -1,9 +1,12 @@
 # First-alpha publication identity and distribution
 
-The maintainer selected the values below on 8 December 2026. Local alpha staging
-and both Apple consumer paths have passed the scoped checks below. The parent
-Central namespace is now verified; publisher setup and public delivery remain
-pending. The default build coordinates stay
+The maintainer selected the values below on 8 December 2026. The first alpha was
+published on 11 December through Maven Central and the existing repository's
+root SwiftPM feed. See the [release notes](alpha-release-notes.md) for installation
+and the [publication receipt](../../validation/releases/results/2026-12-11/public-package-release.json)
+for the frozen source, signing, public assets and actual consumer results.
+The dated preparation evidence below retains its original scope. Default local
+development coordinates stay
 `dev.ondevice.ai:…:0.1.0-SNAPSHOT`; explicit alpha overrides do not register a
 namespace, enable remote publishing, make the repository public or create a tag.
 
@@ -27,12 +30,13 @@ The signed-in Central Portal showed **`io.github.sirkings` — Verified** after
 the maintainer approved creation of the empty public
 [ownership-challenge repository](https://github.com/sirKings/tr6aljflvu) and
 submission of its verification. The library uses the `ondeviceai` subgroup.
-The GitHub API confirmed that `sirKings/ondevice-ai` remains private; no source
+At that 8 December check, the GitHub API confirmed the library was private; no source
 or artifact was placed in the empty verification repository. The
 [delivery guide](public-delivery.md) and
 [receipt](../../validation/releases/results/2026-12-08/public-delivery.json)
 record this external account/repository change separately from local builds.
-Publisher credentials, transport, signatures and package acceptance remain open.
+The later source launch and signed publication are recorded separately in the
+delivery guide.
 
 ## Swift and KMP consumers
 
@@ -49,10 +53,11 @@ the exact pinned ONNX/LiteRT archives, Swift companion sources and notice
 resources. A native Swift consumer can add the prepared local directory in Xcode
 without Gradle or an SDK source-checkout fallback. The existing source-checkout
 integration remains available. The maintainer selected the existing repository's
-root as the native Swift feed. A prepared overlay parses locally with six
+root as the native Swift feed. The applied overlay has six
 `apple/Sources` targets, three remote binary/checksum references and zero package
-dependencies. It remains unapplied; asset URLs are not checked or uploaded, so
-public SwiftPM installation is not established.
+dependencies. The `0.1.0-alpha1` tag and all three checksum-matched assets are
+public; the exact-tag consumer passed six simulator tests without a local SDK
+fallback. The earlier local directory remains a maintainer validation path.
 
 KMP iOS applications need one owner for the Kotlin core and exported callback
 types. The current Swift companion imports `OnDeviceAI`; it must be compiled
@@ -74,7 +79,7 @@ automatically supply convenient Swift Codable/async façades. Supported slices,
 minimum OS, compatibility, notices and final signed-app embedding retain their
 own limits in the distribution guide.
 
-## Checks before public delivery
+## Retained checks and ongoing responsibilities
 
 1. Preserve the selected public group, version and display identity above. Their
    approval is separate from namespace access, signing identity and public
@@ -93,16 +98,16 @@ own limits in the distribution guide.
    approval before the portal verification. Preserve that historical result;
    these flags cannot verify registry access or disclosure delivery.
 4. Preserve and refresh the two local consumer proofs when artifacts change.
-   Keep the root-manifest overlay unapplied until its hosted assets are ready,
-   then verify the actual remote consumer and final app embedding,
-   signing and complete notices before advertising a public installation URL.
+   Preserve the immutable tag and checksum-bound hosted assets. Verify remote
+   consumers for each new release; downstream app embedding, signing and notice
+   presentation retain their own acceptance scope.
 5. The maintainer selected GitHub private vulnerability reporting for public
-   launch. Enable it after a separately authorized public-visibility change;
-   it is unavailable for this private repository today. Verify the route and
-   notification delivery before a public release, without publishing test reports
-   or reusing account-lookup contact details.
+   launch. It was enabled after the authorized public-visibility change on
+   10 December. Setting readback and the signed-out reporting route were checked;
+   authenticated external submission and notification delivery remain untested.
+   The maintainer chose to leave notification preferences unchanged.
 
-## Package publication remains a separate stage
+## Historical local staging evidence
 
 The current convention stages to a local file repository only. Its metadata gate
 does not establish Maven Central readiness. Documentation artifacts, signatures,
@@ -123,8 +128,9 @@ The explicit alpha staging audit passed for **19 libraries / 88 publications /
 files**, reporting zero findings. These selected alpha bytes have their own
 receipt; the earlier snapshot evidence remains historical.
 
-The final candidate needs fresh applicable tests, source/history scanning,
-notice review, artifact inspection and isolated consumers. A successful snapshot
-run does not attest different group/version metadata or different artifacts.
+The final publication has separate producer, signer and public consumer evidence.
+A successful snapshot run does not attest different group/version metadata or
+different artifacts. Source scanning and notice checks retain their stated
+scope rather than establishing complete legal or security clearance.
 See [local publishing](local-publishing.md) and
 [alpha readiness](alpha-readiness.md) for the existing evidence and open gates.

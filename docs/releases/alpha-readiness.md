@@ -1,36 +1,39 @@
 # Experimental alpha readiness
 
-Current release preparation: **10 December 2026**. The repository is public and
-the maintainer has requested the first alpha release. The corrected hosted
-[simulator preflight](https://github.com/sirKings/ondevice-ai/actions/runs/48637398779)
-passed. The [fresh Swift package candidate](../../validation/releases/results/2026-12-10/swift-package-candidate.json)
-passed all six isolated local consumer tests, and its checksum-bound root SwiftPM
-feed is applied. Final candidate CI, real-key signing, public package delivery
-and public-registry consumer checks remain pending. Earlier sections retain
-their historical evidence and scopes.
+Current release: **11 December 2026 — `0.1.0-alpha1` published** through Maven
+Central and Swift Package Manager. The immutable tag points to
+`b61a3a27fd22a889ca1f7d9c0eab4b9da6af780a`. The
+[final producer, attempt 2](https://github.com/sirKings/ondevice-ai/actions/runs/48664251154/attempts/2)
+and [protected signer](https://github.com/sirKings/ondevice-ai/actions/runs/48719555936)
+passed. All 581 detached signatures were verified in CI and locally; Central
+validated all 140 reported components before publication. Public binary assets,
+all 88 Maven POMs and representative runtime files match the reviewed hashes.
+The exact-tag hosted Swift consumer passed six simulator tests. Final public
+Gradle consumer results and bindings are recorded in the
+[publication receipt](../../validation/releases/results/2026-12-11/public-package-release.json).
+See [release notes](alpha-release-notes.md) for consumer installation and alpha
+limitations. Publication closes delivery checks within that scope; the remaining
+hardware, cloud, legal and security qualifications below remain open.
 
-The [first full public candidate run](https://github.com/sirKings/ondevice-ai/actions/runs/48647978585)
-passed tooling, Android/JVM and Apple Kotlin checks but timed out the Swift Xcode
-command after all 52 cases reported success; the whole command remains failed.
-A local reproduction also exposed a 10-second first-ONNX-load test deadline.
-The [targeted correction](../../validation/releases/results/2026-12-10/swift-cold-start-correction.json)
-preserves assertions and successful-exit requirements, passes all 52 Swift tests
-and eight lifecycle tests locally, and awaits a corrected hosted producer.
+The [corrected simulator preflight](https://github.com/sirKings/ondevice-ai/actions/runs/48637398779)
+and [fresh local Swift candidate](../../validation/releases/results/2026-12-10/swift-package-candidate.json)
+preceded the final producer. Earlier failed producer attempts remain historical:
+one exceeded the Swift command deadline, another exposed native sample UI
+lifecycle interference, and the final source's first attempt failed during
+CoreSimulator startup before SDK tests. The
+[cold-start correction](../../validation/releases/results/2026-12-10/swift-cold-start-correction.json)
+and [sample isolation correction](../../validation/releases/results/2026-12-10/native-ui-isolation-correction.json)
+retain their actual local scopes. The successful final attempt supersedes those
+failures for release acceptance without changing their receipts.
 
-The [corrected producer](https://github.com/sirKings/ondevice-ai/actions/runs/48654190406)
-passed the SDK Swift command, then failed native sample UI relaunches after its
-first foreground-cancellation case. Its eight sample unit tests passed; three
-UI cases failed before new inference. The
-[sample isolation correction](../../validation/releases/results/2026-12-10/native-ui-isolation-correction.json)
-adds explicit per-test application cleanup and foreground-state verification.
-All eight unit and four UI cases pass locally; final hosted acceptance remains
-pending. Production code and the release framework inputs are unchanged.
+## Historical preparation and remaining qualification
 
 Assessment and progress date: **8 December 2026**. Initial audited source baseline:
 `644be8cd11e9e3ba90817a642ad6b9636351cf2c`. This is a local preparation
 assessment, not publication approval or a complete security/license audit.
 The baseline scan below is historical; later staging and test evidence is recorded
-separately. The final candidate commit and source archive are not yet attested.
+separately. The later release receipt binds the final tag and artifacts separately; it does
+not claim a hermetic or independently reproducible build.
 
 The 7 December local Maven staging, bounded artifact audit and independent
 consumer builds passed. Physical workflows and a five-minute Pixel 9 benchmark
@@ -38,8 +41,9 @@ add historical scoped evidence. On 8 December, resolved Maven graphs, an offline
 schema-validated SBOM and exact-version advisory checks added dependency evidence;
 a Guava update now has bound SBOM, staging/consumer and one physical Qwen
 regression result. These are scoped preparation results, not public-release approval.
-The final source-security scan, dependency review and public-release identity
-still have open gates. An alpha must state its tested providers,
+At that stage the final source-security scan and public-release identity still
+needed binding; the later receipt records those checks. Dependency and broader
+security review remain incomplete. An alpha must state its tested providers,
 artifacts and hardware; it must not present the full production checklist as cleared.
 
 The later [local Apple distribution stage](apple-distribution.md) passed separate
@@ -55,17 +59,18 @@ binds those results and the passing documented alpha stage separately from
 package publication.
 
 The later [private-hosting phase](private-hosting.md) was explicitly authorized
-on 8 December. Reviewed source history is now hosted privately on GitHub; this
-does not approve public visibility, package publication or release metadata.
+on 8 December. Reviewed source history was hosted privately on GitHub; that
+authorization was separate from the later source launch and release request.
 
 A later [local preparation](../../validation/releases/results/2026-12-09/local-alpha-preparation.json)
 on source `4bf6817` passed a fresh selected-alpha stage, unsigned artifact audit
 and JVM, Android, KMP and Apple KMP consumer checks. The
-[latest hosted attempt](../../validation/releases/results/2026-12-09/hosted-budget-stop.json)
+[9 December hosted attempt](../../validation/releases/results/2026-12-09/hosted-budget-stop.json)
 was rejected before any job steps by an account-level Actions budget restriction;
 the unused temporary runner and its private working directories were removed.
-Paid hosted runs are stopped. Complete candidate CI, real-key signing and public
-publication remain unverified; local checks do not close those gates.
+Paid hosted runs stopped at that point. Complete candidate CI, real-key signing
+and public publication were unverified by that local preparation; the later
+release receipt binds their separate results.
 
 The later [native/Maven attribution review](../../validation/releases/results/2026-12-09/native-maven-attribution.json)
 inspected the 26 remaining auxiliary AAR archives, retained exact-version
@@ -309,7 +314,7 @@ historical `e18bb629` review above and does not establish complete security.
   **`io.github.sirkings` — Verified**. The library's `ondeviceai` subgroup and
   selected alpha identity remain as recorded in the
   [publication record](publication-proposal.md). The GitHub API confirmed the
-  library repository remains private; no source or artifact was uploaded to the
+  library repository was private at that check; no source or artifact was uploaded to the
   challenge repository. The [delivery receipt](../../validation/releases/results/2026-12-08/public-delivery.json)
   records this authorized external change. Explicit candidates may now declare
   `release.namespaceConfirmed=true`; default snapshot coordinates and tags are
@@ -456,31 +461,27 @@ historical `e18bb629` review above and does not establish complete security.
   publication occurred. Real signatures remain missing; key backup/recovery,
   hosted protections, real-key signing, certificate distribution and final
   source/notice/candidate gates remain open.
-- [ ] **BLOCKED for public Maven binaries — publisher and final artifact gates.**
-  The earlier alpha staging command supplied group/version/staging-directory overrides
-  only; optional project/SCM/developer POM fields were omitted in that selection. A separate
-  negative invocation supplied the selected metadata and approval flag, with
-  `release.namespaceConfirmed=false`, and failed only for namespace approval as
-  expected before portal verification. Preserve that historical negative result.
-  Publisher credentials, approved transport, signatures and complete candidate
-  checks remain open. No remote publication repository or signing/upload flow
-  is enabled.
-- [ ] **BLOCKED for public SwiftPM delivery — hosting and final app checks.**
-  The prepared standalone directory now has local package and consumer proof.
-  The source-checkout [apple/Package.swift](../../apple/Package.swift) remains a
-  separate integration path. The user selected the existing repository root;
-  its overlay has local manifest proof but remains unapplied. Asset URLs were
-  neither checked nor uploaded, and no release tag exists. Complete notice
-  review and final app embedding/signing need separate evidence before a public
-  installation URL is advertised.
-- [ ] **NOT_RUN — final public-source/binary provenance.** Define frozen candidate
-  artifacts, content hashes, signing/attestation policy and reproducible source
-  provenance. The selected Maven archives have passed the bounded inspection
-  above. Local Apple producer metadata now binds source inputs, toolchain and
-  framework trees as worktree-candidate evidence; it is not a clean, hermetic or
-  independently attested build. The final source archive and public-candidate
-  binding remain separate. Existing device APK and local-staging
-  hashes are not signed public-release provenance.
+- [x] **PASS within release scope — public Maven delivery.** The selected group,
+  version and no-email POM identity were checked in all 88 publications. The
+  final producer and protected signer passed, all 581 signatures were verified,
+  and Central validated and published deployment
+  `65223a04-1a68-4de5-afd5-89d6707f2ebd`. All 88 public POMs and representative
+  runtime payloads match the signed archive. The 11 December receipt records
+  independent public consumer results; earlier negative metadata checks remain
+  historical evidence.
+- [x] **PASS within release scope — public standalone SwiftPM delivery.** The
+  root manifest, immutable tag and three checksum-matched binary assets are
+  public. The independent consumer resolved the exact repository/version/commit
+  and passed six simulator tests without a checkout fallback. Downstream app
+  embedding, signing, notice presentation and the separate app-owned KMP Apple
+  companion remain distinct responsibilities or limitations.
+- [x] **PASS within bounded scope — frozen source and artifact binding.** The
+  publication receipt binds the tag to the successful producer, reviewed unsigned
+  transport, protected signer, verified signed transport and exact Central ZIP.
+  Apple producer metadata binds physical source inputs and framework trees;
+  those inputs match the tagged source. This is recorded worktree-candidate
+  provenance, not a clean, hermetic or independently reproducible native build,
+  per-symbol vendor attribution or complete legal/security clearance.
 - [x] **PASS — preparation documentation refreshed.** The
   [changelog](../../CHANGELOG.md), [local publishing guide](local-publishing.md)
   and [security policy](../../SECURITY.md) retain experimental scope and open
@@ -622,13 +623,13 @@ of an account-level Actions startup restriction. Its immutable
 remains historical and is not replaced by attempt 2. Those earlier failures no
 longer describe the current hosted result.
 
-- [ ] **NOT_RUN — final public-candidate verification.** Run all
-  applicable shared, Android host, iOS simulator, ABI, style, migration and
-  coverage gates after source freeze; record the commit and artifacts. The
-  [dated receipts](../../validation/device/results/2026-12-07/README.md)
-  document the earlier local-only scope. Actual hosted runner/setup observations
-  now belong to the separate private CI runs above; they do not rewrite those
-  historical receipts or attest a future public-release candidate.
+- [x] **PASS within declared scope — final public-candidate verification.** The
+  final producer on the immutable tag source passed validation, shared
+  Android/JVM checks and Apple Kotlin/Swift/sample acceptance on attempt 2.
+  The protected signer and subsequent public distribution checks have their own
+  bindings in the 11 December receipt. Earlier physical receipts retain their
+  device/model/source scopes; this release performed no new physical-device or
+  live-cloud inference and does not clear the broader device checklist.
 - [x] **PASS within scope — exact-version Maven advisory query and replay.**
   The initial completed OSV query returned **three advisory records** affecting
   Guava `31.0.1-jre` in the ML Kit Android graph and `33.5.0-android` in the
@@ -654,37 +655,23 @@ longer describe the current hosted result.
   An experimental provider scope can be narrower; its release notes must not
   silently convert those blockers into passes.
 
-## Next source changes
+## Work after the first alpha
 
-1. Preserve the verified Central namespace and selected alpha identity in the
-   [publication record](publication-proposal.md). Preserve the documented-stage
-   audit, complete its generated-asset attribution review and configure reviewed
-   publisher credentials, transport and
-   signatures. Decide public exposure of historical authorship metadata and the
-   selected GitHub private-reporting transition. No contact or ownership proof
-   should be invented by a build script.
-2. Finish the applicable third-party notice/legal review and excluded
-   native/tooling/model scopes. Retain the scoped Guava artifact/consumer/SBOM,
-   ancestor and Qwen evidence, and keep initial/patched advisory histories separate.
-   Bind the eventual release source to a fresh scan and retain the hosted
-   secret-scanning gate. Keep service terms and sample-only dependencies distinguishable from
-   redistributable SDK code.
-3. Preserve the standalone Swift and KMP app-owned framework paths, with one
-   Kotlin core owner. Retain their local staging/audit/consumer bindings and
-   rerun them when artifacts change. Prepare approved public SwiftPM hosting
-   and final app embedding/signing separately.
-4. Freeze the candidate, rerun the declared CI/device scope and final archive/
-   history checks, then review the concrete staged outputs. Publication, tags,
-   public-visibility changes and release uploads remain separate actions from
-   the authorized private hosting.
+1. Preserve the immutable release tag, assets and publication receipt. Run new
+   candidate and public-consumer checks for the next version; do not replace
+   published binaries in place. Review Central usage and community quota options
+   before another full release, as described in [public delivery](public-delivery.md).
+2. Complete remaining attribution, dependency, native/tooling/model and service
+   terms reviews within a declared scope. Keep historical advisory captures and
+   Guava/Qwen evidence distinct from current security clearance.
+3. Package a remote Swift companion for app-owned KMP cores, with one Kotlin
+   runtime owner. Qualify downstream app embedding, signing and notice display.
+4. Expand the actual device checklist, particularly eligible physical Apple
+   models, entitled PCC, configured live Gemini/App Check, minimum OS, Android
+   page sizes and sustained resource/energy measurements. Retain unavailable
+   results and blockers until corresponding evidence exists.
 
-The initial audit ran no Gradle tasks, tests, native/device operations, publication,
-account changes or network uploads. Later local results came from separate test
-and staging runs. Those earlier local-only phases did not authorize source upload;
-the later private repository creation, reviewed-history push and hosted CI were
-explicitly authorized as recorded above. This documentation update performed no
-device operations or source/artifact uploads. The later empty public namespace
-challenge repository and portal submission had their own explicit approval.
-The repository became public with explicit approval on 10 December. The later
-release request authorizes publication work; tags, package signing and public
-package acceptance still require their concrete artifact checks.
+Source visibility, GitHub private reporting and release publication had separate
+explicit authorization. Notification preferences and the $20 spending cap were
+preserved. No additional hosted workflow is needed for the post-release
+documentation changes. The dated local-only receipts above remain unchanged.
