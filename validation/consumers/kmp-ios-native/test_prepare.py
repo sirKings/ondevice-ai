@@ -64,6 +64,27 @@ class ConsumerPreparationTest(unittest.TestCase):
         self.assertNotIn('"adapter-litert-ios"', (self.output / "build.gradle.kts").read_text())
         self.assertFalse((self.output / "src/iosMain/kotlin/consumer/TrainedLiteRtConsumer.kt").exists())
 
+    def test_strict_apple_profile_copies_only_its_native_generation_inputs(self):
+        plan = prepare.prepare("dev.ondevice.ai", "0.1.0-SNAPSHOT", "https://example.com/reviewed-maven",
+                               self.output, with_apple_model=True)
+        self.assertTrue(plan["appleModelAcceptance"])
+        self.assertFalse(plan["trainedLiteRtAcceptance"])
+        self.assertEqual(len(plan["files"]), 15)
+        self.assertEqual(prepare.check(self.output, hashlib.sha256(prepare.encoded(plan)).hexdigest()), plan)
+        self.assertTrue((self.output / "src/iosMain/kotlin/consumer/AppleModelConsumer.kt").is_file())
+        self.assertTrue((self.output / "run_apple.py").is_file())
+        self.assertTrue((self.output / "ios-app/Info.plist").is_file())
+        self.assertFalse((self.output / "run_trained.py").exists())
+        self.assertFalse((self.output / "assets/qwen2.5-1.5b-int8.lock.json").exists())
+        self.assertNotIn('"adapter-litert-ios"', (self.output / "build.gradle.kts").read_text())
+        self.assertFalse(any(plan["controls"].values()))
+
+    def test_positive_model_profiles_are_mutually_exclusive_before_writing(self):
+        with self.assertRaisesRegex(ValueError, "Select one positive"):
+            prepare.prepare("dev.ondevice.ai", "0.1.0-SNAPSHOT", "https://example.com/reviewed-maven",
+                            self.output, with_litert=True, with_apple_model=True)
+        self.assertFalse(self.output.exists())
+
     def test_declared_source_changes_are_detected(self):
         plan = self.create()
         (self.output / "src/iosMain/kotlin/consumer/IosConsumer.kt").write_text("Changed")

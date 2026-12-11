@@ -29,9 +29,11 @@ From the prepared directory, using JDK 17:
   --no-daemon --no-configuration-cache --console=plain
 ```
 
-The fixture disables Kotlin/Native compiler caches to bound validation disk
-usage when linking the embedded native runtimes. This is a resource choice for
-the acceptance project, not an SDK linkage setting or a consumer requirement.
+The fixture uses the compiler's default native caching. Keep free disk space
+for compiler caches and native linking as well as any runtime model cache.
+Earlier fixture revisions set `kotlin.native.cacheKind=none`; Kotlin 2.4.21
+reports that property as unsupported, so it has been removed. Those recorded
+successful runs did not establish that compiler caches were disabled.
 
 `verifyResolvedSdkInputs` confirms both native bridge classifiers resolve
 transitively, records all SDK KLIB hashes, checks embedded static archive
@@ -110,3 +112,56 @@ The coroutine deadline is ten minutes with shorter generation deadlines; the hos
 process deadline also covers native initialization or teardown that can block.
 This profile is an explicit simulator acceptance run, not an ordinary unit test
 or UI integration example.
+
+## Strict positive Apple model acceptance
+
+Prepare with `--with-apple-model` instead of `--with-litert` to require actual
+Apple model generation. The profiles are mutually exclusive. This 15-input
+fixture still resolves only the selected Maven SDK group, owns a dynamic
+`ConsumerCore`, and installs no Swift package or downloaded model weights.
+
+The Kotlin diagnostic calls the public `IosAppleBackend.status` callback to
+retain `AppleAvailability` and the bridge's context value. It allows 30 seconds
+for readiness and waits 500 ms between completed `NOT_READY` probes. Disabled,
+unsupported, entitlement, and quota states fail immediately. Unavailable context
+values may be the bridge's positive placeholder; only `AVAILABLE` context is
+used for inference. No availability or model-setting override is applied.
+
+After readiness, `AppleProvider.onDevice()` is the only registered provider.
+`OnDeviceAi.initialize(..., policy = localOnly(maxAttempts = 1))` must produce a
+visible nonblank stream and one successful completion through `apple-on-device`,
+then a second normal generation on the same initialized runtime, and a small
+native JSON-constrained response. There is no generation retry or cloud fallback.
+Only readiness transitions, provider identity, timing, and output counts are
+printed. Prompts and generated text stay out of the log.
+
+Build both framework slices as above, then package ordinary UIKit applications
+using only the consumer-owned framework. The reviewed Info.plist is a declared
+input. The helper links with UIKit, embeds only `ConsumerCore.framework`, bundles
+the tiny authored ONNX asset, and signs the copied framework and app ad hoc for
+local validation. It does not use an account, private signing key, or SwiftPM.
+Original framework bytes remain unchanged; the normal embed signatures and all
+packaged bytes are recorded separately.
+
+```sh
+python3 run_apple.py --expected-plan-sha256 PLAN_SHA256 --build-app iosArm64
+python3 run_apple.py --expected-plan-sha256 PLAN_SHA256 --build-app iosSimulatorArm64
+python3 run_apple.py --expected-plan-sha256 PLAN_SHA256 \
+  --runtime com.apple.CoreSimulator.SimRuntime.iOS-27-2 \
+  --name apple-model-27-2-01
+```
+
+The same app can be tested separately on iOS 27.0 with a new evidence name.
+The runner creates its own iPhone 17 simulator, installs and launches the app,
+bounds first boot and the app process to five minutes each, and cleans only its
+UUID. Handled termination signals trigger bounded cleanup; repeated signals are
+ignored during cleanup. A pass requires confirmed simulator absence, unchanged
+15 input hashes and packaged bytes, every positive marker, no explicit failure
+diagnostic, typed readiness, actual nonblank output counts, local provider
+identity, and process exit zero. Unavailable is a **failure**, never a skip.
+
+The strict profile uses a normal UIKit application/scene lifecycle and starts
+work after its scene becomes active. Test-only synchronous Kotlin `runBlocking`
+entry points run on a background queue while the main application run loop stays
+free. Bare console executables are not the strict Apple model host. Application
+UI integrations should use suspend APIs in their own coroutine scope.

@@ -37,6 +37,12 @@ LITERT_COPIES = {
     "assets/qwen2.5-1.5b-int8.lock.json": "validation/text-models/qwen2.5-1.5b-int8.lock.json",
     "run_trained.py": PREFIX + "acceptance/litert/run_trained.py",
 }
+APPLE_MODEL_COPIES = {
+    "src/iosMain/kotlin/consumer/AppleModelConsumer.kt": PREFIX + "acceptance/apple-model/AppleModelConsumer.kt",
+    "swift/main.swift": PREFIX + "acceptance/apple-model/main.swift",
+    "run_apple.py": PREFIX + "acceptance/apple-model/run_apple.py",
+    "ios-app/Info.plist": PREFIX + "acceptance/apple-model/Info.plist",
+}
 CONTROLS = {
     "dependenciesResolved": False, "buildExecuted": False, "networkAccess": False,
     "physicalDeviceAccess": False, "cloudInference": False, "sdkSourceFallback": False,
@@ -75,7 +81,9 @@ def encoded(value: object) -> bytes:
     return (json.dumps(value, sort_keys=True, indent=2) + "\n").encode()
 
 
-def prepare(group: str, version: str, repository: str, output: Path, with_litert: bool = False) -> dict[str, object]:
+def prepare(group: str, version: str, repository: str, output: Path, with_litert: bool = False,
+            with_apple_model: bool = False) -> dict[str, object]:
+    require(not (with_litert and with_apple_model), "Select one positive model acceptance profile")
     identity(group, version)
     selected = repository_uri(repository)
     output = safe.output_path(output, True)
@@ -87,7 +95,7 @@ def prepare(group: str, version: str, repository: str, output: Path, with_litert
     }
     originals = {"validation/notices/native-source-information.md": source_pin}
     files = {}
-    copies = {**COPIES, **(LITERT_COPIES if with_litert else {})}
+    copies = {**COPIES, **(LITERT_COPIES if with_litert else {}), **(APPLE_MODEL_COPIES if with_apple_model else {})}
     for name, origin in copies.items():
         raw, pin = safe.read_file(ROOT / origin)
         originals[origin] = pin
@@ -110,6 +118,7 @@ def prepare(group: str, version: str, repository: str, output: Path, with_litert
         "sourceRepository": "https://github.com/sirKings/ondevice-ai",
         "frameworkName": "ConsumerCore", "frameworkIsStatic": False,
         "trainedLiteRtAcceptance": with_litert,
+        "appleModelAcceptance": with_apple_model,
         "nativeSourceInformationSha256": substitutions["@@NATIVE_SOURCE_INFORMATION_SHA256@@"],
         "tasks": ["linkDebugFrameworkIosArm64", "linkDebugFrameworkIosSimulatorArm64"],
         "files": [{key: row[key] for key in ("path", "sourcePath", "sizeBytes", "sha256", "mode")}
@@ -145,7 +154,10 @@ def check(directory: Path, expected_plan_sha256: str) -> dict[str, object]:
     require(plan["frameworkName"] == "ConsumerCore" and plan["frameworkIsStatic"] is False,
             "Consumer framework ownership changed")
     require(type(plan.get("trainedLiteRtAcceptance")) is bool, "Missing consumer profile")
-    copies = {**COPIES, **(LITERT_COPIES if plan["trainedLiteRtAcceptance"] else {})}
+    apple_model = plan.get("appleModelAcceptance", False)
+    require(type(apple_model) is bool and not (apple_model and plan["trainedLiteRtAcceptance"]), "Invalid consumer profile")
+    copies = {**COPIES, **(LITERT_COPIES if plan["trainedLiteRtAcceptance"] else {}),
+              **(APPLE_MODEL_COPIES if apple_model else {})}
     require([row["path"] for row in plan["files"]] == sorted(copies), "Consumer input inventory mismatch")
     for row in plan["files"]:
         safe.directories.components(row["path"])
@@ -181,15 +193,19 @@ def main() -> int:
     create.add_argument("--sdk-version", required=True)
     create.add_argument("--sdk-repository", required=True)
     create.add_argument("--output", type=Path, required=True)
-    create.add_argument("--with-litert", action="store_true",
-                        help="Include opt-in trained LiteRT + ONNX acceptance; never copies or downloads model weights")
+    profiles = create.add_mutually_exclusive_group()
+    profiles.add_argument("--with-litert", action="store_true",
+                          help="Include opt-in trained LiteRT + ONNX acceptance; never copies or downloads model weights")
+    profiles.add_argument("--with-apple-model", action="store_true",
+                          help="Require real local Apple generation after bounded typed readiness checks; unavailable fails")
     verify = commands.add_parser("check")
     verify.add_argument("--directory", type=Path, required=True)
     verify.add_argument("--expected-plan-sha256", required=True)
     args = parser.parse_args()
     try:
         if args.command == "prepare":
-            plan = prepare(args.sdk_group, args.sdk_version, args.sdk_repository, args.output, args.with_litert)
+            plan = prepare(args.sdk_group, args.sdk_version, args.sdk_repository, args.output,
+                           args.with_litert, args.with_apple_model)
         else:
             plan = check(args.directory, args.expected_plan_sha256)
     except Exception as error:
