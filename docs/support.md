@@ -1,8 +1,8 @@
 # Experimental support scope
 
-OnDevice AI `0.1.0-alpha2` is being prepared; **publication is pending**.
-The versioned instructions target that release. `0.1.0-alpha1` remains the
-published experimental release on Maven Central and Swift Package Manager.
+OnDevice AI **`0.1.0-alpha2` is available from Maven Central and Swift Package
+Manager**. The versioned instructions target that release. Independent public
+package-consumer checks are pending; earlier evidence retains its original scope.
 Implemented APIs, compiled targets and a successful test on one device are
 different evidence. See the [release notes](releases/alpha-release-notes.md).
 The [device checklist](../validation/device/checklist.json) records the current

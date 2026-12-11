@@ -15,11 +15,10 @@ Kotlin objects, keep conversation context, and answer questions from local notes
 - **Ask your documents:** index app-owned text with local embeddings, retrieve
   relevant passages, and generate an answer with source references.
 
-**`0.1.0-alpha2` publication is pending.** The instructions below target the
-prepared next alpha; its Maven Central artifacts and SwiftPM tag are not yet
-confirmed public. The published
-[`0.1.0-alpha1`](https://github.com/sirKings/ondevice-ai/releases/tag/0.1.0-alpha1)
-remains available with its [versioned instructions](https://github.com/sirKings/ondevice-ai/blob/0.1.0-alpha1/README.md).
+**`0.1.0-alpha2` is available from Maven Central and Swift Package Manager.**
+See the [release notes](docs/releases/alpha-release-notes.md) for the new KMP iOS
+adapters and migration from alpha1. Independent public package-consumer checks
+are pending; recorded model checks retain their pre-release source scope.
 The SDK is Apache-2.0 licensed; see
 [support and limitations](docs/support.md) and the
 [alpha notes](docs/releases/alpha-release-notes.md).
@@ -56,7 +55,7 @@ The [release notes](docs/releases/alpha-release-notes.md) describe the tested sc
 Use the ML Kit adapter for an eligible Android system model. For app-managed
 model files instead, follow the [LiteRT setup](adapter-litert/README.md).
 
-Declare the alpha2 dependencies once publication completes:
+Declare the alpha2 dependencies:
 
 ```kotlin
 // build.gradle.kts
@@ -116,7 +115,7 @@ Add the package in Xcode:
 
 1. Choose **File → Add Package Dependencies**.
 2. Enter `https://github.com/sirKings/ondevice-ai.git`.
-3. After publication, select **Exact Version → `0.1.0-alpha2`**.
+3. Select **Exact Version → `0.1.0-alpha2`**.
 4. Add **OnDeviceAIApple** to your app target. The optional products are
    **OnDeviceAILiteRT**, **OnDeviceAIOnnx**, and **OnDeviceAINotices**.
 
@@ -132,8 +131,7 @@ For a Swift package, declare:
 Add `.product(name: "OnDeviceAIApple", package: "ondevice-ai")` to the consuming
 target's dependencies. SwiftPM downloads the prebuilt framework assets and
 companion sources as part of package resolution. No SDK framework build is part
-of this consumer setup. Alpha2 resolution remains pending until its tag and
-assets are published.
+of this consumer setup.
 
 Initialize once in your SwiftUI `App.init` or equivalent application startup:
 
@@ -262,8 +260,8 @@ Xcode embedding/signing for your app's dynamic Kotlin framework; no SwiftPM
 dependency, app-written Swift backend, SDK exports or special SDK linker flags
 are needed. The [Gradle iOS guide](docs/ios-gradle.md) also covers optional
 `adapter-onnx-ios` embeddings and `adapter-litert-ios` downloaded models.
-Native Swift apps use the standalone SwiftPM route above. These new Gradle
-artifacts become installable after alpha2 publication; alpha1 does not contain them.
+Native Swift apps use the standalone SwiftPM route above. The new Gradle
+artifacts are included in alpha2; alpha1 does not contain them.
 
 For live UI updates, collect the stream in your screen's coroutine:
 

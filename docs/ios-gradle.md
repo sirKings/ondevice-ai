@@ -1,9 +1,8 @@
 # Native iOS providers from Gradle
 
-This guide targets **`0.1.0-alpha2`, whose publication is pending**. The
-coordinates below become available after publication; these native Gradle
-factories are not in `0.1.0-alpha1`. Native Swift applications use the standalone
-SwiftPM package; KMP applications use the Gradle artifacts below.
+This guide targets **`0.1.0-alpha2`, available from Maven Central**. These native
+Gradle factories are not in `0.1.0-alpha1`. Native Swift applications use the
+standalone SwiftPM package; KMP applications use the Gradle artifacts below.
 
 ## Application setup
 
@@ -173,7 +172,7 @@ also records actual local streaming, provider reuse and native JSON on iOS 27.0
 and 27.2 in an independent UIKit app, plus real generation in the CMP app.
 These are warm-environment simulator checks of the pre-release SDK, including
 local `dev.ondevice.ai:0.1.0-SNAPSHOT` stage05 Apple artifacts. They do not
-establish alpha2 artifact-byte or public package-consumer verification, which
-remains pending publication. They do not
+establish alpha2 artifact-byte or public package-consumer verification.
+Independent public package-consumer checks are pending. They do not
 qualify eligible physical Apple hardware, entitled PCC, live Gemini, model
 quality or general performance. See the [support scope](support.md).

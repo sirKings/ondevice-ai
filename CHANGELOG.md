@@ -1,10 +1,10 @@
 # Changelog
 
-## 0.1.0-alpha2 — Publication pending
+## 0.1.0-alpha2
 
-Prepared successor to alpha1; Maven Central and SwiftPM publication/public
-consumer checks are not yet confirmed. Consumer instructions use
-`0.1.0-alpha2`. The published alpha1 remains unchanged.
+Available from Maven Central and Swift Package Manager. Consumer instructions
+use `0.1.0-alpha2`; the published alpha1 remains unchanged. Independent public
+package-consumer checks are pending and will be recorded separately.
 
 - Fixed false Apple model unavailability when the OS reports `AVAILABLE` before
   initializing context metadata. Both Apple backends now prepare local resources
@@ -43,7 +43,7 @@ no personal POM email. The immutable tag is
 See the [alpha1 release](https://github.com/sirKings/ondevice-ai/releases/tag/0.1.0-alpha1)
 for its original installation and verification; the
 [current release notes](docs/releases/alpha-release-notes.md) describe alpha2
-preparation. The dated preparation entries below retain their original scope; their unpublished status describes those
+installation and migration. The dated preparation entries below retain their original scope; their unpublished status describes those
 earlier stages.
 
 ### Added

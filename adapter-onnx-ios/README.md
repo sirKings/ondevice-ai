@@ -1,8 +1,8 @@
 # ONNX embeddings for KMP iOS
 
-This guide targets **`0.1.0-alpha2`, whose publication is pending**. The
-artifact becomes available from Maven Central after publication. It is not
-included in `0.1.0-alpha1`; use the same alpha2 version for all SDK modules.
+This guide targets **`0.1.0-alpha2`, available from Maven Central**. This
+artifact is not included in `0.1.0-alpha1`; use the same alpha2 version for
+all SDK modules.
 
 Add the native embedding adapter to `iosMain`:
 

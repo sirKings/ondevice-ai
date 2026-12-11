@@ -1,8 +1,8 @@
 # Downloaded-model inference
 
-For KMP iOS applications, the prepared **`0.1.0-alpha2`** adds
+For KMP iOS applications, **`0.1.0-alpha2`** adds
 [`adapter-litert-ios`](../adapter-litert-ios/README.md) and the Kotlin factory
-`createIosLiteRtProvider(...)`. Publication is pending. The
+`createIosLiteRtProvider(...)`. The
 [Gradle iOS guide](../docs/ios-gradle.md) covers the app-owned dynamic framework;
 no Swift backend injection or SwiftPM dependency is needed. Native Swift apps
 continue to use `OnDeviceAILiteRT` from the [SwiftPM package](../apple/README.md).

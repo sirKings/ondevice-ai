@@ -1,9 +1,9 @@
 # Apple Foundation Models adapter
 
-For KMP iOS applications, the prepared **`0.1.0-alpha2`** adds
+For KMP iOS applications, **`0.1.0-alpha2`** adds
 [`adapter-apple-ios`](../adapter-apple-ios/README.md): call
 `AppleProvider.onDevice()` or `AppleProvider.privateCloudCompute(...)` directly
-from Kotlin. Publication is pending. The [Gradle iOS guide](../docs/ios-gradle.md)
+from Kotlin. The [Gradle iOS guide](../docs/ios-gradle.md)
 shows the ordinary app-owned dynamic framework setup; no Swift backend injection
 or SwiftPM dependency is needed. Native Swift applications use the
 [standalone SwiftPM package](../apple/README.md). The callback contract below

@@ -1,12 +1,13 @@
-# OnDevice AI 0.1.0-alpha2 — release preparation
+# OnDevice AI 0.1.0-alpha2 — release notes
 
-**Publication is pending.** The Maven Central and SwiftPM instructions below
-are prepared for `0.1.0-alpha2`; its public tag, binary assets and package-consumer
-checks are not yet confirmed. The published
-[alpha1 release](https://github.com/sirKings/ondevice-ai/releases/tag/0.1.0-alpha1)
-remains available with its
+**`0.1.0-alpha2` is available from Maven Central and Swift Package Manager.**
+The [GitHub release](https://github.com/sirKings/ondevice-ai/releases/tag/0.1.0-alpha2)
+provides the versioned Swift binary assets. Independent public Maven/SwiftPM
+consumer checks are pending; their results will be recorded separately.
+The [alpha1 release](https://github.com/sirKings/ondevice-ai/releases/tag/0.1.0-alpha1),
 [versioned instructions](https://github.com/sirKings/ondevice-ai/blob/0.1.0-alpha1/README.md)
-and [publication receipt](../../validation/releases/results/2026-12-11/public-package-release.json).
+and [publication receipt](../../validation/releases/results/2026-12-11/public-package-release.json)
+retain their original scope.
 
 Kotlin coordinates use `io.github.sirkings.ondeviceai`; imports remain
 `dev.ondevice.ai.*`. The project is maintained as `sirKings` under Apache-2.0.
@@ -39,7 +40,7 @@ initialization does not download weights or authorize a remote provider.
 
 ## Native Android — Maven Central
 
-After publication, resolve the SDK from Maven Central and optional Google SDKs
+Resolve the SDK from Maven Central and optional Google SDKs
 from `google()`:
 
 ```kotlin
@@ -82,7 +83,7 @@ explicit provider allowlist; initialization alone does not enable cloud access.
 
 ## Native iOS — Swift Package Manager
 
-After publication, choose **File → Add Package Dependencies** in Xcode, enter
+Choose **File → Add Package Dependencies** in Xcode, enter
 `https://github.com/sirKings/ondevice-ai.git`, select **Exact Version →
 `0.1.0-alpha2`**, and add **OnDeviceAIApple** to the app target.
 
@@ -117,7 +118,7 @@ the Gradle path below.
 
 ## Kotlin Multiplatform — native providers from Kotlin
 
-After publication, add shared APIs and the required iOS provider from Maven
+Add shared APIs and the required iOS provider from Maven
 Central:
 
 ```kotlin
@@ -205,9 +206,9 @@ environments; they are not cold-start, latency or eligible physical-device
 qualification. Earlier failed readiness probes remain in the historical evidence.
 
 These pre-release implementation checks do not establish alpha2 artifact-byte
-verification. Alpha2 publication, release-asset checks and
-independent public Maven/SwiftPM consumer verification remain pending. Alpha1's
-public consumer and signing results do not establish those alpha2 results.
+verification. Independent public Maven/SwiftPM consumer verification is
+pending. Alpha1's public consumer and signing results do not establish alpha2
+results; alpha2 publication evidence is recorded separately.
 Existing [physical-device records](../../validation/device/results/2026-12-07/README.md)
 retain their own older artifact, source, model and device scope.
 

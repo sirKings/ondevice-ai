@@ -1,8 +1,8 @@
 # Native CPU embeddings
 
-For KMP iOS applications, the prepared **`0.1.0-alpha2`** adds
+For KMP iOS applications, **`0.1.0-alpha2`** adds
 [`adapter-onnx-ios`](../adapter-onnx-ios/README.md) and the Kotlin factory
-`createIosOnnxEmbeddingProvider(...)`. Publication is pending. The
+`createIosOnnxEmbeddingProvider(...)`. The
 [Gradle iOS guide](../docs/ios-gradle.md) covers the app-owned dynamic framework;
 no Swift backend injection or SwiftPM dependency is needed. Native Swift apps
 continue to use `OnDeviceAIOnnx` from the [SwiftPM package](../apple/README.md).
