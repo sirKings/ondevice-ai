@@ -47,13 +47,16 @@ final class FoundationModelsBackendTests: XCTestCase {
         XCTAssertEqual(safeFailureReason(URLError(.notConnectedToInternet)), .network)
     }
 
-    func testUnavailableOnDeviceStatesPreserveReasonWithoutReadingCapacity() throws {
+    func testUnavailableOnDeviceStatesPreserveReasonWithoutReadingCapacity() async throws {
         let states: [AppleAvailability] = [.notReady, .notEnabled, .unsupportedDevice]
         for availability in states {
             var reads = 0
-            let result = try onDeviceModelStatus(availability: availability, contextSize: {
+            let result = try await onDeviceModelStatus(availability: { availability }, contextSize: {
                 reads += 1
                 return Int.max
+            }, prepare: {
+                XCTFail("Unavailable models must not be prepared")
+                return NSObject()
             })
             XCTAssertEqual(result.availability, availability)
             XCTAssertGreaterThan(result.capacity, 0)
@@ -61,26 +64,35 @@ final class FoundationModelsBackendTests: XCTestCase {
         }
     }
 
-    func testAvailableModelWithUninitializedCapacityRemainsNotReady() throws {
-        for capacity in [0, -1] {
+    func testAvailableModelWithUninitializedCapacityPreparesAndUsesActualMetadata() async throws {
+        for initial in [0, -1] {
             var reads = 0
-            let result = try onDeviceModelStatus(availability: .available, contextSize: {
+            var capacity = initial
+            var preparations = 0
+            let result = try await onDeviceModelStatus(availability: { .available }, contextSize: {
                 reads += 1
                 return capacity
+            }, prepare: {
+                preparations += 1
+                capacity = 8_192
+                return NSObject()
             })
-            XCTAssertEqual(result.availability, .notReady)
-            XCTAssertGreaterThan(result.capacity, 0)
-            XCTAssertNotEqual(result.availability, .available)
-            XCTAssertEqual(reads, 1)
+            XCTAssertEqual(result.availability, .available)
+            XCTAssertEqual(result.capacity, 8_192)
+            XCTAssertEqual(preparations, 1)
+            XCTAssertEqual(reads, 2)
         }
     }
 
-    func testAvailableModelPreservesItsActualCapacity() throws {
+    func testAvailableModelPreservesItsActualCapacity() async throws {
         for capacity in [1, 4_096, 8_192, Int(Int32.max)] {
             var reads = 0
-            let result = try onDeviceModelStatus(availability: .available, contextSize: {
+            let result = try await onDeviceModelStatus(availability: { .available }, contextSize: {
                 reads += 1
                 return capacity
+            }, prepare: {
+                XCTFail("Initialized models must not be prepared")
+                return NSObject()
             })
             XCTAssertEqual(result.availability, .available)
             XCTAssertEqual(result.capacity, Int32(capacity))
@@ -88,10 +100,16 @@ final class FoundationModelsBackendTests: XCTestCase {
         }
     }
 
-    func testAvailableCapacityAboveBridgeRangeStillFailsClosed() {
-        XCTAssertThrowsError(try onDeviceModelStatus(availability: .available, contextSize: {
-            Int(Int32.max) + 1
-        })) { error in
+    func testAvailableCapacityAboveBridgeRangeStillFailsClosed() async {
+        do {
+            _ = try await onDeviceModelStatus(availability: { .available }, contextSize: {
+                Int(Int32.max) + 1
+            }, prepare: {
+                XCTFail("Invalid capacity must fail before preparation")
+                return NSObject()
+            })
+            XCTFail("Overflow must fail closed")
+        } catch {
             XCTAssertEqual((error as? NativeFailure)?.reason, .protocolViolation)
         }
     }

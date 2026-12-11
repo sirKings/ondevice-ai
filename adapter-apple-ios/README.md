@@ -70,6 +70,13 @@ the managed entitlement. Construction/initialization performs no inference or
 model download; unavailable environments report unavailable status. These
 availability guards do not establish positive hardware or minimum-OS qualification.
 
+When Apple reports the model available with uninitialized context metadata, a
+status query may prewarm its local resources and wait cooperatively for up to
+30 seconds. It uses the actual reported capacity before allowing inference;
+no dummy response is generated. Construction and global initialization do not
+perform this preparation. Cancellation stops the adapter's polling, while the
+system controls its internal resource-loading lifetime.
+
 The application owns request coroutines. Cancel and join them before
 `OnDeviceAi.shutdown()`. See the [Apple contract guide](../adapter-apple/README.md)
 for structured output, token estimates and cancellation, and the

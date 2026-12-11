@@ -385,6 +385,7 @@ def prepare(repository: Path, project: Path, kind: str, target: str, output: Pat
             module = repository / "apple-bridge"
             inputs = [module / "Sources" / name for name in SWIFT_SOURCES]
             inputs.append(repository / "apple/Sources/OnDeviceAIConstraints/ConstraintSchema.swift")
+            inputs.append(repository / "apple/Sources/OnDeviceAIConstraints/AppleModelReadiness.swift")
             for source in [*inputs, module / "include/OnDeviceAIAppleBridge.h", module / "include/module.modulemap"]:
                 regular(source)
             archive = scratch / "libOnDeviceAIAppleBridge.a"

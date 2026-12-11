@@ -239,15 +239,36 @@ final class BridgeABITests: XCTestCase {
         XCTAssertEqual(safeFailureReason(URLError(.notConnectedToInternet)), .network)
     }
 
-    func testUnavailableStatusDoesNotReadUninitializedCapacity() throws {
+    func testUnavailableStatusDoesNotReadUninitializedCapacity() async throws {
         for availability: AppleAvailability in [.notReady, .notEnabled, .unsupportedDevice] {
-            let status = try onDeviceModelStatus(availability: availability) { XCTFail("must not read capacity"); return 0 }
+            let status = try await onDeviceModelStatus(
+                availability: { availability }, contextSize: { XCTFail("must not read capacity"); return 0 },
+                prepare: { XCTFail("must not prepare unavailable model"); return NSObject() }
+            )
             XCTAssertEqual(status.availability, availability)
             XCTAssertEqual(status.capacity, 4_096)
         }
-        XCTAssertEqual(try onDeviceModelStatus(availability: .available) { 0 }.availability, .notReady)
-        XCTAssertEqual(try onDeviceModelStatus(availability: .available) { 8_192 }.capacity, 8_192)
-        XCTAssertThrowsError(try onDeviceModelStatus(availability: .available) { Int.max })
+        var capacity = 0
+        let prepared = try await onDeviceModelStatus(
+            availability: { .available }, contextSize: { capacity },
+            prepare: { capacity = 8_192; return NSObject() }
+        )
+        XCTAssertEqual(prepared.availability, .available)
+        XCTAssertEqual(prepared.capacity, 8_192)
+        let ready = try await onDeviceModelStatus(
+            availability: { .available }, contextSize: { 12_288 },
+            prepare: { XCTFail("must not prepare initialized metadata"); return NSObject() }
+        )
+        XCTAssertEqual(ready.capacity, 12_288)
+        do {
+            _ = try await onDeviceModelStatus(
+                availability: { .available }, contextSize: { Int.max },
+                prepare: { XCTFail("overflow must fail before preparation"); return NSObject() }
+            )
+            XCTFail("Overflow must fail closed")
+        } catch {
+            XCTAssertEqual((error as? NativeFailure)?.reason, .protocolViolation)
+        }
     }
 
     private func assertInvalidRequest(_ recorder: Recorder, file: StaticString = #filePath, line: UInt = #line) {

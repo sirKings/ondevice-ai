@@ -18,6 +18,8 @@ import time
 REPO = Path(__file__).resolve().parents[2]
 BRIDGE = REPO / "apple-bridge"
 CANONICAL = REPO / "apple/Sources/OnDeviceAIConstraints/ConstraintSchema.swift"
+READINESS = REPO / "apple/Sources/OnDeviceAIConstraints/AppleModelReadiness.swift"
+READINESS_TESTS = REPO / "apple/Tests/OnDeviceAIAppleTests/AppleModelReadinessTests.swift"
 
 
 def digest(data: bytes) -> str:
@@ -42,6 +44,8 @@ def main() -> int:
         "Package.swift": BRIDGE / "Package.swift.template",
         "Header.c": BRIDGE / "Header.c",
         "Sources/ConstraintSchema.swift": CANONICAL,
+        "Sources/AppleModelReadiness.swift": READINESS,
+        "Tests/AppleModelReadinessTests.swift": READINESS_TESTS,
     }
     for source in sorted((BRIDGE / "Sources").glob("*.swift")):
         plan[f"Sources/{source.name}"] = source
@@ -59,6 +63,7 @@ def main() -> int:
         records.append({"source": source.relative_to(REPO).as_posix(), "copy": relative,
                         "sizeBytes": len(data), "sha256": digest(data)})
     receipt = {"schemaVersion": 1, "canonicalSchemaSource": CANONICAL.relative_to(REPO).as_posix(),
+               "canonicalReadinessSource": READINESS.relative_to(REPO).as_posix(),
                "compilerDefine": "ONDEVICE_AI_C_BRIDGE", "files": records}
     (output / "prepared-inputs.json").write_text(json.dumps(receipt, indent=2) + "\n")
     cache = output / "module-cache"

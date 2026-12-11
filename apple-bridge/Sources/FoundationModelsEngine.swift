@@ -97,15 +97,23 @@ internal final class FoundationModelsEngine {
                 return NativeStatus(availability: .unsupportedDevice, capacity: 4_096)
             }
             let model = SystemLanguageModel.default
-            let availability: AppleAvailability
-            switch model.availability {
-            case .available: availability = .available
-            case .unavailable(.deviceNotEligible): availability = .unsupportedDevice
-            case .unavailable(.appleIntelligenceNotEnabled): availability = .notEnabled
-            case .unavailable(.modelNotReady): availability = .notReady
-            case .unavailable: availability = .notReady
-            }
-            return try onDeviceModelStatus(availability: availability, contextSize: { model.contextSize })
+            return try await onDeviceModelStatus(
+                availability: {
+                    switch model.availability {
+                    case .available: return .available
+                    case .unavailable(.deviceNotEligible): return .unsupportedDevice
+                    case .unavailable(.appleIntelligenceNotEnabled): return .notEnabled
+                    case .unavailable(.modelNotReady): return .notReady
+                    case .unavailable: return .notReady
+                    }
+                },
+                contextSize: { model.contextSize },
+                prepare: {
+                    let session = LanguageModelSession(model: model)
+                    session.prewarm(promptPrefix: nil)
+                    return session
+                }
+            )
         }
 
         guard entitlementGranted else {
@@ -190,21 +198,23 @@ internal struct NativeFailure: Error {
     let reason: FailureReason
 }
 
-/// Unavailable models must not read capacity metadata, which may be uninitialized at cold start.
-/// The positive fallback satisfies the bridge DTO contract only while generation is unavailable.
-/// No available model is advertised with an invented context budget.
+/// Status can prepare local resources only after native availability reports available.
+/// The placeholder is used only for unavailable DTOs, never an available model budget.
 internal func onDeviceModelStatus(
-    availability: AppleAvailability,
-    contextSize: () -> Int
-) throws -> NativeStatus {
-    guard availability == .available else {
-        return NativeStatus(availability: availability, capacity: 4_096)
+    availability: () -> AppleAvailability,
+    contextSize: () -> Int,
+    prepare: () async throws -> AnyObject
+) async throws -> NativeStatus {
+    do {
+        switch try await prepareAppleModelCapacity(available: AppleAvailability.available,
+                                                   availability: availability, contextSize: contextSize, prepare: prepare) {
+        case .ready(let capacity): return NativeStatus(availability: .available, capacity: capacity)
+        case .unavailable(let state): return NativeStatus(availability: state, capacity: 4_096)
+        case .notReady: return NativeStatus(availability: .notReady, capacity: 4_096)
+        }
+    } catch is AppleModelCapacityError {
+        throw NativeFailure(reason: .protocolViolation)
     }
-    let actualCapacity = contextSize()
-    guard actualCapacity > 0 else {
-        return NativeStatus(availability: .notReady, capacity: 4_096)
-    }
-    return NativeStatus(availability: .available, capacity: try boundedCapacity(actualCapacity))
 }
 
 private func boundedCapacity(_ value: Int) throws -> Int32 {

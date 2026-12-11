@@ -62,6 +62,12 @@ OnDeviceAi.shared.initialize(
 ```
 
 Initialize once in your SwiftUI `App.init` or equivalent application startup.
+The unreleased backend adds bounded resource preparation when Apple reports an
+available model whose context metadata is still zero. Status can prewarm a
+prompt-free session and read back the actual capacity; this performs no text
+generation. The cooperative deadline and cancellation cannot forcibly interrupt
+Apple's internal resource loading. This fix is not in `0.1.0-alpha1`.
+
 To select PCC, use
 `AppleProviders.privateCloudCompute(entitlementGranted: true)` only after the
 application has configured Apple's assigned managed entitlement. Without it, the
@@ -79,17 +85,16 @@ APIs do not automatically provide Swift Codable/async facades.
 
 ## KMP applications and Kotlin core ownership
 
-An existing KMP application should export `adapter-apple` and `core` from its own
-shared `OnDeviceAI` umbrella framework and compile the Swift implementation
-against that framework. Each application must have one Kotlin core owner; do not
-combine this app-owned framework with the standalone native Swift package's
-prebuilt core.
+The unreleased Gradle-only iOS modules let KMP applications use their own dynamic
+framework with an ordinary `iosMain` dependency and Kotlin provider factory.
+See the [Gradle iOS guide](../docs/ios-gradle.md). This path requires no SDK
+SwiftPM package, custom Swift backend or specially named umbrella framework.
+Native Swift applications use the standalone SwiftPM products above.
 
-The maintained [KMP companion workflow](../docs/releases/apple-distribution.md#app-owned-kmp-core)
-prepares an Apple-only companion against the app-owned core. It does not provide
-an independently installable remote SwiftPM product for KMP applications or a
-LiteRT/ONNX companion resolver. See the [KMP quick start](../README.md#kotlin-multiplatform)
-and [consumer fixture](../validation/consumers/apple-kmp/README.md) for that setup.
+The older [app-owned-core companion workflow](../docs/releases/apple-distribution.md#app-owned-kmp-core)
+describes the published `0.1.0-alpha1` integration. Its export/build steps are
+specific to that earlier distribution and are not required by the new native
+Gradle artifacts, which still await their next-alpha publication.
 
 ## Downloaded models
 

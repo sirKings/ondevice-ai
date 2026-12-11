@@ -43,6 +43,7 @@ listOf("iosArm64", "iosSimulatorArm64").forEach { targetName ->
             inputs.dir(repositoryDirectory.dir("apple-bridge/Sources"))
             inputs.dir(repositoryDirectory.dir("apple-bridge/include"))
             inputs.file(repositoryDirectory.file("apple/Sources/OnDeviceAIConstraints/ConstraintSchema.swift"))
+            inputs.file(repositoryDirectory.file("apple/Sources/OnDeviceAIConstraints/AppleModelReadiness.swift"))
         } else if (bridgeKind == "onnx" && nativeHostIsMac) {
             // Provider evaluation is task execution/input snapshotting only;
             // Android/JVM configuration never opens or downloads the archive.

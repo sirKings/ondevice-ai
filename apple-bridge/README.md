@@ -27,6 +27,14 @@ the terminal result but does not release callback context early. Kotlin retains
 its callback `StableRef` until this final drain signal. Cancelling zero, an
 unknown ID or an already drained ID is a no-op.
 
+An on-device status query may prepare local model resources when Apple reports
+the model available but its context metadata is still zero. One retained session
+calls `prewarm` without a prompt, then cooperatively waits up to 30 seconds for
+the actual capacity. It never generates dummy text or substitutes a guessed
+available budget. Unavailable models are not prepared. Native synchronous calls
+cannot be forcibly interrupted; `DRAINED` fences this operation's callbacks and
+context, not completion of Apple's internal resource preparation or unloading.
+
 The destination is fixed per request. PCC remains remote, requires explicit host
 entitlement configuration and cannot grant Apple's managed entitlement. There
 is no implicit fallback, logging of input/output or forwarding of SDK diagnostics.
