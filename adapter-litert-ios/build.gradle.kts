@@ -20,6 +20,7 @@ kotlin {
         }
         iosMain.dependencies {
             implementation(libs.serialization.json)
+            implementation(libs.okio.core)
         }
         commonTest.dependencies {
             implementation(kotlin("test"))

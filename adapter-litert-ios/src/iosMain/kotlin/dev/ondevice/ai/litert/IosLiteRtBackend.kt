@@ -33,6 +33,8 @@ public fun createIosLiteRtProvider(
  * native work and terminal callbacks run on a worker; cancellation returns promptly
  * and joins its native stop action before draining or deleting the conversation.
  * Failed cleanup retains ownership and prevents inference until unload succeeds.
+ * Discardable CPU weight caches live in the app's Caches/OnDeviceAI/LiteRT directory,
+ * separated by the installed model's full path. Models may reside in read-only directories.
  */
 public class IosLiteRtBackend internal constructor(
     private val runtime: IosLiteRtRuntime,

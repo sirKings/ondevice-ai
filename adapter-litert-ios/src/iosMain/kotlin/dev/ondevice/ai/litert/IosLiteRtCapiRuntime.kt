@@ -37,6 +37,7 @@ import dev.ondevice.ai.litert.cinterop.litert_lm_engine_create
 import dev.ondevice.ai.litert.cinterop.litert_lm_engine_delete
 import dev.ondevice.ai.litert.cinterop.litert_lm_engine_settings_create
 import dev.ondevice.ai.litert.cinterop.litert_lm_engine_settings_delete
+import dev.ondevice.ai.litert.cinterop.litert_lm_engine_settings_set_cache_dir
 import dev.ondevice.ai.litert.cinterop.litert_lm_engine_settings_set_max_num_tokens
 import dev.ondevice.ai.litert.cinterop.litert_lm_engine_settings_set_num_threads
 import dev.ondevice.ai.litert.cinterop.litert_lm_engine_tokenize
@@ -69,7 +70,10 @@ import kotlinx.cinterop.reinterpret
 import kotlinx.cinterop.staticCFunction
 import kotlinx.cinterop.value
 
-internal class CapiIosLiteRtRuntime : IosLiteRtRuntime {
+internal class CapiIosLiteRtRuntime(
+    private val cacheDirectory: (String) -> String = ::iosLiteRtCacheDirectory,
+    private val setCacheDirectory: (COpaquePointer, String) -> LiteRtLmStatusCode = ::iosLiteRtSetCacheDirectory,
+) : IosLiteRtRuntime {
     override fun createEngine(model: LiteRtModel): IosLiteRtEngine =
         memScoped {
             iosLiteRtCheckApi()
@@ -81,6 +85,7 @@ internal class CapiIosLiteRtRuntime : IosLiteRtRuntime {
             iosLiteRtCheck(litert_lm_engine_settings_create(model.path.cstr.ptr, "cpu".cstr.ptr, null, null, output.ptr.reinterpret()))
             val settings = output.value ?: iosLiteRtFail(FailureReason.PROTOCOL_VIOLATION)
             try {
+                iosLiteRtCheck(setCacheDirectory(settings, cacheDirectory(model.path)))
                 iosLiteRtCheck(litert_lm_engine_settings_set_max_num_tokens(settings.reinterpret(), model.contextWindowTokens))
                 iosLiteRtCheck(litert_lm_engine_settings_set_num_threads(settings.reinterpret(), 2))
                 output.value = null
@@ -91,6 +96,14 @@ internal class CapiIosLiteRtRuntime : IosLiteRtRuntime {
             }
         }
 }
+
+internal fun iosLiteRtSetCacheDirectory(
+    settings: COpaquePointer,
+    directory: String,
+): LiteRtLmStatusCode =
+    memScoped {
+        litert_lm_engine_settings_set_cache_dir(settings.reinterpret(), directory.cstr.ptr)
+    }
 
 private class CapiIosLiteRtEngine(
     private var handle: COpaquePointer?,

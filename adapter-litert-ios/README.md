@@ -80,6 +80,22 @@ token limits. Share one resource limiter across downloaded-model providers
 using the same device budget. No weights, model license or download is bundled.
 Construction and global initialization do not load a model.
 
+The CPU runtime stores discardable weight caches under the app's
+`Caches/OnDeviceAI/LiteRT/<SHA-256 of the standardized full model path>` directory. The adapter
+creates and checks this writable directory before native initialization; it does
+not write caches beside the model. A trusted model may therefore remain in a
+read-only location. Reloading the same installed path can reuse its cache;
+different model paths receive separate directories even when filenames match.
+
+Budget disk space as well as resident memory. The tested 1.60 GB Qwen model
+generated an additional **1,553,141,640-byte** CPU weights cache; this is one
+measured profile, not a bound for other models. Cache files are separate from the
+`LocalInferenceResources` memory reservation. The app may reclaim its unused
+model cache after cancelling/joining inference and successfully unloading the
+provider. iOS may also purge Caches content, so treat it as regenerable data and
+follow the platform's backup rules for model files stored elsewhere. See Apple's
+[file-system storage guidance](https://developer.apple.com/documentation/foundation/using-the-file-system-effectively).
+
 Handle load/generation failures in your application. At shutdown, cancel and
 join generation jobs, call `OnDeviceAi.shutdown()`, then call `local.unload()`
 from a live cleanup coroutine and handle its `InferenceResult<Unit>`. Keep the
@@ -95,6 +111,7 @@ notices in the application's legal/about view. `sha256(path)` and the manifest
 SHA-256 properties identify the original material.
 
 This CPU runtime uses the pinned source's LLGuidance constraint configuration.
-Native configuration/link tests do not establish successful generation with
-Qwen or another trained model, physical-device performance, energy use or
-minimum-OS qualification.
+The separate [Gradle iOS acceptance record](../validation/releases/results/2026-12-11/gradle-ios/README.md)
+records real Qwen text, native JSON, cancellation/reload and simultaneous ONNX
+checks. Those scoped simulator cases do not establish physical-device
+performance, energy use, model quality or minimum-OS qualification.
