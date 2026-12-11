@@ -122,6 +122,58 @@ class FeedTests(unittest.TestCase):
     def prepare(self, layout="monorepo", output=None):
         return feed.prepare(self.candidate, BASE, layout, output or self.output, repo=self.repo)
 
+    def test_alpha2_overlay_preserves_exact_candidate_artifact_pins(self):
+        self.metadata["version"] = "0.1.0-alpha2"
+        self.save_metadata()
+        base = "https://github.com/sirKings/ondevice-ai/releases/download/0.1.0-alpha2"
+        plan = feed.prepare(self.candidate, base, "monorepo", self.output, repo=self.repo)
+        self.assertEqual("0.1.0-alpha2", plan["version"])
+        manifest = (self.output / "Package.swift").read_text()
+        for artifact in self.metadata["artifacts"]:
+            self.assertIn('checksum: "' + artifact["sha256"] + '"', manifest)
+        self.assertTrue(all(asset["url"].startswith(base + "/") for asset in plan["assets"]))
+
+    def test_mixed_release_reuses_only_pinned_vendor_urls_and_uploads_one_core(self):
+        self.metadata["version"] = "0.1.0-alpha2"
+        self.save_metadata()
+        base = feed.TRUSTED_RELEASE_PREFIX + "0.1.0-alpha2"
+        plan = feed.prepare(self.candidate, base, "monorepo", self.output, repo=self.repo,
+                            vendor_release_base_url=BASE)
+        self.assertEqual(BASE, plan["vendorReleaseBaseUrl"])
+        self.assertEqual(1, plan["assetUploadsRequired"])
+        manifest = (self.output / "Package.swift").read_text()
+        for artifact in plan["assets"]:
+            core = artifact["module"] == "OnDeviceAI"
+            selected = base if core else BASE
+            self.assertEqual(selected + "/" + artifact["fileName"], artifact["url"])
+            self.assertEqual(core, artifact["uploadRequired"])
+            self.assertEqual("new-release-upload" if core else "reuse-existing-release-reference", artifact["deliveryMode"])
+            self.assertIn('url: "' + artifact["url"] + '", checksum: "' + artifact["sha256"] + '"', manifest)
+            self.assertFalse(artifact["uploaded"])
+            self.assertFalse(artifact["availabilityVerified"])
+        self.assertFalse(any(plan["actions"].values()))
+        self.assertFalse(any(plan["approvals"].values()))
+
+    def test_vendor_reuse_rejects_untrusted_or_unapproved_release_prefixes(self):
+        base = feed.TRUSTED_RELEASE_PREFIX + "0.1.0-alpha2"
+        for vendor in ("http://github.com/sirKings/ondevice-ai/releases/download/0.1.0-alpha1",
+                       "https://github.com/another/ondevice-ai/releases/download/0.1.0-alpha1",
+                       "https://github.com/sirKings/another/releases/download/0.1.0-alpha1",
+                       BASE + "/extra", BASE + "?token=fixture", BASE + "#fragment",
+                       feed.TRUSTED_RELEASE_PREFIX + "0.1.0-alpha3"):
+            with self.subTest(vendor=vendor), self.assertRaises(ValueError):
+                feed.prepare(self.candidate, base, "monorepo", self.output, repo=self.repo,
+                             vendor_release_base_url=vendor)
+        self.assertFalse(self.output.exists())
+
+    def test_reused_vendor_urls_cannot_relabel_the_first_party_release(self):
+        self.metadata["version"] = "0.1.0-alpha2"
+        self.save_metadata()
+        with self.assertRaisesRegex(feed.FeedError, "core_release_url_version_mismatch"):
+            feed.prepare(self.candidate, BASE, "monorepo", self.output, repo=self.repo,
+                         vendor_release_base_url=BASE)
+        self.assertFalse(self.output.exists())
+
     def test_monorepo_overlay_binds_original_sources_and_remote_assets_without_applying(self):
         before = {row["source"]: (self.repo / row["source"]).read_bytes() for row in self.bindings}
         plan = self.prepare()

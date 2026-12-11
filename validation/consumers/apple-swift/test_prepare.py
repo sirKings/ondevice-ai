@@ -109,6 +109,24 @@ class PrepareTests(unittest.TestCase):
         self.assertNotIn("gradle", (output / "Package.swift").read_text().lower())
         self.assertEqual(1, report["runtimeNotices"]["objectCount"])
 
+    def test_alpha2_candidate_uses_the_same_pinned_local_artifacts_and_notices(self):
+        path = self.package / "distribution.json"
+        metadata = json.loads(path.read_text())
+        metadata["version"] = "0.1.0-alpha2"
+        path.write_text(json.dumps(metadata))
+        result = prepare.prepare(self.package, self.directory / "consumer-alpha2")
+        self.assertEqual("prepared", result["status"])
+        self.assertEqual(3, result["binaryTargetCount"])
+
+    def test_unapproved_candidate_versions_cannot_inherit_alpha_checks(self):
+        path = self.package / "distribution.json"
+        metadata = json.loads(path.read_text())
+        for version in ("0.1.0-alpha3", "0.2.0", None, []):
+            metadata["version"] = version
+            path.write_text(json.dumps(metadata))
+            with self.subTest(version=version), self.assertRaisesRegex(ValueError, "not_expected_standalone_release"):
+                prepare.inspect_package(self.package)
+
     def test_missing_runtime_notice_resource_is_not_hidden_by_complete_inventory(self):
         (self.package / "Sources/OnDeviceAINotices/Resources/NoticeEvidence/Kotlin/index.md").unlink()
         self.write_metadata()

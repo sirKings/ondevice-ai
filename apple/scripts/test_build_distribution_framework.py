@@ -95,6 +95,20 @@ class ProducerTests(unittest.TestCase):
         self.assertNotIn("Debug", " ".join(selected["command"]))
         self.assertEqual(self.repo / "apple-bindings/build/XCFrameworks/release/OnDeviceAI.xcframework", selected["framework"])
 
+    def test_alpha2_selection_controls_both_gradle_and_recorded_provenance(self):
+        result = producer.build("standalone", self.output, self.repo, version="0.1.0-alpha2")
+        self.assertEqual("0.1.0-alpha2", result["version"])
+        self.assertIn("-Prelease.version=0.1.0-alpha2", self.gradles[0][0])
+        self.assertNotIn("-Prelease.version=0.1.0-alpha1", self.gradles[0][0])
+        self.assertEqual(result, json.loads((self.output / "provenance.json").read_text()))
+
+    def test_unapproved_versions_are_rejected_before_build_or_output_creation(self):
+        for version in ("0.1.0-alpha3", "0.2.0", "0.1.0-alpha2/other", None):
+            with self.subTest(version=version), self.assertRaisesRegex(producer.ProducerError, "Unsupported release version"):
+                producer.build("standalone", self.output, self.repo, version=version)
+        self.assertFalse(self.output.exists())
+        self.assertFalse(self.gradles)
+
     def test_kmp_plan_selects_independent_project_and_exclusive_alpha_staging(self):
         selected = producer.plan("kmp", self.repo)
         project = self.repo / "validation/consumers/apple-kmp"

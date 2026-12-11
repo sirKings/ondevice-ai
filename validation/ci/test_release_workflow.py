@@ -60,6 +60,22 @@ class ReleaseWorkflowTests(unittest.TestCase):
         upload = next(step for step in steps if step.get("uses", "").startswith("actions/upload-artifact@"))
         self.assertEqual("build/release-source/build/release-candidate/", upload["with"]["path"])
 
+    def test_fresh_candidate_checkout_prepares_pinned_native_inputs_before_staging(self):
+        steps = self.producer["jobs"]["apple-tests"]["steps"]
+        prepare = next(step for step in steps if step.get("id") == "release_candidate")
+        command = prepare["run"]
+        onnx = "python3 apple/scripts/prepare-onnx.py --cache-inner-archive build/native-ios-cache/onnxruntime.xcframework.zip"
+        litert = "python3 build-support/litert-static/prepare_bundle.py"
+        self.assertEqual("build/release-source", prepare["working-directory"])
+        self.assertEqual(1, command.count(onnx))
+        self.assertEqual(1, command.count(litert))
+        self.assertLess(command.index("--output build/source-state-before.json"), command.index(onnx))
+        self.assertLess(command.index(onnx), command.index(litert))
+        self.assertLess(command.index(litert), command.index("./gradlew -Prelease.documentation=true"))
+        self.assertLess(command.index("stageLibraries validateReleaseMetadata"), command.index("--output build/source-state-after.json"))
+        self.assertIn("-Prelease.version=" + self.policy["version"], command)
+        self.assertIn("--group " + self.policy["group"] + " --version " + self.policy["version"], command)
+
     def test_signing_has_no_automatic_trigger_and_only_read_permissions(self):
         events = self.signing.get("on", self.signing.get("true"))
         self.assertEqual({"workflow_dispatch"}, set(events))
@@ -123,7 +139,7 @@ class ReleaseWorkflowTests(unittest.TestCase):
 
     def test_public_policy_and_certificate_are_pinned_without_private_material(self):
         self.assertEqual("io.github.sirkings.ondeviceai", self.policy["group"])
-        self.assertEqual("0.1.0-alpha1", self.policy["version"])
+        self.assertEqual("0.1.0-alpha2", self.policy["version"])
         self.assertRegex(self.policy["primaryFingerprint"], r"^[0-9A-F]{40}$")
         certificate = (ROOT / self.policy["publicCertificate"]).read_bytes()
         self.assertTrue(certificate.startswith(b"-----BEGIN PGP PUBLIC KEY BLOCK-----"))

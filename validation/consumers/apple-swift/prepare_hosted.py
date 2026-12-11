@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare a Swift-only consumer of the fixed public alpha; never resolve or build."""
+"""Prepare a Swift-only consumer of an explicitly selected public alpha; never resolve or build."""
 
 import argparse
 import hashlib
@@ -13,10 +13,17 @@ import sys
 SOURCE = Path(__file__).resolve().parent
 REPOSITORY = "https://github.com/sirKings/ondevice-ai.git"
 VERSION = "0.1.0-alpha1"
+APPROVED_VERSIONS = ("0.1.0-alpha1", "0.1.0-alpha2")
 PRODUCTS = ("OnDeviceAIApple", "OnDeviceAILiteRT", "OnDeviceAIOnnx", "OnDeviceAINotices")
 
 
-def manifest():
+def validate_version(version):
+    if version not in APPROVED_VERSIONS:
+        raise ValueError("hosted_consumer_requires_approved_version")
+
+
+def manifest(version=VERSION):
+    validate_version(version)
     dependencies = "\n".join(
         '                .product(name: "' + name + '", package: "ondevice-ai"),' for name in PRODUCTS
     )
@@ -25,7 +32,7 @@ def manifest():
         'let package = Package(\n'
         '    name: "OnDeviceAIHostedConsumer",\n'
         '    platforms: [.iOS(.v17)],\n'
-        '    dependencies: [.package(url: "' + REPOSITORY + '", exact: "' + VERSION + '")],\n'
+        '    dependencies: [.package(url: "' + REPOSITORY + '", exact: "' + version + '")],\n'
         '    targets: [\n'
         '        .testTarget(\n'
         '            name: "OnDeviceAISwiftConsumerTests",\n'
@@ -63,8 +70,9 @@ def test_bindings(root):
     return records
 
 
-def prepare(output, expected_revision):
+def prepare(output, expected_revision, version=VERSION):
     validate_revision(expected_revision)
+    validate_version(version)
     output = Path(output)
     if output.is_symlink() or any(p.is_symlink() for p in output.absolute().parents):
         raise ValueError("hosted_consumer_output_symlink")
@@ -80,12 +88,12 @@ def prepare(output, expected_revision):
         raise ValueError("hosted_consumer_invalid_test_sources")
     output.mkdir(mode=0o700)
     try:
-        (output / "Package.swift").write_bytes(manifest())
+        (output / "Package.swift").write_bytes(manifest(version))
         shutil.copytree(tests, output / "Tests")
         report = {
             "schemaVersion": 1, "status": "prepared_not_resolved",
             "classification": "hosted_artifact_smoke_not_device",
-            "repository": REPOSITORY, "exactVersion": VERSION, "products": list(PRODUCTS),
+            "repository": REPOSITORY, "exactVersion": version, "products": list(PRODUCTS),
             "expectedTagRevision": expected_revision,
             "testSourceBindings": test_bindings(output),
             "localSdkFallback": False, "downloadsPerformed": False, "testsExecuted": False,
@@ -97,18 +105,19 @@ def prepare(output, expected_revision):
     return report
 
 
-def verify_resolved(output, expected_revision):
+def verify_resolved(output, expected_revision, version=VERSION):
     """Bind Xcode's resolved public package to the separately reviewed release tag."""
     validate_revision(expected_revision)
+    validate_version(version)
     output = Path(output)
     if output.is_symlink() or any(p.is_symlink() for p in output.absolute().parents):
         raise ValueError("hosted_consumer_output_symlink")
     output = output.resolve(strict=True)
-    if (output / "Package.swift").read_bytes() != manifest():
+    if (output / "Package.swift").read_bytes() != manifest(version):
         raise ValueError("hosted_consumer_manifest_changed")
     prepared = json.loads((output / "hosted-consumer-input.json").read_bytes())
     if not isinstance(prepared, dict) or (prepared.get("repository"), prepared.get("exactVersion"), prepared.get("expectedTagRevision")) != (
-            REPOSITORY, VERSION, expected_revision):
+            REPOSITORY, version, expected_revision):
         raise ValueError("hosted_consumer_expected_identity_changed")
     sources = test_bindings(output)
     if prepared.get("testSourceBindings") != sources:
@@ -133,16 +142,16 @@ def verify_resolved(output, expected_revision):
         pin = pins[0]
         if (not isinstance(pin, dict) or pin.get("identity") != "ondevice-ai" or pin.get("kind") != "remoteSourceControl" or
                 pin.get("location") != REPOSITORY or
-                pin.get("state") != {"revision": expected_revision, "version": VERSION}):
+                pin.get("state") != {"revision": expected_revision, "version": version}):
             raise ValueError("hosted_consumer_release_pin_mismatch")
         bindings.append({"path": path.relative_to(output).as_posix(), "sizeBytes": len(raw),
                          "sha256": hashlib.sha256(raw).hexdigest()})
     if not bindings:
         raise ValueError("hosted_consumer_missing_resolved_file")
     report = {"schemaVersion": 1, "status": "resolved_public_release_identity_verified",
-              "repository": REPOSITORY, "version": VERSION, "revision": expected_revision,
+              "repository": REPOSITORY, "version": version, "revision": expected_revision,
               "resolvedFiles": bindings, "testSourceBindings": sources,
-              "consumerManifestSha256": hashlib.sha256(manifest()).hexdigest(), "testsExecutedByVerifier": False}
+              "consumerManifestSha256": hashlib.sha256(manifest(version)).hexdigest(), "testsExecutedByVerifier": False}
     proof = output / "resolved-package-proof.json"
     if proof.is_symlink():
         raise ValueError("hosted_consumer_proof_symlink")
@@ -156,15 +165,16 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--expected-revision", required=True)
+    parser.add_argument("--version", choices=APPROVED_VERSIONS, default=VERSION)
     parser.add_argument("--verify-resolved", action="store_true")
     args = parser.parse_args(argv)
     try:
-        report = (verify_resolved(args.output, args.expected_revision) if args.verify_resolved
-                  else prepare(args.output, args.expected_revision))
+        report = (verify_resolved(args.output, args.expected_revision, args.version) if args.verify_resolved
+                  else prepare(args.output, args.expected_revision, args.version))
     except (OSError, ValueError):
         print(json.dumps({"status": "failed", "classification": "hosted_consumer_preparation_failed"}))
         return 2
-    print(json.dumps({"status": report["status"], "exactVersion": VERSION}))
+    print(json.dumps({"status": report["status"], "exactVersion": args.version}))
     return 0
 
 

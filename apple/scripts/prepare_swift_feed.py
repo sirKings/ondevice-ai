@@ -16,6 +16,7 @@ import package_distribution as packager
 
 
 REPO = Path(__file__).resolve().parents[2]
+TRUSTED_RELEASE_PREFIX = "https://github.com/sirKings/ondevice-ai/releases/download/"
 TARGETS = {"OnDeviceAIApple", "OnDeviceAIConstraints", "OnDeviceAILiteRT", "COnnxBridge", "OnDeviceAIOnnx"}
 NOTICE_ROOT = "Sources/OnDeviceAINotices/Resources/NoticeEvidence/"
 NOTICE_ACCESSOR = (
@@ -199,8 +200,33 @@ def classify_candidate_files(candidate, metadata, expected, runtime_resources, s
     return copied, archives
 
 
-def remote_manifest(artifacts, base, layout):
+def vendor_release_base(value, core_base):
+    if value is None:
+        return None
+    base = packager.release_base(value)
+    for selected in (core_base, base):
+        require(selected.startswith(TRUSTED_RELEASE_PREFIX) and
+                selected.removeprefix(TRUSTED_RELEASE_PREFIX) in packager.APPROVED_VERSIONS,
+                "vendor_reuse_requires_same_trusted_repository_release")
+    return base
+
+
+def asset_base(artifact, base, vendor_base):
+    return vendor_base if vendor_base is not None and artifact["module"] in preflight.NATIVE_PINS else base
+
+
+def remote_manifest(artifacts, base, layout, vendor_base=None):
     text = packager.manifest("standalone", artifacts, base).decode("utf-8")
+    if vendor_base is not None:
+        for artifact in artifacts:
+            selected = asset_base(artifact, base, vendor_base)
+            if selected == base:
+                continue
+            name = PurePosixPath(artifact["path"]).name
+            original = 'url: "' + base + '/' + name + '"'
+            replacement = 'url: "' + selected + '/' + name + '"'
+            require(text.count(original) == 1, "vendor_asset_url_generation_failed")
+            text = text.replace(original, replacement, 1)
     if layout == "monorepo":
         lines = []
         for line in text.splitlines():
@@ -217,9 +243,10 @@ def remote_manifest(artifacts, base, layout):
     return text.encode()
 
 
-def prepare(candidate, release_base_url, layout, output, repo=REPO):
+def prepare(candidate, release_base_url, layout, output, repo=REPO, vendor_release_base_url=None):
     require(layout in {"monorepo", "standalone"}, "unsupported_feed_layout")
     base = packager.release_base(release_base_url)
+    vendor_base = vendor_release_base(vendor_release_base_url, base)
     repo = Path(repo).resolve(strict=True)
     candidate, output = Path(candidate), Path(output)
     require(".." not in output.parts, "output_path_traversal_rejected")
@@ -234,6 +261,8 @@ def prepare(candidate, release_base_url, layout, output, repo=REPO):
     validate_candidate_tree(candidate)
     candidate, input_report = preflight.inspect_package(candidate)
     metadata = json.loads((candidate / "distribution.json").read_text())
+    if vendor_base is not None:
+        require(base == TRUSTED_RELEASE_PREFIX + metadata["version"], "core_release_url_version_mismatch")
     validate_candidate_tree(candidate, metadata)
     controls = metadata.get("controls")
     require(isinstance(controls, dict) and set(controls) == DRAFT_CONTROLS | {"producerTreeBindingVerified"} and
@@ -252,7 +281,7 @@ def prepare(candidate, release_base_url, layout, output, repo=REPO):
     copied, archives = classify_candidate_files(candidate, metadata, expected, runtime_resources, source_information)
     require("LICENSE" in copied and copied["LICENSE"][0] == regular_bytes(repo / "LICENSE", 128 * 1024) and
             copied[NOTICE_ROOT + "FirstPartyLICENSE"][0] == copied["LICENSE"][0], "repository_license_mismatch")
-    files = {"Package.swift": (remote_manifest(metadata["artifacts"], base, layout), "remote_manifest")}
+    files = {"Package.swift": (remote_manifest(metadata["artifacts"], base, layout, vendor_base), "remote_manifest")}
     source_bindings = []
     for relative, value in copied.items():
         destination = "apple/" + relative if layout == "monorepo" and relative.startswith("Sources/") else relative
@@ -268,7 +297,7 @@ def prepare(candidate, release_base_url, layout, output, repo=REPO):
             "runtimeNoticeManifestSha256": metadata["runtimeNoticeManifestSha256"],
             "nativeSourceInformationSha256": metadata["nativeSourceInformationSha256"],
             "assets": [{**artifact, "fileName": PurePosixPath(artifact["path"]).name,
-                        "url": base + "/" + PurePosixPath(artifact["path"]).name,
+                        "url": asset_base(artifact, base, vendor_base) + "/" + PurePosixPath(artifact["path"]).name,
                         "uploaded": False, "availabilityVerified": False} for artifact in metadata["artifacts"]],
             "sourceBindings": sorted(source_bindings, key=lambda record: record["overlay"]),
             "noticeArchives": archives,
@@ -277,6 +306,14 @@ def prepare(candidate, release_base_url, layout, output, repo=REPO):
                             "SDK XCFramework ZIPs are referenced remotely and are not copied into this overlay.",
                             "Hash-bound upstream notice text ZIP resources are retained unchanged.",
                             "Candidate draft controls do not establish publication, namespace, legal, security or signed-app approval."]}
+    if vendor_base is not None:
+        plan["vendorReleaseBaseUrl"] = vendor_base
+        for artifact in plan["assets"]:
+            reused = artifact["module"] in preflight.NATIVE_PINS
+            artifact["deliveryMode"] = "reuse-existing-release-reference" if reused else "new-release-upload"
+            artifact["uploadRequired"] = not reused
+        plan["assetUploadsRequired"] = sum(artifact["uploadRequired"] for artifact in plan["assets"])
+        plan["limitations"].append("Vendor reuse binds unchanged pinned bytes to the selected existing release URLs; their availability is not checked by preparation.")
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".swift-feed-", dir=output.parent) as temporary:
         staged = Path(temporary) / "overlay"
@@ -301,11 +338,13 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--candidate", type=Path, required=True)
     parser.add_argument("--release-base-url", required=True)
+    parser.add_argument("--vendor-release-base-url", help="reuse pinned vendor assets from an approved release of the same trusted repository")
     parser.add_argument("--layout", choices=["monorepo", "standalone"], required=True)
     parser.add_argument("--output", type=Path, required=True, help="new directory below this checkout's ignored build/")
     args = parser.parse_args(argv)
     try:
-        plan = prepare(args.candidate, args.release_base_url, args.layout, args.output)
+        plan = prepare(args.candidate, args.release_base_url, args.layout, args.output,
+                       vendor_release_base_url=args.vendor_release_base_url)
     except (OSError, ValueError, KeyError, TypeError, UnicodeError, zipfile.BadZipFile):
         print(json.dumps({"status": "failed", "classification": "swift_feed_preparation_failed"}))
         return 1

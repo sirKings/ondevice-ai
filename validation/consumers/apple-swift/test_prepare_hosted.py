@@ -44,6 +44,29 @@ class HostedPrepareTests(unittest.TestCase):
             prepare_hosted.prepare(self.output, self.revision)
         self.assertEqual(b"preserve", marker.read_bytes())
 
+    def test_alpha2_exact_version_and_tag_revision_are_both_bound(self):
+        report = prepare_hosted.prepare(self.output, self.revision, version="0.1.0-alpha2")
+        self.assertEqual("0.1.0-alpha2", report["exactVersion"])
+        self.assertIn('exact: "0.1.0-alpha2"', (self.output / "Package.swift").read_text())
+        path = self.output / "Package.resolved"
+        pin = {"identity": "ondevice-ai", "kind": "remoteSourceControl", "location": prepare_hosted.REPOSITORY,
+               "state": {"version": "0.1.0-alpha1", "revision": self.revision}}
+        path.write_text(json.dumps({"version": 3, "pins": [pin]}))
+        with self.assertRaisesRegex(ValueError, "release_pin_mismatch"):
+            prepare_hosted.verify_resolved(self.output, self.revision, version="0.1.0-alpha2")
+        pin["state"]["version"] = "0.1.0-alpha2"
+        path.write_text(json.dumps({"version": 3, "pins": [pin]}))
+        self.assertEqual("0.1.0-alpha2", prepare_hosted.verify_resolved(
+            self.output, self.revision, version="0.1.0-alpha2")["version"])
+        with self.assertRaisesRegex(ValueError, "manifest_changed"):
+            prepare_hosted.verify_resolved(self.output, self.revision)
+
+    def test_unapproved_version_is_rejected_before_any_output_is_created(self):
+        for version in ("0.1.0-alpha3", "0.2.0", None, []):
+            with self.subTest(version=version), self.assertRaisesRegex(ValueError, "approved_version"):
+                prepare_hosted.prepare(self.output, self.revision, version=version)
+        self.assertFalse(self.output.exists())
+
     def test_symlink_parent_does_not_escape_selected_output(self):
         link = self.root / "linked"
         link.symlink_to(self.root, target_is_directory=True)

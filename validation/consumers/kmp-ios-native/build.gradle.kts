@@ -1,5 +1,6 @@
 import groovy.json.JsonOutput
 import java.security.MessageDigest
+import java.util.Properties
 import java.util.zip.ZipFile
 import org.gradle.api.artifacts.component.ModuleComponentIdentifier
 
@@ -55,7 +56,16 @@ val verifyResolvedSdkInputs =
                         (it.id.componentIdentifier as? ModuleComponentIdentifier)?.group == sdkGroup
                     }
                 check(artifacts.isNotEmpty()) { "No SDK artifacts resolved for $target" }
-                val nativeBridges = artifacts.filter { it.file.name.contains("-cinterop-nativeBridge") }
+                // Immutable releases use Gradle module display names; snapshot
+                // downloads can use Maven URL names. Inspect canonical KLIB metadata.
+                val nativeBridges =
+                    artifacts.filter { artifact ->
+                        ZipFile(artifact.file).use { library ->
+                            val manifest = Properties()
+                            library.getInputStream(checkNotNull(library.getEntry("default/manifest"))).use { manifest.load(it) }
+                            manifest.getProperty("interop") == "true" && manifest.getProperty("ir_provider") == "kotlin.native.cinterop"
+                        }
+                    }
                 check(nativeBridges.size == runtimeModules.size) {
                     "All selected iOS runtime cinterop artifacts must resolve transitively for $target"
                 }
@@ -77,7 +87,7 @@ val verifyResolvedSdkInputs =
                             "sizeBytes" to artifact.file.length(),
                             "sha256" to sha256(artifact.file.readBytes()),
                         )
-                    if (artifact.file.name.contains("-cinterop-nativeBridge")) {
+                    if (artifact in nativeBridges) {
                         ZipFile(artifact.file).use { library ->
                             val manifest = library.getInputStream(library.getEntry("default/manifest")).readBytes().decodeToString()
                             check(!manifest.contains("/Users/") && !manifest.contains("/home/")) {

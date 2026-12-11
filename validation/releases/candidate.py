@@ -20,7 +20,7 @@ import signing_workspace as files
 REPOSITORY = "sirKings/ondevice-ai"
 WORKFLOW = ".github/workflows/ci.yml"
 BRANCH = "main"
-GROUP, VERSION = "io.github.sirkings.ondeviceai", "0.1.0-alpha1"
+GROUP, VERSION = "io.github.sirkings.ondeviceai", "0.1.0-alpha2"
 MANIFEST = "candidate.json"
 REVIEW = "review"
 MAX_METADATA = 256 * 1024

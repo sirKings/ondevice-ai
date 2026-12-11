@@ -25,6 +25,7 @@ import zipfile
 
 REPO = Path(__file__).resolve().parents[2]
 VERSION = "0.1.0-alpha1"
+APPROVED_VERSIONS = ("0.1.0-alpha1", "0.1.0-alpha2")
 GROUP = "io.github.sirkings.ondeviceai"
 PLATFORMS = ["ios-arm64", "ios-arm64-simulator"]
 ONNX_PIN = (125168387, "e4ab3b236c1b803e1e7167fe9a75caa1b82a2fd4ae82abbd130937c07517bcdb")
@@ -447,7 +448,8 @@ def source_plan(kind):
 
 
 def package(args):
-    require(args.kind in ["standalone", "kmp-companion"] and args.version == VERSION, "unsupported distribution kind or version")
+    require(args.kind in ["standalone", "kmp-companion"] and args.version in APPROVED_VERSIONS,
+            "unsupported distribution kind or version")
     if args.kind == "kmp-companion":
         require(args.backends == "apple", "KMP companion supports only the Apple backend")
     output = Path(args.output)

@@ -66,13 +66,15 @@ test result and the generated input hash report before marking the gate passed.
 
 ## Hosted SwiftPM acceptance
 
-After the exact `0.1.0-alpha1` tag and its three checksum-matched assets are
-public, run this separate consumer with the reviewed **tag commit SHA**:
+After the selected tag and its three checksum-matched assets are public, run this
+separate consumer with the reviewed **tag commit SHA** and explicit version:
 
 ```sh
-sh validation/consumers/apple-swift/run-hosted.sh FULL_40_CHARACTER_TAG_COMMIT_SHA
+sh validation/consumers/apple-swift/run-hosted.sh FULL_40_CHARACTER_TAG_COMMIT_SHA 0.1.0-alpha2
 ```
 
+Approved versions are `0.1.0-alpha1` and `0.1.0-alpha2`. Omitting the second
+argument retains the original alpha1 behavior; alpha2 checks must select alpha2.
 The hosted preparer writes a new Swift-only package with an exact dependency on
 `https://github.com/sirKings/ondevice-ai.git` and all four public products. It
 does not reference local binary artifacts, an SDK checkout or a Gradle task.

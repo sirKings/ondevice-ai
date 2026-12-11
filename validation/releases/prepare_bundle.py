@@ -116,8 +116,8 @@ def read_regular(path, maximum):
 
 
 class BundleAuditor(audit.Auditor):
-    def scan(self, raw, location, textual=False):
-        super().scan(raw, location, textual)
+    def scan(self, raw, location, textual=False, verified_spans=()):
+        super().scan(raw, location, textual, verified_spans=verified_spans)
         if PGP_PRIVATE.search(raw) or EXTRA_PRIVATE_NAMES.search(location):
             self.finding(location, "private_key_or_configuration_payload")
 

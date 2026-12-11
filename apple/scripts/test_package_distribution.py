@@ -118,6 +118,25 @@ class DistributionTests(unittest.TestCase):
         self.provenance["frameworkTreeSha256"] = distribution.framework_tree(self.framework)[1]
         self.write_provenance()
 
+    def test_alpha2_requires_matching_producer_version_without_relabeling_alpha1(self):
+        self.args.version = "0.1.0-alpha2"
+        with self.assertRaisesRegex(distribution.DistributionError, "coordinate mismatch"):
+            distribution.package(self.args)
+        self.assertFalse(self.args.output.exists())
+        self.provenance["version"] = "0.1.0-alpha2"
+        self.provenance["sdkCoordinates"]["version"] = "0.1.0-alpha2"
+        self.write_provenance()
+        report = distribution.package(self.args)
+        self.assertEqual("0.1.0-alpha2", report["version"])
+        self.assertEqual("0.1.0-alpha2", report["provenance"]["version"])
+
+    def test_unapproved_package_version_is_rejected_before_reading_inputs(self):
+        self.args.version = "0.1.0-alpha3"
+        self.args.provenance = self.root / "missing"
+        with self.assertRaisesRegex(distribution.DistributionError, "unsupported distribution kind or version"):
+            distribution.package(self.args)
+        self.assertFalse(self.args.output.exists())
+
     def sdk_inputs(self, extra_lite=()):
         inventory = copy.deepcopy(json.loads((REAL_REPO / "validation/dependencies/native-components.json").read_bytes()))
         lite = COLLECTOR.component(inventory, "litert-lm-apple")

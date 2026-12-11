@@ -21,6 +21,7 @@ import tomllib
 REPO = Path(__file__).resolve().parents[2]
 GROUP = "io.github.sirkings.ondeviceai"
 VERSION = "0.1.0-alpha1"
+APPROVED_VERSIONS = ("0.1.0-alpha1", "0.1.0-alpha2")
 MODULES = {"core", "routing", "runtime", "apple-bindings", "adapter-apple", "local-resources",
            "adapter-litert", "retrieval", "embedding-tokenizer", "adapter-onnx", "sessions", "structured-output"}
 
@@ -33,22 +34,24 @@ def canonical(value):
     return json.dumps(value, ensure_ascii=True, sort_keys=True, separators=(",", ":")).encode()
 
 
-def plan(mode, repo=REPO):
+def plan(mode, repo=REPO, version=VERSION):
     if mode not in {"standalone", "kmp"}:
         raise ProducerError("Unsupported producer mode")
+    if version not in APPROVED_VERSIONS:
+        raise ProducerError("Unsupported release version")
     project = repo if mode == "standalone" else repo / "validation/consumers/apple-kmp"
     task = ":apple-bindings:assembleOnDeviceAIReleaseXCFramework" if mode == "standalone" else "assembleOnDeviceAIReleaseXCFramework"
     arguments = [str(repo / "gradlew"), "--offline", "--console=plain"]
     if mode == "standalone":
-        arguments += ["-Prelease.group=" + GROUP, "-Prelease.version=" + VERSION]
+        arguments += ["-Prelease.group=" + GROUP, "-Prelease.version=" + version]
     else:
-        arguments += ["-p", str(project), "-PconsumerSdkGroup=" + GROUP, "-PconsumerSdkVersion=" + VERSION,
+        arguments += ["-p", str(project), "-PconsumerSdkGroup=" + GROUP, "-PconsumerSdkVersion=" + version,
                       "-PconsumerStagingDirectory=" + str(repo / "build/maven-staging-alpha")]
     arguments.append(task)
     framework = (repo / "apple-bindings" if mode == "standalone" else project) / "build/XCFrameworks/release/OnDeviceAI.xcframework"
     return {"project": project, "task": task, "command": arguments, "framework": framework,
             "role": "standalone" if mode == "standalone" else "app-owned",
-            "group": GROUP if mode == "standalone" else "dev.ondevice.ai.validation"}
+            "group": GROUP if mode == "standalone" else "dev.ondevice.ai.validation", "version": version}
 
 
 def source_inputs(repo=REPO, mode="standalone"):
@@ -108,11 +111,11 @@ def source_inputs(repo=REPO, mode="standalone"):
     return records
 
 
-def build(mode, output, repo=REPO):
+def build(mode, output, repo=REPO, version=VERSION):
     output = Path(output)
     if output.exists() or output.is_symlink() or any(p.is_symlink() for p in output.absolute().parents):
         raise ProducerError("Producer output directory must be new with regular parents")
-    selected = plan(mode, repo)
+    selected = plan(mode, repo, version)
     inputs = source_inputs(repo, mode)
     revision = subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], stderr=subprocess.DEVNULL,
                                        timeout=30, text=True).strip()
@@ -146,11 +149,11 @@ def build(mode, output, repo=REPO):
                   "sourceRevision": revision, "sourceState": "worktree_candidate_over_revision",
                   "sourceInputsSha256": hashlib.sha256(canonical(inputs)).hexdigest(),
                   "frameworkTreeSha256": tree_hash, "producerTask": selected["task"],
-                  "group": selected["group"], "version": VERSION, "kotlinVersion": kotlin,
+                  "group": selected["group"], "version": selected["version"], "kotlinVersion": kotlin,
                   "xcodeBuild": xcode[1], "targetPlatforms": ["ios-arm64", "ios-arm64-simulator"],
                   "buildLogSha256": hashlib.sha256(log).hexdigest(), "buildLogSizeBytes": len(log)}
     if mode == "kmp":
-        provenance["sdkCoordinates"] = {"group": GROUP, "version": VERSION}
+        provenance["sdkCoordinates"] = {"group": GROUP, "version": selected["version"]}
     with (output / "source-inputs.json").open("x") as target:
         json.dump(inputs, target, indent=2)
         target.write("\n")
@@ -164,9 +167,10 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=["standalone", "kmp"])
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--version", choices=APPROVED_VERSIONS, default=VERSION)
     args = parser.parse_args(argv)
     try:
-        provenance = build(args.mode, args.output)
+        provenance = build(args.mode, args.output, version=args.version)
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
         print("Release framework production failed; retained local evidence is incomplete", file=sys.stderr)
         return 1

@@ -19,6 +19,7 @@ import zipfile
 
 SDK_TARGETS = {"OnDeviceAI", "onnxruntime", "CLiteRTLM"}
 SDK_PRODUCTS = {"OnDeviceAIApple", "OnDeviceAILiteRT", "OnDeviceAIOnnx", "OnDeviceAINotices"}
+APPROVED_VERSIONS = ("0.1.0-alpha1", "0.1.0-alpha2")
 # Exact unchanged upstream archives selected by the release packager. The ONNX
 # archive contains legitimate Catalyst framework symlinks; their allowance is
 # conditional on this immutable pin, never merely on a metadata assertion.
@@ -147,9 +148,8 @@ def inspect_package(package):
         raise ValueError("prepared_package_invalid_distribution_metadata") from None
     if not isinstance(metadata, dict):
         raise ValueError("prepared_package_invalid_distribution_metadata")
-    if (metadata.get("schemaVersion"), metadata.get("kind"), metadata.get("version")) != (
-        1, "standalone", "0.1.0-alpha1"
-    ):
+    if ((metadata.get("schemaVersion"), metadata.get("kind")) != (1, "standalone") or
+            metadata.get("version") not in APPROVED_VERSIONS):
         raise ValueError("prepared_package_not_expected_standalone_release")
     artifacts = metadata_artifacts(metadata)
     # The mirror must replace every binary URL with a package-local artifact.

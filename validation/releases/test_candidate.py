@@ -8,12 +8,30 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import tempfile
 import unittest
 from unittest import mock
 
 import candidate
 import prepare_bundle as bundle
 import test_prepare_bundle as fixtures
+
+
+class ProductionReleasePolicyTests(unittest.TestCase):
+    def test_alpha2_policy_and_candidate_require_the_same_selected_version(self):
+        self.assertEqual("0.1.0-alpha2", candidate.VERSION)
+        selected = candidate.policy_snapshot(Path(__file__).parent / "signing-policy.json")
+        self.assertEqual(candidate.VERSION, bundle.strict_json(selected["raw"])["version"])
+
+    def test_previous_alpha_policy_is_rejected_by_current_candidate(self):
+        policy = json.loads((Path(__file__).parent / "signing-policy.json").read_bytes())
+        policy["version"] = "0.1.0-alpha1"
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory).resolve() / "old-policy.json"
+            path.write_bytes(bundle.json_bytes(policy))
+            with self.assertRaises(bundle.BundleError) as caught:
+                candidate.policy_snapshot(path)
+            self.assertEqual("unapproved_candidate_policy", caught.exception.classification)
 
 
 class CandidateTests(unittest.TestCase):

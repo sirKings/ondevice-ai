@@ -354,9 +354,11 @@ jobs:
         run: |
           python3 validation/releases/source_state.py --expected-sha "$GITHUB_SHA" \
             --output build/source-state-before.json
+          python3 apple/scripts/prepare-onnx.py --cache-inner-archive build/native-ios-cache/onnxruntime.xcframework.zip
+          python3 build-support/litert-static/prepare_bundle.py
           ./gradlew -Prelease.documentation=true \
             -Prelease.group=io.github.sirkings.ondeviceai \
-            -Prelease.version=0.1.0-alpha1 \
+            -Prelease.version=0.1.0-alpha2 \
             -Prelease.stagingDirectory=build/maven-release-candidate \
             -Prelease.projectUrl=https://github.com/sirKings/ondevice-ai \
             -Prelease.scmUrl=https://github.com/sirKings/ondevice-ai \
@@ -369,7 +371,7 @@ jobs:
             --output build/source-state-after.json
           python3 validation/releases/prepare_bundle.py prepare \
             --repository build/maven-release-candidate \
-            --group io.github.sirkings.ondeviceai --version 0.1.0-alpha1 \
+            --group io.github.sirkings.ondeviceai --version 0.1.0-alpha2 \
             --output build/unsigned-release-review
           python3 validation/releases/candidate.py prepare \
             --review-directory build/unsigned-release-review --output build/release-candidate \

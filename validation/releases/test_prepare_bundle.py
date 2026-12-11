@@ -14,9 +14,9 @@ import zipfile
 import prepare_bundle as bundle
 
 
-def zipped(entries):
+def zipped(entries, compression=zipfile.ZIP_DEFLATED):
     output = io.BytesIO()
-    with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+    with zipfile.ZipFile(output, "w", compression=compression) as archive:
         for name, raw in entries.items():
             archive.writestr(name, raw)
     return output.getvalue()
@@ -203,6 +203,37 @@ class BundleTests(unittest.TestCase):
                 error = self.assert_error("staging_audit_failed", self.prepare)
                 self.assertIn(finding, error.details["findingCounts"])
         self.assertFalse((self.project / "escape.env").exists())
+
+    def test_pinned_native_container_spans_preserve_notice_and_first_party_scans(self):
+        payload = b"authored exact vendor archive /home/vendor-builder/object.o\0"
+        member = "default/targets/ios_arm64/included/libonnxruntime.a"
+        artifact, classifier = "adapter-onnx-ios-iosarm64", bundle.audit.NATIVE_BRIDGE_CLASSIFIER
+        pins = {(self.group, artifact, classifier, member): (len(payload), hashlib.sha256(payload).hexdigest())}
+        entries = {member: payload, "default/manifest": b"compiler_version=2.4.21",
+                   "META-INF/NOTICE": b"Authored retained upstream notice."}
+        with mock.patch.object(bundle.audit, "PINNED_VENDOR_ENTRIES", pins):
+            inspector = bundle.BundleAuditor(self.staging, self.group, self.version)
+            inspector.archive(zipped(entries, zipfile.ZIP_STORED), "authored-native.klib",
+                              publication=(artifact, "klib", classifier), scan_container=True)
+        self.assertFalse(inspector.findings)
+        self.assertEqual(1, inspector.counts["verifiedVendorEntries"])
+        self.assertEqual(sum(len(raw) for name, raw in entries.items() if name != member),
+                         inspector.counts["scannedEntryBytes"])
+
+    def test_pinned_vendor_span_cannot_hide_private_key_marker_outside_it(self):
+        payload = b"authored exact vendor archive /home/vendor-builder/object.o\0"
+        member = "default/targets/ios_arm64/included/libonnxruntime.a"
+        artifact, classifier = "adapter-onnx-ios-iosarm64", bundle.audit.NATIVE_BRIDGE_CLASSIFIER
+        pins = {(self.group, artifact, classifier, member): (len(payload), hashlib.sha256(payload).hexdigest())}
+        # Deliberately authored marker, never real private-key material.
+        entries = {member: payload, "META-INF/NOTICE": b"-----BEGIN PGP PRIVATE KEY BLOCK-----"}
+        with mock.patch.object(bundle.audit, "PINNED_VENDOR_ENTRIES", pins):
+            inspector = bundle.BundleAuditor(self.staging, self.group, self.version)
+            inspector.archive(zipped(entries, zipfile.ZIP_STORED), "authored-native.klib",
+                              publication=(artifact, "klib", classifier), scan_container=True)
+        self.assertEqual(1, inspector.counts["verifiedVendorEntries"])
+        self.assertTrue(any(row["classification"] == "private_key_or_configuration_payload"
+                            and row["path"] == "authored-native.klib" for row in inspector.findings))
 
     def test_missing_real_documentation_is_a_hard_gate(self):
         path = self.target("core", "-javadoc.jar")
