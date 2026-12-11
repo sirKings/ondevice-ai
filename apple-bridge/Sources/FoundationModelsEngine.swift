@@ -1,0 +1,270 @@
+import Foundation
+import FoundationModels
+
+/// Kotlin-independent implementation. Each request has a fresh model session;
+/// the caller fixes its destination and no implicit cloud fallback occurs.
+internal final class FoundationModelsEngine {
+    let request: BridgeRequest
+    private var mode: AppleModelMode { request.mode }
+    private var entitlementGranted: Bool { request.entitlementGranted }
+    init(request: BridgeRequest) { self.request = request }
+
+    func run(_ operation: BridgeOperation) async throws {
+        switch request.kind {
+        case .status:
+            let status = try await readStatus()
+            try Task.checkCancellation()
+            operation.emit(.status, code: status.availability.rawValue, value1: Int64(status.capacity))
+        case .count:
+            let status = try await readStatus()
+            try requireAvailable(status.availability)
+            let count: Int
+            let exact: Bool
+            if mode == .onDevice, #available(iOS 26.4, macOS 26.4, *) {
+                count = try await SystemLanguageModel.default.tokenCount(for: request.prompt)
+                exact = true
+            } else {
+                count = estimatedInputTokens(request.prompt)
+                exact = false
+            }
+            guard let bounded = Int32(exactly: count), bounded >= 0 else { throw NativeFailure(reason: .invalidRequest) }
+            try Task.checkCancellation()
+            operation.emit(.count, value1: Int64(bounded), value2: exact ? 1 : 0)
+        case .checkSchema:
+            _ = try prepareSchema(request.schema)
+            try Task.checkCancellation()
+            operation.emit(.schemaSupported)
+        case .countStructured:
+            _ = try prepareSchema(request.schema)
+            let status = try await readStatus()
+            try requireAvailable(status.availability)
+            let count = try estimatedStructuredTokens(prompt: request.prompt, schemaJson: request.schema)
+            try Task.checkCancellation()
+            operation.emit(.count, value1: Int64(count), value2: 0)
+        case .stream:
+            let status = try await readStatus()
+            try requireAvailable(status.availability)
+            try Task.checkCancellation()
+            if mode == .onDevice, #available(iOS 26.0, macOS 26.0, *) {
+                let session = LanguageModelSession(model: SystemLanguageModel.default)
+                try await forward(session: session, prompt: request.prompt, maxOutputTokens: request.maxOutputTokens, operation: operation)
+            } else if mode == .privateCloudCompute, #available(iOS 27.0, macOS 27.0, *) {
+                let session = LanguageModelSession(model: PrivateCloudComputeLanguageModel())
+                try await forward(session: session, prompt: request.prompt, maxOutputTokens: request.maxOutputTokens, operation: operation)
+            } else { throw NativeFailure(reason: .unavailable) }
+        case .streamStructured:
+            let prepared = try prepareSchema(request.schema)
+            let status = try await readStatus()
+            try requireAvailable(status.availability)
+            try Task.checkCancellation()
+            if mode == .onDevice, #available(iOS 26.0, macOS 26.0, *) {
+                let schema = try foundationModelSchema(prepared, supportsNull: Self.supportsNull)
+                let session = LanguageModelSession(model: SystemLanguageModel.default)
+                try await forwardStructured(session: session, schema: schema, prompt: request.prompt, maxOutputTokens: request.maxOutputTokens, operation: operation)
+            } else if mode == .privateCloudCompute, #available(iOS 27.0, macOS 27.0, *) {
+                let schema = try foundationModelSchema(prepared, supportsNull: true)
+                let session = LanguageModelSession(model: PrivateCloudComputeLanguageModel())
+                try await forwardStructured(session: session, schema: schema, prompt: request.prompt, maxOutputTokens: request.maxOutputTokens, operation: operation)
+            } else { throw NativeFailure(reason: .unavailable) }
+        }
+    }
+
+    private static var supportsNull: Bool {
+        if #available(iOS 26.4, macOS 26.4, *) { return true }
+        return false
+    }
+
+    private func prepareSchema(_ json: String) throws -> NativeConstraintSchema {
+        let parsed = try NativeConstraintSchema(json: json)
+        if mode == .privateCloudCompute {
+            guard entitlementGranted else { throw NativeConstraintFailure(.unavailableBackend) }
+            guard #available(iOS 27.0, macOS 27.0, *) else { throw NativeConstraintFailure(.unavailableBackend) }
+        } else {
+            guard #available(iOS 26.0, macOS 26.0, *) else { throw NativeConstraintFailure(.unavailableBackend) }
+        }
+        if #available(iOS 26.0, macOS 26.0, *) {
+            do { _ = try foundationModelSchema(parsed, supportsNull: Self.supportsNull) }
+            catch let failure as NativeConstraintFailure { throw failure }
+            catch { throw NativeConstraintFailure(.unsupportedShape) }
+        }
+        return parsed
+    }
+
+    private func readStatus() async throws -> NativeStatus {
+        try Task.checkCancellation()
+        if mode == .onDevice {
+            guard #available(iOS 26.0, macOS 26.0, *) else {
+                return NativeStatus(availability: .unsupportedDevice, capacity: 4_096)
+            }
+            let model = SystemLanguageModel.default
+            let availability: AppleAvailability
+            switch model.availability {
+            case .available: availability = .available
+            case .unavailable(.deviceNotEligible): availability = .unsupportedDevice
+            case .unavailable(.appleIntelligenceNotEnabled): availability = .notEnabled
+            case .unavailable(.modelNotReady): availability = .notReady
+            case .unavailable: availability = .notReady
+            }
+            return try onDeviceModelStatus(availability: availability, contextSize: { model.contextSize })
+        }
+
+        guard entitlementGranted else {
+            return NativeStatus(availability: .missingEntitlement, capacity: 32_768)
+        }
+        guard #available(iOS 27.0, macOS 27.0, *) else {
+            return NativeStatus(availability: .unsupportedDevice, capacity: 32_768)
+        }
+        let model = PrivateCloudComputeLanguageModel()
+        switch model.availability {
+        case .unavailable(.deviceNotEligible):
+            return NativeStatus(availability: .unsupportedDevice, capacity: 32_768)
+        case .unavailable:
+            return NativeStatus(availability: .notReady, capacity: 32_768)
+        case .available:
+            if model.quotaUsage.isLimitReached {
+                return NativeStatus(availability: .quotaExhausted, capacity: 32_768)
+            }
+            return NativeStatus(availability: .available, capacity: try boundedCapacity(await model.contextSize))
+        }
+    }
+
+    @available(iOS 26.0, macOS 26.0, *)
+    private func forward(
+        session: LanguageModelSession,
+        prompt: String,
+        maxOutputTokens: Int32,
+        operation: BridgeOperation
+    ) async throws {
+        let options = GenerationOptions(maximumResponseTokens: Int(maxOutputTokens))
+        for try await snapshot in session.streamResponse(to: prompt, options: options) {
+            try Task.checkCancellation()
+            guard operation.emit(.snapshot, text: snapshot.content) else { operation.cancel(); throw CancellationError() }
+        }
+        try Task.checkCancellation()
+        if #available(iOS 27.0, macOS 27.0, *) {
+            let usage = session.usage
+            guard let input = Int32(exactly: usage.input.totalTokenCount),
+                  let output = Int32(exactly: usage.output.totalTokenCount),
+                  input >= 0, output >= 0 else {
+                throw NativeFailure(reason: .protocolViolation)
+            }
+            operation.emit(.completed, value1: Int64(input), value2: Int64(output))
+        } else {
+            operation.emit(.completed, value1: -1, value2: -1)
+        }
+    }
+
+    @available(iOS 26.0, macOS 26.0, *)
+    private func forwardStructured(
+        session: LanguageModelSession,
+        schema: GenerationSchema,
+        prompt: String,
+        maxOutputTokens: Int32,
+        operation: BridgeOperation
+    ) async throws {
+        let stream = session.streamResponse(to: prompt, schema: schema, includeSchemaInPrompt: true, options: GenerationOptions(maximumResponseTokens: Int(maxOutputTokens)))
+        for try await snapshot in stream {
+            try Task.checkCancellation()
+            guard operation.emit(.snapshot, text: snapshot.rawContent.jsonString) else { operation.cancel(); throw CancellationError() }
+        }
+        let final = try await stream.collect()
+        try Task.checkCancellation()
+        guard operation.emit(.snapshot, text: try completeStructuredJSON(final.rawContent)) else { operation.cancel(); throw CancellationError() }
+        if #available(iOS 27.0, macOS 27.0, *) {
+            let usage = final.usage
+            guard let input = Int32(exactly: usage.input.totalTokenCount),
+                  let output = Int32(exactly: usage.output.totalTokenCount), input >= 0, output >= 0 else {
+                throw NativeFailure(reason: .protocolViolation)
+            }
+            operation.emit(.completed, value1: Int64(input), value2: Int64(output))
+        } else { operation.emit(.completed, value1: -1, value2: -1) }
+    }
+}
+
+internal struct NativeStatus {
+    let availability: AppleAvailability
+    let capacity: Int32
+}
+
+internal struct NativeFailure: Error {
+    let reason: FailureReason
+}
+
+/// Unavailable models must not read capacity metadata, which may be uninitialized at cold start.
+/// The positive fallback satisfies the bridge DTO contract only while generation is unavailable.
+/// No available model is advertised with an invented context budget.
+internal func onDeviceModelStatus(
+    availability: AppleAvailability,
+    contextSize: () -> Int
+) throws -> NativeStatus {
+    guard availability == .available else {
+        return NativeStatus(availability: availability, capacity: 4_096)
+    }
+    let actualCapacity = contextSize()
+    guard actualCapacity > 0 else {
+        return NativeStatus(availability: .notReady, capacity: 4_096)
+    }
+    return NativeStatus(availability: .available, capacity: try boundedCapacity(actualCapacity))
+}
+
+private func boundedCapacity(_ value: Int) throws -> Int32 {
+    guard let result = Int32(exactly: value), result > 0 else {
+        throw NativeFailure(reason: .protocolViolation)
+    }
+    return result
+}
+
+private func requireAvailable(_ availability: AppleAvailability) throws {
+    if availability == .available { return }
+    if availability == .missingEntitlement { throw NativeFailure(reason: .authenticationFailed) }
+    if availability == .quotaExhausted { throw NativeFailure(reason: .quotaExhausted) }
+    throw NativeFailure(reason: .unavailable)
+}
+
+// Byte-count estimates deliberately overestimate typical text; they are not a
+// formal tokenizer bound. The router retains its configurable framing margin.
+internal func estimatedInputTokens(_ prompt: String) -> Int { prompt.utf8.count }
+
+internal func safeFailureReason(_ error: Error) -> FailureReason {
+    if error is NativeConstraintFailure { return .invalidRequest }
+    if let failure = error as? NativeFailure { return failure.reason }
+    if error is URLError { return .network }
+
+    if #available(iOS 27.0, macOS 27.0, *) {
+        if let failure = error as? PrivateCloudComputeLanguageModel.Error {
+            switch failure {
+            case .networkFailure: return .network
+            case .quotaLimitReached: return .quotaExhausted
+            case .serviceUnavailable: return .unavailable
+            @unknown default: return .protocolViolation
+            }
+        }
+        if error is SystemLanguageModel.Error { return .unavailable }
+        if let failure = error as? LanguageModelError {
+            switch failure {
+            case .contextSizeExceeded: return .contextExceeded
+            case .rateLimited: return .rateLimited
+            case .guardrailViolation, .refusal: return .blocked
+            case .unsupportedCapability, .unsupportedTranscriptContent,
+                 .unsupportedGenerationGuide, .unsupportedLanguageOrLocale: return .invalidRequest
+            case .timeout: return .unavailable
+            @unknown default: return .protocolViolation
+            }
+        }
+        if error is LanguageModelSession.Error { return .invalidRequest }
+    }
+    if #available(iOS 26.0, macOS 26.0, *), let failure = error as? LanguageModelSession.GenerationError {
+        switch failure {
+        case .exceededContextWindowSize: return .contextExceeded
+        case .assetsUnavailable: return .unavailable
+        case .guardrailViolation, .refusal: return .blocked
+        case .unsupportedGuide, .unsupportedLanguageOrLocale: return .invalidRequest
+        case .decodingFailure: return .invalidOutput
+        case .rateLimited: return .rateLimited
+        case .concurrentRequests: return .invalidRequest
+        @unknown default: return .protocolViolation
+        }
+    }
+    // Preserve privacy and prevent retrying unknown authorization/configuration errors.
+    return .protocolViolation
+}

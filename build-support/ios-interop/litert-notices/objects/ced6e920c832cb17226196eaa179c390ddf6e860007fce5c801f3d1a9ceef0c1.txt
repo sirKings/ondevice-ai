@@ -1,0 +1,52 @@
+# Source information for the source-built LiteRT CPU runtime
+
+This bundle contains a source-built static derivative of LiteRT-LM 0.20.0 at
+commit `95df4c2a932b4917ace66fcfef6c154e8d2a6699`. It does not contain the
+official release's dynamic CLiteRTLM framework. No source file was patched for
+symbol encapsulation; the added static-XCFramework build target is retained in
+`provenance/BUILD.bazel.overlay`. The linker then prelinks every archive member,
+localizes internal symbols, removes debug metadata and rearchives native code.
+
+- Source: https://github.com/google-ai-edge/LiteRT-LM/tree/95df4c2a932b4917ace66fcfef6c154e8d2a6699
+- Archive: https://codeload.github.com/google-ai-edge/LiteRT-LM/tar.gz/95df4c2a932b4917ace66fcfef6c154e8d2a6699
+- Source archive SHA-256: `51f33f79eb963d9ca41e2b98c3b1f9d4968c947107dfb9986539dd5b46f5cdd2`
+- The original `WORKSPACE`, Cargo lockfiles, build configuration and relevant
+  dependency recipes/patches are retained under `provenance/recipes/`.
+- The CPU configuration uses `enable_fst_constraints=false`,
+  `enable_llguidance=true`, `enable_constrained_decoding=true`. This uses the
+  upstream LLGuidance branch and does not use a dynamic FST provider or a stub.
+- LiteRT source revision: `bf49eb62406d15948261a840c9dcd8e4f13b478c`.
+  https://github.com/google-ai-edge/LiteRT/archive/bf49eb62406d15948261a840c9dcd8e4f13b478c.tar.gz
+  SHA-256: `f5ee44f21843bc6634c02d20d5abb2e4dc0feb83d702b73b5073f10c008231ba`.
+
+## Eigen source availability
+
+Eigen template code retains its applicable licenses, including MPL-2.0. Its
+source is available without charge from this project from the immutable archive:
+
+https://gitlab.com/libeigen/eigen/-/archive/ea13a98decd497a8c5588fb5de71b57bcf10d864/eigen-ea13a98decd497a8c5588fb5de71b57bcf10d864.tar.gz
+
+SHA-256: `35c6126e246585d9cf6600b65471582c2701aae64b784a6fd19168a90cfc841e`.
+The pinned LiteRT `litert_workspace.bzl` declares that exact source and digest.
+It applies no Eigen source patch; `third_party/eigen3/eigen_archive.BUILD` adds
+Bazel targets and compile definitions. Both original recipes and original Eigen
+license files, including `COPYING.MPL2`, are retained here. This project's
+Apache-2.0 license does not replace any third-party license.
+
+## Scope and original notices
+
+`notices/manifest.json` maps original notices to the repositories actually
+listed in each static archive's input parameters and separately lists retained
+configured header-source repositories. Rust's standard-library copyright/license
+document and Eigen's template-header notices are included.
+KleidiAI source copyright lines accompany its SPDX license texts. Recipe files
+and lockfiles identify pinned upstream dependency sources; archive inputs are
+retained as relative paths. This is conservative repository-level retention,
+not an assertion that every mentioned file is used by every final application,
+an overall legal-clearance conclusion, or a claim of a hermetic rebuild.
+
+The local native acceptance probe linked these static bytes with unchanged
+ONNX Runtime 1.24.3 and ran on iOS Simulator 27.2: LiteRT C API version and CPU
+configuration succeeded and ONNX executed an authored graph. It did not load
+or generate text with a LiteRT language model, test physical Apple hardware,
+or establish performance, energy use or minimum-OS qualification.

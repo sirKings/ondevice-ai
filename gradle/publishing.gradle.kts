@@ -28,6 +28,9 @@ val libraryDescriptions =
         ":retrieval-storage-sqldelight" to "Optional SQLite vector persistence through SQLDelight.",
         ":embedding-tokenizer" to "Versioned WordPiece tokenization for local embedding models.",
         ":adapter-onnx" to "Lifecycle-managed local ONNX embedding inference.",
+        ":adapter-apple-ios" to "Native iOS Foundation Models and Private Cloud Compute bindings for Kotlin applications.",
+        ":adapter-onnx-ios" to "Native iOS CPU ONNX Runtime bindings for Kotlin applications.",
+        ":adapter-litert-ios" to "Native iOS CPU LiteRT-LM bindings for Kotlin applications.",
     )
 
 // The root build has the Kotlin plugin on its typed script classpath. Share this one
@@ -128,7 +131,7 @@ tasks.register("validateReleaseMetadata") {
 val stageLibraries =
     tasks.register("stageLibraries") {
         group = "publishing"
-        description = "Stages every generated publication of the 19 library modules in build/maven-staging; no remote upload."
+        description = "Stages every generated publication of the ${libraryDescriptions.size} library modules locally; no remote upload."
     }
 
 tasks.register("libraryPublicationInventory") {

@@ -18,6 +18,8 @@ def namespaces = [
     ':session-storage-sqldelight': 'dev.ondevice.ai.sessions.sqldelight', ':retrieval': 'dev.ondevice.ai.retrieval',
     ':retrieval-storage-sqldelight': 'dev.ondevice.ai.retrieval.sqldelight', ':embedding-tokenizer': 'dev.ondevice.ai.tokenizer',
     ':adapter-onnx': 'dev.ondevice.ai.onnx',
+    ':adapter-apple-ios': 'dev.ondevice.ai.apple', ':adapter-onnx-ios': 'dev.ondevice.ai.onnx',
+    ':adapter-litert-ios': 'dev.ondevice.ai.litert',
 ]
 if (namespaces.keySet() != rootProject.extensions.extraProperties.get('documentedLibraryPaths').toSet()) {
     throw new GradleException('Documentation namespaces must match the library publication allowlist')

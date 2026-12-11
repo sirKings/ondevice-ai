@@ -1,0 +1,18 @@
+// swift-tools-version: 6.0
+import PackageDescription
+
+// Prepared maintainer test harness. Consuming apps do not use this Swift package.
+let package = Package(
+    name: "OnDeviceAIAppleBridge",
+    platforms: [.iOS(.v17), .macOS(.v14)],
+    products: [.library(name: "OnDeviceAIAppleBridge", type: .static, targets: ["OnDeviceAIAppleBridge"])],
+    targets: [
+        .target(name: "COnDeviceAIAppleBridge", path: ".", sources: ["Header.c"], publicHeadersPath: "include"),
+        .target(name: "OnDeviceAIAppleBridge", dependencies: ["COnDeviceAIAppleBridge"], path: "Sources",
+                swiftSettings: [.define("ONDEVICE_AI_C_BRIDGE"),
+                                .unsafeFlags(["-Xfrontend", "-disable-autolink-framework", "-Xfrontend", "FoundationModels"])],
+                linkerSettings: [.unsafeFlags(["-Xlinker", "-weak_framework", "-Xlinker", "FoundationModels"])]),
+        .testTarget(name: "OnDeviceAIAppleBridgeTests", dependencies: ["OnDeviceAIAppleBridge", "COnDeviceAIAppleBridge"], path: "Tests")
+    ],
+    swiftLanguageModes: [.v5]
+)

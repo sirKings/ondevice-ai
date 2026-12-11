@@ -10,6 +10,8 @@
 # The pinned ONNX SDK supplies these retained notices with CRLF line endings.
 /apple/Sources/OnDeviceAIOnnx/Resources/LICENSE -text whitespace=-blank-at-eof,-trailing-space
 /apple/Sources/OnDeviceAIOnnx/Resources/ThirdPartyNotices.txt -text whitespace=-blank-at-eof,-trailing-space
+# The static LiteRT producer retains original notice/source bytes and hashes.
+/build-support/ios-interop/litert-notices/objects/** -text whitespace=-blank-at-eof,-trailing-space
 # Generated mirrors preserve the retained texts and their canonical layout.
 /validation/notices/documentation/third-party-notices.html whitespace=-trailing-space
 /validation/notices/documentation/index.md whitespace=-blank-at-eof

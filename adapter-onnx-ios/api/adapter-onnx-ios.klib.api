@@ -1,0 +1,36 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <dev.ondevice.ai:adapter-onnx-ios>
+final class dev.ondevice.ai.onnx/IosOnnxEmbeddingBackend : dev.ondevice.ai.onnx/OnnxEmbeddingBackend { // dev.ondevice.ai.onnx/IosOnnxEmbeddingBackend|null[0]
+    constructor <init>() // dev.ondevice.ai.onnx/IosOnnxEmbeddingBackend.<init>|<init>(){}[0]
+
+    final fun embed(dev.ondevice.ai.onnx/OnnxTokenInput, dev.ondevice.ai.onnx/OnnxEmbeddingCallback): dev.ondevice.ai.onnx/OnnxOperation // dev.ondevice.ai.onnx/IosOnnxEmbeddingBackend.embed|embed(dev.ondevice.ai.onnx.OnnxTokenInput;dev.ondevice.ai.onnx.OnnxEmbeddingCallback){}[0]
+    final fun load(dev.ondevice.ai.onnx/OnnxEmbeddingModel, dev.ondevice.ai.onnx/OnnxCompletionCallback): dev.ondevice.ai.onnx/OnnxOperation // dev.ondevice.ai.onnx/IosOnnxEmbeddingBackend.load|load(dev.ondevice.ai.onnx.OnnxEmbeddingModel;dev.ondevice.ai.onnx.OnnxCompletionCallback){}[0]
+    final fun unload(dev.ondevice.ai.onnx/OnnxCompletionCallback): dev.ondevice.ai.onnx/OnnxOperation // dev.ondevice.ai.onnx/IosOnnxEmbeddingBackend.unload|unload(dev.ondevice.ai.onnx.OnnxCompletionCallback){}[0]
+}
+
+final object dev.ondevice.ai.onnx/OnnxIosRuntimeNotices { // dev.ondevice.ai.onnx/OnnxIosRuntimeNotices|null[0]
+    final val license // dev.ondevice.ai.onnx/OnnxIosRuntimeNotices.license|{}license[0]
+        final fun <get-license>(): kotlin/String // dev.ondevice.ai.onnx/OnnxIosRuntimeNotices.license.<get-license>|<get-license>(){}[0]
+    final val licenseSha256 // dev.ondevice.ai.onnx/OnnxIosRuntimeNotices.licenseSha256|{}licenseSha256[0]
+        final fun <get-licenseSha256>(): kotlin/String // dev.ondevice.ai.onnx/OnnxIosRuntimeNotices.licenseSha256.<get-licenseSha256>|<get-licenseSha256>(){}[0]
+    final val nativeSourceInformation // dev.ondevice.ai.onnx/OnnxIosRuntimeNotices.nativeSourceInformation|{}nativeSourceInformation[0]
+        final fun <get-nativeSourceInformation>(): kotlin/String // dev.ondevice.ai.onnx/OnnxIosRuntimeNotices.nativeSourceInformation.<get-nativeSourceInformation>|<get-nativeSourceInformation>(){}[0]
+    final val nativeSourceInformationSha256 // dev.ondevice.ai.onnx/OnnxIosRuntimeNotices.nativeSourceInformationSha256|{}nativeSourceInformationSha256[0]
+        final fun <get-nativeSourceInformationSha256>(): kotlin/String // dev.ondevice.ai.onnx/OnnxIosRuntimeNotices.nativeSourceInformationSha256.<get-nativeSourceInformationSha256>|<get-nativeSourceInformationSha256>(){}[0]
+    final val runtimeVersion // dev.ondevice.ai.onnx/OnnxIosRuntimeNotices.runtimeVersion|{}runtimeVersion[0]
+        final fun <get-runtimeVersion>(): kotlin/String // dev.ondevice.ai.onnx/OnnxIosRuntimeNotices.runtimeVersion.<get-runtimeVersion>|<get-runtimeVersion>(){}[0]
+    final val sourceInformation // dev.ondevice.ai.onnx/OnnxIosRuntimeNotices.sourceInformation|{}sourceInformation[0]
+        final fun <get-sourceInformation>(): kotlin/String // dev.ondevice.ai.onnx/OnnxIosRuntimeNotices.sourceInformation.<get-sourceInformation>|<get-sourceInformation>(){}[0]
+    final val thirdPartyNotices // dev.ondevice.ai.onnx/OnnxIosRuntimeNotices.thirdPartyNotices|{}thirdPartyNotices[0]
+        final fun <get-thirdPartyNotices>(): kotlin/String // dev.ondevice.ai.onnx/OnnxIosRuntimeNotices.thirdPartyNotices.<get-thirdPartyNotices>|<get-thirdPartyNotices>(){}[0]
+    final val thirdPartyNoticesSha256 // dev.ondevice.ai.onnx/OnnxIosRuntimeNotices.thirdPartyNoticesSha256|{}thirdPartyNoticesSha256[0]
+        final fun <get-thirdPartyNoticesSha256>(): kotlin/String // dev.ondevice.ai.onnx/OnnxIosRuntimeNotices.thirdPartyNoticesSha256.<get-thirdPartyNoticesSha256>|<get-thirdPartyNoticesSha256>(){}[0]
+}
+
+final fun dev.ondevice.ai.onnx/createIosOnnxEmbeddingProvider(dev.ondevice.ai.onnx/OnnxEmbeddingModel, dev.ondevice.ai.tokenizer/BertWordPieceTokenizer, dev.ondevice.ai.resources/LocalInferenceResources, dev.ondevice.ai.core/ProviderId = ...): dev.ondevice.ai.onnx/OnnxEmbeddingProvider // dev.ondevice.ai.onnx/createIosOnnxEmbeddingProvider|createIosOnnxEmbeddingProvider(dev.ondevice.ai.onnx.OnnxEmbeddingModel;dev.ondevice.ai.tokenizer.BertWordPieceTokenizer;dev.ondevice.ai.resources.LocalInferenceResources;dev.ondevice.ai.core.ProviderId){}[0]

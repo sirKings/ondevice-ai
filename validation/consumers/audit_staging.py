@@ -16,20 +16,27 @@ import json
 from pathlib import Path, PurePosixPath
 import re
 import stat
+import struct
 import urllib.parse
 import xml.etree.ElementTree as ET
 import zipfile
+import zlib
 
 
 LIBRARIES = (
     "core", "routing", "runtime", "testkit", "adapter-apple", "adapter-gemini", "adapter-gemini-firebase",
     "adapter-mlkit", "model-management", "local-resources", "adapter-litert", "apple-bindings", "structured-output",
     "sessions", "session-storage-sqldelight", "retrieval", "retrieval-storage-sqldelight", "embedding-tokenizer", "adapter-onnx",
+    "adapter-apple-ios", "adapter-onnx-ios", "adapter-litert-ios",
 )
 ANDROID_ONLY = {"adapter-gemini-firebase", "adapter-mlkit"}
+IOS_ONLY = {"adapter-apple-ios", "adapter-onnx-ios", "adapter-litert-ios"}
 MAX_METADATA_BYTES = 262144
 MAX_ARTIFACT_BYTES = 134217728
 MAX_ENTRY_BYTES = 16777216
+MAX_PINNED_VENDOR_ENTRY_BYTES = 50331648
+MAX_PINNED_SOURCE_BUILT_ENTRY_BYTES = 50331648
+VENDOR_HASH_CHUNK_BYTES = 65536
 MAX_TOTAL_BYTES = 536870912
 MAX_ARCHIVE_ENTRIES = 10000
 MAX_ARCHIVE_DEPTH = 2
@@ -38,6 +45,41 @@ MAX_DOCUMENTATION_PAGE_BYTES = 2097152
 MAX_DOCUMENTATION_HTML_BYTES = 33554432
 SDK_LICENSE_SHA256 = "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
 HASH_ALGORITHMS = ("sha256", "sha512", "sha1", "md5")
+NATIVE_BRIDGE_CLASSIFIER = "cinterop-nativeBridge"
+NATIVE_BRIDGE_ARTIFACTS = frozenset(
+    library + target for library in IOS_ONLY
+    for target in ("-iosarm64", "-iossimulatorarm64")
+)
+# These exact original ARM64 ar member bytes were independently derived from
+# official onnxruntime.xcframework.zip: 50,209,008 bytes, SHA-256
+# c0be787ef509d06261f0e5232a381de577f38a5ea60d7d9810ed014c99e90142.
+# Verification identifies unchanged vendor bytes, including upstream build paths;
+# it does not establish legal/security clearance or exact source correspondence.
+PINNED_VENDOR_ENTRIES = {
+    (group, artifact, NATIVE_BRIDGE_CLASSIFIER, name): (size, digest)
+    for group in ("dev.ondevice.ai", "io.github.sirkings.ondeviceai")
+    for artifact, name, size, digest in (
+        ("adapter-onnx-ios-iosarm64", "default/targets/ios_arm64/included/libonnxruntime.a", 40910672,
+         "6609274659b5f54da9d7415a2243c733fff4d61f55891c63fecc68a9cac501ba"),
+        ("adapter-onnx-ios-iossimulatorarm64", "default/targets/ios_simulator_arm64/included/libonnxruntime.a", 40661912,
+         "0f2d65b32c6d9d1e630cc230fc9bdc29338091040f88ce9b90a117afddf43b08"),
+    )
+}
+# Source-built v0.20.0 CPU derivative, source 95df4c2a932b4917ace66fcfef6c154e8d2a6699,
+# FST disabled, LLGuidance/constrained decoding enabled. Final bundle manifest:
+# 69,568 bytes, SHA-256 c3eed0b04cfdd25ae353b63c775b35f5516f9bc83207ee2ee48db0c1a7463c5c.
+# These entries receive only an exact-pin size allowance. Their complete contents
+# remain recognizer-scanned; they are not original vendor bytes or security clearance.
+PINNED_SOURCE_BUILT_ENTRIES = {
+    (group, artifact, NATIVE_BRIDGE_CLASSIFIER, name): (size, digest)
+    for group in ("dev.ondevice.ai", "io.github.sirkings.ondeviceai")
+    for artifact, name, size, digest in (
+        ("adapter-litert-ios-iosarm64", "default/targets/ios_arm64/included/libLiteRTLMCPU.a", 44824920,
+         "fb8455a4a687c41a972a60f64f33ba7399913d2ac9d9663edd17fc05cde6a88f"),
+        ("adapter-litert-ios-iossimulatorarm64", "default/targets/ios_simulator_arm64/included/libLiteRTLMCPU.a", 44888120,
+         "3883a22bca3595100e258dfbf6bc077d93f8f4cb552cc2b8177d2cd3906b2ceb"),
+    )
+}
 # Small public API anchors identify each owning module, rather than claiming
 # complete API coverage. Review this map when a public anchor is renamed.
 DOCUMENTATION_MODULES = {
@@ -46,12 +88,14 @@ DOCUMENTATION_MODULES = {
     "runtime": ("dev.ondevice.ai.runtime", ("HybridAi", "OnDeviceAi")),
     "testkit": ("dev.ondevice.ai.testkit", ("ScriptedProvider",)),
     "adapter-apple": ("dev.ondevice.ai.apple", ("AppleProvider",)),
+    "adapter-apple-ios": ("dev.ondevice.ai.apple", ("IosAppleBackend",)),
     "adapter-gemini": ("dev.ondevice.ai.gemini", ("GeminiProvider",)),
     "adapter-gemini-firebase": ("dev.ondevice.ai.gemini.firebase", ("FirebaseGeminiProvider",)),
     "adapter-mlkit": ("dev.ondevice.ai.mlkit", ("MlKitProvider",)),
     "model-management": ("dev.ondevice.ai.models", ("ModelStore",)),
     "local-resources": ("dev.ondevice.ai.resources", ("LocalInferenceResources",)),
     "adapter-litert": ("dev.ondevice.ai.litert", ("LiteRtProvider",)),
+    "adapter-litert-ios": ("dev.ondevice.ai.litert", ("IosLiteRtBackend",)),
     "apple-bindings": ("dev.ondevice.ai.bindings", ("AppleAiStream",)),
     "structured-output": ("dev.ondevice.ai.structured", ("StructuredAi",)),
     "sessions": ("dev.ondevice.ai.sessions", ("ChatSession",)),
@@ -60,6 +104,7 @@ DOCUMENTATION_MODULES = {
     "retrieval-storage-sqldelight": ("dev.ondevice.ai.retrieval.sqldelight", ("SqlDelightVectorStore",)),
     "embedding-tokenizer": ("dev.ondevice.ai.tokenizer", ("BertWordPieceTokenizer",)),
     "adapter-onnx": ("dev.ondevice.ai.onnx", ("OnnxEmbeddingProvider",)),
+    "adapter-onnx-ios": ("dev.ondevice.ai.onnx", ("IosOnnxEmbeddingBackend",)),
 }
 NS = {"m": "http://maven.apache.org/POM/4.0.0"}
 RECOGNIZERS = {
@@ -139,10 +184,12 @@ def expected_publications():
     result = {}
     for library in LIBRARIES:
         targets = [""]
-        if library != "apple-bindings":
+        if library != "apple-bindings" and library not in IOS_ONLY:
             targets.append("-android")
         if library not in ANDROID_ONLY:
-            targets.extend(("-jvm", "-iosarm64", "-iossimulatorarm64"))
+            if library not in IOS_ONLY:
+                targets.append("-jvm")
+            targets.extend(("-iosarm64", "-iossimulatorarm64"))
         for target in targets:
             result[library + target] = library
     return result
@@ -234,9 +281,10 @@ class Auditor:
             raise AuditError("An audit input changed beyond its bound")
         return raw
 
-    def scan(self, raw, location, textual=False):
+    def scan(self, raw, location, textual=False, verified_spans=()):
         for kind, pattern in RECOGNIZERS.items():
-            if pattern.search(raw):
+            if any(not any(start <= match.start() and match.end() <= end for start, end in verified_spans)
+                   for match in pattern.finditer(raw)):
                 self.finding(location, kind, "review" if kind == "absolute_home_or_workspace_path" else "error", textual=textual)
 
     def owned_directory(self, path):
@@ -248,6 +296,8 @@ class Auditor:
         targets = {("pom", ""), ("module", ""), ("jar", "sources"), ("txt", "license"), (primary, ""), ("jar", "javadoc")}
         if primary == "klib":
             targets.add(("jar", "metadata"))
+        if artifact in NATIVE_BRIDGE_ARTIFACTS:
+            targets.add(("klib", NATIVE_BRIDGE_CLASSIFIER))
         if expected_publications()[artifact] == artifact:
             targets.add(("json", "kotlin-tooling-metadata"))
         return {artifact + "-" + self.version + ("-" + classifier if classifier else "") + "." + extension:
@@ -342,7 +392,9 @@ class Auditor:
                     ordinary_target = (extension in {"pom", "module", "json", "jar", "aar", "klib"}
                                        and classifier in {"", "sources", "metadata", "kotlin-tooling-metadata", "javadoc"})
                     license_target = extension == "txt" and classifier == "license"
-                    if (not (ordinary_target or license_target)
+                    native_target = (extension == "klib" and classifier == NATIVE_BRIDGE_CLASSIFIER
+                                     and artifact in NATIVE_BRIDGE_ARTIFACTS)
+                    if (not (ordinary_target or license_target or native_target)
                             or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,150}", value)):
                         raise AuditError("Unsupported snapshot metadata target")
                     suffix = ("-" + classifier if classifier else "") + "." + extension
@@ -367,7 +419,78 @@ class Auditor:
         if self.is_release:
             self.release_inputs[path] = (hashlib.sha256(raw).hexdigest(), len(raw), maximum)
 
-    def archive(self, raw, location, depth=0):
+    def verify_vendor_entry(self, raw, archive, entries, entry, expected, label):
+        """Stream one pinned original member; exempt no container metadata or tail."""
+        size, expected_digest = expected
+        if (size > MAX_PINNED_VENDOR_ENTRY_BYTES or entry.file_size > MAX_PINNED_VENDOR_ENTRY_BYTES
+                or self.counts["inspectedEntryBytes"] + entry.file_size > MAX_TOTAL_BYTES):
+            self.finding(label, "archive_content_scan_bound_exceeded")
+            return None
+        if entry.file_size != size:
+            self.finding(label, "native_vendor_entry_pin_mismatch")
+            return None
+        try:
+            offset = entry.header_offset
+            if offset < 0 or offset + 30 > len(raw):
+                raise AuditError("Invalid pinned member header")
+            header = struct.unpack_from("<4s5H3I2H", raw, offset)
+            signature, _, flags, method, _, _, crc, compressed, uncompressed, name_size, extra_size = header
+            start = offset + 30 + name_size + extra_size
+            end = start + entry.compress_size
+            boundary = min([archive.start_dir, *[other.header_offset for other in entries if other.header_offset > offset]])
+            if (signature != b"PK\x03\x04" or flags != entry.flag_bits or flags & (1 | 64 | 8192)
+                    or method != entry.compress_type or method not in {zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED}
+                    or entry.orig_filename != entry.filename
+                    or raw[offset + 30:offset + 30 + name_size] != entry.filename.encode("ascii")
+                    or start > end or end > boundary or end > len(raw)
+                    or sum(other.header_offset == offset for other in entries) != 1):
+                raise AuditError("Unsafe pinned member encoding or data span")
+            for other in entries:
+                if other.header_offset < offset:
+                    if other.header_offset < 0 or other.header_offset + 30 > len(raw):
+                        raise AuditError("Invalid preceding member header")
+                    previous = struct.unpack_from("<4s5H3I2H", raw, other.header_offset)
+                    previous_end = other.header_offset + 30 + previous[-2] + previous[-1] + other.compress_size
+                    if previous[0] != b"PK\x03\x04" or previous_end > offset:
+                        raise AuditError("Pinned member overlaps preceding member data")
+            if flags & 8:
+                if crc not in {0, entry.CRC} or compressed not in {0, entry.compress_size} or uncompressed not in {0, size}:
+                    raise AuditError("Invalid pinned member descriptor header")
+                descriptor = end + (4 if raw[end:end + 4] == b"PK\x07\x08" else 0)
+                if descriptor + 12 > boundary or struct.unpack_from("<III", raw, descriptor) != (entry.CRC, entry.compress_size, size):
+                    raise AuditError("Invalid pinned member descriptor")
+            elif (crc, compressed, uncompressed) != (entry.CRC, entry.compress_size, size):
+                raise AuditError("Pinned member local/central sizes differ")
+            if method == zipfile.ZIP_STORED and entry.compress_size != size:
+                raise AuditError("Stored pinned member has trailing bytes")
+            digest, checksum, read = hashlib.sha256(), 0, 0
+            decoder = zlib.decompressobj(-15) if method == zipfile.ZIP_DEFLATED else None
+            for position in range(start, end, VENDOR_HASH_CHUNK_BYTES):
+                pending = raw[position:min(end, position + VENDOR_HASH_CHUNK_BYTES)]
+                while pending:
+                    data = decoder.decompress(pending, min(VENDOR_HASH_CHUNK_BYTES, size - read + 1)) if decoder else pending
+                    pending = decoder.unconsumed_tail if decoder else b""
+                    read += len(data)
+                    self.counts["vendorEntryBytesRead"] += len(data)
+                    self.counts["inspectedEntryBytes"] += len(data)
+                    if read > size or self.counts["inspectedEntryBytes"] > MAX_TOTAL_BYTES:
+                        raise AuditError("Pinned member exceeds its streaming bound")
+                    digest.update(data)
+                    checksum = zlib.crc32(data, checksum)
+                    if decoder and (decoder.unused_data or decoder.eof and position + VENDOR_HASH_CHUNK_BYTES < end):
+                        raise AuditError("Pinned deflate member contains unused compressed bytes")
+            if (decoder and (not decoder.eof or decoder.unused_data or decoder.unconsumed_tail)
+                    or read != size or checksum != entry.CRC or digest.hexdigest() != expected_digest):
+                raise AuditError("Pinned member content differs")
+        except (AuditError, UnicodeError, ValueError, struct.error, zlib.error):
+            self.finding(label, "native_vendor_entry_pin_mismatch")
+            return None
+        self.counts["verifiedVendorEntries"] += 1
+        self.counts["verifiedVendorEntryBytes"] += read
+        return start, end
+
+    def archive(self, raw, location, depth=0, publication=None, scan_container=False):
+        verified_spans = []
         try:
             with zipfile.ZipFile(io.BytesIO(raw)) as archive:
                 entries = archive.infolist()
@@ -377,6 +500,18 @@ class Auditor:
                 self.counts["zipEntries"] += len(entries)
                 source_count, license_count = 0, 0
                 license_entries_before = self.counts["sdkLicenseArchiveEntriesVerified"]
+                pins = ({name: value for (group, artifact, classifier, name), value in PINNED_VENDOR_ENTRIES.items()
+                         if (group, artifact, classifier) == (self.group, publication[0], publication[2])}
+                        if depth == 0 and publication and publication[1:] == ("klib", NATIVE_BRIDGE_CLASSIFIER)
+                        and publication[0] in NATIVE_BRIDGE_ARTIFACTS else {})
+                source_pins = ({name: value for (group, artifact, classifier, name), value in PINNED_SOURCE_BUILT_ENTRIES.items()
+                                if (group, artifact, classifier) == (self.group, publication[0], publication[2])}
+                               if depth == 0 and publication and publication[1:] == ("klib", NATIVE_BRIDGE_CLASSIFIER)
+                               and publication[0] in NATIVE_BRIDGE_ARTIFACTS else {})
+                reserved = {key[3] for key in PINNED_VENDOR_ENTRIES}
+                source_reserved = {key[3] for key in PINNED_SOURCE_BUILT_ENTRIES}
+                seen_pins = set()
+                seen_source_pins = set()
                 for entry in entries:
                     name = entry.filename
                     label = location + "!" + _safe_label(name)
@@ -385,8 +520,45 @@ class Auditor:
                         self.finding(label, "unsafe_archive_entry_name_or_symlink")
                     if entry.is_dir():
                         continue
+                    if name in pins:
+                        seen_pins.add(name)
+                        span = self.verify_vendor_entry(raw, archive, entries, entry, pins[name], label)
+                        if span is not None:
+                            verified_spans.append(span)
+                        continue
+                    if name in reserved:
+                        self.finding(label, "native_vendor_entry_coordinate_mismatch")
+                    if name in source_pins:
+                        seen_source_pins.add(name)
+                        size, checksum = source_pins[name]
+                        if (entry.file_size > MAX_PINNED_SOURCE_BUILT_ENTRY_BYTES or size > MAX_PINNED_SOURCE_BUILT_ENTRY_BYTES
+                                or self.counts["inspectedEntryBytes"] + entry.file_size > MAX_TOTAL_BYTES):
+                            self.finding(label, "archive_content_scan_bound_exceeded")
+                            continue
+                        if entry.file_size != size or entry.orig_filename != entry.filename:
+                            self.finding(label, "native_source_built_entry_pin_mismatch")
+                            continue
+                        with archive.open(entry) as source:
+                            data = source.read(MAX_PINNED_SOURCE_BUILT_ENTRY_BYTES + 1)
+                        if (len(data) > MAX_PINNED_SOURCE_BUILT_ENTRY_BYTES
+                                or self.counts["inspectedEntryBytes"] + len(data) > MAX_TOTAL_BYTES):
+                            self.finding(label, "archive_content_scan_bound_exceeded")
+                            continue
+                        self.counts["scannedEntryBytes"] += len(data)
+                        self.counts["inspectedEntryBytes"] += len(data)
+                        # Scan even a hash mismatch; no recognizer or compressed
+                        # container span is exempted for newly compiled code.
+                        self.scan(data, label)
+                        if len(data) != size or hashlib.sha256(data).hexdigest() != checksum:
+                            self.finding(label, "native_source_built_entry_pin_mismatch")
+                        else:
+                            self.counts["verifiedSourceBuiltEntries"] += 1
+                            self.counts["verifiedSourceBuiltEntryBytes"] += len(data)
+                        continue
+                    if name in source_reserved:
+                        self.finding(label, "native_source_built_entry_coordinate_mismatch")
                     sensitive_name = bool(SENSITIVE_NAMES.search(name))
-                    if entry.file_size > MAX_ENTRY_BYTES or self.counts["scannedEntryBytes"] + entry.file_size > MAX_TOTAL_BYTES:
+                    if entry.file_size > MAX_ENTRY_BYTES or self.counts["inspectedEntryBytes"] + entry.file_size > MAX_TOTAL_BYTES:
                         if sensitive_name:
                             self.finding(label, "unexpected_model_private_or_test_payload_name")
                         self.finding(label, "archive_content_scan_bound_exceeded")
@@ -397,6 +569,7 @@ class Auditor:
                         self.finding(label, "archive_content_scan_bound_exceeded")
                         continue
                     self.counts["scannedEntryBytes"] += len(data)
+                    self.counts["inspectedEntryBytes"] += len(data)
                     authored_fixture = name.endswith(".onnx") and hashlib.sha256(data).hexdigest() in self.authored_fixtures
                     if authored_fixture:
                         self.counts["authoredOnnxFixtures"] += 1
@@ -416,6 +589,10 @@ class Auditor:
                             self.finding(label, "nested_archive_scan_depth_exceeded")
                         else:
                             self.archive(data, label, depth + 1)
+                if set(pins) != seen_pins:
+                    self.finding(location, "native_vendor_entry_missing")
+                if set(source_pins) != seen_source_pins:
+                    self.finding(location, "native_source_built_entry_missing")
                 if depth == 0:
                     self.top_archives_with_license += license_count > 0
                     if not location.endswith(".klib"):
@@ -427,6 +604,9 @@ class Auditor:
         except (AuditError, OSError, RuntimeError, zipfile.BadZipFile, NotImplementedError):
             self.finding(location, "invalid_or_unbounded_zip_archive")
             return 0
+        finally:
+            if scan_container:
+                self.scan(raw, location, verified_spans=verified_spans)
 
     def pom(self, raw, artifact, location):
         root = _xml(raw)
@@ -546,7 +726,8 @@ class Auditor:
                     self.counts["selectedFiles"] += 1
                     self.counts[extension + "Files"] += 1
                     self.digests[location] = {algorithm: hashlib.new(algorithm, raw).hexdigest() for algorithm in HASH_ALGORITHMS}
-                    self.scan(raw, location, extension not in {"jar", "aar", "klib"})
+                    if extension not in {"jar", "aar", "klib"}:
+                        self.scan(raw, location, True)
                     for algorithm, digest in self.digests[location].items():
                         sidecar = Path(str(path) + "." + algorithm)
                         checksum = self.read(sidecar, 512) if sidecar.is_file() else None
@@ -562,9 +743,11 @@ class Auditor:
                             self.counts["sdkLicenseSidecarsVerified"] += 1
                     elif extension in {"jar", "aar", "klib"}:
                         self.counts["topLevelArchives"] += 1
-                        source_count = self.archive(raw, location)
+                        source_count = self.archive(raw, location, publication=(artifact, extension, classifier), scan_container=True)
                         if classifier == "sources":
-                            intentional_empty = artifact in ANDROID_ONLY
+                            # Only the common/root source publication may be
+                            # empty for modules implemented on one platform.
+                            intentional_empty = artifact in ANDROID_ONLY or artifact in IOS_ONLY
                             self.sources.append({"artifact": artifact, "sourceEntries": source_count, "intentionalEmptyCommonSources": intentional_empty and source_count == 0})
                             if source_count == 0 and not intentional_empty:
                                 self.finding(location, "source_jar_contains_no_source_files")
@@ -713,6 +896,8 @@ class Auditor:
             "topLevelArchivesWithLicenseNotice": self.top_archives_with_license,
             "findingCounts": dict(Counter(row["classification"] for row in self.findings)), "findings": self.findings,
             "limitations": ["Bounded recognizers do not establish complete credential or private-content absence.",
+                            "Only exact pinned original vendor members are byte-verified instead of recognizer-scanned; this is not legal/security/source clearance.",
+                            "Source-built native pins allow only a reviewed member size; their bytes remain recognizer-scanned and count against the shared total bound.",
                             "No dependency resolution, vulnerability database, SBOM or legal clearance is performed.",
                             ("Only exact files and checksum sidecars in known publication directories for this release are selected; other versions are excluded."
                              if self.is_release else "Only metadata-selected files for this version are inspected; older snapshot files are excluded.")]}

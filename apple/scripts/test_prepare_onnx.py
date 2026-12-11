@@ -1,6 +1,7 @@
 """Offline retained-notice checks; no runtime download, extraction or model execution."""
 
 import ast
+import contextlib
 import hashlib
 import importlib.util
 import io
@@ -178,6 +179,215 @@ class RetainedNoticePolicyTests(unittest.TestCase):
         self.assertEqual(1, sum(isinstance(node, ast.Call) and ast.unparse(node.func) == "verify_retained_notices"
                                 for node in ast.walk(main)))
         self.assertNotIn("write_bytes", ast.unparse(main))
+
+
+class InnerArchiveCacheTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name).resolve()
+        self.repo = self.root / "repository"
+        self.repo.mkdir()
+        self.data = b"Authored verified inner archive bytes.\n"
+        self.inner = self.root / "verified-inner.zip"
+        self.inner.write_bytes(self.data)
+        self.output = self.repo / "build/native-ios-cache/onnxruntime.xcframework.zip"
+        for name, value in (("INNER_BYTES", len(self.data)), ("INNER", hashlib.sha256(self.data).hexdigest())):
+            patch = mock.patch.object(onnx, name, value)
+            patch.start()
+            self.addCleanup(patch.stop)
+
+    def cache(self, output=None):
+        onnx.cache_inner_archive(self.inner, self.output if output is None else output, self.repo)
+
+    def assert_no_temporary(self):
+        self.assertEqual([], list(self.repo.rglob(".onnx-inner-*.tmp")))
+
+    def test_new_cache_is_complete_before_atomic_no_clobber_publication(self):
+        original = self.inner.read_bytes(), self.inner.stat().st_mtime_ns
+        real_link = os.link
+
+        def publish(source, destination, **kwargs):
+            self.assertFalse(self.output.exists())
+            self.assertEqual(self.data, (self.output.parent / source).read_bytes())
+            return real_link(source, destination, **kwargs)
+
+        with mock.patch.object(onnx.os, "link", side_effect=publish) as linked:
+            self.cache()
+        self.assertEqual(1, linked.call_count)
+        self.assertFalse(self.output.is_symlink())
+        self.assertEqual(self.data, self.output.read_bytes())
+        self.assertEqual(original, (self.inner.read_bytes(), self.inner.stat().st_mtime_ns))
+        self.assert_no_temporary()
+
+    def test_existing_matching_cache_is_read_only_and_keeps_mtime(self):
+        self.output.parent.mkdir(parents=True)
+        self.output.write_bytes(self.data)
+        before = snapshot(self.root)
+        with mock.patch.object(onnx.os, "link", side_effect=AssertionError("Existing cache must not be republished")):
+            self.cache()
+        self.assertEqual(before, snapshot(self.root))
+
+    def test_existing_different_cache_is_never_replaced(self):
+        self.output.parent.mkdir(parents=True)
+        for different in (b"user data", b"X" + self.data[1:]):
+            self.output.write_bytes(different)
+            before = snapshot(self.root)
+            with self.assertRaises(SystemExit):
+                self.cache()
+            self.assertEqual(before, snapshot(self.root))
+
+    def test_symlink_directory_or_fifo_destination_is_rejected_without_mutation(self):
+        self.output.parent.mkdir(parents=True)
+        for kind in ("symlink", "directory", "fifo"):
+            with self.subTest(kind=kind):
+                if kind == "symlink":
+                    self.output.symlink_to(self.inner)
+                elif kind == "directory":
+                    self.output.mkdir()
+                else:
+                    os.mkfifo(self.output)
+                before = snapshot(self.root)
+                with self.assertRaises(SystemExit):
+                    self.cache()
+                self.assertEqual(before, snapshot(self.root))
+                if kind == "directory":
+                    self.output.rmdir()
+                else:
+                    self.output.unlink()
+
+    def test_symlink_ancestry_is_never_followed_even_inside_build(self):
+        outside = self.root / "outside"
+        outside.mkdir()
+        build = self.repo / "build"
+        build.symlink_to(outside, target_is_directory=True)
+        before = snapshot(self.root)
+        with self.assertRaises(SystemExit):
+            self.cache()
+        self.assertEqual(before, snapshot(self.root))
+        build.unlink()
+        build.mkdir()
+        (build / "native-ios-cache").symlink_to(outside, target_is_directory=True)
+        before = snapshot(self.root)
+        with self.assertRaises(SystemExit):
+            self.cache()
+        self.assertEqual(before, snapshot(self.root))
+
+    def test_output_is_limited_to_a_file_below_repository_build(self):
+        for output in (self.repo / "cache.zip", self.root / "outside.zip", self.repo / "build",
+                       self.repo / "build/cache/../escaped.zip"):
+            with self.subTest(output=output.name):
+                before = snapshot(self.root)
+                with self.assertRaises(SystemExit):
+                    self.cache(output)
+                self.assertEqual(before, snapshot(self.root))
+
+    def test_invalid_source_or_interrupted_write_leaves_no_partial_cache(self):
+        for data in (b"bad size", b"X" + self.data[1:]):
+            self.inner.write_bytes(data)
+            with self.assertRaises(SystemExit):
+                self.cache()
+            self.assertFalse(self.output.exists())
+            self.assert_no_temporary()
+        self.inner.write_bytes(self.data)
+        with mock.patch.object(onnx.os, "fsync", side_effect=OSError("authored interrupted write")), self.assertRaises(SystemExit):
+            self.cache()
+        self.assertFalse(self.output.exists())
+        self.assert_no_temporary()
+
+    def test_concurrently_created_file_is_preserved_and_only_identical_bytes_are_accepted(self):
+        real_link = os.link
+        for data in (b"concurrently created user data", self.data):
+            with self.subTest(matches=data == self.data):
+                def race(source, destination, **kwargs):
+                    self.output.write_bytes(data)
+                    return real_link(source, destination, **kwargs)
+                with mock.patch.object(onnx.os, "link", side_effect=race):
+                    if data == self.data:
+                        self.cache()
+                    else:
+                        with self.assertRaises(SystemExit):
+                            self.cache()
+                self.assertEqual(data, self.output.read_bytes())
+                self.assert_no_temporary()
+                self.output.unlink()
+
+    def test_temporary_name_collision_never_deletes_an_existing_file(self):
+        self.output.parent.mkdir(parents=True)
+        collision = self.output.parent / ".onnx-inner-authored-collision.tmp"
+        collision.write_bytes(b"pre-existing user data")
+        before = snapshot(self.root)
+        with mock.patch.object(onnx.secrets, "token_hex", return_value="authored-collision"), self.assertRaises(SystemExit):
+            self.cache()
+        self.assertEqual(before, snapshot(self.root))
+
+    @staticmethod
+    def zip_bytes(entries):
+        output = io.BytesIO()
+        with zipfile.ZipFile(output, "w") as zipped:
+            for name, data in entries.items():
+                zipped.writestr(name, data)
+        return output.getvalue()
+
+    def cli(self, cache=True, download=False, outer_pin=None, inner_pin=None, notice_mutation=False):
+        package = self.repo / "apple"
+        resources = package / "Sources/OnDeviceAIOnnx/Resources"
+        resources.mkdir(parents=True, exist_ok=True)
+        for name, data in FIXTURES.items():
+            (resources / name).write_bytes(data)
+        inner = self.zip_bytes({"onnxruntime.xcframework/Info.plist": b"authored framework metadata"})
+        entries = {**FIXTURES, "runtimes/ios/native/onnxruntime.xcframework.zip": inner}
+        if notice_mutation:
+            entries["LICENSE"] = b"X" + entries["LICENSE"][1:]
+        outer = self.zip_bytes(entries)
+        source = self.root / "runtime.nupkg"
+        source.write_bytes(outer)
+        arguments = [str(SCRIPT)]
+        if not download:
+            arguments += ["--archive", str(source)]
+        if cache:
+            arguments += ["--cache-inner-archive", str(self.output)]
+
+        def extract(command, **kwargs):
+            self.assertEqual(["/usr/bin/ditto", "-x", "-k"], command[:3])
+            prepared = Path(command[-1]) / "onnxruntime.xcframework"
+            prepared.mkdir()
+            (prepared / "Info.plist").write_bytes(b"authored framework metadata")
+
+        pins = {name: (len(data), hashlib.sha256(data).hexdigest()) for name, data in FIXTURES.items()}
+        with contextlib.ExitStack() as stack:
+            for name, value in (("__file__", str(package / "scripts/prepare-onnx.py")),
+                                ("ARCHIVE_BYTES", len(outer)), ("INNER_BYTES", len(inner)),
+                                ("OUTER", outer_pin or hashlib.sha256(outer).hexdigest()),
+                                ("INNER", inner_pin or hashlib.sha256(inner).hexdigest())):
+                stack.enter_context(mock.patch.object(onnx, name, value))
+            stack.enter_context(mock.patch.dict(onnx.NOTICE_PINS, pins, clear=True))
+            stack.enter_context(mock.patch.object(onnx.sys, "argv", arguments))
+            stack.enter_context(mock.patch.object(onnx.sys, "platform", "darwin"))
+            fetched = stack.enter_context(mock.patch.object(onnx.urllib.request, "urlopen", return_value=io.BytesIO(outer)))
+            stack.enter_context(mock.patch.object(onnx.subprocess, "run", side_effect=extract))
+            stack.enter_context(contextlib.redirect_stdout(io.StringIO()))
+            onnx.main()
+        self.assertEqual(int(download), fetched.call_count)
+        self.assertTrue((package / "Frameworks/onnxruntime.xcframework/Info.plist").is_file())
+        self.assertEqual(FIXTURES, {name: (resources / name).read_bytes() for name in FIXTURES})
+        return inner
+
+    def test_cli_option_retains_verified_inner_without_an_extra_download(self):
+        inner = self.cli(download=True)
+        self.assertEqual(inner, self.output.read_bytes())
+        self.assert_no_temporary()
+
+    def test_cli_default_does_not_create_a_cache_and_existing_archive_stays_offline(self):
+        self.cli(cache=False, download=False)
+        self.assertFalse((self.repo / "build").exists())
+
+    def test_cli_does_not_cache_before_outer_inner_and_original_notice_verification(self):
+        for change in ({"outer_pin": "0" * 64}, {"inner_pin": "0" * 64}, {"notice_mutation": True}):
+            with self.subTest(change=change), self.assertRaises(SystemExit):
+                self.cli(**change)
+            self.assertFalse(self.output.exists())
+            self.assert_no_temporary()
 
 
 @unittest.skipUnless(shutil.which("git"), "Git is required for fresh-checkout line-ending fixtures")

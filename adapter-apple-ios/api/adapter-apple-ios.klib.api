@@ -1,0 +1,24 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <dev.ondevice.ai:adapter-apple-ios>
+final class dev.ondevice.ai.apple/IosAppleBackend : dev.ondevice.ai.apple/AppleStructuredBackend { // dev.ondevice.ai.apple/IosAppleBackend|null[0]
+    constructor <init>(dev.ondevice.ai.apple/AppleModelMode = ..., kotlin/Boolean = ...) // dev.ondevice.ai.apple/IosAppleBackend.<init>|<init>(dev.ondevice.ai.apple.AppleModelMode;kotlin.Boolean){}[0]
+
+    final val mode // dev.ondevice.ai.apple/IosAppleBackend.mode|{}mode[0]
+        final fun <get-mode>(): dev.ondevice.ai.apple/AppleModelMode // dev.ondevice.ai.apple/IosAppleBackend.mode.<get-mode>|<get-mode>(){}[0]
+
+    final fun checkSchema(kotlin/String, dev.ondevice.ai.apple/AppleSchemaCallback): dev.ondevice.ai.apple/AppleOperation // dev.ondevice.ai.apple/IosAppleBackend.checkSchema|checkSchema(kotlin.String;dev.ondevice.ai.apple.AppleSchemaCallback){}[0]
+    final fun countStructuredTokens(kotlin/String, kotlin/String, dev.ondevice.ai.apple/AppleTokenCountCallback): dev.ondevice.ai.apple/AppleOperation // dev.ondevice.ai.apple/IosAppleBackend.countStructuredTokens|countStructuredTokens(kotlin.String;kotlin.String;dev.ondevice.ai.apple.AppleTokenCountCallback){}[0]
+    final fun countTokens(kotlin/String, dev.ondevice.ai.apple/AppleTokenCountCallback): dev.ondevice.ai.apple/AppleOperation // dev.ondevice.ai.apple/IosAppleBackend.countTokens|countTokens(kotlin.String;dev.ondevice.ai.apple.AppleTokenCountCallback){}[0]
+    final fun status(dev.ondevice.ai.apple/AppleStatusCallback): dev.ondevice.ai.apple/AppleOperation // dev.ondevice.ai.apple/IosAppleBackend.status|status(dev.ondevice.ai.apple.AppleStatusCallback){}[0]
+    final fun stream(kotlin/String, kotlin/Int, dev.ondevice.ai.apple/AppleStreamCallback): dev.ondevice.ai.apple/AppleOperation // dev.ondevice.ai.apple/IosAppleBackend.stream|stream(kotlin.String;kotlin.Int;dev.ondevice.ai.apple.AppleStreamCallback){}[0]
+    final fun streamStructured(kotlin/String, kotlin/String, kotlin/Int, dev.ondevice.ai.apple/AppleStreamCallback): dev.ondevice.ai.apple/AppleOperation // dev.ondevice.ai.apple/IosAppleBackend.streamStructured|streamStructured(kotlin.String;kotlin.String;kotlin.Int;dev.ondevice.ai.apple.AppleStreamCallback){}[0]
+}
+
+final fun (dev.ondevice.ai.apple/AppleProvider.Companion).dev.ondevice.ai.apple/onDevice(): dev.ondevice.ai.apple/AppleProvider // dev.ondevice.ai.apple/onDevice|onDevice@dev.ondevice.ai.apple.AppleProvider.Companion(){}[0]
+final fun (dev.ondevice.ai.apple/AppleProvider.Companion).dev.ondevice.ai.apple/privateCloudCompute(kotlin/Boolean = ...): dev.ondevice.ai.apple/AppleProvider // dev.ondevice.ai.apple/privateCloudCompute|privateCloudCompute@dev.ondevice.ai.apple.AppleProvider.Companion(kotlin.Boolean){}[0]

@@ -1,0 +1,804 @@
+{
+  "bundleManifestSha256": "c3eed0b04cfdd25ae353b63c775b35f5516f9bc83207ee2ee48db0c1a7463c5c",
+  "cApiVersion": "1.1.0",
+  "files": [
+    {
+      "path": "notices/manifest.json",
+      "sha256": "f77f3c79f10f7d939d28feed9b8b538b8f555d6794853a795f2568b87b139ad2",
+      "sizeBytes": 95200,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/f77f3c79f10f7d939d28feed9b8b538b8f555d6794853a795f2568b87b139ad2.txt"
+    },
+    {
+      "path": "notices/index.md",
+      "sha256": "5c7ed7d3796f99095ccd14582274685b5ee2942f6be0e62bd9ac707d31bc1811",
+      "sizeBytes": 36939,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/5c7ed7d3796f99095ccd14582274685b5ee2942f6be0e62bd9ac707d31bc1811.txt"
+    },
+    {
+      "path": "notices/KleidiAI-source-copyrights.txt",
+      "sha256": "7d9269f63f43d21e85d2882a94427c025964e11ec1119cf59e693c1ca760a0d6",
+      "sizeBytes": 154290,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/7d9269f63f43d21e85d2882a94427c025964e11ec1119cf59e693c1ca760a0d6.txt"
+    },
+    {
+      "path": "notices/objects/c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "sizeBytes": 11357,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4.txt"
+    },
+    {
+      "path": "notices/objects/17e4f539024be2749ee729d1e2f01d24cef12ece8c9bf18e91a4349be29c80bf",
+      "sha256": "17e4f539024be2749ee729d1e2f01d24cef12ece8c9bf18e91a4349be29c80bf",
+      "sizeBytes": 1157,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/17e4f539024be2749ee729d1e2f01d24cef12ece8c9bf18e91a4349be29c80bf.txt"
+    },
+    {
+      "path": "notices/objects/7cac00006125b1486a27e4801ed66357236e984c540bd323945ab7b66b078ec3",
+      "sha256": "7cac00006125b1486a27e4801ed66357236e984c540bd323945ab7b66b078ec3",
+      "sizeBytes": 1117,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/7cac00006125b1486a27e4801ed66357236e984c540bd323945ab7b66b078ec3.txt"
+    },
+    {
+      "path": "notices/objects/074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff.txt",
+      "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+      "sizeBytes": 10280,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff.txt"
+    },
+    {
+      "path": "notices/objects/5a93d5831e1297ab10fe643e1a631e83be392896da14ee2951285a79012df69d.txt",
+      "sha256": "5a93d5831e1297ab10fe643e1a631e83be392896da14ee2951285a79012df69d",
+      "sizeBytes": 1460,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/5a93d5831e1297ab10fe643e1a631e83be392896da14ee2951285a79012df69d.txt"
+    },
+    {
+      "path": "notices/objects/a46919cc8f01eb73f6e4b84af0d41b46b2a33b87c74e864279ef585079f82da4",
+      "sha256": "a46919cc8f01eb73f6e4b84af0d41b46b2a33b87c74e864279ef585079f82da4",
+      "sizeBytes": 1066,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/a46919cc8f01eb73f6e4b84af0d41b46b2a33b87c74e864279ef585079f82da4.txt"
+    },
+    {
+      "path": "notices/objects/63f519e15726f4c4f830bd958f694c84fecb4e0a4cacc527d2696bb71ef95ada",
+      "sha256": "63f519e15726f4c4f830bd958f694c84fecb4e0a4cacc527d2696bb71ef95ada",
+      "sizeBytes": 1560,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/63f519e15726f4c4f830bd958f694c84fecb4e0a4cacc527d2696bb71ef95ada.txt"
+    },
+    {
+      "path": "notices/objects/c79a7fea0e3cac04cd43f20e7b648e5a0ff8fa5344e644b0ee09ca1162b62747",
+      "sha256": "c79a7fea0e3cac04cd43f20e7b648e5a0ff8fa5344e644b0ee09ca1162b62747",
+      "sizeBytes": 11361,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/c79a7fea0e3cac04cd43f20e7b648e5a0ff8fa5344e644b0ee09ca1162b62747.txt"
+    },
+    {
+      "path": "notices/objects/6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d",
+      "sha256": "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d",
+      "sizeBytes": 1732,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d.txt"
+    },
+    {
+      "path": "notices/objects/b47ca1ea743623d50c6e02faa136dea4f6574a98e200666f859dbf57fb491721.h",
+      "sha256": "b47ca1ea743623d50c6e02faa136dea4f6574a98e200666f859dbf57fb491721",
+      "sizeBytes": 12928,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/b47ca1ea743623d50c6e02faa136dea4f6574a98e200666f859dbf57fb491721.txt"
+    },
+    {
+      "path": "notices/objects/02de69b64fc36d9e938f418e52723e42f0b2b226d58a9cb3c8dcbdf7059f5074",
+      "sha256": "02de69b64fc36d9e938f418e52723e42f0b2b226d58a9cb3c8dcbdf7059f5074",
+      "sizeBytes": 1091,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/02de69b64fc36d9e938f418e52723e42f0b2b226d58a9cb3c8dcbdf7059f5074.txt"
+    },
+    {
+      "path": "notices/objects/6040cda75d90b1738292a631d89934c411ef7ffd543c4d6a1b7edfc8edf29449",
+      "sha256": "6040cda75d90b1738292a631d89934c411ef7ffd543c4d6a1b7edfc8edf29449",
+      "sizeBytes": 1558,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/6040cda75d90b1738292a631d89934c411ef7ffd543c4d6a1b7edfc8edf29449.txt"
+    },
+    {
+      "path": "notices/objects/8e7e60636c3aa0cb03571a1a841ce5697f9551ff92b3c426c2561613d15ade70",
+      "sha256": "8e7e60636c3aa0cb03571a1a841ce5697f9551ff92b3c426c2561613d15ade70",
+      "sizeBytes": 1424,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/8e7e60636c3aa0cb03571a1a841ce5697f9551ff92b3c426c2561613d15ade70.txt"
+    },
+    {
+      "path": "notices/objects/68a14c3e79add023eecd83d611e73f05b8bf1d16852efeb7eb4033a96736da9e",
+      "sha256": "68a14c3e79add023eecd83d611e73f05b8bf1d16852efeb7eb4033a96736da9e",
+      "sizeBytes": 1384,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/68a14c3e79add023eecd83d611e73f05b8bf1d16852efeb7eb4033a96736da9e.txt"
+    },
+    {
+      "path": "notices/objects/a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+      "sizeBytes": 10847,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2.txt"
+    },
+    {
+      "path": "notices/objects/0444c6991eead6822f7b9102e654448d51624431119546492e8b231db42c48bb",
+      "sha256": "0444c6991eead6822f7b9102e654448d51624431119546492e8b231db42c48bb",
+      "sizeBytes": 1057,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/0444c6991eead6822f7b9102e654448d51624431119546492e8b231db42c48bb.txt"
+    },
+    {
+      "path": "notices/objects/01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f",
+      "sha256": "01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f",
+      "sizeBytes": 126,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f.txt"
+    },
+    {
+      "path": "notices/objects/0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f",
+      "sha256": "0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f",
+      "sizeBytes": 1081,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f.txt"
+    },
+    {
+      "path": "notices/objects/3e1f197b6b221b918470078665608303aeebb27c1f54cd8241873b35f3affa62.txt",
+      "sha256": "3e1f197b6b221b918470078665608303aeebb27c1f54cd8241873b35f3affa62",
+      "sizeBytes": 1504,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/3e1f197b6b221b918470078665608303aeebb27c1f54cd8241873b35f3affa62.txt"
+    },
+    {
+      "path": "notices/objects/62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+      "sizeBytes": 9723,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a.txt"
+    },
+    {
+      "path": "notices/objects/23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+      "sizeBytes": 1023,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3.txt"
+    },
+    {
+      "path": "notices/objects/0dd882e53de11566d50f8e8e2d5a651bcf3fabee4987d70f306233cf39094ba7",
+      "sha256": "0dd882e53de11566d50f8e8e2d5a651bcf3fabee4987d70f306233cf39094ba7",
+      "sizeBytes": 1076,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/0dd882e53de11566d50f8e8e2d5a651bcf3fabee4987d70f306233cf39094ba7.txt"
+    },
+    {
+      "path": "notices/objects/e1729c45718e1d0bf960e6f93405a4b8549b56d011ee486f92ffd011a3147445",
+      "sha256": "e1729c45718e1d0bf960e6f93405a4b8549b56d011ee486f92ffd011a3147445",
+      "sizeBytes": 18,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/e1729c45718e1d0bf960e6f93405a4b8549b56d011ee486f92ffd011a3147445.txt"
+    },
+    {
+      "path": "notices/objects/b0f7b81377600df09f0861a72b20df394f98c3526864ecf22eb19078a02ce1e7",
+      "sha256": "b0f7b81377600df09f0861a72b20df394f98c3526864ecf22eb19078a02ce1e7",
+      "sizeBytes": 15,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/b0f7b81377600df09f0861a72b20df394f98c3526864ecf22eb19078a02ce1e7.txt"
+    },
+    {
+      "path": "notices/objects/8173d5c29b4f956d532781d2b86e4e30f83e6b7878dce18c919451d6ba707c90",
+      "sha256": "8173d5c29b4f956d532781d2b86e4e30f83e6b7878dce18c919451d6ba707c90",
+      "sizeBytes": 10850,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/8173d5c29b4f956d532781d2b86e4e30f83e6b7878dce18c919451d6ba707c90.txt"
+    },
+    {
+      "path": "notices/objects/f51ac2c59a222f7476ce507ca879960e2b64ea64bb2786eefdbeb7b0b538d1b7",
+      "sha256": "f51ac2c59a222f7476ce507ca879960e2b64ea64bb2786eefdbeb7b0b538d1b7",
+      "sizeBytes": 1071,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/f51ac2c59a222f7476ce507ca879960e2b64ea64bb2786eefdbeb7b0b538d1b7.txt"
+    },
+    {
+      "path": "notices/objects/6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb",
+      "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb",
+      "sizeBytes": 1071,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb.txt"
+    },
+    {
+      "path": "notices/objects/e3ba223bb1423f0aad8c3dfce0fe3148db48926d41e6fbc3afbbf5ff9e1c89cb",
+      "sha256": "e3ba223bb1423f0aad8c3dfce0fe3148db48926d41e6fbc3afbbf5ff9e1c89cb",
+      "sizeBytes": 10398,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/e3ba223bb1423f0aad8c3dfce0fe3148db48926d41e6fbc3afbbf5ff9e1c89cb.txt"
+    },
+    {
+      "path": "notices/objects/9df9ba60a11af705f2e451b53762686e615d86f76b169cf075c3237730dbd7e2",
+      "sha256": "9df9ba60a11af705f2e451b53762686e615d86f76b169cf075c3237730dbd7e2",
+      "sizeBytes": 1110,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/9df9ba60a11af705f2e451b53762686e615d86f76b169cf075c3237730dbd7e2.txt"
+    },
+    {
+      "path": "notices/objects/84b34dd7608f7fb9b17bd588a6bf392bf7de504e2716f024a77d89f1b145a151",
+      "sha256": "84b34dd7608f7fb9b17bd588a6bf392bf7de504e2716f024a77d89f1b145a151",
+      "sizeBytes": 851,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/84b34dd7608f7fb9b17bd588a6bf392bf7de504e2716f024a77d89f1b145a151.txt"
+    },
+    {
+      "path": "notices/objects/378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397",
+      "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397",
+      "sizeBytes": 1057,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397.txt"
+    },
+    {
+      "path": "notices/objects/946c9835d8034d24404f8cfec5f4654cee5dad17e944afc3d06d742cf2882831.txt",
+      "sha256": "946c9835d8034d24404f8cfec5f4654cee5dad17e944afc3d06d742cf2882831",
+      "sizeBytes": 12307,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/946c9835d8034d24404f8cfec5f4654cee5dad17e944afc3d06d742cf2882831.txt"
+    },
+    {
+      "path": "notices/objects/62065228e42caebca7e7d7db1204cbb867033de5982ca4009928915e4095f3a3",
+      "sha256": "62065228e42caebca7e7d7db1204cbb867033de5982ca4009928915e4095f3a3",
+      "sizeBytes": 1067,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/62065228e42caebca7e7d7db1204cbb867033de5982ca4009928915e4095f3a3.txt"
+    },
+    {
+      "path": "notices/objects/5734ed989dfca1f625b40281ee9f4530f91b2411ec01cb748223e7eb87e201ab",
+      "sha256": "5734ed989dfca1f625b40281ee9f4530f91b2411ec01cb748223e7eb87e201ab",
+      "sizeBytes": 1099,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/5734ed989dfca1f625b40281ee9f4530f91b2411ec01cb748223e7eb87e201ab.txt"
+    },
+    {
+      "path": "notices/objects/c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+      "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+      "sizeBytes": 11358,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08.txt"
+    },
+    {
+      "path": "notices/objects/8c9612877aacfa1b42f5e80b679e6c3c93a7ba2bb99dfaf6e87e200dca4b4e6c",
+      "sha256": "8c9612877aacfa1b42f5e80b679e6c3c93a7ba2bb99dfaf6e87e200dca4b4e6c",
+      "sizeBytes": 1099,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/8c9612877aacfa1b42f5e80b679e6c3c93a7ba2bb99dfaf6e87e200dca4b4e6c.txt"
+    },
+    {
+      "path": "notices/objects/c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "sizeBytes": 1141,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383.txt"
+    },
+    {
+      "path": "notices/objects/7576269ea71f767b99297934c0b2367532690f8c4badc695edf8e04ab6a1e545",
+      "sha256": "7576269ea71f767b99297934c0b2367532690f8c4badc695edf8e04ab6a1e545",
+      "sizeBytes": 1043,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/7576269ea71f767b99297934c0b2367532690f8c4badc695edf8e04ab6a1e545.txt"
+    },
+    {
+      "path": "notices/objects/7365cc8878a1d7ce155a58c4ca09c3d7a6be413efa5334a80ea842912b669349",
+      "sha256": "7365cc8878a1d7ce155a58c4ca09c3d7a6be413efa5334a80ea842912b669349",
+      "sizeBytes": 1049,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/7365cc8878a1d7ce155a58c4ca09c3d7a6be413efa5334a80ea842912b669349.txt"
+    },
+    {
+      "path": "notices/objects/b1181a40b2a7b25cf66fd01481713bc1005df082c53ef73e851e55071b102744",
+      "sha256": "b1181a40b2a7b25cf66fd01481713bc1005df082c53ef73e851e55071b102744",
+      "sizeBytes": 856,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/b1181a40b2a7b25cf66fd01481713bc1005df082c53ef73e851e55071b102744.txt"
+    },
+    {
+      "path": "notices/objects/aaff376532ea30a0cd5330b9502ad4a4c8bf769c539c87ffe78819d188a18ebf",
+      "sha256": "aaff376532ea30a0cd5330b9502ad4a4c8bf769c539c87ffe78819d188a18ebf",
+      "sizeBytes": 10849,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/aaff376532ea30a0cd5330b9502ad4a4c8bf769c539c87ffe78819d188a18ebf.txt"
+    },
+    {
+      "path": "notices/objects/42fa16951ce7f24b5a467a40e5b449a1d41e662f97ca779864f053f39e097737",
+      "sha256": "42fa16951ce7f24b5a467a40e5b449a1d41e662f97ca779864f053f39e097737",
+      "sizeBytes": 1130,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/42fa16951ce7f24b5a467a40e5b449a1d41e662f97ca779864f053f39e097737.txt"
+    },
+    {
+      "path": "notices/objects/29e9fe5074bd27e0e5d5d110394fbbcd841baee2651a3c4b4560a632702cede4",
+      "sha256": "29e9fe5074bd27e0e5d5d110394fbbcd841baee2651a3c4b4560a632702cede4",
+      "sizeBytes": 1130,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/29e9fe5074bd27e0e5d5d110394fbbcd841baee2651a3c4b4560a632702cede4.txt"
+    },
+    {
+      "path": "notices/objects/ff8f68cb076caf8cefe7a6430d4ac086ce6af2ca8ce2c4e5a2004d4552ef52a2",
+      "sha256": "ff8f68cb076caf8cefe7a6430d4ac086ce6af2ca8ce2c4e5a2004d4552ef52a2",
+      "sizeBytes": 1060,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/ff8f68cb076caf8cefe7a6430d4ac086ce6af2ca8ce2c4e5a2004d4552ef52a2.txt"
+    },
+    {
+      "path": "notices/objects/696759d65dfe558ff7d9f031c76db19ec5c0767470fb67c4e8d990820d1e99c9",
+      "sha256": "696759d65dfe558ff7d9f031c76db19ec5c0767470fb67c4e8d990820d1e99c9",
+      "sizeBytes": 10832,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/696759d65dfe558ff7d9f031c76db19ec5c0767470fb67c4e8d990820d1e99c9.txt"
+    },
+    {
+      "path": "notices/objects/da28ccc6b158fc2d8cccc74e99794b1cff1d29bd7bbeb019442fcf0c04c6cad9",
+      "sha256": "da28ccc6b158fc2d8cccc74e99794b1cff1d29bd7bbeb019442fcf0c04c6cad9",
+      "sizeBytes": 1059,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/da28ccc6b158fc2d8cccc74e99794b1cff1d29bd7bbeb019442fcf0c04c6cad9.txt"
+    },
+    {
+      "path": "notices/objects/ecc269ef87fd38a1d98e30bfac9ba964a9dbd9315c3770fed98d4d7cb5882055",
+      "sha256": "ecc269ef87fd38a1d98e30bfac9ba964a9dbd9315c3770fed98d4d7cb5882055",
+      "sizeBytes": 1049,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/ecc269ef87fd38a1d98e30bfac9ba964a9dbd9315c3770fed98d4d7cb5882055.txt"
+    },
+    {
+      "path": "notices/objects/0621878e61f0d0fda054bcbe02df75192c28bde1ecc8289cbd86aeba2dd72720",
+      "sha256": "0621878e61f0d0fda054bcbe02df75192c28bde1ecc8289cbd86aeba2dd72720",
+      "sizeBytes": 1071,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/0621878e61f0d0fda054bcbe02df75192c28bde1ecc8289cbd86aeba2dd72720.txt"
+    },
+    {
+      "path": "notices/objects/a8d47ff51ca256f56a8932dba07660672dbfe3004257ca8de708aac1415937a1",
+      "sha256": "a8d47ff51ca256f56a8932dba07660672dbfe3004257ca8de708aac1415937a1",
+      "sizeBytes": 1076,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/a8d47ff51ca256f56a8932dba07660672dbfe3004257ca8de708aac1415937a1.txt"
+    },
+    {
+      "path": "notices/objects/c9a75f18b9ab2927829a208fc6aa2cf4e63b8420887ba29cdb265d6619ae82d5",
+      "sha256": "c9a75f18b9ab2927829a208fc6aa2cf4e63b8420887ba29cdb265d6619ae82d5",
+      "sizeBytes": 1071,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/c9a75f18b9ab2927829a208fc6aa2cf4e63b8420887ba29cdb265d6619ae82d5.txt"
+    },
+    {
+      "path": "notices/objects/388e98b08de12ba8a9d4575883c8b0386c747cea188ed459380fc58d60da15c9",
+      "sha256": "388e98b08de12ba8a9d4575883c8b0386c747cea188ed459380fc58d60da15c9",
+      "sizeBytes": 11385,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/388e98b08de12ba8a9d4575883c8b0386c747cea188ed459380fc58d60da15c9.txt"
+    },
+    {
+      "path": "notices/objects/603fb27ef3266ea516872eefd9ae587746b8c34614a35c0fb24e4e9e0c17e137",
+      "sha256": "603fb27ef3266ea516872eefd9ae587746b8c34614a35c0fb24e4e9e0c17e137",
+      "sizeBytes": 1112,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/603fb27ef3266ea516872eefd9ae587746b8c34614a35c0fb24e4e9e0c17e137.txt"
+    },
+    {
+      "path": "notices/objects/1c41c0e19caa2c20b0adfeb8219b606b21b7c63914aa3ae74ae3e091d7ce09ca",
+      "sha256": "1c41c0e19caa2c20b0adfeb8219b606b21b7c63914aa3ae74ae3e091d7ce09ca",
+      "sizeBytes": 899,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/1c41c0e19caa2c20b0adfeb8219b606b21b7c63914aa3ae74ae3e091d7ce09ca.txt"
+    },
+    {
+      "path": "notices/objects/dbe1fff0fb1314b6af94f161511406275cf01c5a32441fbf24528a57a051d599.md",
+      "sha256": "dbe1fff0fb1314b6af94f161511406275cf01c5a32441fbf24528a57a051d599",
+      "sizeBytes": 2003,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/dbe1fff0fb1314b6af94f161511406275cf01c5a32441fbf24528a57a051d599.txt"
+    },
+    {
+      "path": "notices/objects/d24a2b82b5d96fd64c84cdae1b1f6250d76c16f0660a593d4ac8127177054b5f",
+      "sha256": "d24a2b82b5d96fd64c84cdae1b1f6250d76c16f0660a593d4ac8127177054b5f",
+      "sizeBytes": 1054,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/d24a2b82b5d96fd64c84cdae1b1f6250d76c16f0660a593d4ac8127177054b5f.txt"
+    },
+    {
+      "path": "notices/objects/4dbda04344456f09a7a588140455413a9ac59b6b26a1ef7cdf9c800c012d87f0",
+      "sha256": "4dbda04344456f09a7a588140455413a9ac59b6b26a1ef7cdf9c800c012d87f0",
+      "sizeBytes": 1065,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/4dbda04344456f09a7a588140455413a9ac59b6b26a1ef7cdf9c800c012d87f0.txt"
+    },
+    {
+      "path": "notices/objects/e9c1238c5beb73c6cc130160418968058b21d486a7a445f0ceff27d51fbfdc44.md",
+      "sha256": "e9c1238c5beb73c6cc130160418968058b21d486a7a445f0ceff27d51fbfdc44",
+      "sizeBytes": 1456,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/e9c1238c5beb73c6cc130160418968058b21d486a7a445f0ceff27d51fbfdc44.txt"
+    },
+    {
+      "path": "notices/objects/71f321038b088358004bee991635ac09e4c703bec467d3c30c06992c0595f189.md",
+      "sha256": "71f321038b088358004bee991635ac09e4c703bec467d3c30c06992c0595f189",
+      "sizeBytes": 1511,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/71f321038b088358004bee991635ac09e4c703bec467d3c30c06992c0595f189.txt"
+    },
+    {
+      "path": "notices/objects/70ba5469ea0bab6e18a32d7009068f996503168d27be57747e08da34337ff26f",
+      "sha256": "70ba5469ea0bab6e18a32d7009068f996503168d27be57747e08da34337ff26f",
+      "sizeBytes": 1340,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/70ba5469ea0bab6e18a32d7009068f996503168d27be57747e08da34337ff26f.txt"
+    },
+    {
+      "path": "notices/objects/0218327e7a480793ffdd4eb792379a9709e5c135c7ba267f709d6f6d4d70af0a",
+      "sha256": "0218327e7a480793ffdd4eb792379a9709e5c135c7ba267f709d6f6d4d70af0a",
+      "sizeBytes": 10854,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/0218327e7a480793ffdd4eb792379a9709e5c135c7ba267f709d6f6d4d70af0a.txt"
+    },
+    {
+      "path": "notices/objects/4cada0bd02ea3692eee6f16400d86c6508bbd3bafb2b65fed0419f36d4f83e8f",
+      "sha256": "4cada0bd02ea3692eee6f16400d86c6508bbd3bafb2b65fed0419f36d4f83e8f",
+      "sizeBytes": 1076,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/4cada0bd02ea3692eee6f16400d86c6508bbd3bafb2b65fed0419f36d4f83e8f.txt"
+    },
+    {
+      "path": "notices/objects/90eb64f0279b0d9432accfa6023ff803bc4965212383697eee27a0f426d5f8d5",
+      "sha256": "90eb64f0279b0d9432accfa6023ff803bc4965212383697eee27a0f426d5f8d5",
+      "sizeBytes": 569,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/90eb64f0279b0d9432accfa6023ff803bc4965212383697eee27a0f426d5f8d5.txt"
+    },
+    {
+      "path": "notices/objects/35242e7a83f69875e6edeff02291e688c97caafe2f8902e4e19b49d3e78b4cab",
+      "sha256": "35242e7a83f69875e6edeff02291e688c97caafe2f8902e4e19b49d3e78b4cab",
+      "sizeBytes": 9724,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/35242e7a83f69875e6edeff02291e688c97caafe2f8902e4e19b49d3e78b4cab.txt"
+    },
+    {
+      "path": "notices/objects/209fbbe0ad52d9235e37badf9cadfe4dbdc87203179c0899e738b39ade42177b",
+      "sha256": "209fbbe0ad52d9235e37badf9cadfe4dbdc87203179c0899e738b39ade42177b",
+      "sizeBytes": 1117,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/209fbbe0ad52d9235e37badf9cadfe4dbdc87203179c0899e738b39ade42177b.txt"
+    },
+    {
+      "path": "notices/objects/6df43f6f4b5d4587f3d8d71e45532c688fd168afa5fe89d571cb32fa09c4ef51",
+      "sha256": "6df43f6f4b5d4587f3d8d71e45532c688fd168afa5fe89d571cb32fa09c4ef51",
+      "sizeBytes": 10282,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/6df43f6f4b5d4587f3d8d71e45532c688fd168afa5fe89d571cb32fa09c4ef51.txt"
+    },
+    {
+      "path": "notices/objects/27995d58ad5c1145c1a8cd86244ce844886958a35eb2b78c6b772748669999ac",
+      "sha256": "27995d58ad5c1145c1a8cd86244ce844886958a35eb2b78c6b772748669999ac",
+      "sizeBytes": 1054,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/27995d58ad5c1145c1a8cd86244ce844886958a35eb2b78c6b772748669999ac.txt"
+    },
+    {
+      "path": "notices/objects/74db5baf44a41b1000312c673544b3374e4198af5605c7f9080a402cec42cfa3",
+      "sha256": "74db5baf44a41b1000312c673544b3374e4198af5605c7f9080a402cec42cfa3",
+      "sizeBytes": 2847,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/74db5baf44a41b1000312c673544b3374e4198af5605c7f9080a402cec42cfa3.txt"
+    },
+    {
+      "path": "notices/objects/fb77f0a9c53e473abe5103c8632ef9f0f2874d4fb3f17cb2d8c661aab9cee9d7",
+      "sha256": "fb77f0a9c53e473abe5103c8632ef9f0f2874d4fb3f17cb2d8c661aab9cee9d7",
+      "sizeBytes": 1097,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/fb77f0a9c53e473abe5103c8632ef9f0f2874d4fb3f17cb2d8c661aab9cee9d7.txt"
+    },
+    {
+      "path": "notices/objects/0b28172679e0009b655da42797c03fd163a3379d5cfa67ba1f1655e974a2a1a9",
+      "sha256": "0b28172679e0009b655da42797c03fd163a3379d5cfa67ba1f1655e974a2a1a9",
+      "sizeBytes": 1072,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/0b28172679e0009b655da42797c03fd163a3379d5cfa67ba1f1655e974a2a1a9.txt"
+    },
+    {
+      "path": "notices/objects/8bce3b45e49ecd1461f223b46de133d8f62cd39f745cfdaf81bee554b908bd42",
+      "sha256": "8bce3b45e49ecd1461f223b46de133d8f62cd39f745cfdaf81bee554b908bd42",
+      "sizeBytes": 1072,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/8bce3b45e49ecd1461f223b46de133d8f62cd39f745cfdaf81bee554b908bd42.txt"
+    },
+    {
+      "path": "notices/objects/9ed5e982274d54d0cf94f0e9f9fd889182b6f1f50a012f0be41ce7c884347ab6",
+      "sha256": "9ed5e982274d54d0cf94f0e9f9fd889182b6f1f50a012f0be41ce7c884347ab6",
+      "sizeBytes": 1083,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/9ed5e982274d54d0cf94f0e9f9fd889182b6f1f50a012f0be41ce7c884347ab6.txt"
+    },
+    {
+      "path": "notices/objects/23860c2a7b5d96b21569afedf033469bab9fe14a1b24a35068b8641c578ce24d",
+      "sha256": "23860c2a7b5d96b21569afedf033469bab9fe14a1b24a35068b8641c578ce24d",
+      "sizeBytes": 321,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/23860c2a7b5d96b21569afedf033469bab9fe14a1b24a35068b8641c578ce24d.txt"
+    },
+    {
+      "path": "notices/objects/7b63ecd5f1902af1b63729947373683c32745c16a10e8e6292e2e2dcd7e90ae0",
+      "sha256": "7b63ecd5f1902af1b63729947373683c32745c16a10e8e6292e2e2dcd7e90ae0",
+      "sizeBytes": 1071,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/7b63ecd5f1902af1b63729947373683c32745c16a10e8e6292e2e2dcd7e90ae0.txt"
+    },
+    {
+      "path": "notices/objects/98a817e7b85e5fe4e79d165c656a4a139793b8b643d0f3d9cbcc3538ef82ec82",
+      "sha256": "98a817e7b85e5fe4e79d165c656a4a139793b8b643d0f3d9cbcc3538ef82ec82",
+      "sizeBytes": 1077,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/98a817e7b85e5fe4e79d165c656a4a139793b8b643d0f3d9cbcc3538ef82ec82.txt"
+    },
+    {
+      "path": "notices/objects/436bc5a105d8e57dcd8778730f3754f7bf39c14d2f530e4cde4bd2d17a83ec3d",
+      "sha256": "436bc5a105d8e57dcd8778730f3754f7bf39c14d2f530e4cde4bd2d17a83ec3d",
+      "sizeBytes": 1157,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/436bc5a105d8e57dcd8778730f3754f7bf39c14d2f530e4cde4bd2d17a83ec3d.txt"
+    },
+    {
+      "path": "notices/objects/9d185ac6703c4b0453974c0d85e9eee43e6941009296bb1f5eb0b54e2329e9f3",
+      "sha256": "9d185ac6703c4b0453974c0d85e9eee43e6941009296bb1f5eb0b54e2329e9f3",
+      "sizeBytes": 11350,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/9d185ac6703c4b0453974c0d85e9eee43e6941009296bb1f5eb0b54e2329e9f3.txt"
+    },
+    {
+      "path": "notices/objects/83c1763356e822adde0a2cae748d938a73fdc263849ccff6b27776dff213bd32",
+      "sha256": "83c1763356e822adde0a2cae748d938a73fdc263849ccff6b27776dff213bd32",
+      "sizeBytes": 1275,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/83c1763356e822adde0a2cae748d938a73fdc263849ccff6b27776dff213bd32.txt"
+    },
+    {
+      "path": "notices/objects/1a2f5c12ddc934d58956aa5dbdd3255fe55fd957633ab7d0d39e4f0daa73f7df",
+      "sha256": "1a2f5c12ddc934d58956aa5dbdd3255fe55fd957633ab7d0d39e4f0daa73f7df",
+      "sizeBytes": 1060,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/1a2f5c12ddc934d58956aa5dbdd3255fe55fd957633ab7d0d39e4f0daa73f7df.txt"
+    },
+    {
+      "path": "notices/objects/03379001a7b12a2ec997a25554247d985270b353c10d5bafee9ac8d6519820b7.APACHE",
+      "sha256": "03379001a7b12a2ec997a25554247d985270b353c10d5bafee9ac8d6519820b7",
+      "sizeBytes": 11362,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/03379001a7b12a2ec997a25554247d985270b353c10d5bafee9ac8d6519820b7.txt"
+    },
+    {
+      "path": "notices/objects/51928dce36213c5333ba3172e847d735d4c6e9b7ff2722a326c49067155b82eb.BSD",
+      "sha256": "51928dce36213c5333ba3172e847d735d4c6e9b7ff2722a326c49067155b82eb",
+      "sizeBytes": 1517,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/51928dce36213c5333ba3172e847d735d4c6e9b7ff2722a326c49067155b82eb.txt"
+    },
+    {
+      "path": "notices/objects/c87b7f8ee88f6195e91743820c00354833583aef091b72e2d4a49c8e28e798a0.MINPACK",
+      "sha256": "c87b7f8ee88f6195e91743820c00354833583aef091b72e2d4a49c8e28e798a0",
+      "sizeBytes": 2193,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/c87b7f8ee88f6195e91743820c00354833583aef091b72e2d4a49c8e28e798a0.txt"
+    },
+    {
+      "path": "notices/objects/66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172.MPL2",
+      "sha256": "66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172",
+      "sizeBytes": 16727,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172.txt"
+    },
+    {
+      "path": "notices/objects/0aafdc086877b9f6cdded871bfbe6b3947306c9fb91f0354d4876179b675a943.README",
+      "sha256": "0aafdc086877b9f6cdded871bfbe6b3947306c9fb91f0354d4876179b675a943",
+      "sizeBytes": 494,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/0aafdc086877b9f6cdded871bfbe6b3947306c9fb91f0354d4876179b675a943.txt"
+    },
+    {
+      "path": "notices/objects/1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+      "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+      "sizeBytes": 16725,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5.txt"
+    },
+    {
+      "path": "notices/objects/8887036b1039e299ebcc8b95a73ea1538df548393fb8462361c80bea605a4fbe.txt",
+      "sha256": "8887036b1039e299ebcc8b95a73ea1538df548393fb8462361c80bea605a4fbe",
+      "sizeBytes": 2194,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/8887036b1039e299ebcc8b95a73ea1538df548393fb8462361c80bea605a4fbe.txt"
+    },
+    {
+      "path": "notices/objects/4162dd091caae234f72d3b57e138174f733e736b2430a4c51b098b17d866fcb6",
+      "sha256": "4162dd091caae234f72d3b57e138174f733e736b2430a4c51b098b17d866fcb6",
+      "sizeBytes": 1110,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/4162dd091caae234f72d3b57e138174f733e736b2430a4c51b098b17d866fcb6.txt"
+    },
+    {
+      "path": "notices/objects/5b5e610da10394132a42d82ed6501fe1b83a1d19e1bb160c8ace10ed61708765.txt",
+      "sha256": "5b5e610da10394132a42d82ed6501fe1b83a1d19e1bb160c8ace10ed61708765",
+      "sizeBytes": 7183,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/5b5e610da10394132a42d82ed6501fe1b83a1d19e1bb160c8ace10ed61708765.txt"
+    },
+    {
+      "path": "notices/objects/0b2a2082537735a2a576dbec2e8f9c1a09812eac6df6a389502a6ba860072906.txt",
+      "sha256": "0b2a2082537735a2a576dbec2e8f9c1a09812eac6df6a389502a6ba860072906",
+      "sizeBytes": 3212,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/0b2a2082537735a2a576dbec2e8f9c1a09812eac6df6a389502a6ba860072906.txt"
+    },
+    {
+      "path": "notices/objects/cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "sizeBytes": 11358,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt"
+    },
+    {
+      "path": "notices/objects/edd9b3459bee4c79b549a5ef66d06d12bd144ddb8d08e0b448fb421267f43dd5",
+      "sha256": "edd9b3459bee4c79b549a5ef66d06d12bd144ddb8d08e0b448fb421267f43dd5",
+      "sizeBytes": 11341,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/edd9b3459bee4c79b549a5ef66d06d12bd144ddb8d08e0b448fb421267f43dd5.txt"
+    },
+    {
+      "path": "notices/objects/43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+      "sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+      "sizeBytes": 11356,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1.txt"
+    },
+    {
+      "path": "notices/objects/d25e82e26acd42ca3ccc9993622631163425b869b9e16284226d534cff6470f2",
+      "sha256": "d25e82e26acd42ca3ccc9993622631163425b869b9e16284226d534cff6470f2",
+      "sizeBytes": 1515,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/d25e82e26acd42ca3ccc9993622631163425b869b9e16284226d534cff6470f2.txt"
+    },
+    {
+      "path": "notices/objects/6e4ecf1cae052b678ea3178dd4b3652d581ee66a82d58db8800dd7d80dd6de76",
+      "sha256": "6e4ecf1cae052b678ea3178dd4b3652d581ee66a82d58db8800dd7d80dd6de76",
+      "sizeBytes": 825,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/6e4ecf1cae052b678ea3178dd4b3652d581ee66a82d58db8800dd7d80dd6de76.txt"
+    },
+    {
+      "path": "notices/objects/a2840585f8411be8e6826a31ef15ae65c950bd74a2437a73b013398a934ad0c6",
+      "sha256": "a2840585f8411be8e6826a31ef15ae65c950bd74a2437a73b013398a934ad0c6",
+      "sizeBytes": 246,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/a2840585f8411be8e6826a31ef15ae65c950bd74a2437a73b013398a934ad0c6.txt"
+    },
+    {
+      "path": "notices/objects/4d6bcab46f27d6d0c878e8305d4bdcfe040d52bf6656b9771f04c9fb9902c0ed",
+      "sha256": "4d6bcab46f27d6d0c878e8305d4bdcfe040d52bf6656b9771f04c9fb9902c0ed",
+      "sizeBytes": 1830,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/4d6bcab46f27d6d0c878e8305d4bdcfe040d52bf6656b9771f04c9fb9902c0ed.txt"
+    },
+    {
+      "path": "notices/objects/c543dab3c100d8741a83b02f397746b1e10fc0046f30b942f308191a68e99407",
+      "sha256": "c543dab3c100d8741a83b02f397746b1e10fc0046f30b942f308191a68e99407",
+      "sizeBytes": 1521,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/c543dab3c100d8741a83b02f397746b1e10fc0046f30b942f308191a68e99407.txt"
+    },
+    {
+      "path": "notices/objects/26f0e9a5e3ee5b9a7ba51e2c2e4c2a1edde73e1a58cc2799d0f0c64fc062221f.txt",
+      "sha256": "26f0e9a5e3ee5b9a7ba51e2c2e4c2a1edde73e1a58cc2799d0f0c64fc062221f",
+      "sizeBytes": 454,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/26f0e9a5e3ee5b9a7ba51e2c2e4c2a1edde73e1a58cc2799d0f0c64fc062221f.txt"
+    },
+    {
+      "path": "notices/objects/a16f05bfa8134c8800f5ad3c9b9f60bca4010fbf148b192f40a41da253778c2f",
+      "sha256": "a16f05bfa8134c8800f5ad3c9b9f60bca4010fbf148b192f40a41da253778c2f",
+      "sizeBytes": 242,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/a16f05bfa8134c8800f5ad3c9b9f60bca4010fbf148b192f40a41da253778c2f.txt"
+    },
+    {
+      "path": "notices/objects/457f1b500e0adf6bc059edddfa78a2f62012e7c3bb43476c20e0bd23b25ba0eb",
+      "sha256": "457f1b500e0adf6bc059edddfa78a2f62012e7c3bb43476c20e0bd23b25ba0eb",
+      "sizeBytes": 2597,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/457f1b500e0adf6bc059edddfa78a2f62012e7c3bb43476c20e0bd23b25ba0eb.txt"
+    },
+    {
+      "path": "notices/objects/6d2f2c3520dfc3061ea9128a1afb843f5cfe8d7317adcefe3a45884bc06e06a1.h",
+      "sha256": "6d2f2c3520dfc3061ea9128a1afb843f5cfe8d7317adcefe3a45884bc06e06a1",
+      "sizeBytes": 7100,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/6d2f2c3520dfc3061ea9128a1afb843f5cfe8d7317adcefe3a45884bc06e06a1.txt"
+    },
+    {
+      "path": "notices/objects/2ff9df0b1da7499adc806bc0ec098ef1c7b9d361a8fd5b08a98299a1a4e88399.h",
+      "sha256": "2ff9df0b1da7499adc806bc0ec098ef1c7b9d361a8fd5b08a98299a1a4e88399",
+      "sizeBytes": 16448,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/2ff9df0b1da7499adc806bc0ec098ef1c7b9d361a8fd5b08a98299a1a4e88399.txt"
+    },
+    {
+      "path": "notices/objects/99ad45c0b546b5fd0ee3d0819ff057840a892a3d6dbacc85b757a35a43047398.h",
+      "sha256": "99ad45c0b546b5fd0ee3d0819ff057840a892a3d6dbacc85b757a35a43047398",
+      "sizeBytes": 15517,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/99ad45c0b546b5fd0ee3d0819ff057840a892a3d6dbacc85b757a35a43047398.txt"
+    },
+    {
+      "path": "notices/objects/46a65cffd1ea955132d95a8dd921640714a8d6b537d2e4e482d31145ae95b603.MIT",
+      "sha256": "46a65cffd1ea955132d95a8dd921640714a8d6b537d2e4e482d31145ae95b603",
+      "sizeBytes": 1076,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/46a65cffd1ea955132d95a8dd921640714a8d6b537d2e4e482d31145ae95b603.txt"
+    },
+    {
+      "path": "notices/objects/b6a8bf63ae2c95b0aa256ee774680d7bd18f21f457da75466f7610b3b16acc4e.txt",
+      "sha256": "b6a8bf63ae2c95b0aa256ee774680d7bd18f21f457da75466f7610b3b16acc4e",
+      "sizeBytes": 34670,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/b6a8bf63ae2c95b0aa256ee774680d7bd18f21f457da75466f7610b3b16acc4e.txt"
+    },
+    {
+      "path": "notices/objects/b85dcd3e453d05982552c52b5fc9e0bdd6d23c6f8e844b984a88af32570b0cc0.txt",
+      "sha256": "b85dcd3e453d05982552c52b5fc9e0bdd6d23c6f8e844b984a88af32570b0cc0",
+      "sizeBytes": 1078,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/b85dcd3e453d05982552c52b5fc9e0bdd6d23c6f8e844b984a88af32570b0cc0.txt"
+    },
+    {
+      "path": "notices/objects/d4b7ed0261c2c840e9ccc7d483b3b659bfddc8be797f3007da080f0c4a78d960.md",
+      "sha256": "d4b7ed0261c2c840e9ccc7d483b3b659bfddc8be797f3007da080f0c4a78d960",
+      "sizeBytes": 1995,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/d4b7ed0261c2c840e9ccc7d483b3b659bfddc8be797f3007da080f0c4a78d960.txt"
+    },
+    {
+      "path": "notices/objects/71c6915d04265772a0339bed47276942c678b45cc01534210ebe6984fd1aec65",
+      "sha256": "71c6915d04265772a0339bed47276942c678b45cc01534210ebe6984fd1aec65",
+      "sizeBytes": 13575,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/71c6915d04265772a0339bed47276942c678b45cc01534210ebe6984fd1aec65.txt"
+    },
+    {
+      "path": "notices/objects/64a68ebd98d10064bfd8f6c8dc4fa094747bd33af191f694183ce163cba5c9b5",
+      "sha256": "64a68ebd98d10064bfd8f6c8dc4fa094747bd33af191f694183ce163cba5c9b5",
+      "sizeBytes": 185,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/64a68ebd98d10064bfd8f6c8dc4fa094747bd33af191f694183ce163cba5c9b5.txt"
+    },
+    {
+      "path": "notices/objects/4eac19453ddf356478db3be6b101a6d872d0046cdc8222df1ff5c997dd4b9fbe",
+      "sha256": "4eac19453ddf356478db3be6b101a6d872d0046cdc8222df1ff5c997dd4b9fbe",
+      "sizeBytes": 21000,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/4eac19453ddf356478db3be6b101a6d872d0046cdc8222df1ff5c997dd4b9fbe.txt"
+    },
+    {
+      "path": "notices/objects/6b5086f61fe0c71564a79304ecbaa60f11fa3f3debf82f73d16a611cab102adc",
+      "sha256": "6b5086f61fe0c71564a79304ecbaa60f11fa3f3debf82f73d16a611cab102adc",
+      "sizeBytes": 2321,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/6b5086f61fe0c71564a79304ecbaa60f11fa3f3debf82f73d16a611cab102adc.txt"
+    },
+    {
+      "path": "notices/objects/ead33d2f7b5d7edd2ab4bb9fbbcdd2bfc79b609563d7047cb5da5c611eb3cf47.yml",
+      "sha256": "ead33d2f7b5d7edd2ab4bb9fbbcdd2bfc79b609563d7047cb5da5c611eb3cf47",
+      "sizeBytes": 1473,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/ead33d2f7b5d7edd2ab4bb9fbbcdd2bfc79b609563d7047cb5da5c611eb3cf47.txt"
+    },
+    {
+      "path": "notices/objects/5fb9751a87da6ebcb2d492d8787f62430a921ef56475b924b065d7fc0e7a7586",
+      "sha256": "5fb9751a87da6ebcb2d492d8787f62430a921ef56475b924b065d7fc0e7a7586",
+      "sizeBytes": 42047,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/5fb9751a87da6ebcb2d492d8787f62430a921ef56475b924b065d7fc0e7a7586.txt"
+    },
+    {
+      "path": "notices/objects/f086f362c12f3a0295ba186c8caa1d2778beb6b9a7651c499791f202c2429c0d",
+      "sha256": "f086f362c12f3a0295ba186c8caa1d2778beb6b9a7651c499791f202c2429c0d",
+      "sizeBytes": 11416,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/f086f362c12f3a0295ba186c8caa1d2778beb6b9a7651c499791f202c2429c0d.txt"
+    },
+    {
+      "path": "notices/objects/b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "sizeBytes": 11357,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1.txt"
+    },
+    {
+      "path": "notices/objects/9a5a2ebd47cd3cd8e89e4265e44f116eb52c58162644a364797c82eb4c84fb4b",
+      "sha256": "9a5a2ebd47cd3cd8e89e4265e44f116eb52c58162644a364797c82eb4c84fb4b",
+      "sizeBytes": 1734,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/9a5a2ebd47cd3cd8e89e4265e44f116eb52c58162644a364797c82eb4c84fb4b.txt"
+    },
+    {
+      "path": "notices/objects/62c641e33f3e0b00076cddbffd5694ea4ce8eaa87bf8060b5ea101fe583208c1",
+      "sha256": "62c641e33f3e0b00076cddbffd5694ea4ce8eaa87bf8060b5ea101fe583208c1",
+      "sizeBytes": 239,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/62c641e33f3e0b00076cddbffd5694ea4ce8eaa87bf8060b5ea101fe583208c1.txt"
+    },
+    {
+      "path": "notices/objects/377e5f3724fe08f8e5b694b5392b146b6d2a8fa64bde01543b0c62dc6b0ffe91",
+      "sha256": "377e5f3724fe08f8e5b694b5392b146b6d2a8fa64bde01543b0c62dc6b0ffe91",
+      "sizeBytes": 11923,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/377e5f3724fe08f8e5b694b5392b146b6d2a8fa64bde01543b0c62dc6b0ffe91.txt"
+    },
+    {
+      "path": "notices/objects/95296cdaba4b30d0d10fb334b611e638c6e216e7da626b5eb4f3241dd85946ea",
+      "sha256": "95296cdaba4b30d0d10fb334b611e638c6e216e7da626b5eb4f3241dd85946ea",
+      "sizeBytes": 11416,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/95296cdaba4b30d0d10fb334b611e638c6e216e7da626b5eb4f3241dd85946ea.txt"
+    },
+    {
+      "path": "notices/objects/c5accbbd8546e94c34aed24afe689a617627d18eed5a6c48277e48db57c23851",
+      "sha256": "c5accbbd8546e94c34aed24afe689a617627d18eed5a6c48277e48db57c23851",
+      "sizeBytes": 11356,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/c5accbbd8546e94c34aed24afe689a617627d18eed5a6c48277e48db57c23851.txt"
+    },
+    {
+      "path": "notices/objects/57814a606b4d0fb087d9a534919084b6c11b58a4174cb5a4aef200187780dc3a",
+      "sha256": "57814a606b4d0fb087d9a534919084b6c11b58a4174cb5a4aef200187780dc3a",
+      "sizeBytes": 1378,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/57814a606b4d0fb087d9a534919084b6c11b58a4174cb5a4aef200187780dc3a.txt"
+    },
+    {
+      "path": "notices/objects/cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "sizeBytes": 11358,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt"
+    },
+    {
+      "path": "notices/objects/51bd8b70710bb391f64a92a9ba55a2f4425950eeea4793a9c2877a76fce3fa3f.html",
+      "sha256": "51bd8b70710bb391f64a92a9ba55a2f4425950eeea4793a9c2877a76fce3fa3f",
+      "sizeBytes": 453949,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/51bd8b70710bb391f64a92a9ba55a2f4425950eeea4793a9c2877a76fce3fa3f.txt"
+    },
+    {
+      "path": "notices/objects/155f59997298ee336602c49f9c1110f268ac394ca2197eb02647a3555935ad52",
+      "sha256": "155f59997298ee336602c49f9c1110f268ac394ca2197eb02647a3555935ad52",
+      "sizeBytes": 1481,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/155f59997298ee336602c49f9c1110f268ac394ca2197eb02647a3555935ad52.txt"
+    },
+    {
+      "path": "notices/objects/7c28553d1d3312d65fe309f76a22ebaf33a3d76c8c1e3b98a88ee4654ecb53db",
+      "sha256": "7c28553d1d3312d65fe309f76a22ebaf33a3d76c8c1e3b98a88ee4654ecb53db",
+      "sizeBytes": 1112,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/7c28553d1d3312d65fe309f76a22ebaf33a3d76c8c1e3b98a88ee4654ecb53db.txt"
+    },
+    {
+      "path": "notices/objects/bebfe904b14301657e4e5d655c811d51fd31b97c455b9cc2d8600d6bac6cff63",
+      "sha256": "bebfe904b14301657e4e5d655c811d51fd31b97c455b9cc2d8600d6bac6cff63",
+      "sizeBytes": 2510,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/bebfe904b14301657e4e5d655c811d51fd31b97c455b9cc2d8600d6bac6cff63.txt"
+    },
+    {
+      "path": "notices/objects/100868556be0b9e6df6593886e9e1f7746cac63e1ad6b3a655e36bd23ad4f4fd.txt",
+      "sha256": "100868556be0b9e6df6593886e9e1f7746cac63e1ad6b3a655e36bd23ad4f4fd",
+      "sizeBytes": 200,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/100868556be0b9e6df6593886e9e1f7746cac63e1ad6b3a655e36bd23ad4f4fd.txt"
+    },
+    {
+      "path": "notices/objects/845efc77857d485d91fb3e0b884aaa929368c717ae8186b66fe1ed2495753243",
+      "sha256": "845efc77857d485d91fb3e0b884aaa929368c717ae8186b66fe1ed2495753243",
+      "sizeBytes": 1002,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/845efc77857d485d91fb3e0b884aaa929368c717ae8186b66fe1ed2495753243.txt"
+    },
+    {
+      "path": "notices/objects/36266a8fd073568394cb81cdb2b124f7fdae2c64c1a7ed09db34b4d22efa2951.txt",
+      "sha256": "36266a8fd073568394cb81cdb2b124f7fdae2c64c1a7ed09db34b4d22efa2951",
+      "sizeBytes": 1359,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/36266a8fd073568394cb81cdb2b124f7fdae2c64c1a7ed09db34b4d22efa2951.txt"
+    },
+    {
+      "path": "source-information.md",
+      "sha256": "ced6e920c832cb17226196eaa179c390ddf6e860007fce5c801f3d1a9ceef0c1",
+      "sizeBytes": 3324,
+      "sourcePath": "build-support/ios-interop/litert-notices/objects/ced6e920c832cb17226196eaa179c390ddf6e860007fce5c801f3d1a9ceef0c1.txt"
+    }
+  ],
+  "kind": "retained-source-built-litert-ios-notices",
+  "noticeManifestPath": "notices/manifest.json",
+  "schemaVersion": 1,
+  "sdkVersion": "0.20.0",
+  "sourceCommit": "95df4c2a932b4917ace66fcfef6c154e8d2a6699",
+  "sourceInformationPath": "source-information.md"
+}

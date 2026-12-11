@@ -1,5 +1,13 @@
 import Foundation
+#if ONDEVICE_AI_C_BRIDGE
+// ABI v1 reasons for the Kotlin-independent static bridge. The legacy Swift
+// facade below continues to expose the shared Kotlin enum without conversion.
+package enum ConstraintUnsupportedReason: Int32 {
+    case unsupportedShape = 1, unsupportedRange = 2, unsupportedFeature = 3, unavailableBackend = 4
+}
+#else
 import OnDeviceAI
+#endif
 
 /// The native boundary accepts only the same bounded, closed schema profile as
 /// the shared IR. Keep values ordered and numbers lexical until their ranges are checked.

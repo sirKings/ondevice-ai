@@ -17,6 +17,7 @@ dependencyResolutionManagement {
 rootProject.name = "ondevice-ai"
 include(":core", ":routing", ":runtime", ":testkit")
 include(":adapter-apple")
+include(":adapter-apple-ios", ":adapter-onnx-ios", ":adapter-litert-ios")
 include(":adapter-gemini", ":adapter-mlkit")
 include(":adapter-gemini-firebase")
 include(":model-management")

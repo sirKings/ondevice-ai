@@ -5,6 +5,7 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import struct
 import tempfile
 import unittest
 from unittest import mock
@@ -15,9 +16,9 @@ import zipfile
 import audit_staging as audit
 
 
-def zipped(entries):
+def zipped(entries, compression=zipfile.ZIP_DEFLATED):
     output = io.BytesIO()
-    with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+    with zipfile.ZipFile(output, "w", compression=compression) as archive:
         for name, data in entries.items():
             archive.writestr(name, data)
     return output.getvalue()
@@ -39,6 +40,40 @@ def documentation_pages(module="core", namespace="dev.ondevice.ai.core", declara
             '<p>Application-owned provider contract.</p></div></body></html>').encode(),
         "scripts/navigation.js": b"/* navigation asset */",
     }
+
+
+class IosOnlyPublicationMatrixTests(unittest.TestCase):
+    def test_ios_only_modules_have_root_and_two_native_publications(self):
+        modules = {"adapter-apple-ios", "adapter-onnx-ios", "adapter-litert-ios"}
+        self.assertEqual(modules, audit.IOS_ONLY)
+        self.assertTrue(modules <= set(audit.LIBRARIES))
+        publications = audit.expected_publications()
+        self.assertEqual(97, len(publications))
+        for module in modules:
+            actual = {artifact for artifact, owner in publications.items() if owner == module}
+            self.assertEqual({module, module + "-iosarm64", module + "-iossimulatorarm64"}, actual)
+            self.assertEqual("jar", audit.expected_packaging(module))
+            self.assertEqual("klib", audit.expected_packaging(module + "-iosarm64"))
+            self.assertEqual("klib", audit.expected_packaging(module + "-iossimulatorarm64"))
+        for module in ("adapter-apple", "adapter-onnx", "adapter-litert"):
+            self.assertEqual({module + suffix for suffix in ("", "-android", "-jvm", "-iosarm64", "-iossimulatorarm64")},
+                             {artifact for artifact, owner in publications.items() if owner == module})
+
+    def test_native_classifiers_and_vendor_pins_use_only_new_runtime_coordinates(self):
+        self.assertEqual({"adapter-apple-ios-iosarm64", "adapter-apple-ios-iossimulatorarm64",
+                          "adapter-onnx-ios-iosarm64", "adapter-onnx-ios-iossimulatorarm64",
+                          "adapter-litert-ios-iosarm64", "adapter-litert-ios-iossimulatorarm64"}, audit.NATIVE_BRIDGE_ARTIFACTS)
+        self.assertEqual({"adapter-onnx-ios-iosarm64", "adapter-onnx-ios-iossimulatorarm64"},
+                         {key[1] for key in audit.PINNED_VENDOR_ENTRIES})
+        self.assertEqual({"dev.ondevice.ai", "io.github.sirkings.ondeviceai"}, {key[0] for key in audit.PINNED_VENDOR_ENTRIES})
+        self.assertEqual({audit.NATIVE_BRIDGE_CLASSIFIER}, {key[2] for key in audit.PINNED_VENDOR_ENTRIES})
+        self.assertEqual({"adapter-litert-ios-iosarm64", "adapter-litert-ios-iossimulatorarm64"},
+                         {key[1] for key in audit.PINNED_SOURCE_BUILT_ENTRIES})
+        self.assertEqual({"dev.ondevice.ai", "io.github.sirkings.ondeviceai"}, {key[0] for key in audit.PINNED_SOURCE_BUILT_ENTRIES})
+        self.assertEqual({audit.NATIVE_BRIDGE_CLASSIFIER}, {key[2] for key in audit.PINNED_SOURCE_BUILT_ENTRIES})
+        self.assertEqual(("dev.ondevice.ai.apple", ("IosAppleBackend",)), audit.DOCUMENTATION_MODULES["adapter-apple-ios"])
+        self.assertEqual(("dev.ondevice.ai.onnx", ("IosOnnxEmbeddingBackend",)), audit.DOCUMENTATION_MODULES["adapter-onnx-ios"])
+        self.assertEqual(("dev.ondevice.ai.litert", ("IosLiteRtBackend",)), audit.DOCUMENTATION_MODULES["adapter-litert-ios"])
 
 
 class StagingAuditTests(unittest.TestCase):
@@ -67,7 +102,8 @@ class StagingAuditTests(unittest.TestCase):
 
     def publish(self, artifact, empty_sources=False):
         self.files[artifact] = {}
-        extension = "aar" if artifact.endswith("-android") else "klib" if "-ios" in artifact else "jar"
+        extension = audit.expected_packaging(artifact)
+        library = audit.expected_publications()[artifact]
         main_entries = {"default/manifest": b"compiler_version=2.4.21"}
         if extension != "klib":
             main_entries["META-INF/LICENSE"] = self.sdk_license
@@ -87,10 +123,10 @@ class StagingAuditTests(unittest.TestCase):
             data = path.read_bytes()
             references.append({"name": alias, "url": alias, "size": len(data),
                                **{algorithm: hashlib.new(algorithm, data).hexdigest() for algorithm in ("sha256", "sha512", "sha1", "md5")}})
-        module = {"formatVersion": "1.1", "component": {"group": "dev.ondevice.ai", "module": "core", "version": "0.1.0-SNAPSHOT"},
+        module = {"formatVersion": "1.1", "component": {"group": "dev.ondevice.ai", "module": library, "version": "0.1.0-SNAPSHOT"},
                   "variants": [{"name": "fixtureApi", "files": references}]}
-        if artifact != "core":
-            module["component"]["url"] = "../../core/0.1.0-SNAPSHOT/core-0.1.0-SNAPSHOT.module"
+        if artifact != library:
+            module["component"]["url"] = "../../" + library + "/0.1.0-SNAPSHOT/" + library + "-0.1.0-SNAPSHOT.module"
         self.put(artifact, "module", "", json.dumps(module).encode())
         self.metadata(artifact)
 
@@ -303,6 +339,57 @@ class StagingAuditTests(unittest.TestCase):
             finally:
                 self.root, self.files = original_root, original_files
 
+    def test_ios_only_common_sources_may_be_empty_but_native_sources_are_required(self):
+        original_root, original_files = self.root, self.files
+        self.root, self.files = self.root / "ios-only", {}
+        try:
+            with mock.patch.object(audit, "LIBRARIES", ("adapter-apple-ios", "adapter-onnx-ios", "adapter-litert-ios")):
+                for artifact, library in audit.expected_publications().items():
+                    self.publish(artifact, empty_sources=artifact == library)
+                for mode in ("snapshot", "release"):
+                    fixture = self.release_fixture() if mode == "release" else None
+                    result = self.release_result(fixture) if fixture else self.result()
+                    self.assertEqual("passed", result["status"])
+                    self.assertEqual(9, result["selectedPublicationCount"])
+                    for source in result["sourceJars"]:
+                        common = source["artifact"] in audit.IOS_ONLY
+                        self.assertEqual(common, source["intentionalEmptyCommonSources"])
+                        self.assertEqual(0 if common else 1, source["sourceEntries"])
+                    target = "adapter-onnx-ios-iossimulatorarm64"
+                    path = fixture[3][(target, "jar", "sources")] if fixture else self.target(target, "jar", "sources")
+                    original = path.read_bytes()
+                    self.save(path, zipped({"META-INF/LICENSE": self.sdk_license, "README.txt": b"no Kotlin source"}))
+                    failed = self.release_result(fixture) if fixture else self.result()
+                    self.has(failed, "source_jar_contains_no_source_files")
+                    row = next(row for row in failed["sourceJars"] if row["artifact"] == target)
+                    self.assertFalse(row["intentionalEmptyCommonSources"])
+                    self.save(path, original)
+        finally:
+            self.root, self.files = original_root, original_files
+
+    def test_ios_only_documentation_requires_the_native_class_anchors(self):
+        original_root, original_files = self.root, self.files
+        self.root, self.files = self.root / "ios-only-docs", {}
+        try:
+            with mock.patch.object(audit, "LIBRARIES", ("adapter-apple-ios", "adapter-onnx-ios", "adapter-litert-ios")):
+                for artifact, library in audit.expected_publications().items():
+                    self.publish(artifact, empty_sources=artifact == library)
+                    namespace, anchors = audit.DOCUMENTATION_MODULES[library]
+                    self.put(artifact, "jar", "javadoc", zipped({"META-INF/LICENSE": self.sdk_license,
+                                                               **documentation_pages(library, namespace, anchors[0])}))
+                    self.metadata(artifact)
+                for fixture in (None, self.release_fixture()):
+                    result = self.documentation_result(fixture)
+                    self.assertEqual("passed", result["status"])
+                    self.assertEqual(9, result["documentationValidation"]["identityVerifiedArchiveCount"])
+                fixture = self.release_fixture()
+                self.save(fixture[3][("adapter-apple-ios", "jar", "javadoc")],
+                          zipped({"META-INF/LICENSE": self.sdk_license,
+                                  **documentation_pages("adapter-apple-ios", "dev.ondevice.ai.apple", "AppleProvider")}))
+                self.has(self.documentation_result(fixture), "documentation_archive_missing_public_module_declaration")
+        finally:
+            self.root, self.files = original_root, original_files
+
     def test_archive_byte_and_recursion_bounds_fail_closed(self):
         auditor = audit.Auditor(self.root)
         with mock.patch.object(audit, "MAX_ENTRY_BYTES", 16):
@@ -311,6 +398,317 @@ class StagingAuditTests(unittest.TestCase):
         nested = zipped({"inner.jar": zipped({"inner.jar": zipped({"inner.jar": zipped({"data.txt": b"bounded"})})})})
         auditor.archive(nested, "recursive.jar")
         self.assertTrue(any(row["classification"] == "nested_archive_scan_depth_exceeded" for row in auditor.findings))
+
+    def native_pins(self, payload):
+        return {(group, artifact, audit.NATIVE_BRIDGE_CLASSIFIER, name): (len(payload), hashlib.sha256(payload).hexdigest())
+                for group in ("dev.ondevice.ai", "io.github.sirkings.ondeviceai")
+                for artifact, name in (
+                    ("adapter-onnx-ios-iosarm64", "default/targets/ios_arm64/included/libonnxruntime.a"),
+                    ("adapter-onnx-ios-iossimulatorarm64", "default/targets/ios_simulator_arm64/included/libonnxruntime.a"))}
+
+    def native_archive(self, raw, artifact="adapter-onnx-ios-iosarm64", extension="klib", classifier=None, group="dev.ondevice.ai", depth=0):
+        auditor = audit.Auditor(self.root, group=group)
+        auditor.archive(raw, "authored-native.klib", depth,
+                        publication=(artifact, extension, audit.NATIVE_BRIDGE_CLASSIFIER if classifier is None else classifier),
+                        scan_container=True)
+        return auditor
+
+    def test_native_classifier_selection_is_exact_for_snapshot_and_release(self):
+        with mock.patch.object(audit, "LIBRARIES", ("core", "adapter-apple", "adapter-onnx", "adapter-litert", "adapter-apple-ios", "adapter-onnx-ios", "adapter-litert-ios")):
+            for artifact in audit.expected_publications():
+                if artifact not in self.files:
+                    self.publish(artifact)
+            for mode in ("snapshot", "release"):
+                for artifact in audit.NATIVE_BRIDGE_ARTIFACTS:
+                    with self.subTest(mode=mode, artifact=artifact):
+                        self.put(artifact, "klib", audit.NATIVE_BRIDGE_CLASSIFIER, zipped({"default/manifest": b"native fixture"}))
+                        self.metadata(artifact)
+                        if mode == "release":
+                            root, group, version, _ = self.release_fixture()
+                            auditor = audit.Auditor(root, group, version)
+                        else:
+                            auditor = audit.Auditor(self.root)
+                        auditor.inventory()
+                        selected = auditor.selected[artifact]["files"].values()
+                        self.assertIn(("klib", audit.NATIVE_BRIDGE_CLASSIFIER), {(row[1], row[2]) for row in selected})
+                        self.assertFalse(auditor.findings)
+
+    def test_native_classifier_rejects_other_artifacts_extensions_and_spelling(self):
+        with mock.patch.object(audit, "LIBRARIES", ("core", "adapter-apple", "adapter-onnx", "adapter-litert", "adapter-apple-ios", "adapter-onnx-ios", "adapter-litert-ios")):
+            for artifact in audit.expected_publications():
+                if artifact not in self.files:
+                    self.publish(artifact)
+            for artifact, extension, classifier in (
+                ("core-iosarm64", "klib", audit.NATIVE_BRIDGE_CLASSIFIER),
+                ("adapter-apple-iosarm64", "klib", audit.NATIVE_BRIDGE_CLASSIFIER),
+                ("adapter-apple-iossimulatorarm64", "klib", audit.NATIVE_BRIDGE_CLASSIFIER),
+                ("adapter-onnx-iosarm64", "klib", audit.NATIVE_BRIDGE_CLASSIFIER),
+                ("adapter-onnx-iossimulatorarm64", "klib", audit.NATIVE_BRIDGE_CLASSIFIER),
+                ("adapter-litert-iosarm64", "klib", audit.NATIVE_BRIDGE_CLASSIFIER),
+                ("adapter-litert-iossimulatorarm64", "klib", audit.NATIVE_BRIDGE_CLASSIFIER),
+                ("adapter-onnx-ios", "klib", audit.NATIVE_BRIDGE_CLASSIFIER),
+                ("adapter-onnx", "klib", audit.NATIVE_BRIDGE_CLASSIFIER),
+                ("adapter-onnx-jvm", "klib", audit.NATIVE_BRIDGE_CLASSIFIER),
+                ("adapter-apple-ios-iosarm64", "jar", audit.NATIVE_BRIDGE_CLASSIFIER),
+                ("adapter-onnx-ios-iossimulatorarm64", "klib", "cinterop-nativebridge"),
+            ):
+                with self.subTest(artifact=artifact, extension=extension, classifier=classifier):
+                    self.put(artifact, extension, classifier, zipped({"default/manifest": b"native fixture"}))
+                    self.metadata(artifact)
+                    auditor = audit.Auditor(self.root)
+                    auditor.inventory()
+                    self.assertTrue(any(row["classification"] == "invalid_or_unbounded_maven_metadata" for row in auditor.findings))
+                    fixture = self.release_fixture()
+                    auditor = audit.Auditor(*fixture[:3])
+                    auditor.inventory()
+                    self.assertTrue(any(row["classification"] == "unexpected_release_publication_file" for row in auditor.findings))
+                    alias = artifact + "-0.1.0-SNAPSHOT-" + classifier + "." + extension
+                    del self.files[artifact][alias]
+                    self.metadata(artifact)
+
+    def test_exact_native_vendor_bytes_are_verified_without_scanning_as_first_party(self):
+        vendor = b"authored original ar /home/vendor-builder/original/object.o\0"
+        own = b"compiler_version=2.4.21"
+        for group in ("dev.ondevice.ai", "io.github.sirkings.ondeviceai"):
+            for artifact, name in (("adapter-onnx-ios-iosarm64", "default/targets/ios_arm64/included/libonnxruntime.a"),
+                                   ("adapter-onnx-ios-iossimulatorarm64", "default/targets/ios_simulator_arm64/included/libonnxruntime.a")):
+                for compression in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED):
+                    with self.subTest(group=group, artifact=artifact, compression=compression), \
+                            mock.patch.object(audit, "PINNED_VENDOR_ENTRIES", self.native_pins(vendor)), \
+                            mock.patch.object(audit, "MAX_ENTRY_BYTES", 32):
+                        auditor = self.native_archive(zipped({name: vendor, "default/manifest": own}, compression), artifact=artifact, group=group)
+                        self.assertFalse(auditor.findings)
+                        self.assertEqual(1, auditor.counts["verifiedVendorEntries"])
+                        self.assertEqual(len(vendor), auditor.counts["verifiedVendorEntryBytes"])
+                        self.assertEqual(len(own), auditor.counts["scannedEntryBytes"])
+                        self.assertEqual(len(vendor) + len(own), auditor.counts["inspectedEntryBytes"])
+
+    def test_native_vendor_mutation_moved_member_and_fake_coordinate_fail_closed(self):
+        vendor = b"authored ar /home/vendor-builder/original/object.o\0"
+        name = "default/targets/ios_arm64/included/libonnxruntime.a"
+        mutations = [({name: vendor[:-1] + b"!"}, {}, "native_vendor_entry_pin_mismatch"),
+                     ({name: vendor + b"!"}, {}, "native_vendor_entry_pin_mismatch"),
+                     ({"moved/libonnxruntime.a": vendor}, {}, "native_vendor_entry_missing"),
+                     ({name: vendor}, {"artifact": "core-iosarm64"}, "native_vendor_entry_coordinate_mismatch"),
+                     ({name: vendor}, {"artifact": "adapter-onnx-iosarm64"}, "native_vendor_entry_coordinate_mismatch"),
+                     ({name: vendor}, {"artifact": "adapter-onnx-iossimulatorarm64"}, "native_vendor_entry_coordinate_mismatch"),
+                     ({name: vendor}, {"group": "org.example.fake"}, "native_vendor_entry_coordinate_mismatch"),
+                     ({name: vendor}, {"extension": "jar"}, "native_vendor_entry_coordinate_mismatch"),
+                     ({name: vendor}, {"classifier": ""}, "native_vendor_entry_coordinate_mismatch"),
+                     ({name: vendor}, {"artifact": "adapter-onnx-ios-iossimulatorarm64"}, "native_vendor_entry_coordinate_mismatch"),
+                     ({name: vendor}, {"depth": 1}, "native_vendor_entry_coordinate_mismatch")]
+        with mock.patch.object(audit, "PINNED_VENDOR_ENTRIES", self.native_pins(vendor)):
+            for entries, arguments, classification in mutations:
+                with self.subTest(arguments=arguments, classification=classification):
+                    auditor = self.native_archive(zipped(entries, zipfile.ZIP_STORED), **arguments)
+                    self.assertIn(classification, {row["classification"] for row in auditor.findings})
+                    self.assertEqual(0, auditor.counts["verifiedVendorEntries"])
+                    self.assertTrue(any(row["classification"] == "absolute_home_or_workspace_path" for row in auditor.findings))
+
+    def test_native_vendor_streaming_hard_cap_and_shared_total_bound(self):
+        vendor = b"authored ar" * 400
+        name = "default/targets/ios_arm64/included/libonnxruntime.a"
+        with mock.patch.object(audit, "PINNED_VENDOR_ENTRIES", self.native_pins(vendor)), \
+                mock.patch.object(audit, "VENDOR_HASH_CHUNK_BYTES", 17):
+            auditor = self.native_archive(zipped({name: vendor}))
+            self.assertFalse(auditor.findings)
+            self.assertEqual(len(vendor), auditor.counts["vendorEntryBytesRead"])
+            with mock.patch.object(audit, "MAX_PINNED_VENDOR_ENTRY_BYTES", len(vendor) - 1):
+                auditor = self.native_archive(zipped({name: vendor}))
+                self.assertIn("archive_content_scan_bound_exceeded", {row["classification"] for row in auditor.findings})
+                self.assertEqual(0, auditor.counts["vendorEntryBytesRead"])
+            for entries in ({name: vendor, "other.a": b"own bytes"}, {"other.a": b"own bytes", name: vendor}):
+                with mock.patch.object(audit, "MAX_TOTAL_BYTES", len(vendor) + 8):
+                    auditor = self.native_archive(zipped(entries))
+                    self.assertIn("archive_content_scan_bound_exceeded", {row["classification"] for row in auditor.findings})
+                    self.assertLessEqual(auditor.counts["inspectedEntryBytes"], len(vendor) + 8)
+
+    def test_other_native_entries_and_unindexed_container_tail_are_still_scanned(self):
+        vendor = b"authored ar /home/vendor-builder/original/object.o\0"
+        own = b"/Users/first-party-builder/work/NewCode.swift"
+        name = "default/targets/ios_arm64/included/libonnxruntime.a"
+        with mock.patch.object(audit, "PINNED_VENDOR_ENTRIES", self.native_pins(vendor)):
+            for data in (zipped({name: vendor, "default/targets/ios_arm64/included/new.a": own}, zipfile.ZIP_STORED),
+                         zipped({name: vendor}, zipfile.ZIP_STORED) + own):
+                auditor = self.native_archive(data)
+                self.assertEqual(1, auditor.counts["verifiedVendorEntries"])
+                self.assertTrue(any(row["classification"] == "absolute_home_or_workspace_path" for row in auditor.findings))
+                self.assertNotIn("first-party-builder", json.dumps(auditor.findings))
+            with mock.patch.object(audit, "MAX_ENTRY_BYTES", 16):
+                auditor = self.native_archive(zipped({name: vendor, "default/included/new.a": bytes(17)}))
+                self.assertTrue(any(row["classification"] == "archive_content_scan_bound_exceeded" for row in auditor.findings))
+
+    def test_new_apple_and_unpinned_litert_archives_get_no_vendor_or_size_exemption(self):
+        for artifact, archive_name in (("adapter-apple-ios-iosarm64", "libOnDeviceAIAppleBridge.a"),
+                                       ("adapter-litert-ios-iosarm64", "libUnpinnedLiteRT.a")):
+            name = "default/targets/ios_arm64/included/" + archive_name
+            auditor = self.native_archive(zipped({name: b"/home/new-builder/source/NewCode.cc"}, zipfile.ZIP_STORED), artifact=artifact)
+            self.assertEqual(0, auditor.counts["verifiedVendorEntries"])
+            self.assertTrue(any(row["classification"] == "absolute_home_or_workspace_path" for row in auditor.findings))
+            with mock.patch.object(audit, "MAX_ENTRY_BYTES", 16):
+                auditor = self.native_archive(zipped({name: bytes(17)}), artifact=artifact)
+                self.assertTrue(any(row["classification"] == "archive_content_scan_bound_exceeded" for row in auditor.findings))
+
+    def source_built_pins(self, payload):
+        return {(group, artifact, audit.NATIVE_BRIDGE_CLASSIFIER, name): (len(payload), hashlib.sha256(payload).hexdigest())
+                for group in ("dev.ondevice.ai", "io.github.sirkings.ondeviceai")
+                for artifact, name in (
+                    ("adapter-litert-ios-iosarm64", "default/targets/ios_arm64/included/libLiteRTLMCPU.a"),
+                    ("adapter-litert-ios-iossimulatorarm64", "default/targets/ios_simulator_arm64/included/libLiteRTLMCPU.a"))}
+
+    def test_exact_source_built_native_size_allowance_still_scans_all_bytes(self):
+        payload = b"authored source-built derivative object bytes" * 2
+        own = b"other metadata"
+        for group in ("dev.ondevice.ai", "io.github.sirkings.ondeviceai"):
+            for artifact, name in (("adapter-litert-ios-iosarm64", "default/targets/ios_arm64/included/libLiteRTLMCPU.a"),
+                                   ("adapter-litert-ios-iossimulatorarm64", "default/targets/ios_simulator_arm64/included/libLiteRTLMCPU.a")):
+                for compression in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED):
+                    with self.subTest(group=group, artifact=artifact, compression=compression), \
+                            mock.patch.object(audit, "PINNED_SOURCE_BUILT_ENTRIES", self.source_built_pins(payload)), \
+                            mock.patch.object(audit, "MAX_ENTRY_BYTES", 32):
+                        auditor = self.native_archive(zipped({name: payload, "default/manifest": own}, compression), artifact=artifact, group=group)
+                        self.assertFalse(auditor.findings)
+                        self.assertEqual(1, auditor.counts["verifiedSourceBuiltEntries"])
+                        self.assertEqual(len(payload), auditor.counts["verifiedSourceBuiltEntryBytes"])
+                        self.assertEqual(len(payload) + len(own), auditor.counts["scannedEntryBytes"])
+                        self.assertEqual(len(payload) + len(own), auditor.counts["inspectedEntryBytes"])
+                        self.assertEqual(0, auditor.counts["verifiedVendorEntries"])
+
+    def test_source_built_hash_pin_never_exempts_secret_or_publisher_path_recognition(self):
+        name = "default/targets/ios_arm64/included/libLiteRTLMCPU.a"
+        for payload, classification in ((b"-----BEGIN " + b"PRIVATE KEY-----", "private_key_material"),
+                                         (b"/home/source-publisher/work/NewCode.cc", "absolute_home_or_workspace_path")):
+            for compression in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED):
+                with self.subTest(classification=classification, compression=compression), \
+                        mock.patch.object(audit, "PINNED_SOURCE_BUILT_ENTRIES", self.source_built_pins(payload)), \
+                        mock.patch.object(audit, "MAX_ENTRY_BYTES", 16):
+                    auditor = self.native_archive(zipped({name: payload}, compression), artifact="adapter-litert-ios-iosarm64")
+                    self.assertEqual(1, auditor.counts["verifiedSourceBuiltEntries"])
+                    self.assertEqual(len(payload), auditor.counts["scannedEntryBytes"])
+                    self.assertIn(classification, {row["classification"] for row in auditor.findings})
+                    self.assertNotIn(payload.decode(), json.dumps(auditor.findings))
+
+    def test_source_built_mutation_moved_entry_and_fake_coordinates_fail_closed(self):
+        payload = b"authored source-built derivative object bytes"
+        name = "default/targets/ios_arm64/included/libLiteRTLMCPU.a"
+        cases = [({name: payload[:-1] + b"!"}, {}, "native_source_built_entry_pin_mismatch"),
+                 ({name: payload + b"!"}, {}, "native_source_built_entry_pin_mismatch"),
+                 ({"moved/libLiteRTLMCPU.a": payload}, {}, "native_source_built_entry_missing"),
+                 ({name: payload}, {"group": "org.example.fake"}, "native_source_built_entry_coordinate_mismatch"),
+                 ({name: payload}, {"artifact": "adapter-litert-iosarm64"}, "native_source_built_entry_coordinate_mismatch"),
+                 ({name: payload}, {"artifact": "adapter-apple-ios-iosarm64"}, "native_source_built_entry_coordinate_mismatch"),
+                 ({name: payload}, {"artifact": "adapter-litert-ios-iossimulatorarm64"}, "native_source_built_entry_coordinate_mismatch"),
+                 ({name: payload}, {"extension": "jar"}, "native_source_built_entry_coordinate_mismatch"),
+                 ({name: payload}, {"classifier": ""}, "native_source_built_entry_coordinate_mismatch"),
+                 ({name: payload}, {"depth": 1}, "native_source_built_entry_coordinate_mismatch")]
+        with mock.patch.object(audit, "PINNED_SOURCE_BUILT_ENTRIES", self.source_built_pins(payload)):
+            for entries, arguments, classification in cases:
+                with self.subTest(arguments=arguments, classification=classification):
+                    auditor = self.native_archive(zipped(entries), artifact=arguments.pop("artifact", "adapter-litert-ios-iosarm64"), **arguments)
+                    self.assertEqual(0, auditor.counts["verifiedSourceBuiltEntries"])
+                    self.assertIn(classification, {row["classification"] for row in auditor.findings})
+
+    def test_source_built_hard_cap_and_shared_total_do_not_raise_generic_entry_bound(self):
+        payload = b"authored source-built derivative object bytes"
+        name = "default/targets/ios_arm64/included/libLiteRTLMCPU.a"
+        with mock.patch.object(audit, "PINNED_SOURCE_BUILT_ENTRIES", self.source_built_pins(payload)):
+            with mock.patch.object(audit, "MAX_PINNED_SOURCE_BUILT_ENTRY_BYTES", len(payload) - 1):
+                auditor = self.native_archive(zipped({name: payload}), artifact="adapter-litert-ios-iosarm64")
+                self.assertEqual(0, auditor.counts["scannedEntryBytes"])
+                self.assertIn("archive_content_scan_bound_exceeded", {row["classification"] for row in auditor.findings})
+            for entries in ({name: payload, "other.a": b"own bytes"}, {"other.a": b"own bytes", name: payload}):
+                with mock.patch.object(audit, "MAX_TOTAL_BYTES", len(payload) + 8):
+                    auditor = self.native_archive(zipped(entries), artifact="adapter-litert-ios-iosarm64")
+                    self.assertLessEqual(auditor.counts["inspectedEntryBytes"], len(payload) + 8)
+                    self.assertIn("archive_content_scan_bound_exceeded", {row["classification"] for row in auditor.findings})
+            with mock.patch.object(audit, "MAX_ENTRY_BYTES", 16):
+                auditor = self.native_archive(zipped({name: payload, "new.a": bytes(17)}), artifact="adapter-litert-ios-iosarm64")
+                self.assertEqual(1, auditor.counts["verifiedSourceBuiltEntries"])
+                self.assertIn("archive_content_scan_bound_exceeded", {row["classification"] for row in auditor.findings})
+        self.assertEqual(16_777_216, audit.MAX_ENTRY_BYTES)
+
+    def test_source_built_and_original_vendor_bytes_share_one_total_limit(self):
+        payload = b"authored source-built derivative object bytes"
+        vendor = b"authored original vendor object"
+        name = "default/targets/ios_arm64/included/libLiteRTLMCPU.a"
+        vendor_name = "default/targets/ios_arm64/included/libonnxruntime.a"
+        with mock.patch.object(audit, "PINNED_SOURCE_BUILT_ENTRIES", self.source_built_pins(payload)), \
+                mock.patch.object(audit, "PINNED_VENDOR_ENTRIES", self.native_pins(vendor)), \
+                mock.patch.object(audit, "MAX_TOTAL_BYTES", len(payload) + len(vendor) - 1):
+            for first, second in ((("adapter-onnx-ios-iosarm64", {vendor_name: vendor}),
+                                    ("adapter-litert-ios-iosarm64", {name: payload})),
+                                   (("adapter-litert-ios-iosarm64", {name: payload}),
+                                    ("adapter-onnx-ios-iosarm64", {vendor_name: vendor}))):
+                auditor = audit.Auditor(self.root)
+                for artifact, entries in (first, second):
+                    auditor.archive(zipped(entries), "authored.klib", publication=(artifact, "klib", audit.NATIVE_BRIDGE_CLASSIFIER))
+                self.assertLessEqual(auditor.counts["inspectedEntryBytes"], len(payload) + len(vendor) - 1)
+                self.assertIn("archive_content_scan_bound_exceeded", {row["classification"] for row in auditor.findings})
+
+    def test_source_built_pin_does_not_hide_unindexed_container_tail(self):
+        payload = b"authored source-built derivative object bytes"
+        name = "default/targets/ios_arm64/included/libLiteRTLMCPU.a"
+        with mock.patch.object(audit, "PINNED_SOURCE_BUILT_ENTRIES", self.source_built_pins(payload)):
+            marker = b"-----BEGIN " + b"PRIVATE KEY-----"
+            auditor = self.native_archive(zipped({name: payload}) + marker, artifact="adapter-litert-ios-iosarm64")
+        self.assertEqual(1, auditor.counts["verifiedSourceBuiltEntries"])
+        self.assertIn("private_key_material", {row["classification"] for row in auditor.findings})
+
+    def test_trailing_secret_inside_declared_deflate_span_cannot_use_vendor_exemption(self):
+        vendor = b"authored ar /home/vendor-builder/original/object.o\0"
+        name = "default/targets/ios_arm64/included/libonnxruntime.a"
+        original = zipped({name: vendor})
+        with zipfile.ZipFile(io.BytesIO(original)) as archive:
+            entry = archive.infolist()[0]
+            header = struct.unpack_from("<4s5H3I2H", original, entry.header_offset)
+            end = entry.header_offset + 30 + header[-2] + header[-1] + entry.compress_size
+            central = archive.start_dir
+        secret = b"-----BEGIN " + b"PRIVATE KEY-----"
+        mutated = bytearray(original[:end] + secret + original[end:])
+        struct.pack_into("<I", mutated, entry.header_offset + 18, entry.compress_size + len(secret))
+        struct.pack_into("<I", mutated, central + len(secret) + 20, entry.compress_size + len(secret))
+        eocd = mutated.rfind(b"PK\x05\x06")
+        struct.pack_into("<I", mutated, eocd + 16, central + len(secret))
+        # Python's reader accepts this ignored trailing compressed data; our pin
+        # verifier must bind the entire exempted span, not only decoded bytes.
+        with zipfile.ZipFile(io.BytesIO(mutated)) as archive:
+            self.assertEqual(vendor, archive.read(name))
+        with mock.patch.object(audit, "PINNED_VENDOR_ENTRIES", self.native_pins(vendor)):
+            auditor = self.native_archive(bytes(mutated))
+        self.assertEqual(0, auditor.counts["verifiedVendorEntries"])
+        self.assertIn("native_vendor_entry_pin_mismatch", {row["classification"] for row in auditor.findings})
+        self.assertIn("private_key_material", {row["classification"] for row in auditor.findings})
+
+    def test_vendor_exemption_rejects_encryption_unknown_encoding_header_mismatch_and_overlap(self):
+        vendor = b"authored ar /home/vendor-builder/original/object.o\0"
+        name = "default/targets/ios_arm64/included/libonnxruntime.a"
+        with mock.patch.object(audit, "PINNED_VENDOR_ENTRIES", self.native_pins(vendor)):
+            original = zipped({name: vendor}, zipfile.ZIP_STORED)
+            with zipfile.ZipFile(io.BytesIO(original)) as archive:
+                central = archive.start_dir
+            encrypted = bytearray(original)
+            struct.pack_into("<H", encrypted, 6, 1)
+            struct.pack_into("<H", encrypted, central + 8, 1)
+            wrong_size = bytearray(original)
+            struct.pack_into("<I", wrong_size, 22, len(vendor) - 1)
+            overlapping = bytearray(zipped({"before.bin": b"own", name: vendor}, zipfile.ZIP_STORED))
+            with zipfile.ZipFile(io.BytesIO(overlapping)) as archive:
+                first, second = archive.infolist()
+                first_central = archive.start_dir
+            struct.pack_into("<I", overlapping, first_central + 20, second.header_offset + 1)
+            for raw in (bytes(encrypted), bytes(wrong_size), zipped({name: vendor}, zipfile.ZIP_BZIP2)):
+                auditor = self.native_archive(raw)
+                self.assertEqual(0, auditor.counts["verifiedVendorEntries"])
+                self.assertIn("native_vendor_entry_pin_mismatch", {row["classification"] for row in auditor.findings})
+            # The normal ZIP reader also rejects the preceding overlapping entry;
+            # directly exercise the vendor verifier so its own span guard is bound.
+            with zipfile.ZipFile(io.BytesIO(overlapping)) as archive:
+                entries = archive.infolist()
+                auditor = audit.Auditor(self.root)
+                pin = self.native_pins(vendor)[("dev.ondevice.ai", "adapter-onnx-ios-iosarm64", audit.NATIVE_BRIDGE_CLASSIFIER, name)]
+                self.assertIsNone(auditor.verify_vendor_entry(bytes(overlapping), archive, entries, entries[1], pin, "authored-native.klib"))
+                self.assertEqual(0, auditor.counts["verifiedVendorEntries"])
+                self.assertIn("native_vendor_entry_pin_mismatch", {row["classification"] for row in auditor.findings})
 
     def test_duplicate_and_traversal_zip_entries_are_rejected_without_extraction(self):
         output = io.BytesIO()

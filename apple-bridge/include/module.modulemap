@@ -1,0 +1,4 @@
+module COnDeviceAIAppleBridge {
+    header "OnDeviceAIAppleBridge.h"
+    export *
+}

@@ -83,4 +83,6 @@ final class dev.ondevice.ai.apple/AppleProvider : dev.ondevice.ai.core/Constrain
     final suspend fun checkConstraint(dev.ondevice.ai.core/JsonOutputConstraint): dev.ondevice.ai.core/ConstraintSupport // dev.ondevice.ai.apple/AppleProvider.checkConstraint|checkConstraint(dev.ondevice.ai.core.JsonOutputConstraint){}[0]
     final suspend fun countTokens(dev.ondevice.ai.core/GenerationRequest): dev.ondevice.ai.core/TokenCount // dev.ondevice.ai.apple/AppleProvider.countTokens|countTokens(dev.ondevice.ai.core.GenerationRequest){}[0]
     final suspend fun status(): dev.ondevice.ai.core/ProviderStatus // dev.ondevice.ai.apple/AppleProvider.status|status(){}[0]
+
+    final object Companion // dev.ondevice.ai.apple/AppleProvider.Companion|null[0]
 }

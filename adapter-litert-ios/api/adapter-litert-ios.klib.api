@@ -1,0 +1,45 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <dev.ondevice.ai:adapter-litert-ios>
+final class dev.ondevice.ai.litert/IosLiteRtBackend : dev.ondevice.ai.litert/LiteRtStructuredBackend { // dev.ondevice.ai.litert/IosLiteRtBackend|null[0]
+    constructor <init>(kotlinx.coroutines/CoroutineDispatcher = ...) // dev.ondevice.ai.litert/IosLiteRtBackend.<init>|<init>(kotlinx.coroutines.CoroutineDispatcher){}[0]
+
+    final fun countStructuredTokens(kotlin/String, kotlin/String, dev.ondevice.ai.litert/LiteRtTokenCountCallback): dev.ondevice.ai.litert/LiteRtOperation // dev.ondevice.ai.litert/IosLiteRtBackend.countStructuredTokens|countStructuredTokens(kotlin.String;kotlin.String;dev.ondevice.ai.litert.LiteRtTokenCountCallback){}[0]
+    final fun countTokens(kotlin/String, dev.ondevice.ai.litert/LiteRtTokenCountCallback): dev.ondevice.ai.litert/LiteRtOperation // dev.ondevice.ai.litert/IosLiteRtBackend.countTokens|countTokens(kotlin.String;dev.ondevice.ai.litert.LiteRtTokenCountCallback){}[0]
+    final fun load(dev.ondevice.ai.litert/LiteRtModel, dev.ondevice.ai.litert/LiteRtCompletionCallback): dev.ondevice.ai.litert/LiteRtOperation // dev.ondevice.ai.litert/IosLiteRtBackend.load|load(dev.ondevice.ai.litert.LiteRtModel;dev.ondevice.ai.litert.LiteRtCompletionCallback){}[0]
+    final fun stream(kotlin/String, kotlin/Int, dev.ondevice.ai.litert/LiteRtStreamCallback): dev.ondevice.ai.litert/LiteRtOperation // dev.ondevice.ai.litert/IosLiteRtBackend.stream|stream(kotlin.String;kotlin.Int;dev.ondevice.ai.litert.LiteRtStreamCallback){}[0]
+    final fun streamStructured(kotlin/String, kotlin/String, kotlin/Int, dev.ondevice.ai.litert/LiteRtStreamCallback): dev.ondevice.ai.litert/LiteRtOperation // dev.ondevice.ai.litert/IosLiteRtBackend.streamStructured|streamStructured(kotlin.String;kotlin.String;kotlin.Int;dev.ondevice.ai.litert.LiteRtStreamCallback){}[0]
+    final fun unload(dev.ondevice.ai.litert/LiteRtCompletionCallback): dev.ondevice.ai.litert/LiteRtOperation // dev.ondevice.ai.litert/IosLiteRtBackend.unload|unload(dev.ondevice.ai.litert.LiteRtCompletionCallback){}[0]
+}
+
+final object dev.ondevice.ai.litert/LiteRtIosRuntimeNotices { // dev.ondevice.ai.litert/LiteRtIosRuntimeNotices|null[0]
+    final val bundleManifestSha256 // dev.ondevice.ai.litert/LiteRtIosRuntimeNotices.bundleManifestSha256|{}bundleManifestSha256[0]
+        final fun <get-bundleManifestSha256>(): kotlin/String // dev.ondevice.ai.litert/LiteRtIosRuntimeNotices.bundleManifestSha256.<get-bundleManifestSha256>|<get-bundleManifestSha256>(){}[0]
+    final val cApiVersion // dev.ondevice.ai.litert/LiteRtIosRuntimeNotices.cApiVersion|{}cApiVersion[0]
+        final fun <get-cApiVersion>(): kotlin/String // dev.ondevice.ai.litert/LiteRtIosRuntimeNotices.cApiVersion.<get-cApiVersion>|<get-cApiVersion>(){}[0]
+    final val noticeManifestJson // dev.ondevice.ai.litert/LiteRtIosRuntimeNotices.noticeManifestJson|{}noticeManifestJson[0]
+        final fun <get-noticeManifestJson>(): kotlin/String // dev.ondevice.ai.litert/LiteRtIosRuntimeNotices.noticeManifestJson.<get-noticeManifestJson>|<get-noticeManifestJson>(){}[0]
+    final val noticeManifestSha256 // dev.ondevice.ai.litert/LiteRtIosRuntimeNotices.noticeManifestSha256|{}noticeManifestSha256[0]
+        final fun <get-noticeManifestSha256>(): kotlin/String // dev.ondevice.ai.litert/LiteRtIosRuntimeNotices.noticeManifestSha256.<get-noticeManifestSha256>|<get-noticeManifestSha256>(){}[0]
+    final val paths // dev.ondevice.ai.litert/LiteRtIosRuntimeNotices.paths|{}paths[0]
+        final fun <get-paths>(): kotlin.collections/List<kotlin/String> // dev.ondevice.ai.litert/LiteRtIosRuntimeNotices.paths.<get-paths>|<get-paths>(){}[0]
+    final val runtimeVersion // dev.ondevice.ai.litert/LiteRtIosRuntimeNotices.runtimeVersion|{}runtimeVersion[0]
+        final fun <get-runtimeVersion>(): kotlin/String // dev.ondevice.ai.litert/LiteRtIosRuntimeNotices.runtimeVersion.<get-runtimeVersion>|<get-runtimeVersion>(){}[0]
+    final val sourceCommit // dev.ondevice.ai.litert/LiteRtIosRuntimeNotices.sourceCommit|{}sourceCommit[0]
+        final fun <get-sourceCommit>(): kotlin/String // dev.ondevice.ai.litert/LiteRtIosRuntimeNotices.sourceCommit.<get-sourceCommit>|<get-sourceCommit>(){}[0]
+    final val sourceInformation // dev.ondevice.ai.litert/LiteRtIosRuntimeNotices.sourceInformation|{}sourceInformation[0]
+        final fun <get-sourceInformation>(): kotlin/String // dev.ondevice.ai.litert/LiteRtIosRuntimeNotices.sourceInformation.<get-sourceInformation>|<get-sourceInformation>(){}[0]
+    final val sourceInformationSha256 // dev.ondevice.ai.litert/LiteRtIosRuntimeNotices.sourceInformationSha256|{}sourceInformationSha256[0]
+        final fun <get-sourceInformationSha256>(): kotlin/String // dev.ondevice.ai.litert/LiteRtIosRuntimeNotices.sourceInformationSha256.<get-sourceInformationSha256>|<get-sourceInformationSha256>(){}[0]
+
+    final fun bytes(kotlin/String): kotlin/ByteArray? // dev.ondevice.ai.litert/LiteRtIosRuntimeNotices.bytes|bytes(kotlin.String){}[0]
+    final fun sha256(kotlin/String): kotlin/String? // dev.ondevice.ai.litert/LiteRtIosRuntimeNotices.sha256|sha256(kotlin.String){}[0]
+    final fun text(kotlin/String): kotlin/String? // dev.ondevice.ai.litert/LiteRtIosRuntimeNotices.text|text(kotlin.String){}[0]
+}
+
+final fun dev.ondevice.ai.litert/createIosLiteRtProvider(dev.ondevice.ai.litert/LiteRtModel, dev.ondevice.ai.resources/LocalInferenceResources, dev.ondevice.ai.core/ProviderId = ...): dev.ondevice.ai.litert/LiteRtProvider // dev.ondevice.ai.litert/createIosLiteRtProvider|createIosLiteRtProvider(dev.ondevice.ai.litert.LiteRtModel;dev.ondevice.ai.resources.LocalInferenceResources;dev.ondevice.ai.core.ProviderId){}[0]

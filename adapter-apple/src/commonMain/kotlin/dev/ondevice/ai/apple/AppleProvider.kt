@@ -49,6 +49,10 @@ public class AppleProvider(
     private val bufferCapacity: Int = 8,
     private val maximumResponseCharacters: Int = 262_144,
 ) : ConstrainedInferenceProvider {
+    /** Platform factories are supplied by the iOS artifact. */
+    @Suppress("ktlint:standard:no-empty-class-body")
+    public companion object {}
+
     private val mode: AppleModelMode = backend.mode
 
     public override val descriptor: ProviderDescriptor =
