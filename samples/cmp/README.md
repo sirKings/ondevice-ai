@@ -60,6 +60,12 @@ devices and OS versions are reported as unavailable. The
 cloud authorization. This sample does not configure Gemini, PCC, downloaded
 models, persistent sessions, structured output or RAG.
 
+At iOS startup, the sample checks status for up to 30 seconds while a cold model
+reports `MODEL_NOT_READY`, waiting 500 ms between probes. Other unavailability
+reasons return immediately. This sample-only warmup generates no text and retains
+the same initialized provider; its deadline leaves an explicit unavailable
+message. Cancellation and status failures are preserved.
+
 ## Android
 
 Install the Android SDK Platform **37.1** (`platforms;android-37.1`) for Compose

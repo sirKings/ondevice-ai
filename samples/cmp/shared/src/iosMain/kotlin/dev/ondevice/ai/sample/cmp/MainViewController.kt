@@ -4,6 +4,7 @@ import androidx.compose.ui.window.ComposeUIViewController
 import dev.ondevice.ai.apple.AppleProvider
 import dev.ondevice.ai.apple.onDevice
 import dev.ondevice.ai.core.ProviderAvailability
+import dev.ondevice.ai.core.UnavailableReason
 import dev.ondevice.ai.runtime.OnDeviceAi
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -37,9 +38,15 @@ fun initializeCmpSample(
         applicationScope.launch {
             val notice =
                 try {
-                    when (provider.status().availability) {
+                    when (val availability = awaitCmpProviderReadiness(provider)?.availability) {
+                        null -> "Apple model unavailable. Readiness timed out after 30 seconds. Check Apple Intelligence settings."
                         ProviderAvailability.Available -> "Apple model ready."
-                        is ProviderAvailability.Unavailable -> "Apple model unavailable. Check Apple Intelligence eligibility and settings."
+                        is ProviderAvailability.Unavailable ->
+                            if (availability.reason == UnavailableReason.UNSUPPORTED_DEVICE) {
+                                "Apple model unavailable. This device or OS does not support Apple Intelligence."
+                            } else {
+                                "Apple model unavailable. Check Apple Intelligence eligibility and settings."
+                            }
                     }
                 } catch (cancelled: CancellationException) {
                     throw cancelled

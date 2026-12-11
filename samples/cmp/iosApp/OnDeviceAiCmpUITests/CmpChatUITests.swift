@@ -57,7 +57,7 @@ final class CmpChatUITests: XCTestCase {
         XCTAssertTrue(status.waitForExistence(timeout: 10))
         let completed = NSPredicate(format: "label == %@ OR label BEGINSWITH %@", "Apple model ready.", "Apple model unavailable.")
         expectation(for: completed, evaluatedWith: status)
-        waitForExpectations(timeout: 15)
+        waitForExpectations(timeout: 45)
         XCTAssertFalse(app.staticTexts["Scripted offline demo"].exists)
     }
 
@@ -67,7 +67,7 @@ final class CmpChatUITests: XCTestCase {
         XCTAssertTrue(status.waitForExistence(timeout: 20))
         let checked = NSPredicate(format: "label == %@ OR label BEGINSWITH %@", "Apple model ready.", "Apple model unavailable.")
         expectation(for: checked, evaluatedWith: status)
-        waitForExpectations(timeout: 15)
+        waitForExpectations(timeout: 45)
         guard status.label == "Apple model ready." else {
             throw XCTSkip("Apple's native model is unavailable in this simulator environment")
         }
