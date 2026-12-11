@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.1.0-alpha2 — Publication pending
+
+Prepared successor to alpha1; Maven Central and SwiftPM publication/public
+consumer checks are not yet confirmed. Consumer instructions use
+`0.1.0-alpha2`. The published alpha1 remains unchanged.
 
 - Fixed false Apple model unavailability when the OS reports `AVAILABLE` before
   initializing context metadata. Both Apple backends now prepare local resources
@@ -8,7 +12,6 @@
   deadline. Added shared readiness, cancellation and lifetime regression tests.
 - Updated CMP startup to tolerate transient model readiness and added strict
   staged-consumer Apple inference checks using an ordinary iOS app lifecycle.
-
 - Added Gradle-only native iOS modules `adapter-apple-ios`, `adapter-onnx-ios`
   and `adapter-litert-ios`. Their KLIBs carry native static code and linker
   metadata; KMP apps use their own dynamic framework without an SDK SwiftPM
@@ -25,6 +28,11 @@
   independent of installed model files, with stable per-model directories and
   explicit disk-budget documentation. Real Qwen/ONNX simulator acceptance and
   the CMP sample's native startup/stream/Stop checks are recorded separately.
+- Recorded real local Apple streaming, provider reuse and native JSON in an
+  ordinary UIKit app consuming pre-release SNAPSHOT KMP artifacts on iOS 27.0 and 27.2,
+  plus real CMP iOS 27.2 generation without a skip. These warm-environment
+  checks are [scoped simulator evidence](validation/releases/results/2026-12-11/apple-model/README.md),
+  not eligible physical-device or public alpha2-package qualification.
 
 ## 0.1.0-alpha1 — 11 December 2026
 
@@ -32,9 +40,10 @@ First experimental release through Maven Central and Swift Package Manager,
 using group `io.github.sirkings.ondeviceai` and maintainer name `sirKings`, with
 no personal POM email. The immutable tag is
 [`b61a3a2`](https://github.com/sirKings/ondevice-ai/tree/0.1.0-alpha1).
-See the [release notes](docs/releases/alpha-release-notes.md) for installation,
-tested providers and remaining alpha limitations. The dated preparation entries
-below retain their original scope; their unpublished status describes those
+See the [alpha1 release](https://github.com/sirKings/ondevice-ai/releases/tag/0.1.0-alpha1)
+for its original installation and verification; the
+[current release notes](docs/releases/alpha-release-notes.md) describe alpha2
+preparation. The dated preparation entries below retain their original scope; their unpublished status describes those
 earlier stages.
 
 ### Added

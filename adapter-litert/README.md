@@ -1,8 +1,19 @@
 # Downloaded-model inference
 
+For KMP iOS applications, the prepared **`0.1.0-alpha2`** adds
+[`adapter-litert-ios`](../adapter-litert-ios/README.md) and the Kotlin factory
+`createIosLiteRtProvider(...)`. Publication is pending. The
+[Gradle iOS guide](../docs/ios-gradle.md) covers the app-owned dynamic framework;
+no Swift backend injection or SwiftPM dependency is needed. Native Swift apps
+continue to use `OnDeviceAILiteRT` from the [SwiftPM package](../apple/README.md).
+Explicit trusted-model installation, load/unload and resource ownership apply to
+both paths. Alpha1 KMP applications can still supply a custom backend.
+
 `LiteRtProvider` runs trusted installed `.litertlm` models locally, using LiteRT-LM
-0.20.0. The Android binding calls the official SDK; the separate `OnDeviceAILiteRT`
-Swift product calls the official C API. CPU text generation is the initial scope.
+0.20.0. The Android binding calls the official SDK; the native Swift product and
+KMP iOS adapter call its C API. KMP iOS embeds a pinned source-built CPU runtime;
+see its guide for retained notices and source information. CPU text generation
+is the initial scope.
 No weights, model licenses, downloads, server calls, or automatic fallback are
 hidden in this adapter. Model compatibility and memory estimates are application
 configuration, not properties inferred from a filename.
@@ -26,7 +37,7 @@ val model = LiteRtModel(
     estimatedResidentBytes = measuredModelResidentBytes,
 )
 val local = LiteRtProvider(
-    backend = AndroidLiteRtBackend(), // Android; inject the Swift backend on iOS
+    backend = AndroidLiteRtBackend(), // Android; see adapter-litert-ios for KMP iOS
     model = model,
     resources = resources,
 )

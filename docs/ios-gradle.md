@@ -1,10 +1,9 @@
 # Native iOS providers from Gradle
 
-This guide describes the implementation on `main`, intended for the next alpha.
-These factories are **not included in `0.1.0-alpha1`**. Use the repository sample
-or a separately staged development version until a release containing them is
-published. Native Swift applications continue to use the standalone SwiftPM
-package; KMP applications use the Gradle artifacts below.
+This guide targets **`0.1.0-alpha2`, whose publication is pending**. The
+coordinates below become available after publication; these native Gradle
+factories are not in `0.1.0-alpha1`. Native Swift applications use the standalone
+SwiftPM package; KMP applications use the Gradle artifacts below.
 
 ## Application setup
 
@@ -15,7 +14,7 @@ the system weak-link settings before the final Xcode application link.
 
 ```kotlin
 // Shared module build.gradle.kts
-val onDeviceAiVersion: String by project
+val onDeviceAiVersion = "0.1.0-alpha2"
 
 kotlin {
     listOf(iosArm64(), iosSimulatorArm64()).forEach { target ->
@@ -43,7 +42,7 @@ Use `mavenCentral()` in the application's Gradle repositories. Continue using
 the normal KMP framework integration with Xcode, such as
 `embedAndSignAppleFrameworkForXcode`. The library requires no SwiftPM dependency,
 Swift backend implementation, framework search paths or SDK-specific app linker
-flags. The published iOS KLIBs carry the native code and its linker metadata.
+flags. The alpha2 iOS KLIBs carry the native code and its linker metadata.
 The app still embeds/signs its own dynamic Kotlin framework as usual.
 
 ## Apple models
@@ -93,6 +92,18 @@ also requires iOS 27+ and actual eligibility. This provider is always remote;
 selecting it grants no router permission. Configure an explicit provider
 allowlist using the [runtime guide](../runtime/README.md#configure-once). PCC permission does
 not authorize Gemini.
+
+## Upgrading a KMP app from alpha1
+
+Use the same alpha2 version for all SDK modules. Add the appropriate
+`adapter-apple-ios`, `adapter-onnx-ios` or `adapter-litert-ios` dependency to
+`iosMain`, then create its provider with the Kotlin factory. Shared feature code
+continues to accept the common provider interfaces.
+
+Keep your ordinary app-owned dynamic framework and normal Xcode integration.
+The new adapters supply implementations previously supplied through an
+app-written callback backend. Custom backends remain supported. Native Swift
+apps continue to use the standalone SwiftPM products.
 
 ## Local embeddings
 
@@ -152,12 +163,17 @@ source information for the derivative runtime.
 
 ## Verification boundaries
 
-The native adapter suites, independent staged Gradle consumer and CMP application
-are separate checks. The consumer uses an arbitrarily named app framework and
-exercises Apple status, missing PCC entitlement and authored ONNX inference.
-Its explicit trained-model profile also checks real Qwen generation, native JSON,
-cancellation/reload and embeddings in the same app image. See the
-[dated acceptance record](../validation/releases/results/2026-12-11/gradle-ios/README.md).
-Those checks do not establish positive physical Apple model inference, entitled
-PCC, live Gemini, trained-model quality or general performance. Retain the
-[experimental support scope](support.md) and each dated acceptance receipt.
+Local staged consumers use an ordinary app-owned framework and exercise Apple
+status, missing PCC entitlement, authored ONNX inference, and real Qwen
+generation/native JSON/cancellation/reload with embeddings in the same app image.
+See the [Gradle acceptance record](../validation/releases/results/2026-12-11/gradle-ios/README.md).
+
+The [Apple model acceptance](../validation/releases/results/2026-12-11/apple-model/README.md)
+also records actual local streaming, provider reuse and native JSON on iOS 27.0
+and 27.2 in an independent UIKit app, plus real generation in the CMP app.
+These are warm-environment simulator checks of the pre-release SDK, including
+local `dev.ondevice.ai:0.1.0-SNAPSHOT` stage05 Apple artifacts. They do not
+establish alpha2 artifact-byte or public package-consumer verification, which
+remains pending publication. They do not
+qualify eligible physical Apple hardware, entitled PCC, live Gemini, model
+quality or general performance. See the [support scope](support.md).

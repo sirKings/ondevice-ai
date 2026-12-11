@@ -15,9 +15,12 @@ Kotlin objects, keep conversation context, and answer questions from local notes
 - **Ask your documents:** index app-owned text with local embeddings, retrieve
   relevant passages, and generate an answer with source references.
 
-**Experimental alpha:** [`0.1.0-alpha1`](https://github.com/sirKings/ondevice-ai/releases/tag/0.1.0-alpha1)
-is available through Maven Central and Swift Package Manager. The SDK is
-Apache-2.0 licensed; see
+**`0.1.0-alpha2` publication is pending.** The instructions below target the
+prepared next alpha; its Maven Central artifacts and SwiftPM tag are not yet
+confirmed public. The published
+[`0.1.0-alpha1`](https://github.com/sirKings/ondevice-ai/releases/tag/0.1.0-alpha1)
+remains available with its [versioned instructions](https://github.com/sirKings/ondevice-ai/blob/0.1.0-alpha1/README.md).
+The SDK is Apache-2.0 licensed; see
 [support and limitations](docs/support.md) and the
 [alpha notes](docs/releases/alpha-release-notes.md).
 
@@ -53,13 +56,13 @@ The [release notes](docs/releases/alpha-release-notes.md) describe the tested sc
 Use the ML Kit adapter for an eligible Android system model. For app-managed
 model files instead, follow the [LiteRT setup](adapter-litert/README.md).
 
-Declare the first-alpha dependencies in your Android app:
+Declare the alpha2 dependencies once publication completes:
 
 ```kotlin
 // build.gradle.kts
 dependencies {
-    implementation("io.github.sirkings.ondeviceai:runtime:0.1.0-alpha1")
-    implementation("io.github.sirkings.ondeviceai:adapter-mlkit:0.1.0-alpha1")
+    implementation("io.github.sirkings.ondeviceai:runtime:0.1.0-alpha2")
+    implementation("io.github.sirkings.ondeviceai:adapter-mlkit:0.1.0-alpha2")
 }
 ```
 
@@ -113,7 +116,7 @@ Add the package in Xcode:
 
 1. Choose **File → Add Package Dependencies**.
 2. Enter `https://github.com/sirKings/ondevice-ai.git`.
-3. Select **Exact Version → `0.1.0-alpha1`**.
+3. After publication, select **Exact Version → `0.1.0-alpha2`**.
 4. Add **OnDeviceAIApple** to your app target. The optional products are
    **OnDeviceAILiteRT**, **OnDeviceAIOnnx**, and **OnDeviceAINotices**.
 
@@ -122,14 +125,15 @@ For a Swift package, declare:
 ```swift
 .package(
     url: "https://github.com/sirKings/ondevice-ai.git",
-    exact: "0.1.0-alpha1"
+    exact: "0.1.0-alpha2"
 )
 ```
 
 Add `.product(name: "OnDeviceAIApple", package: "ondevice-ai")` to the consuming
 target's dependencies. SwiftPM downloads the prebuilt framework assets and
 companion sources as part of package resolution. No SDK framework build is part
-of this consumer setup. Published versions are listed on the Releases page above.
+of this consumer setup. Alpha2 resolution remains pending until its tag and
+assets are published.
 
 Initialize once in your SwiftUI `App.init` or equivalent application startup:
 
@@ -203,10 +207,21 @@ provider; the same shared code can use ML Kit, Apple or loaded LiteRT providers.
 
 ```kotlin
 // Shared module build.gradle.kts
+val onDeviceAiVersion = "0.1.0-alpha2"
+
 kotlin {
+    listOf(iosArm64(), iosSimulatorArm64()).forEach { target ->
+        target.binaries.framework {
+            baseName = "Shared" // Your application's framework.
+            isStatic = false
+        }
+    }
     sourceSets {
         commonMain.dependencies {
-            implementation("io.github.sirkings.ondeviceai:runtime:0.1.0-alpha1")
+            implementation("io.github.sirkings.ondeviceai:runtime:$onDeviceAiVersion")
+        }
+        iosMain.dependencies {
+            implementation("io.github.sirkings.ondeviceai:adapter-apple-ios:$onDeviceAiVersion")
         }
     }
 }
@@ -227,13 +242,28 @@ suspend fun summarizeNotes(notes: String): InferenceResult<TextResponse> =
     OnDeviceAi.generate("Summarize these notes in three bullets:\n$notes")
 ```
 
-On Android, construct the provider as shown above. KMP core modules resolve from
-Maven Central using Gradle's platform variants. The published `0.1.0-alpha1` does
-not include the new Gradle-only Apple backend. The implementation on `main` uses
-`iosMain` dependencies and the application's own dynamic framework; see the
-[Gradle iOS guide](docs/ios-gradle.md) and [CMP example](samples/cmp/README.md).
-It requires no SwiftPM dependency or app-written Swift backend. The standalone
-SwiftPM package above owns a separate Kotlin core and is for native Swift apps.
+On Android, construct the provider as shown above. On iOS, call the native
+factory directly from Kotlin:
+
+```kotlin
+// iosMain
+import dev.ondevice.ai.apple.AppleProvider
+import dev.ondevice.ai.apple.onDevice
+
+fun initializeIosAi(): AppleProvider {
+    val local = AppleProvider.onDevice()
+    initializeSharedAi(local)
+    return local
+}
+```
+
+Alpha2 adds native iOS code through Gradle's platform variants. Use normal
+Xcode embedding/signing for your app's dynamic Kotlin framework; no SwiftPM
+dependency, app-written Swift backend, SDK exports or special SDK linker flags
+are needed. The [Gradle iOS guide](docs/ios-gradle.md) also covers optional
+`adapter-onnx-ios` embeddings and `adapter-litert-ios` downloaded models.
+Native Swift apps use the standalone SwiftPM route above. These new Gradle
+artifacts become installable after alpha2 publication; alpha1 does not contain them.
 
 For live UI updates, collect the stream in your screen's coroutine:
 
@@ -258,9 +288,9 @@ collection starts a fresh request; cancelling the collecting coroutine cancels
 that request. Treat previews as provisional until completion.
 
 The [CMP app](samples/cmp/README.md) demonstrates shared chat UI, request state and
-cancellation on Android and iOS. It deliberately uses a labelled scripted
-provider on both platforms so it can run without models or accounts; it does not
-silently substitute that provider for a failed real model.
+cancellation. iOS initializes the real Apple provider from Kotlin; Android uses
+a labelled scripted offline provider. Scripted iOS UI tests opt in explicitly,
+and failed real models are never silently replaced with scripted output.
 
 ## More use cases
 
@@ -271,7 +301,7 @@ complete Swift Codable/async façade for these advanced workflows.
 ### Prefer local inference, allow Gemini fallback
 
 Choose this initialization **instead of** the single-provider initializer above.
-Add `implementation("io.github.sirkings.ondeviceai:adapter-gemini-firebase:0.1.0-alpha1")`
+Add `implementation("io.github.sirkings.ondeviceai:adapter-gemini-firebase:0.1.0-alpha2")`
 to the Android dependencies and configure
 Firebase AI Logic and App Check using the [Firebase guide](adapter-gemini-firebase/README.md).
 
@@ -301,7 +331,7 @@ policies.
 
 ### Generate a typed study card
 
-Add `implementation("io.github.sirkings.ondeviceai:structured-output:0.1.0-alpha1")`
+Add `implementation("io.github.sirkings.ondeviceai:structured-output:0.1.0-alpha2")`
 and apply the Kotlin serialization compiler plugin to the consuming module:
 
 ```kotlin
@@ -324,7 +354,7 @@ mode is available for compatible providers; see [structured output](structured-o
 
 ### Keep a multi-turn tutor conversation
 
-Add `implementation("io.github.sirkings.ondeviceai:sessions:0.1.0-alpha1")`.
+Add `implementation("io.github.sirkings.ondeviceai:sessions:0.1.0-alpha2")`.
 Construct a `ChatSession` with your providers and a store, then inspect
 `create(...)` or `resume()` before sending. Given an opened session:
 
@@ -349,7 +379,7 @@ suspending operation, not an automatically scheduled background job.
 
 ### Answer questions from local notes
 
-Add `implementation("io.github.sirkings.ondeviceai:retrieval:0.1.0-alpha1")`.
+Add `implementation("io.github.sirkings.ondeviceai:retrieval:0.1.0-alpha2")`.
 Configure a local embedding provider, create or resume an `OfflineRetriever`, and
 inspect its indexing results before asking:
 
@@ -396,8 +426,8 @@ need independent text clients instead of a process-wide singleton.
   typed cards, persistent conversations and local note retrieval.
 - [Native iOS example](samples/ios/README.md): Apple on-device summaries/chat,
   SwiftUI streaming and cancellation.
-- [Compose Multiplatform example](samples/cmp/README.md): shared Android/iOS chat UI
-  with an explicit offline fixture.
+- [Compose Multiplatform example](samples/cmp/README.md): shared chat UI, native
+  Apple initialization on iOS and explicit offline fixtures.
 - [Provider and device support](docs/support.md), [security policy](SECURITY.md),
   and [recorded device checks](validation/device/README.md).
 - [Contributing and local checks](CONTRIBUTING.md), [architecture](docs/architecture.md),

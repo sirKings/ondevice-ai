@@ -1,28 +1,28 @@
 # Experimental support scope
 
-OnDevice AI `0.1.0-alpha1` is an experimental release on Maven Central and Swift
-Package Manager. Implemented APIs, compiled targets and a successful test on one
-device are different kinds of evidence. See the
-[release notes](releases/alpha-release-notes.md) for installation and public
-consumer checks.
+OnDevice AI `0.1.0-alpha2` is being prepared; **publication is pending**.
+The versioned instructions target that release. `0.1.0-alpha1` remains the
+published experimental release on Maven Central and Swift Package Manager.
+Implemented APIs, compiled targets and a successful test on one device are
+different evidence. See the [release notes](releases/alpha-release-notes.md).
 The [device checklist](../validation/device/checklist.json) records the current
 acceptance status; `BLOCKED` and `OBSERVED_UNAVAILABLE` do not count as successful
 provider inference.
 
-The development branch adds separate Gradle-only native iOS modules for Apple,
-ONNX and LiteRT. They are **not included in `0.1.0-alpha1`**. See the
-[Gradle iOS guide](ios-gradle.md) for the app-owned dynamic-framework requirement
-and the distinction between these KMP artifacts and native Swift's SwiftPM
-products. Their new native packaging requires its own acceptance evidence;
-earlier companion-package hardware results do not qualify it automatically.
+Alpha2 adds separate Gradle-only native iOS modules for Apple, ONNX and LiteRT.
+They are not included in `0.1.0-alpha1`. See the [Gradle iOS guide](ios-gradle.md)
+for the app-owned dynamic framework and native Swift's separate SwiftPM route.
+The pre-release implementation has its own local acceptance records below;
+earlier companion-package hardware results retain their original scope.
 
 ## Platform and provider boundaries
 
 - **Shared Kotlin:** JVM, Android API 24+, ARM64 iOS device and ARM64 iOS
   simulator targets are built. JVM supports shared logic and portable transport;
   it does not supply production Apple, LiteRT or ONNX native bindings.
-- **Apple system models:** the Swift companion package declares iOS 17+, while
-  on-device Foundation Models calls require iOS 26+ and actual OS eligibility.
+- **Apple system models:** native SwiftPM and KMP Gradle integrations target
+  iOS 17+ on ARM64 devices/simulators. Foundation Models calls require iOS 26+
+  and actual OS eligibility.
   Nullable native schemas require iOS 26.4+. PCC requires iOS 27+, eligible
   hardware/settings and Apple's assigned managed entitlement. A configuration
   flag cannot grant that entitlement. PCC is remote execution.
@@ -31,12 +31,13 @@ earlier companion-package hardware results do not qualify it automatically.
   an Android API level alone does not establish availability.
 - **Downloaded text models:** LiteRT-LM 0.20.0 CPU is the initial native scope.
   The Android binding declares API 24+ with upstream ARM64/x86_64 libraries;
-  the Apple companion uses ARM64 device/simulator slices and declares iOS 17+.
+  native SwiftPM and the iOS Gradle adapter use ARM64 device/simulator slices
+  and target iOS 17+.
   These package targets do not qualify every model, architecture or minimum-OS
   combination. Downloads and `load()`/`unload()` are explicit.
 - **Embeddings:** ONNX Runtime 1.24.3 CPU bindings declare Android API 24+ and
-  iOS 17+ through the companion. The provider accepts a closed BERT-family tensor
-  contract and an ASCII WordPiece profile, not arbitrary ONNX models or general
+  iOS 17+ through native SwiftPM or the iOS Gradle adapter. The provider accepts
+  a closed BERT-family tensor contract and an ASCII WordPiece profile, not arbitrary ONNX models or general
   Hugging Face tokenizer configurations.
 - **Gemini:** the portable Android/iOS/JVM adapter needs an application-owned
   authenticated HTTPS proxy. The separate Firebase adapter is Android API 24+
@@ -71,15 +72,16 @@ generation. It does not substitute for positive acceptance on eligible physical
 Apple hardware. Missing PCC entitlement handling is negative-path evidence;
 successful entitled PCC generation remains open.
 
-The development branch's [Apple model checks](../validation/releases/results/2026-12-11/apple-model/README.md)
+The pre-release [Apple model checks](../validation/releases/results/2026-12-11/apple-model/README.md)
 also include real generation in the Gradle-only CMP app on iOS 27.2, with no
-skipped generation test. An independent UIKit app consuming the staged Maven
-artifacts also passed streaming, runtime reuse, native JSON generation and
+skipped generation test. An independent UIKit app consuming local
+`dev.ondevice.ai:0.1.0-SNAPSHOT` stage05 artifacts also passed streaming, runtime reuse, native JSON generation and
 shutdown on iOS 27.0 and 27.2. This exposed and fixed a status bug: Apple could
 report an available model before initializing its context capacity. The adapter
 now prepares resources without generating text and reads the actual capacity.
 These simulator observations used a host with Apple Intelligence available;
-they do not qualify cold startup or eligible physical iPhone hardware.
+they do not qualify cold startup, eligible physical iPhone hardware or public
+alpha2 artifact bytes.
 
 The later [Qwen functional checks](../validation/device/results/2026-12-07/larger-model/README.md),
 [workflow checks](../validation/device/results/2026-12-07/qwen-workflows/README.md)
@@ -105,7 +107,8 @@ Native initialization and cancellation do not promise a fixed completion time.
 Structured output supports a documented subset of schemas. Partial JSON is a
 preview; only completed, independently validated output becomes typed success.
 Schema validity does not prove factual correctness. Genuine malformed-model
-repair/refusal, multi-turn RAG and summary accuracy still have open device gates.
+repair/refusal, multi-turn RAG and summary accuracy need further device
+qualification.
 
 Session compression and indexing are explicit suspending operations. The SDK
 does not schedule background work. SQLDelight persistence does not configure
@@ -113,10 +116,10 @@ encryption, backup exclusions or retention policies. Exact vector search is not
 an approximate-nearest-neighbor index, and no document parser or trained weights
 are bundled by the shared retrieval engine.
 
-Production acceptance remains open for intended release artifacts, minimum OS
-and constrained hardware, Android 16 KiB pages, interrupted durable writes and
-downloads, real memory pressure, foreground recovery, energy/thermal routing,
-and broader sustained embeddings/RAG. App Check configuration and local
+Applications still qualify their intended devices and workloads. The recorded
+scope does not cover broad minimum-OS/constrained hardware, Android 16 KiB pages,
+interrupted durable writes/downloads, real memory pressure, foreground recovery,
+energy/thermal routing or sustained embeddings/RAG. App Check configuration and local
 configuration readiness alone are not live cloud-service validation.
 
 ## Compatibility and reporting
@@ -124,7 +127,7 @@ configuration readiness alone are not live cloud-service validation.
 During the alpha, source/API and storage-format compatibility can change.
 Only the current development branch receives fixes; there is no promised
 long-term support window or response-time SLA. Consult the
-[draft alpha release notes](releases/alpha-release-notes.md) and
+[alpha release notes](releases/alpha-release-notes.md) and
 [changelog](../CHANGELOG.md) before updating.
 
 For an ordinary issue, supply the revision, module/provider, target, model

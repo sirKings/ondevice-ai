@@ -1,5 +1,13 @@
 # Native CPU embeddings
 
+For KMP iOS applications, the prepared **`0.1.0-alpha2`** adds
+[`adapter-onnx-ios`](../adapter-onnx-ios/README.md) and the Kotlin factory
+`createIosOnnxEmbeddingProvider(...)`. Publication is pending. The
+[Gradle iOS guide](../docs/ios-gradle.md) covers the app-owned dynamic framework;
+no Swift backend injection or SwiftPM dependency is needed. Native Swift apps
+continue to use `OnDeviceAIOnnx` from the [SwiftPM package](../apple/README.md).
+The provider and custom backend contract below remains shared by both paths.
+
 `OnnxEmbeddingProvider` implements the local-only retrieval embedding contract on
 Android and iOS using a pinned ONNX Runtime 1.24.3 CPU binding. The initial scope
 is single-sentence BERT-family INT64 input and FLOAT token-output models with the
@@ -7,9 +15,9 @@ explicit [ASCII WordPiece profile](../embedding-tokenizer/README.md). No trained
 model, vocabulary, model download, cloud call, or model license is bundled.
 
 Android uses `AndroidOnnxEmbeddingBackend` (API 24+, Java 17 SDK, ARM64/ARMv7/x86/x86_64).
-iOS uses the separate `OnDeviceAIOnnx` Swift product and `OnnxNativeBackend`, with
-the Kotlin provider in shared code. The companion targets iOS 17+ and has real
-ARM64 device and ARM64 simulator framework slices. JVM is a contract-test target;
+KMP iOS uses `adapter-onnx-ios`; native Swift uses the separate `OnDeviceAIOnnx`
+product and `OnnxNativeBackend`. Both paths target iOS 17+ on ARM64 devices and
+ARM64 simulators. JVM is a contract-test target;
 the Android binding's host tests use the matching desktop native runtime.
 
 ## Explicit setup
@@ -30,7 +38,7 @@ val model = OnnxEmbeddingModel(
     outputName = tokenOutputName,
 )
 val embeddings = OnnxEmbeddingProvider(
-    backend = AndroidOnnxEmbeddingBackend(), // Inject OnnxNativeBackend on iOS.
+    backend = AndroidOnnxEmbeddingBackend(), // Android; see adapter-onnx-ios for KMP iOS.
     model = model,
     tokenizer = tokenizer,
     resources = sharedLocalInferenceResources,

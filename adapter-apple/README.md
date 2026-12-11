@@ -1,19 +1,29 @@
 # Apple Foundation Models adapter
 
+For KMP iOS applications, the prepared **`0.1.0-alpha2`** adds
+[`adapter-apple-ios`](../adapter-apple-ios/README.md): call
+`AppleProvider.onDevice()` or `AppleProvider.privateCloudCompute(...)` directly
+from Kotlin. Publication is pending. The [Gradle iOS guide](../docs/ios-gradle.md)
+shows the ordinary app-owned dynamic framework setup; no Swift backend injection
+or SwiftPM dependency is needed. Native Swift applications use the
+[standalone SwiftPM package](../apple/README.md). The callback contract below
+remains available for custom backends and describes alpha1's KMP integration.
+
 `AppleProvider` implements the shared `InferenceProvider` contract through a small
-callback interface implemented by Swift. It supports Apple's on-device model and
+callback interface implemented by a native backend. It supports Apple's on-device model and
 Private Cloud Compute as **separate destinations** with identities
 `apple-on-device` and `apple-pcc`. PCC is always `REMOTE` and must be independently
 allowed by routing policy.
 
 The common bridge compiles on all repository targets to run the same cancellation,
 race, availability, and streaming tests. Real Foundation Models inference is an
-Apple-platform integration supplied by the [Swift companion](../apple/README.md).
+Apple-platform integration supplied by the native Gradle adapter or
+[Swift companion](../apple/README.md).
 JVM/Android compilation does not make Apple's native service available there.
 
-## Kotlin integration
+## Custom backend integration
 
-Create the native backend in your Swift application entry point and inject it into
+For a custom backend or alpha1 KMP integration, create the native backend in your Swift application entry point and inject it into
 your shared Kotlin code as an `AppleBackend`. Shared Kotlin then uses
 `AppleProvider(backend)` in its provider registry. No Swift SDK types leak into the
 shared inference request contract.
@@ -79,8 +89,10 @@ From the repository root, run:
 
 The second task builds a local static XCFramework for the companion package. It
 requires macOS and Xcode. Native integration tests use a simulator and synthetic
-inputs; actual successful inference, thermals, cancellation latency on hardware,
-and entitled PCC requests require separate device acceptance tests before release.
+inputs. Actual staged KMP inference is recorded in the
+[Apple model checks](../validation/releases/results/2026-12-11/apple-model/README.md).
+Thermals, cancellation latency on physical hardware and entitled PCC requests
+remain outside that simulator evidence.
 
 References: [Kotlin reverse import](https://kotlinlang.org/docs/native-lib-import-stability.html#swift-library-import),
 [Foundation Models](https://developer.apple.com/documentation/foundationmodels),

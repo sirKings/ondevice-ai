@@ -1,14 +1,14 @@
 # Apple providers for KMP iOS
 
-This is the **unreleased implementation on `main`**. It is not included in
-`0.1.0-alpha1`. Select a matching staged development version until a release
-containing this artifact is published.
+This guide targets **`0.1.0-alpha2`, whose publication is pending**. The
+artifact becomes available from Maven Central after publication. It is not
+included in `0.1.0-alpha1`; use the same alpha2 version for all SDK modules.
 
 Add `adapter-apple-ios` to `iosMain` and keep your application's own Kotlin
 framework dynamic:
 
 ```kotlin
-val onDeviceAiVersion: String by project
+val onDeviceAiVersion = "0.1.0-alpha2"
 
 kotlin {
     listOf(iosArm64(), iosSimulatorArm64()).forEach { target ->

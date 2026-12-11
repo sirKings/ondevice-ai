@@ -7,8 +7,10 @@ lifecycle ownership without requiring a cloud account or model download.
 The iOS application initializes **Apple's actual on-device provider from Kotlin**,
 using the SDK's Gradle dependency. The app includes no Swift package or custom
 Swift backend. The [Gradle iOS guide](../../docs/ios-gradle.md) explains the native
-packaging and dynamic-framework requirement. This implementation is on `main`
-and is not included in the published `0.1.0-alpha1` artifacts.
+packaging and dynamic-framework requirement. The native Gradle adapters target
+**`0.1.0-alpha2`, whose publication is pending**; they are not included in the
+published `0.1.0-alpha1` artifacts. This source example uses repository project
+dependencies; applications installing the SDK use the guide's Maven coordinates.
 
 The Android application uses an explicitly labelled scripted offline provider.
 iOS UI tests select that same deterministic fixture with `--sample-scripted`.
