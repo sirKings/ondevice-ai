@@ -1,7 +1,10 @@
 # Experimental support scope
 
-OnDevice AI is an unpublished experimental library. Implemented APIs, compiled
-targets and a successful test on one device are different kinds of evidence.
+OnDevice AI `0.1.0-alpha1` is an experimental release on Maven Central and Swift
+Package Manager. Implemented APIs, compiled targets and a successful test on one
+device are different kinds of evidence. See the
+[release notes](releases/alpha-release-notes.md) for installation and public
+consumer checks.
 The [device checklist](../validation/device/checklist.json) records the current
 acceptance status; `BLOCKED` and `OBSERVED_UNAVAILABLE` do not count as successful
 provider inference.

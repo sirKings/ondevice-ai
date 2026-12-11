@@ -1,7 +1,7 @@
 // swift-tools-version: 6.0
 import PackageDescription
 
-// DRAFT remote manifest: these artifacts have not been uploaded.
+// Versioned release assets are pinned by the checksums below.
 let package = Package(name: "OnDeviceAIApple", platforms: [.iOS(.v17)], products: [
     .library(name: "OnDeviceAIApple", targets: ["OnDeviceAIApple"]),
     .library(name: "OnDeviceAILiteRT", targets: ["OnDeviceAILiteRT"]),

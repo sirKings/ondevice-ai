@@ -1,7 +1,9 @@
 # Security policy
 
-This is an experimental SDK with public source and no published package version.
-Only the current development branch receives fixes until a release policy exists.
+This is an experimental SDK. The first published version is `0.1.0-alpha1`;
+report the exact affected version or source commit. Fixes target the current
+development branch and subsequent releases; no backport or response-time
+commitment is made for alpha versions.
 
 Report vulnerabilities privately through
 [GitHub's vulnerability-reporting form](https://github.com/sirKings/ondevice-ai/security/advisories/new),

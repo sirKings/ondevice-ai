@@ -15,9 +15,9 @@ Kotlin objects, keep conversation context, and answer questions from local notes
 - **Ask your documents:** index app-owned text with local embeddings, retrieve
   relevant passages, and generate an answer with source references.
 
-**Experimental alpha:** the examples below target `0.1.0-alpha1`. Check
-[Releases](https://github.com/sirKings/ondevice-ai/releases) for published version
-availability. The SDK is Apache-2.0 licensed; see
+**Experimental alpha:** [`0.1.0-alpha1`](https://github.com/sirKings/ondevice-ai/releases/tag/0.1.0-alpha1)
+is available through Maven Central and Swift Package Manager. The SDK is
+Apache-2.0 licensed; see
 [support and limitations](docs/support.md) and the
 [alpha notes](docs/releases/alpha-release-notes.md).
 
@@ -46,7 +46,7 @@ dependencyResolutionManagement {
 Native Swift apps use **Swift Package Manager**, which delivers prebuilt
 XCFrameworks and the Swift companion sources. Kotlin imports remain
 `dev.ondevice.ai.*`; the Maven group is `io.github.sirkings.ondeviceai`.
-The [publication plan](docs/releases/publication-proposal.md) tracks delivery.
+The [release notes](docs/releases/alpha-release-notes.md) describe the tested scope.
 
 ## Native Android
 

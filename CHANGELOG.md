@@ -2,11 +2,18 @@
 
 ## Unreleased
 
-No version has been published. The maintainer selected `0.1.0-alpha1`, group
-`io.github.sirkings.ondeviceai` and public display name `sirKings`, without a
-personal POM email. The build remains `0.1.0-SNAPSHOT` with provisional group
-`dev.ondevice.ai`; Central delivery setup, frozen public artifacts and public-release gates
-remain open. See the [publication record](docs/releases/publication-proposal.md).
+No changes yet.
+
+## 0.1.0-alpha1 — 11 December 2026
+
+First experimental release through Maven Central and Swift Package Manager,
+using group `io.github.sirkings.ondeviceai` and maintainer name `sirKings`, with
+no personal POM email. The immutable tag is
+[`b61a3a2`](https://github.com/sirKings/ondevice-ai/tree/0.1.0-alpha1).
+See the [release notes](docs/releases/alpha-release-notes.md) for installation,
+tested providers and remaining alpha limitations. The dated preparation entries
+below retain their original scope; their unpublished status describes those
+earlier stages.
 
 ### Added
 
@@ -22,10 +29,9 @@ remain open. See the [publication record](docs/releases/publication-proposal.md)
   SQLDelight vector persistence.
 - Android, SwiftUI and Compose Multiplatform examples, opt-in trained-model
   validation and scoped hardware receipts in the device checklist.
-- Credential-free local Maven staging for library modules, generated KMP
-  publications, source JARs and verified SDK license packaging. This prepares
-  inspectable local artifacts and does not enable a public repository, signing
-  or release upload.
+- Published Kotlin modules with sources, generated API documentation, retained
+  notices and verified release signatures. Native Swift installation uses the
+  root package and three checksum-bound XCFramework assets.
 
 ### Public source launch — 10 December 2026
 
@@ -419,21 +425,18 @@ sustained resources, energy, older/low-memory devices, 16 KiB pages and remainin
 context/storage edges require their own recorded acceptance. Model schemas,
 summaries and supplied citations do not certify factual correctness.
 
-The first supported version window and API compatibility policy have not been
-declared. Local source snapshot `e18bb629` and reachable history were scanned:
-four matches at two prose locations were independently reviewed as non-secret.
-No zero-match or complete security claim is made; subsequent evidence/docs
-commits and the eventual public-release candidate need their own binding.
+No stable compatibility or backport commitment is made for alpha versions.
+The final tagged source and reachable history passed the bounded source guard
+with four reviewed prose findings and zero unreviewed findings; the
+[publication receipt](validation/releases/results/2026-12-11/public-package-release.json)
+binds that result separately from earlier snapshot scans. No zero-match or
+complete security claim is made.
 The scoped Maven SBOM and advisory progress above do not complete dependency
 legal/notice or security review. In particular, public ML Kit GenAI terms include
 18+ use/client-audience and Preview/Experimental production conditions; optional
-adapter inclusion does not establish product eligibility. Verified security
-disclosure, publisher setup, public delivery and public-source decisions
-remain open. The earlier
-local preparation phases uploaded no source; later private repository creation,
-reviewed-history push and hosted CI were explicitly authorized as recorded above.
-The later empty public ownership repository and portal verification had separate
-approval. The library's private-hosting stage does not authorize its public
-visibility, tags, signing or package publication. Fresh post-freeze
-public-candidate checks remain separate from the
-local and scoped hosted passes above; public-release gates remain independent.
+adapter inclusion does not establish product eligibility. Authenticated external security
+disclosure submission and end-to-end notification delivery remain untested;
+the enabled route and public entry point have been checked. Public source,
+package delivery, the immutable tag and signing have their own later
+authorization and acceptance evidence. These do not change the scopes of the
+earlier local-only preparation or private-hosting receipts.

@@ -1,36 +1,52 @@
 # Swift companions for Apple models, LiteRT-LM, and ONNX embeddings
 
-This local Swift package implements `AppleBackend` with Apple's actual Foundation
-Models framework. It builds with the repository's pinned Kotlin bridge and the
-Xcode 27 SDK. The package deployment target is iOS 17; all model API access is
-availability-guarded. On-device generation needs iOS 26+, while PCC needs iOS 27+,
-Apple Intelligence-compatible hardware/region, and the managed PCC entitlement.
+The native Swift package is available as the public
+[`0.1.0-alpha1` prerelease](https://github.com/sirKings/ondevice-ai/releases/tag/0.1.0-alpha1).
+It includes the prebuilt Kotlin core and Swift companions for Apple's Foundation
+Models, downloaded text models and local embeddings. Native Swift consumers do
+not need to check out this repository or build a Kotlin framework.
 
-## Build the bridge first
+## Install with Swift Package Manager
 
-From the repository root:
+In Xcode:
 
-```sh
-python3 apple/scripts/prepare-onnx.py
-./gradlew :adapter-apple:syncAppleFramework
+1. Choose **File → Add Package Dependencies**.
+2. Enter `https://github.com/sirKings/ondevice-ai.git`.
+3. Select **Exact Version → `0.1.0-alpha1`**.
+4. Add the products your application needs:
+
+   - **OnDeviceAIApple**: Apple's on-device Foundation Models and Private Cloud Compute providers.
+   - **OnDeviceAILiteRT**: the downloaded text-model backend.
+   - **OnDeviceAIOnnx**: the local embedding backend.
+   - **OnDeviceAINotices**: access to bundled attribution and source information.
+
+For a Swift package, add this dependency:
+
+```swift
+.package(
+    url: "https://github.com/sirKings/ondevice-ai.git",
+    exact: "0.1.0-alpha1"
+)
 ```
 
-The task creates the ignored `Frameworks/OnDeviceAI.xcframework` consumed by the
-local binary target. Generated frameworks and build directories must not be
-committed. A hosted versioned binary distribution, checksum, signing, and release
-artifact policy are production-release work; this package currently uses a local
-artifact built from this checkout.
+Add `.product(name: "OnDeviceAIApple", package: "ondevice-ai")` to your target's
+dependencies, with the other products as needed. `OnDeviceAI` is the transitive
+prebuilt core module; it is not a separate selectable product. SwiftPM resolves
+the companion sources and checksum-pinned XCFramework assets from this release.
 
-The [local distribution workflow](../docs/releases/apple-distribution.md) now
-prepares a self-contained Release candidate for Swift users and an app-owned
-companion for KMP users, with independent consumer checks. These candidates are
-not a public SwiftPM feed or publication approval.
+See the [native Swift quick start](../README.md#native-ios--swift) for initialization,
+streaming and cancellation, or the [native SwiftUI example](../samples/ios/README.md)
+for a complete application. On 11 December 2026, the independent public-package
+consumer resolved this exact version and passed **six tests with zero failures**.
+The [release evidence](../validation/releases/results/2026-12-11/public-package-release.json)
+records the package revision and checks.
 
-The preparation script downloads the official Microsoft ONNX Runtime 1.24.3
-NuGet archive, verifies both archive layers against pinned SHA-256 hashes, and
-extracts its unchanged static XCFramework. An already downloaded official archive
-can be supplied with `--archive`. It retains upstream license notices in the
-`OnDeviceAIOnnx` product. The framework remains ignored build input.
+This alpha remains an experimental integration. The package declares iOS 17;
+model APIs are availability-guarded. Real on-device Foundation Models generation
+needs iOS 26+, eligible Apple Intelligence hardware, region/settings and ready
+models. PCC needs iOS 27+, eligible hardware/region and Apple's assigned managed
+entitlement. Simulator package tests do not establish real model availability,
+PCC access, minimum-OS qualification or final signed-app embedding.
 
 ## Native entry point
 
@@ -38,33 +54,48 @@ can be supplied with `--archive`. It retains upstream license notices in the
 import OnDeviceAI
 import OnDeviceAIApple
 
-let local = AppleProviders.onDevice()
-let pcc = AppleProviders.privateCloudCompute(entitlementGranted: true)
-// Pass providers to your shared Kotlin application configuration.
+OnDeviceAi.shared.initialize(
+    provider: AppleProviders.onDevice(),
+    maxOutputTokens: 128,
+    policy: RoutingPolicyKt.localOnly(maxAttempts: 2, safetyMarginTokens: 64)
+)
 ```
 
-Only pass `true` after the application has configured Apple's assigned managed
-entitlement. Without it, the companion reports missing entitlement and does not
-start a PCC request. Apple's API still enforces actual eligibility. The provider
-always declares PCC as remote; permission to use PCC does not authorize Gemini.
+Initialize once in your SwiftUI `App.init` or equivalent application startup.
+To select PCC, use
+`AppleProviders.privateCloudCompute(entitlementGranted: true)` only after the
+application has configured Apple's assigned managed entitlement. Without it, the
+companion reports missing entitlement and does not start a PCC request. Apple's
+API still enforces actual eligibility. The provider always declares PCC as remote;
+permission to use PCC does not authorize Gemini.
+Configure a routing policy that explicitly authorizes that PCC provider as well;
+the `localOnly` policy in the example above rejects remote requests.
 
-The [native SwiftUI example](../samples/ios/README.md) shows global initialization
-and streaming from Swift. The aggregate framework exports `OnDeviceAi` and the
+The aggregate framework exports `OnDeviceAi` and the
 [cancellable callback bridge](../apple-bindings/README.md), so Swift screens do
-not need to implement raw Kotlin `Flow` collection.
+not need to implement raw Kotlin `Flow` collection. Retain the stream operation
+until `onFinished`; cancellation cleanup is asynchronous. Exported Kotlin generic
+APIs do not automatically provide Swift Codable/async facades.
+
+## KMP applications and Kotlin core ownership
 
 An existing KMP application should export `adapter-apple` and `core` from its own
-shared framework and compile the Swift implementation against that framework.
-The generated `OnDeviceAI` artifact is the standalone bridge for this checkout.
-Do not embed multiple independently generated Kotlin runtimes in one application.
-The packaging-only `apple-bindings` module aggregates the shared contracts and
-providers into one Kotlin framework. The original sync task remains an alias.
+shared `OnDeviceAI` umbrella framework and compile the Swift implementation
+against that framework. Each application must have one Kotlin core owner; do not
+combine this app-owned framework with the standalone native Swift package's
+prebuilt core.
+
+The maintained [KMP companion workflow](../docs/releases/apple-distribution.md#app-owned-kmp-core)
+prepares an Apple-only companion against the app-owned core. It does not provide
+an independently installable remote SwiftPM product for KMP applications or a
+LiteRT/ONNX companion resolver. See the [KMP quick start](../README.md#kotlin-multiplatform)
+and [consumer fixture](../validation/consumers/apple-kmp/README.md) for that setup.
 
 ## Downloaded models
 
 The separate `OnDeviceAILiteRT` Swift product implements `LiteRtBackend` with
-`LiteRTNativeBackend()`. Inject it into `LiteRtProvider` from your shared Kotlin
-configuration with a trusted installed model and shared LocalInferenceResources.
+`LiteRTNativeBackend()`. Use it as the backend for `LiteRtProvider`, with a trusted
+installed model and shared `LocalInferenceResources`.
 It uses the checksum-pinned official LiteRT-LM 0.20.0 C XCFramework; the
 Foundation Models product does not depend on this native runtime.
 
@@ -78,8 +109,8 @@ in the application acceptance tests. No weights are distributed by this package.
 ## Local embeddings
 
 The separate `OnDeviceAIOnnx` product implements `OnnxEmbeddingBackend` with
-`OnnxNativeBackend()`. Inject it into `OnnxEmbeddingProvider` in shared Kotlin,
-alongside a trusted ONNX graph, matching vocabulary, and the same
+`OnnxNativeBackend()`. Use it as the backend for `OnnxEmbeddingProvider`, alongside
+a trusted ONNX graph, matching vocabulary, and the same
 `LocalInferenceResources` used by downloaded text models. See the
 [embedding adapter](../adapter-onnx/README.md) for the closed tensor contract,
 ASCII tokenizer scope, explicit load/unload, and versioned index identity.
@@ -103,7 +134,37 @@ Schema construction, compatibility checks, and syntax tests require no model
 weights or cloud requests. Successful generation, numerical fidelity on devices,
 and the configured Gemini proxy/PCC entitlement still need acceptance testing.
 
-## Swift tests
+## Maintainer/developer source checkout
+
+The commands below develop the nested local `apple/Package.swift`. Native Swift
+users installing the published root package do not need these steps.
+
+### Prepare the local bridge and SDKs
+
+From the repository root, with the pinned Kotlin toolchain and Xcode 27 SDK:
+
+```sh
+python3 apple/scripts/prepare-onnx.py
+./gradlew :adapter-apple:syncAppleFramework
+```
+
+The sync task creates the ignored `apple/Frameworks/OnDeviceAI.xcframework` consumed
+by the nested package's local binary target. The packaging-only `apple-bindings`
+module aggregates the shared contracts and providers into one framework; the
+original sync task remains an alias. Generated frameworks and build directories
+must not be committed.
+
+The ONNX preparation script downloads the official Microsoft ONNX Runtime 1.24.3
+NuGet archive, verifies both archive layers against pinned SHA-256 hashes, and
+extracts its unchanged static XCFramework. Supply `--archive` to use an already
+downloaded official archive. It retains upstream license notices in the
+`OnDeviceAIOnnx` product. The framework remains ignored build input.
+
+The [distribution workflow](../docs/releases/apple-distribution.md) documents
+Release production, local consumer checks and preparation of the published root
+feed. Source-checkout build success alone does not establish hosted consumption.
+
+### Swift tests
 
 In this directory, select an installed ARM64 iOS simulator and run:
 
@@ -122,7 +183,8 @@ The LiteRT and ONNX companions have separate deterministic lifecycle and C-bound
 tests. Authored weight-free ONNX graphs verify actual native tensor exchange;
 the package also tests linking both native SDKs in one client. Run all products
 with `scripts/test.sh` after preparing the SDK and building the aggregate bridge.
-The runner executes tests sequentially and bounds `xcodebuild` to ten minutes.
-Expiry or interruption fails the run and requests termination of its own build
-process group, then shuts down and removes its own simulator. It accepts an optional package-directory/scheme
-pair for the separate trained-model validation package.
+The runner executes tests sequentially and bounds the SDK `xcodebuild` command to
+900 seconds (15 minutes). Expiry or interruption fails the run and requests
+termination of its own build process group, then shuts down and removes its own
+simulator. It accepts an optional package-directory/scheme pair for the separate
+trained-model validation package.
