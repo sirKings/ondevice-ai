@@ -57,6 +57,36 @@
       "path": "demos/swiftui-chat.png",
       "sizeBytes": 219353,
       "sha256": "1affb4eeebb0bde53d363f1f756be2014b32c7587a68e902d08ac5787189515b"
+    },
+    {
+      "path": "demos/android-lab.gif",
+      "sizeBytes": 667207,
+      "sha256": "6c619c3412c8061d065ad2825d40e6ff08ad9b84d11083108ded8bac4225b4ae",
+      "width": 342,
+      "height": 760,
+      "frames": 124,
+      "format": "gif",
+      "role": "animated preview; original MP4 and static PNG retained"
+    },
+    {
+      "path": "demos/cmp-chat.gif",
+      "sizeBytes": 286437,
+      "sha256": "81bc9b9b604e5699c6fa71763b6dbd3f215af531213ff3febcb1a0aa67f75021",
+      "width": 350,
+      "height": 760,
+      "frames": 126,
+      "format": "gif",
+      "role": "animated preview; original MP4 and static PNG retained"
+    },
+    {
+      "path": "demos/swiftui-chat.gif",
+      "sizeBytes": 243273,
+      "sha256": "63ea0050ae45bb2b090bf8a7f5379a32d1851e899e60c88217cc05d5af4eb4fb",
+      "width": 350,
+      "height": 760,
+      "frames": 108,
+      "format": "gif",
+      "role": "animated preview; original MP4 and static PNG retained"
     }
   ]
 }

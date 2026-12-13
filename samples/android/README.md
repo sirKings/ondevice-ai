@@ -9,9 +9,9 @@ and ask questions about local notes—all through the OnDevice AI SDK.
 
 ## See the lab
 
-<a href="../../docs/media/demos/android-lab.mp4"><img src="../../docs/media/demos/android-lab.png" width="320" alt="OnDevice AI Android lab showing the labelled scripted workflow" /></a>
+<p align="center"><a href="../../docs/media/demos/android-lab.mp4?raw=true"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../docs/media/demos/android-lab.png" /><img src="../../docs/media/demos/android-lab.gif" alt="OnDevice AI Android lab showing the labelled scripted workflow" width="260" /></picture></a></p>
 
-[Watch the walkthrough](../../docs/media/demos/android-lab.mp4). The recording
+[Download the MP4](../../docs/media/demos/android-lab.mp4?raw=true). The recording
 shows the **Scripted demo** on an Android emulator: fixed responses through the
 real SDK workflow, with no model inference. Real local and Gemini providers are
 separate, explicit choices.

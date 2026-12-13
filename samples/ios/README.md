@@ -5,9 +5,9 @@ recover safely when the model is unavailable. The default provider is Apple's
 on-device Foundation Models; an explicit scripted mode makes the UI easy to try
 without a model or account.
 
-[![SwiftUI chat and request controls](../../docs/media/demos/swiftui-chat.png)](../../docs/media/demos/swiftui-chat.mp4)
+<p align="center"><a href="../../docs/media/demos/swiftui-chat.mp4?raw=true"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../docs/media/demos/swiftui-chat.png" /><img src="../../docs/media/demos/swiftui-chat.gif" alt="SwiftUI chat and request controls" width="260" /></picture></a></p>
 
-[Watch the walkthrough · MP4](../../docs/media/demos/swiftui-chat.mp4).
+[Download the walkthrough · MP4](../../docs/media/demos/swiftui-chat.mp4?raw=true).
 Recorded with real Apple on-device generation in an iOS 27.2 iPhone 17 Pro
 simulator. This demonstrates the source example's local provider and stream;
 it does not establish physical-device or Private Cloud Compute behavior.

@@ -2,7 +2,8 @@
 
 Captured on **13 December 2026** from the runnable examples in this repository.
 Select a poster in the [example gallery](../../samples/README.md#see-the-examples)
-to watch its MP4. The brand and routing SVGs are project illustrations; the app
+to download its MP4. GIF previews play directly in the README; supported renderers
+show the static PNG when reduced motion is requested. The brand and routing SVGs are project illustrations; the app
 screenshots and recordings are actual captures.
 
 ## Android feature lab
@@ -42,7 +43,9 @@ removed afterward. Physical phones and existing virtual devices were untouched.
 No Gemini or Private Cloud Compute inference was performed.
 
 The PNGs are original app screenshots. Videos contain the actual captured UI,
-trimmed and encoded for a small repository footprint, without audio or playback
+trimmed and encoded for a small repository footprint. GIF previews use eight
+frames per second; MP4 files retain higher frame rates. Both use normal
+playback timing, without audio or playback
 acceleration. Android adds a permanent fixture-mode caption and a short final
 frame hold. Platform, provider and sample setup remain part of each guide.
 

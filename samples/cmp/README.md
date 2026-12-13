@@ -4,9 +4,9 @@ One Kotlin screen and request controller, hosted by Android and iOS. Explore
 OnDevice AI initialization, streamed response text, cancellation and lifecycle
 ownership in a shared Compose UI.
 
-[![Shared Compose chat and request controls](../../docs/media/demos/cmp-chat.png)](../../docs/media/demos/cmp-chat.mp4)
+<p align="center"><a href="../../docs/media/demos/cmp-chat.mp4?raw=true"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../docs/media/demos/cmp-chat.png" /><img src="../../docs/media/demos/cmp-chat.gif" alt="Shared Compose chat and request controls" width="260" /></picture></a></p>
 
-[Watch the walkthrough · MP4](../../docs/media/demos/cmp-chat.mp4).
+[Download the walkthrough · MP4](../../docs/media/demos/cmp-chat.mp4?raw=true).
 Recorded with real Apple on-device generation in an iOS 27.2 iPhone 17 Pro
 simulator, using the Gradle-linked Kotlin provider and shared Compose screen.
 This does not establish physical-device or Private Cloud Compute behavior.

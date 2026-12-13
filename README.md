@@ -32,13 +32,13 @@ local documents. Allow a cloud provider explicitly when your feature needs it.
 - **A hybrid feature:** prefer local inference and authorize a specific cloud fallback.
 
 <p align="center">
-  <a href="docs/media/demos/android-lab.mp4"><img src="docs/media/demos/android-lab.png" alt="Android feature lab: explicitly scripted chat and typed-output walkthrough" width="210" /></a>
-  <a href="docs/media/demos/swiftui-chat.mp4"><img src="docs/media/demos/swiftui-chat.png" alt="Native SwiftUI: an actual Apple on-device response in an iOS simulator" width="210" /></a>
-  <a href="docs/media/demos/cmp-chat.mp4"><img src="docs/media/demos/cmp-chat.png" alt="Compose Multiplatform: an actual Apple on-device response through shared Kotlin on iOS" width="210" /></a>
+  <a href="docs/media/demos/android-lab.mp4?raw=true"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/media/demos/android-lab.png" /><img src="docs/media/demos/android-lab.gif" alt="Android feature lab: explicitly scripted chat and typed-output walkthrough" width="30%" /></picture></a>
+  <a href="docs/media/demos/swiftui-chat.mp4?raw=true"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/media/demos/swiftui-chat.png" /><img src="docs/media/demos/swiftui-chat.gif" alt="Native SwiftUI: an actual Apple on-device response in an iOS simulator" width="30%" /></picture></a>
+  <a href="docs/media/demos/cmp-chat.mp4?raw=true"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/media/demos/cmp-chat.png" /><img src="docs/media/demos/cmp-chat.gif" alt="Compose Multiplatform: an actual Apple on-device response through shared Kotlin on iOS" width="30%" /></picture></a>
 </p>
 
 Android: labelled scripted UI walkthrough. SwiftUI and CMP: real Apple on-device
-responses in an iOS simulator. Select a poster to watch its clip.
+responses in an iOS simulator. Previews animate below; select one for the MP4.
 
 [See the example apps and demonstrations →](samples/README.md#see-the-examples)
 

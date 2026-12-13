@@ -11,13 +11,13 @@ visible in application code.
 
 ## See the examples
 
-Select a screenshot to watch its short MP4 walkthrough. These are captures of
+Animated walkthroughs appear below; select one to download its MP4. These are captures of
 the actual source examples; the provider mode and capture environment are
 recorded in the [media notes](../docs/media/README.md).
 
 | Android feature lab | Native SwiftUI chat | Compose Multiplatform |
 | --- | --- | --- |
-| [![Android sample: chat and typed-output workflows](../docs/media/demos/android-lab.png)](../docs/media/demos/android-lab.mp4) | [![SwiftUI sample: a streamed response](../docs/media/demos/swiftui-chat.png)](../docs/media/demos/swiftui-chat.mp4) | [![Shared Compose chat on iOS](../docs/media/demos/cmp-chat.png)](../docs/media/demos/cmp-chat.mp4) |
+| <a href="../docs/media/demos/android-lab.mp4?raw=true"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../docs/media/demos/android-lab.png" /><img src="../docs/media/demos/android-lab.gif" alt="Android sample: explicitly scripted chat and typed output" width="210" /></picture></a> | <a href="../docs/media/demos/swiftui-chat.mp4?raw=true"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../docs/media/demos/swiftui-chat.png" /><img src="../docs/media/demos/swiftui-chat.gif" alt="SwiftUI: real Apple on-device response in an iOS simulator" width="210" /></picture></a> | <a href="../docs/media/demos/cmp-chat.mp4?raw=true"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../docs/media/demos/cmp-chat.png" /><img src="../docs/media/demos/cmp-chat.gif" alt="Compose: real Apple on-device response through shared Kotlin on iOS" width="210" /></picture></a> |
 | [Open the Android guide →](android/README.md) | [Open the SwiftUI guide →](ios/README.md) | [Open the CMP guide →](cmp/README.md) |
 
 The Android walkthrough uses the explicitly labelled **Scripted demo**. It
