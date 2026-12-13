@@ -54,7 +54,7 @@ model inference or physical-device qualification was performed for this outreach
 | Destination | Ready material | Remaining step |
 |---|---|---|
 | DEV / blog | [Full tutorial](tutorial.md) and [unpublished review draft](dev-article.md) | DEV's [AI-content guidelines](https://dev.to/guidelines-for-ai-assisted-articles-on-dev) exclude AI-assisted articles promoting a program. The generated library article remains unpublished there. |
-| LinkedIn / social | A personal introduction is prepared in the maintainer's Chrome session | The maintainer requested review before posting. Text has been revised with real paragraph spacing; the attached video is being updated to include both Android Qwen and Apple on-device inference. No social post has been sent. |
+| LinkedIn / social | A personal introduction and [side-by-side video](../media/demos/android-apple-side-by-side.mp4) are prepared in the maintainer's Chrome session | The maintainer requested review before posting. The draft has real paragraph spacing and pairs Qwen2.5 on a physical Pixel 9 with Apple's on-device model through CMP in an iOS simulator. The video is 17.75 seconds, with independent-recording/different-prompt labels. No social post has been sent. |
 
 The [early testing guide](early-testing.md) and integration feedback issue form
 provide a voluntary route for developers trying one published-package workflow.

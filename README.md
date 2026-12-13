@@ -44,6 +44,8 @@ responses in an iOS simulator. Previews animate below; select one for the MP4.
 
 [See the example apps and demonstrations →](samples/README.md#see-the-examples)
 
+[Watch real Qwen on Pixel 9 and Apple's on-device model side by side →](samples/README.md#real-local-models-on-android-and-ios)
+
 ## Quick start
 
 Choose the codebase you are building:

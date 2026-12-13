@@ -49,13 +49,19 @@ in an iOS simulator, captured from the SDK-source examples. Their
 [posters and GIFs](../media/README.md) are available for platforms that cannot
 embed video.
 
-The Android recording is a labelled scripted UI walkthrough; no language model
+The original Android feature-lab recording is a labelled scripted UI walkthrough; no language model
 runs in that clip. Retain that qualification when sharing it. The recordings
 do not establish physical-device eligibility, performance or model quality.
 Native Swift's advanced feature wrappers are not a complete Codable/async
 facade. PCC requires Apple's assigned managed entitlement; it is not the
 provider shown in these recordings. See [media provenance](../media/README.md)
 for the complete capture scope.
+
+The later [real Qwen recording](../media/demos/android-qwen-real.mp4) uses the
+historical SDK-source sample on a physical Pixel 9 Pro XL. A
+[side-by-side video](../media/demos/android-apple-side-by-side.mp4) pairs it with
+the Apple CMP example. Keep the independent-recording, different-prompt and
+physical-device/simulator labels visible when sharing that composition.
 
 ## Distribution routes
 

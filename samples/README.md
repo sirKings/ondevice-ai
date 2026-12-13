@@ -26,6 +26,15 @@ The SwiftUI and CMP clips show actual Apple on-device generation in an iOS 27.2
 simulator. Scripted fixtures are never presented as successful real-model or
 cloud inference.
 
+### Real local models on Android and iOS
+
+[![Qwen2.5 on a physical Pixel 9 beside Apple's on-device model in an iOS simulator](../docs/media/demos/android-apple-side-by-side.png)](../docs/media/demos/android-apple-side-by-side.mp4?raw=true)
+
+Left: Qwen2.5-1.5B-Instruct INT8 through LiteRT-LM on Pixel 9 Pro XL.
+Right: Apple's on-device model through the Compose Multiplatform sample in an
+iOS 27.2 simulator. These are independent SDK-source recordings with different
+prompts, shown at normal speed. [Recording details](../docs/media/README.md#android-and-apple-side-by-side).
+
 ## Choose what you want to explore
 
 ### Android: chat, study cards and your notes

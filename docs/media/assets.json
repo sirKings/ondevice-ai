@@ -87,6 +87,58 @@
       "frames": 108,
       "format": "gif",
       "role": "animated preview; original MP4 and static PNG retained"
+    },
+    {
+      "path": "demos/android-apple-side-by-side.mp4",
+      "sizeBytes": 685343,
+      "sha256": "e2a0528bd873f79d070c2064f09fefea3133351583bd2f4d0c51f547e17402ac",
+      "durationSeconds": 17.75,
+      "width": 1600,
+      "height": 1900,
+      "codec": "h264",
+      "hasAudio": false,
+      "role": "side-by-side real SDK-source recordings",
+      "sources": [
+        "demos/android-qwen-real.mp4",
+        "demos/cmp-chat.mp4"
+      ],
+      "playbackSpeed": 1.0,
+      "independentRecordings": true,
+      "differentPrompts": true,
+      "appleSourceSegmentSeconds": 13.0,
+      "appleLastFrameHoldSeconds": 4.75,
+      "androidLastFrameHoldSecondsApproximate": 2.625
+    },
+    {
+      "path": "demos/android-qwen-real.mp4",
+      "sizeBytes": 2557552,
+      "sha256": "a6bf710b5cd4125842ee6744a1cf72ce4c8412a4e5e799fe15b8d5d03a909730",
+      "durationSeconds": 15.125367,
+      "width": 1008,
+      "height": 2244,
+      "codec": "h264",
+      "hasAudio": false,
+      "role": "real Qwen SDK-source walkthrough",
+      "deviceModel": "Pixel 9 Pro XL",
+      "model": "Qwen2.5-1.5B-Instruct INT8",
+      "sdkSourceCommit": "ec4817b521a0a243dd114c9b213f9f349147ad1d",
+      "publicAlpha2ArtifactConsumptionVerified": false
+    },
+    {
+      "path": "demos/android-apple-side-by-side.png",
+      "sizeBytes": 680436,
+      "sha256": "a960deb21f9fef5558d4ee3b5453a6facb9077ffb2ef9d464d629c35ef8bf924",
+      "role": "frame extracted from side-by-side video at14s"
+    },
+    {
+      "path": "demos/android-qwen-real.png",
+      "sizeBytes": 177096,
+      "sha256": "22e8aeacceb5c4fb0c7c0094b2aaec8276308601329c4cab3d96e69e62e40ce6",
+      "role": "unchanged physical-device screenshot",
+      "deviceModel": "Pixel 9 Pro XL",
+      "model": "Qwen2.5-1.5B-Instruct INT8",
+      "sdkSourceCommit": "ec4817b521a0a243dd114c9b213f9f349147ad1d",
+      "publicAlpha2ArtifactConsumptionVerified": false
     }
   ]
 }

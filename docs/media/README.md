@@ -35,18 +35,55 @@ Real Apple on-device generation in an iOS 27.2 iPhone 17 Pro simulator, through
 the Gradle-linked native provider and shared Kotlin controller. The Android
 host's separate scripted mode is not the provider shown in this clip.
 
+## Real Qwen on Android
+
+[Original poster](demos/android-qwen-real.png) ·
+[Real inference recording](demos/android-qwen-real.mp4)
+
+Qwen2.5-1.5B-Instruct INT8 running on a **physical Pixel 9 Pro XL**, using
+LiteRT-LM 0.20.0 on CPU. The dedicated Qwen sample has no Internet permission.
+The model was already loaded when recording started; its actual response to a
+generic photosynthesis question streamed and reached **Complete**. The output
+is unchanged, including its two sentences despite the prompt requesting three.
+
+The installed APK matches the historical SDK-source sample at
+`ec4817b521a0a243dd114c9b213f9f349147ad1d`. This recording is not a fresh
+alpha2 package-consumer build. No new model download or installation was needed.
+The public MP4 retains the source video packets and timestamps while omitting
+Android screenrecord's data tracks and metadata. The poster is the unchanged
+device screenshot.
+
+## Android and Apple side by side
+
+[Preview](demos/android-apple-side-by-side.png) ·
+[Download the side-by-side MP4](demos/android-apple-side-by-side.mp4)
+
+The left panel shows the physical Android Qwen recording above. The right panel
+shows the existing Compose Multiplatform source example using Apple's on-device
+model in an iOS 27.2 simulator. They are **independent recordings with different
+prompts**, shown at their original playback speed. This demonstrates two
+integrations; it does not establish a matched performance or quality comparison.
+
+The composition scales the full, uncropped app screens into labelled panels on
+an original project illustration. Each side holds its own last in-app frame
+after its recording finishes. Simulator teardown footage is omitted from the
+Apple panel. Responses are neither generated nor replaced during editing.
+The preview is a frame extracted from the composed video.
+
 ## Capture scope
 
-These are SDK-source example demonstrations, captured with generic example
-prompts in newly owned simulator/emulator instances. Those instances were
-removed afterward. Physical phones and existing virtual devices were untouched.
-No Gemini or Private Cloud Compute inference was performed.
+These are SDK-source example demonstrations captured with generic prompts.
+The original three walkthroughs used newly owned simulator/emulator instances,
+which were removed afterward. The later real Qwen clip used the existing
+Pixel 9 sample installation; Pixel 8 was untouched. No Gemini or Private Cloud
+Compute inference was performed.
 
-The PNGs are original app screenshots. Videos contain the actual captured UI,
-trimmed and encoded for a small repository footprint. GIF previews use eight
+The original three gallery PNGs and Qwen poster are unchanged app screenshots;
+the side-by-side PNG is an extracted composition frame. Videos contain the
+actual captured UI, trimmed and encoded for a small repository footprint. GIF previews use eight
 frames per second; MP4 files retain higher frame rates. Both use normal
 playback timing, without audio or playback
-acceleration. Android adds a permanent fixture-mode caption and a short final
+acceleration. The Android feature-lab clip adds a permanent fixture-mode caption and a short final
 frame hold. Platform, provider and sample setup remain part of each guide.
 
 The demonstrations illustrate behavior in these environments. They do not

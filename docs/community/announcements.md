@@ -18,6 +18,12 @@ status belongs in the [launch checklist](README.md), not in these drafts.
 - **Android recording:** the [feature-lab recording](https://github.com/sirKings/ondevice-ai/blob/main/docs/media/demos/android-lab.mp4?raw=true)
   is a permanently labelled scripted UI walkthrough. No language model runs in
   that clip. Keep that qualification whenever sharing it.
+- **Real Android model:** the [Qwen recording](https://github.com/sirKings/ondevice-ai/blob/main/docs/media/demos/android-qwen-real.mp4?raw=true)
+  shows Qwen2.5-1.5B-Instruct INT8 on a physical Pixel 9 Pro XL through LiteRT-LM.
+  The [side-by-side version](https://github.com/sirKings/ondevice-ai/blob/main/docs/media/demos/android-apple-side-by-side.mp4?raw=true)
+  pairs it with the Apple CMP recording. Keep the different-prompt,
+  independent-recording and simulator labels visible. The Android build is a
+  historical SDK-source example, not a fresh alpha2 package-consumer build.
 - **Boundaries:** native Swift has a stream callback bridge; structured output,
   sessions and retrieval remain Kotlin-first. Actual model eligibility applies.
   PCC is a separate remote provider requiring Apple's assigned managed entitlement;
