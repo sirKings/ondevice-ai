@@ -2,7 +2,9 @@
 
 `retrieval` chunks application-owned text, embeds locally, incrementally indexes
 complete documents, ranks vectors with exact cosine search, and builds cited
-context for text generation. The API is unreleased. A native embedding adapter,
+context for text generation. It is published on Maven Central as
+`io.github.sirkings.ondeviceai:retrieval:0.1.0-alpha2` and remains an experimental
+API; see the [support scope](../docs/support.md). A native embedding adapter,
 model, tokenizer/preprocessing, and their lifecycle are supplied by the host;
 this module does not bundle embedding weights or a native embedding runtime.
 Existing text-generation providers do not automatically provide embeddings.

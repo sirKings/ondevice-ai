@@ -1,8 +1,10 @@
 # Sessions and local compression
 
 `sessions` adds resumable conversations, bounded context selection, and explicit
-on-device summarization. It is an unreleased API under development; device,
-lifecycle, and performance acceptance remain release work.
+on-device summarization. It is published on Maven Central as
+`io.github.sirkings.ondeviceai:sessions:0.1.0-alpha2`. The API is experimental;
+device, lifecycle and performance qualification retain their own
+[support scope](../docs/support.md).
 
 Supply a `SessionStore` and your configured inference providers. `MemorySessionStore`
 is ephemeral. For persistence across application restarts, use

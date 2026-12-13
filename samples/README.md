@@ -1,55 +1,84 @@
-# Library examples
+# Build something with OnDevice AI
 
-Choose a UI integration:
+Explore the SDK through three UI integrations: an Android feature lab, a native
+SwiftUI chat, and a Compose Multiplatform app with a shared Kotlin controller.
+Each example makes initialization, provider choice and request cancellation
+visible in application code.
 
-- [Android Compose](android/README.md): Firebase Gemini launcher and advanced
-  local inference, structured output, persistence, and retrieval workflows.
-- [Native iOS / SwiftUI](ios/README.md): Apple's on-device provider, global
-  initialization, cancellable streaming, and an explicit scripted test mode.
-- [Compose Multiplatform](cmp/README.md): shared Android/iOS chat UI and Kotlin
-  request controller with a labelled offline provider.
+[Install the library in your own app](../README.md#quick-start) ·
+[Android example](android/README.md) · [SwiftUI example](ios/README.md) ·
+[Compose Multiplatform example](cmp/README.md)
 
-All applications consume the public SDK. Their application classes are excluded
-from library publication. Model availability and cloud configuration are specific
-to each example; fixture tests do not establish real-model quality.
+## See the examples
 
-## Android example
+Select a screenshot to watch its short MP4 walkthrough. These are captures of
+the actual source examples; the provider mode and capture environment are
+recorded in the [media notes](../docs/media/README.md).
 
-[OnDevice AI Lab for Android](android/README.md) is a runnable consumer of the
-library and the application used by its sample UI and device acceptance tests.
-Its launcher shows `OnDeviceAi.initialize(...)` with Firebase Gemini followed by
-global streaming.
-The **Advanced examples** screen demonstrates persistent chat, typed structured
-output, and offline note retrieval through the public SDK APIs.
+| Android feature lab | Native SwiftUI chat | Compose Multiplatform |
+| --- | --- | --- |
+| [![Android sample: chat and typed-output workflows](../docs/media/demos/android-lab.png)](../docs/media/demos/android-lab.mp4) | [![SwiftUI sample: a streamed response](../docs/media/demos/swiftui-chat.png)](../docs/media/demos/swiftui-chat.mp4) | [![Shared Compose chat on iOS](../docs/media/demos/cmp-chat.png)](../docs/media/demos/cmp-chat.mp4) |
+| [Open the Android guide →](android/README.md) | [Open the SwiftUI guide →](ios/README.md) | [Open the CMP guide →](cmp/README.md) |
 
-The sample is the ordinary `:sample-android` module in the root Gradle build.
-Open the repository root in Android Studio and wait for Gradle sync; the
-**Android** view shows `sample-android` alongside the SDK modules. Select its
-`demoDebug` build variant and run configuration. The module uses direct project
-dependencies on the SDK; sample application code and its models are not
-published as SDK artifacts.
+The Android walkthrough uses the explicitly labelled **Scripted demo**. It
+shows UI and SDK orchestration with fixed output, without model inference.
+The SwiftUI and CMP clips show actual Apple on-device generation in an iOS 27.2
+simulator. Scripted fixtures are never presented as successful real-model or
+cloud inference.
 
-The user-facing launcher's Gemini setup needs the project owner's Firebase
-configuration and App Check registration. No custom proxy or Gemini API secret
-is required. Without configuration the app builds and displays a setup notice;
-it never substitutes a scripted answer for Gemini.
+## Choose what you want to explore
 
-In **Advanced examples**, start with **Scripted demo** to explore local workflows
-without models. Real Android system inference and imported LiteRT/ONNX models
-are separate, explicit choices. Those advanced workflows remain local-only.
-Apple Private Cloud Compute is not configured in this Android application.
-The [iOS example](ios/README.md) demonstrates the Apple integration separately.
+### Android: chat, study cards and your notes
 
-The Android build provides two independent applications:
+Start with a small Firebase Gemini streaming screen, then open **Advanced
+examples** to explore local chat, typed study cards, persistent conversations
+and note retrieval. The lab offers labelled scripted output, an Android system
+model and verified imported LiteRT/ONNX models as separate choices.
 
-- **OnDevice AI Lab** (`demo`): the example for users, with package
-  `dev.ondevice.ai.sample` and network access for its Gemini launcher.
-- **OnDevice AI Lab Tests** (`automation`): an isolated test host with package
-  `dev.ondevice.ai.sample.testhost`. Its launcher uses labelled scripted output,
-  Firebase auto-initialization is disabled, and both test APKs have no Internet
-  permission. Instrumentation refuses to target the user application.
+- **Initialization:** [SampleApplication.kt](android/app/src/main/kotlin/dev/ondevice/ai/sample/SampleApplication.kt).
+- **Start here:** [Android run guide](android/README.md#build-and-run).
+- **Try next:** [advanced workflows](android/README.md#explore-the-advanced-examples),
+  [model setup](android/docs/models.md) and [testing](android/docs/testing.md).
 
-See the [Android guide](android/README.md) for setup, model import, test commands,
-resource ownership, and the limits of the example. The lower-level
-[trained-embedding validation harness](../validation/embeddings/README.md)
-provides independent native numerical and retrieval checks.
+The Gemini launcher needs app-owner Firebase configuration and App Check.
+Without it, the app builds and explains setup; it does not generate a substitute
+answer. Advanced local workflows use their own explicit provider configuration.
+
+### Native iOS: SwiftUI and cancellable streaming
+
+See how a SwiftUI app registers Apple's on-device provider, streams snapshots
+into a retained view model, and waits for cleanup after Stop or foreground loss.
+The debug-only scripted mode is an explicit UI-learning option.
+
+- **Initialization:** [OnDeviceAiIosApp.swift](ios/OnDeviceAiIos/OnDeviceAiIosApp.swift).
+- **Start here:** [SwiftUI run guide](ios/README.md#build-and-run).
+- **Try next:** [stream ownership](ios/README.md#initialization-is-at-the-app-entry-point)
+  and [offline UI mode](ios/README.md#explicit-offline-ui-mode).
+
+### Compose Multiplatform: one shared screen
+
+Explore a shared Compose screen and Kotlin request controller in Android and
+iOS hosts. The iOS host uses the Kotlin-native Apple provider; the Android host
+uses a visibly labelled scripted provider. No model weights are bundled.
+
+- **Initialization:** [Android application](cmp/androidApp/src/main/kotlin/dev/ondevice/ai/sample/cmp/CmpApplication.kt)
+  and [iOS entry point](cmp/shared/src/iosMain/kotlin/dev/ondevice/ai/sample/cmp/MainViewController.kt).
+- **Start here:** [CMP run guide](cmp/README.md).
+- **Try next:** [module map](cmp/README.md#modules-and-entry-points)
+  and [validation](cmp/README.md#validation).
+
+## Install a package or work on the source
+
+To add the library to an existing app, use **Maven Central** for Kotlin or
+**SwiftPM** for native Swift. Follow the [Android](../docs/getting-started/android.md),
+[Swift](../docs/getting-started/swift.md) or [KMP](../docs/getting-started/kmp.md)
+consumer guide.
+
+The examples in this directory are SDK-source integrations in this checkout.
+They let contributors test changes alongside the library. Their code and models
+are excluded from library publication. Their detailed build and test operations
+live in the linked development guides.
+
+App deployment minimums do not establish real-model eligibility. Apple system
+models, Android system models, downloaded weights and cloud services each have
+separate requirements. [Provider support and limitations →](../docs/support.md)
