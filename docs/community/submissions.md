@@ -14,7 +14,7 @@ catalog request and an actual public listing or feature.
 | [Kotlin Slack #feed announcement](https://kotlinlang.slack.com/archives/C0BJ0GTE2/p1797144752406569) | Maintainer introduction, alpha2 status, Kotlin/Swift distribution, examples and media qualifications | Published once in `#feed` after checking its topic and description. Feedback is directed to GitHub Issues because the channel is for links rather than discussion. Verified the sent message and its permanent link. Slack workspace membership may be required to view it. |
 | [Swift Community Showcase announcement](https://forums.swift.org/t/ondevice-ai-alpha-swiftpm-integration-for-mobile-on-device-inference/91646) | Swift-focused maintainer introduction, exact-version SwiftPM dependency, initialization, cancellation lifecycle and current Swift API limits | Published under `sirKings` in Community Showcase after reviewing its category guidance. Verified the topic page and rendered post, including both Swift code blocks and guide links. |
 | [klibs.io request #646](https://github.com/JetBrains/klibs-io/issues/646) | `io.github.sirkings.ondeviceai:runtime:0.1.0-alpha2` in the official indexing-request format | Issue created and labelled `triaged`; no completed listing was verified in this batch. |
-| [Swift Package Index request #16708](https://github.com/SwiftPackageIndex/PackageList/issues/16708) | `https://github.com/sirKings/ondevice-ai.git` in the official add-package format | Issue created, but the required `Add Package` label was not applied. Its [automatic intake run](https://github.com/SwiftPackageIndex/PackageList/actions/runs/49077658060) skipped the add job. Pending intake correction or maintainer triage; this is not a completed listing. |
+| [Swift Package Index request #16709](https://github.com/SwiftPackageIndex/PackageList/issues/16709) | `https://github.com/sirKings/ondevice-ai.git` through the official Add Package web form | The form applied `Add Package`, and its [bot confirmed](https://github.com/SwiftPackageIndex/PackageList/issues/16709#issuecomment-7667796451) creation of [PR #16710](https://github.com/SwiftPackageIndex/PackageList/pull/16710). The PR is open, awaiting review; no completed listing was verified. The earlier [API request #16708](https://github.com/SwiftPackageIndex/PackageList/issues/16708), whose [intake job was skipped](https://github.com/SwiftPackageIndex/PackageList/actions/runs/49077658060), was closed as a duplicate. |
 
 The three newsletter suggestions used the repository's current README and
 example gallery, not an unpublished article. No feature badge or endorsement
@@ -24,6 +24,9 @@ The community posts were published after the maintainer signed in through
 Chrome. The Slack copy was adapted to its link-only topic; the Swift copy kept
 two documentation/repository links and provided Swift-specific setup. The
 announcements retain experimental status and model eligibility boundaries.
+The signed-in Chrome session also allowed the Swift Package Index request to be
+replaced through its official form, which applies the template label required
+by its automation. Only the replacement request remains active.
 
 ## Catalog checks
 
