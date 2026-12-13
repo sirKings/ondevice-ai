@@ -85,3 +85,9 @@ Explain the problem, the resulting behavior, and validation. Keep unrelated
 refactoring separate. Never attach private prompts, documents, embeddings, keys,
 or sensitive device logs to public issues or test fixtures. Contributions are
 licensed under the repository's Apache-2.0 license.
+
+## Share the project
+
+The [community launch kit](docs/community/README.md) contains platform-specific
+announcement drafts, an introductory tutorial, media and submission guidance.
+Keep alpha status and device/provider requirements visible when sharing examples.

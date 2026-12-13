@@ -1,7 +1,7 @@
 // swift-tools-version: 6.0
 import PackageDescription
 
-// DRAFT remote manifest: these artifacts have not been uploaded.
+// Prebuilt artifacts are resolved from the versioned GitHub release assets.
 let package = Package(name: "OnDeviceAIApple", platforms: [.iOS(.v17)], products: [
     .library(name: "OnDeviceAIApple", targets: ["OnDeviceAIApple"]),
     .library(name: "OnDeviceAILiteRT", targets: ["OnDeviceAILiteRT"]),
