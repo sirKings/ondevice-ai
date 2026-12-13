@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-labelledby="title desc">
+<title id="title">From your app to an eligible AI provider</title><desc id="desc">Android, Swift and shared Kotlin call the same runtime. A routing policy admits local providers and only explicitly permitted remote providers. Streaming, structured output, sessions and retrieval build on the shared contracts.</desc>
+<rect width="1200" height="380" rx="20" fill="#f5f8fc"/>
+<g font-family="Arial, Helvetica, sans-serif"><text x="38" y="46" font-size="24" font-weight="700" fill="#15243a">Your feature. Your providers. Your policy.</text>
+<g fill="#ffffff" stroke="#c5d2e1" stroke-width="1.5"><rect x="38" y="101" width="250" height="152" rx="14"/><rect x="400" y="101" width="320" height="152" rx="14"/><rect x="830" y="78" width="330" height="85" rx="14"/><rect x="830" y="188" width="330" height="87" rx="14"/></g>
+<g fill="none" stroke="#7290ad" stroke-width="2"><path d="M288 177h112 M720 177h53V120h57 M773 177v55h57"/><path d="m391 171 9 6-9 6 M821 114l9 6-9 6 M821 226l9 6-9 6"/></g>
+<g fill="#14253c" text-anchor="middle"><text x="163" y="140" font-size="22" font-weight="600">Your application</text><text x="163" y="176" font-size="17">Android · SwiftUI / UIKit</text><text x="163" y="205" font-size="17">Kotlin / Compose</text>
+<text x="560" y="138" font-size="22" font-weight="600">Shared runtime</text><text x="560" y="177" font-size="17">Policy · capability · context budget</text><text x="560" y="207" font-size="17">Streaming · cancellation</text>
+<text x="995" y="111" font-size="20" font-weight="600">On-device providers</text><text x="995" y="142" font-size="16">Apple · ML Kit · LiteRT</text>
+<text x="995" y="221" font-size="20" font-weight="600">Explicitly permitted cloud</text><text x="995" y="251" font-size="16">Gemini · Apple Private Cloud Compute</text></g>
+<rect x="39" y="302" width="1120" height="43" rx="10" fill="#e5edf5"/><text x="599" y="330" text-anchor="middle" font-size="17" fill="#38516d">Typed output · Conversation context · Local retrieval with ONNX embeddings</text>
+</g></svg>

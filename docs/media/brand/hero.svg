@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="390" viewBox="0 0 1400 390" role="img" aria-labelledby="title desc">
+<title id="title">OnDevice AI — mobile AI with Kotlin Multiplatform</title><desc id="desc">One shared API for Android, native Swift and Kotlin Multiplatform. Local models and explicitly permitted cloud providers.</desc>
+<rect width="1400" height="390" rx="24" fill="#101c2e"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="48" y="42" width="46" height="46" rx="13" fill="#67e0c1"/>
+<path d="M61 60h20v16H61z M66 55h10 M70 80h2" fill="none" stroke="#101c2e" stroke-width="2.5" stroke-linecap="round"/>
+<text x="111" y="73" font-size="18" fill="#c0cfdf" letter-spacing="3">KOTLIN MULTIPLATFORM</text>
+<text x="48" y="167" font-size="76" font-weight="700" fill="#ffffff" letter-spacing="-2">OnDevice AI</text>
+<text x="51" y="221" font-size="30" fill="#e3eaf1">Mobile AI, in your app.</text>
+<text x="51" y="266" font-size="19" fill="#afc0d2">Local models. Explicit cloud permissions. Shared Kotlin APIs.</text>
+<g fill="#1c2c42" stroke="#34445b"><rect x="49" y="306" width="112" height="38" rx="19"/><rect x="172" y="306" width="128" height="38" rx="19"/><rect x="311" y="306" width="240" height="38" rx="19"/></g>
+<g font-size="16" fill="#dce5ef" text-anchor="middle"><text x="105" y="330">Android</text><text x="236" y="330">Native Swift</text><text x="431" y="330">Compose Multiplatform</text></g>
+<g transform="translate(930 53)"><rect width="365" height="282" rx="18" fill="#19283d" stroke="#3b4a60"/>
+<text x="26" y="40" fill="#8fa7c0" font-size="13" letter-spacing="2">YOUR APP, ONE CONTRACT</text>
+<g stroke="#52657f" stroke-width="2" fill="none"><path d="M182 114v39M84 153h196M84 153v30M280 153v30"/></g>
+<rect x="57" y="66" width="252" height="54" rx="12" fill="#243951"/><text x="183" y="99" text-anchor="middle" font-size="21" font-weight="600" fill="#ffffff">OnDeviceAi</text>
+<rect x="20" y="184" width="130" height="54" rx="12" fill="#23483f" stroke="#67e0c1"/><text x="85" y="217" text-anchor="middle" font-size="17" fill="#a1f4db">On-device</text>
+<rect x="215" y="184" width="130" height="54" rx="12" fill="#28344d" stroke="#96a8d0"/><text x="280" y="217" text-anchor="middle" font-size="17" fill="#dce5fc">Allowed cloud</text>
+<text x="182" y="262" text-anchor="middle" font-size="13" fill="#a9bbcf">Initialize · Generate · Stream</text></g>
+</g></svg>

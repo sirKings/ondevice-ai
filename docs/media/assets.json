@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "captureDate": "2026-12-13",
+  "sourceScope": "SDK-source example apps; brand SVGs are original illustrations",
+  "assets": [
+    {
+      "path": "brand/hero.svg",
+      "sizeBytes": 2414,
+      "sha256": "569ce066e389b14e1ea1daaa88e8bcdd2bee859133edea6e4453412110e12d36"
+    },
+    {
+      "path": "brand/routing.svg",
+      "sizeBytes": 2159,
+      "sha256": "357a39908b8097b4083285b810c12d4df848efb03437677d968dd600aef679b8"
+    },
+    {
+      "path": "demos/android-lab.mp4",
+      "sizeBytes": 385794,
+      "sha256": "af7a361fefe8b74d14b8b3963445a365d6bd002f30d8933e2fd7eccc35ecdee1",
+      "durationSeconds": 15.458333,
+      "width": 720,
+      "height": 1600,
+      "codec": "h264",
+      "hasAudio": false
+    },
+    {
+      "path": "demos/android-lab.png",
+      "sizeBytes": 186789,
+      "sha256": "986c7621a02c6e0605cdc25f32c2f607a4385aff31e00aaa4430bb8448cc5ef1"
+    },
+    {
+      "path": "demos/cmp-chat.mp4",
+      "sizeBytes": 162228,
+      "sha256": "2117ef27d2628726c4e7750c8f88e69bb402c77416b4ef7d36dae3b2cbb4d688",
+      "durationSeconds": 15.75,
+      "width": 588,
+      "height": 1280,
+      "codec": "h264",
+      "hasAudio": false
+    },
+    {
+      "path": "demos/cmp-chat.png",
+      "sizeBytes": 201779,
+      "sha256": "2153ae7f89900c7850a1b1a9dfaa4a6e412f8486a7892ed9b8f152d1099b0101"
+    },
+    {
+      "path": "demos/swiftui-chat.mp4",
+      "sizeBytes": 129172,
+      "sha256": "73e18f8a6874a3759839b30f4b2609eab6dae29b6f79bb997ba1cef691ff3ea1",
+      "durationSeconds": 13.55,
+      "width": 588,
+      "height": 1280,
+      "codec": "h264",
+      "hasAudio": false
+    },
+    {
+      "path": "demos/swiftui-chat.png",
+      "sizeBytes": 219353,
+      "sha256": "1affb4eeebb0bde53d363f1f756be2014b32c7587a68e902d08ac5787189515b"
+    }
+  ]
+}
