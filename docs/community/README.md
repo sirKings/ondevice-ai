@@ -16,6 +16,10 @@ and prevent duplicate outreach.
   newsletters, Swift Community Showcase and a short social post.
 - [Practical tutorial](tutorial.md): explain a study topic in native Android,
   SwiftUI or shared Kotlin, using the published alpha2 dependencies.
+- [Early testing guide](early-testing.md): try one local feature and report
+  installation, generation and cancellation through the integration feedback form.
+- [Article review draft](dev-article.md): an unpublished version with absolute
+  links, media and an explicit note about DEV's AI-content restrictions.
 - [Example gallery](../../samples/README.md#see-the-examples): runnable source
   examples and downloadable recordings.
 - [Platform quick starts](../../README.md#quick-start),
@@ -65,7 +69,7 @@ for the complete capture scope.
 | Android Weekly | [Link-submission form](https://androidweekly.net/#submit-stuff); inclusion is editorial. |
 | Swift Community Showcase | [Category guidance](https://forums.swift.org/t/about-the-community-showcase-category/40043); focus on the Swift interface and avoid frequent repeat announcements. |
 | iOS Dev Weekly | [Suggest a link](https://suggest.iosdevweekly.com/); use the Swift guide and disclose maintainer affiliation. |
-| DEV | Publish the full practical tutorial with working links and attribution. [Content policy](https://dev.to/terms) requires substantial useful content. |
+| DEV | The [AI-content policy](https://dev.to/guidelines-for-ai-assisted-articles-on-dev) excludes AI-assisted promotion of programs. Keep the generated library article unpublished; disclosure alone does not establish eligibility. |
 
 Check live rules before each submission. Keep one record per destination to
 avoid duplicate submissions. Receiving a suggestion is different from an

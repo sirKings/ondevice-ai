@@ -1,0 +1,91 @@
+name: Integration feedback
+description: Tell us about your first SDK integration, including a successful one.
+title: "[Integration feedback]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for trying OnDevice AI. Feedback is voluntary; successful setup,
+        unavailable models and confusing steps are all useful. Our initial target
+        is ten external developers completing one integration.
+
+        This issue is public. Use a synthetic example. Do not include private
+        prompts, documents, contacts, credentials, keys, device identifiers or
+        raw diagnostic dumps. Report security findings through [SECURITY.md](https://github.com/sirKings/ondevice-ai/blob/main/SECURITY.md).
+  - type: input
+    id: sdk-version
+    attributes:
+      label: SDK version and modules
+      placeholder: "0.1.0-alpha2; runtime and adapter-mlkit"
+    validations:
+      required: true
+  - type: dropdown
+    id: application
+    attributes:
+      label: Application type
+      options:
+        - Native Android
+        - Native Swift
+        - Kotlin Multiplatform
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: provider
+    attributes:
+      label: Provider
+      description: Include the provider version if known.
+      placeholder: "ML Kit, Apple on-device, LiteRT, or another configured provider"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Device model and OS version (optional)
+      description: A device model or simulator type is enough. Omit serial numbers and other identifiers.
+      placeholder: "Pixel 9, Android 17; or an ARM64 iOS simulator and its OS version"
+  - type: input
+    id: model-artifact
+    attributes:
+      label: Model artifact and revision (optional)
+      description: For a downloaded model, name the public artifact/profile and revision. Do not attach weights or private paths.
+  - type: dropdown
+    id: installation
+    attributes:
+      label: Installation outcome
+      options:
+        - Installed successfully
+        - Setup blocked
+        - Not attempted
+    validations:
+      required: true
+  - type: dropdown
+    id: generation
+    attributes:
+      label: Generation outcome
+      options:
+        - Completed a response
+        - Provider reported unavailable
+        - Request failed
+        - Not attempted
+    validations:
+      required: true
+  - type: dropdown
+    id: cancellation
+    attributes:
+      label: Cancellation outcome
+      options:
+        - Cleanup completed after Stop
+        - Cleanup failed or was unclear
+        - Response completed before Stop
+        - Not attempted
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: What worked or got in the way?
+      description: Describe the confusing step or what worked. For a problem, include expected behavior, error category and a minimal synthetic reproduction.
+      placeholder: "I followed the Android quick start. Installation worked, but the first availability check..."
+    validations:
+      required: true

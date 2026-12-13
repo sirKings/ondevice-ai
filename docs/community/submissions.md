@@ -53,8 +53,11 @@ model inference or physical-device qualification was performed for this outreach
 
 | Destination | Ready material | Remaining step |
 |---|---|---|
-| DEV / blog | [Full tutorial](tutorial.md) | Publish through the maintainer's chosen account with working absolute links. The article is currently hosted in this repository only. |
-| LinkedIn / social | [Short introduction](announcements.md#linkedin-or-a-short-social-post) | Select the maintainer account and attach a qualified real-inference recording. No social post was sent. |
+| DEV / blog | [Full tutorial](tutorial.md) and [unpublished review draft](dev-article.md) | DEV's [AI-content guidelines](https://dev.to/guidelines-for-ai-assisted-articles-on-dev) exclude AI-assisted articles promoting a program. The generated library article remains unpublished there. |
+| LinkedIn / social | A personal introduction is prepared in the maintainer's Chrome session | The maintainer requested review before posting. Text has been revised with real paragraph spacing; the attached video is being updated to include both Android Qwen and Apple on-device inference. No social post has been sent. |
+
+The [early testing guide](early-testing.md) and integration feedback issue form
+provide a voluntary route for developers trying one published-package workflow.
 
 ## Follow-up
 

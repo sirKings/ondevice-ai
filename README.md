@@ -20,6 +20,8 @@ local documents. Allow a cloud provider explicitly when your feature needs it.
 [Supported providers](docs/support.md) · [Example apps](samples/README.md) ·
 [Documentation](#examples-and-documentation)
 
+Trying the alpha? [Run one feature and share integration feedback](docs/community/early-testing.md).
+
 **Get started:** [Android](#native-android) · [Swift](#native-ios--swift) ·
 [Kotlin Multiplatform](#kotlin-multiplatform)
 
