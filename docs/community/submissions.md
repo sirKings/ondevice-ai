@@ -11,14 +11,17 @@ catalog request and an actual public listing or feature.
 | [KMP Weekly](https://kmpweekly.com/submit) | Repository URL; original-author affiliation selected; optional email left blank | Form displayed “Link Submitted!” and said it would review the link for an upcoming issue. Editorial decision pending. |
 | [Kotlin Weekly](https://kotlinweekly.net/) | Repository URL through the link-suggestion form | Form displayed “Thank you for your link submission!” Editorial decision pending. |
 | [Android Weekly](https://androidweekly.net/#submit-stuff) | Repository URL through the link-suggestion form | Page displayed “Thanks for your link submission”. Editorial decision pending. |
+| [iOS Dev Weekly](https://suggest.iosdevweekly.com/) | Swift quick-start guide, maintainer affiliation and a short pitch describing alpha2 SwiftPM integration | Form redirected to `/thanks` and displayed “Thank you!” Editorial decision pending. The maintainer supplied the required contact email for this submission; that address is omitted from this public record. |
 | [Kotlin Slack #feed announcement](https://kotlinlang.slack.com/archives/C0BJ0GTE2/p1797144752406569) | Maintainer introduction, alpha2 status, Kotlin/Swift distribution, examples and media qualifications | Published once in `#feed` after checking its topic and description. Feedback is directed to GitHub Issues because the channel is for links rather than discussion. Verified the sent message and its permanent link. Slack workspace membership may be required to view it. |
 | [Swift Community Showcase announcement](https://forums.swift.org/t/ondevice-ai-alpha-swiftpm-integration-for-mobile-on-device-inference/91646) | Swift-focused maintainer introduction, exact-version SwiftPM dependency, initialization, cancellation lifecycle and current Swift API limits | Published under `sirKings` in Community Showcase after reviewing its category guidance. Verified the topic page and rendered post, including both Swift code blocks and guide links. |
 | [klibs.io request #646](https://github.com/JetBrains/klibs-io/issues/646) | `io.github.sirkings.ondeviceai:runtime:0.1.0-alpha2` in the official indexing-request format | Issue created and labelled `triaged`; no completed listing was verified in this batch. |
 | [Swift Package Index request #16709](https://github.com/SwiftPackageIndex/PackageList/issues/16709) | `https://github.com/sirKings/ondevice-ai.git` through the official Add Package web form | The form applied `Add Package`, and its [bot confirmed](https://github.com/SwiftPackageIndex/PackageList/issues/16709#issuecomment-7667796451) creation of [PR #16710](https://github.com/SwiftPackageIndex/PackageList/pull/16710). The PR is open, awaiting review; no completed listing was verified. The earlier [API request #16708](https://github.com/SwiftPackageIndex/PackageList/issues/16708), whose [intake job was skipped](https://github.com/SwiftPackageIndex/PackageList/actions/runs/49077658060), was closed as a duplicate. |
 
-The three newsletter suggestions used the repository's current README and
-example gallery, not an unpublished article. No feature badge or endorsement
-has been added. No paid placement or newsletter subscription was requested.
+The Kotlin, KMP and Android newsletter suggestions used the repository's current
+README and example gallery. The iOS Dev Weekly suggestion used the published
+Swift quick-start guide. No unpublished article was submitted. No feature badge
+or endorsement has been added. No paid placement or newsletter subscription was
+requested.
 
 The community posts were published after the maintainer signed in through
 Chrome. The Slack copy was adapted to its link-only topic; the Swift copy kept
@@ -50,7 +53,6 @@ model inference or physical-device qualification was performed for this outreach
 
 | Destination | Ready material | Remaining step |
 |---|---|---|
-| iOS Dev Weekly | [Swift guide pitch](announcements.md#ios-dev-weekly); submission form prepared | The form requires a contact email. No private contact address was supplied to the form or submitted. |
 | DEV / blog | [Full tutorial](tutorial.md) | Publish through the maintainer's chosen account with working absolute links. The article is currently hosted in this repository only. |
 | LinkedIn / social | [Short introduction](announcements.md#linkedin-or-a-short-social-post) | Select the maintainer account and attach a qualified real-inference recording. No social post was sent. |
 
