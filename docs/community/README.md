@@ -4,6 +4,9 @@ Use this kit to introduce **OnDevice AI `0.1.0-alpha2`**, collect early
 integration feedback, and help developers find the right example. The release
 is an experimental alpha; APIs and storage formats can change.
 
+[Submission status and remaining steps](submissions.md) record the first batch
+and prevent duplicate outreach.
+
 > On-device and hybrid AI for Android, native Swift and Kotlin Multiplatform,
 > installed through Maven Central or SwiftPM.
 
