@@ -43,8 +43,8 @@ Use one suitable announcement channel rather than copying this across channels.
 > SwiftUI/CMP recordings show actual Apple on-device responses in a simulator;
 > the Android UI recording is explicitly scripted.
 >
-> I'd welcome feedback on the first integration: which platform/provider did you
-> try, and where did setup become unclear?
+> I'd welcome feedback through the repository's GitHub Issues: which
+> platform/provider did you try, and where did setup become unclear?
 >
 > [Repository and quick starts](https://github.com/sirKings/ondevice-ai#quick-start)
 > · [Examples](https://github.com/sirKings/ondevice-ai/blob/main/samples/README.md)

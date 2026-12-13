@@ -11,12 +11,19 @@ catalog request and an actual public listing or feature.
 | [KMP Weekly](https://kmpweekly.com/submit) | Repository URL; original-author affiliation selected; optional email left blank | Form displayed “Link Submitted!” and said it would review the link for an upcoming issue. Editorial decision pending. |
 | [Kotlin Weekly](https://kotlinweekly.net/) | Repository URL through the link-suggestion form | Form displayed “Thank you for your link submission!” Editorial decision pending. |
 | [Android Weekly](https://androidweekly.net/#submit-stuff) | Repository URL through the link-suggestion form | Page displayed “Thanks for your link submission”. Editorial decision pending. |
+| [Kotlin Slack #feed announcement](https://kotlinlang.slack.com/archives/C0BJ0GTE2/p1797144752406569) | Maintainer introduction, alpha2 status, Kotlin/Swift distribution, examples and media qualifications | Published once in `#feed` after checking its topic and description. Feedback is directed to GitHub Issues because the channel is for links rather than discussion. Verified the sent message and its permanent link. Slack workspace membership may be required to view it. |
+| [Swift Community Showcase announcement](https://forums.swift.org/t/ondevice-ai-alpha-swiftpm-integration-for-mobile-on-device-inference/91646) | Swift-focused maintainer introduction, exact-version SwiftPM dependency, initialization, cancellation lifecycle and current Swift API limits | Published under `sirKings` in Community Showcase after reviewing its category guidance. Verified the topic page and rendered post, including both Swift code blocks and guide links. |
 | [klibs.io request #646](https://github.com/JetBrains/klibs-io/issues/646) | `io.github.sirkings.ondeviceai:runtime:0.1.0-alpha2` in the official indexing-request format | Issue created and labelled `triaged`; no completed listing was verified in this batch. |
 | [Swift Package Index request #16708](https://github.com/SwiftPackageIndex/PackageList/issues/16708) | `https://github.com/sirKings/ondevice-ai.git` in the official add-package format | Issue created, but the required `Add Package` label was not applied. Its [automatic intake run](https://github.com/SwiftPackageIndex/PackageList/actions/runs/49077658060) skipped the add job. Pending intake correction or maintainer triage; this is not a completed listing. |
 
 The three newsletter suggestions used the repository's current README and
 example gallery, not an unpublished article. No feature badge or endorsement
 has been added. No paid placement or newsletter subscription was requested.
+
+The community posts were published after the maintainer signed in through
+Chrome. The Slack copy was adapted to its link-only topic; the Swift copy kept
+two documentation/repository links and provided Swift-specific setup. The
+announcements retain experimental status and model eligibility boundaries.
 
 ## Catalog checks
 
@@ -40,8 +47,6 @@ model inference or physical-device qualification was performed for this outreach
 
 | Destination | Ready material | Remaining step |
 |---|---|---|
-| Kotlin Slack | [Introduction](announcements.md#kotlin-slack) | Sign in to the Kotlin workspace, verify the selected channel's topic, then send once. No authenticated Kotlin session was available during this batch. |
-| Swift Community Showcase | [Swift introduction](announcements.md#swift-forums-community-showcase) | Sign in to Swift Forums and post in Community Showcase. No authenticated forum session was available. |
 | iOS Dev Weekly | [Swift guide pitch](announcements.md#ios-dev-weekly); submission form prepared | The form requires a contact email. No private contact address was supplied to the form or submitted. |
 | DEV / blog | [Full tutorial](tutorial.md) | Publish through the maintainer's chosen account with working absolute links. The article is currently hosted in this repository only. |
 | LinkedIn / social | [Short introduction](announcements.md#linkedin-or-a-short-social-post) | Select the maintainer account and attach a qualified real-inference recording. No social post was sent. |
@@ -50,7 +55,9 @@ model inference or physical-device qualification was performed for this outreach
 
 Check the existing requests before retrying. Confirm a catalog page or editorial
 feature before marking it complete; avoid creating duplicate issues or repeated
-newsletter suggestions. Record public result URLs here when available. Community
+newsletter suggestions. Both catalog requests remained pending at the follow-up
+check on 13 December; no catalog listing was confirmed. Record public result
+URLs here when available. Community
 questions and integration feedback can be handled through
 [GitHub Issues](https://github.com/sirKings/ondevice-ai/issues).
 
