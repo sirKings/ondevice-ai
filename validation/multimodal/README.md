@@ -61,6 +61,12 @@ vision inference. Run those on an explicitly selected device separately from the
 model experiment; their pending app-owned MediaStore fixtures are removed after
 each check.
 
+The [17 December Pixel 9 Pro XL record](results/2026-12-17/pixel9-photo-import.json)
+passed all three photo-import checks and an empty-app cold launch on Android 17
+/ API 37. Both newly installed test packages were removed. The record binds the
+tested APKs and source inputs; it does **not** establish trained-model vision
+inference or image-grounded follow-up answers.
+
 ## Install on an explicitly selected Pixel
 
 Connect an unlocked ARM64 phone with USB debugging enabled and select its serial
