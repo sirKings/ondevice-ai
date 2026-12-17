@@ -360,6 +360,12 @@ class VisionInstallerTests(unittest.TestCase):
                 runner.main(args)
             self.assertEqual(2, failure.exception.code)
 
+    def test_android_user_data_mount_is_accepted(self):
+        self.commands.disk_output = self.commands.disk_output.replace(" /data", " /data/user/0")
+        report = self.run_install()
+        self.assertEqual("passed", report["status"])
+        self.assertEqual(19_000_000 * 1024, report["deviceStorage"]["availableBytes"])
+
 
 if __name__ == "__main__":
     unittest.main()

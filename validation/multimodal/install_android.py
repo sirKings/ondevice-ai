@@ -131,7 +131,10 @@ def _require_device_space(invoke, adb, serial, model_size, apk_size):
             r"Filesystem\s+(?:1024-blocks|1K-blocks)\s+Used\s+Available\s+(?:Capacity|Use%)\s+Mounted on",
             lines[0]) is None):
         raise RunnerError("Available /data storage could not be confirmed")
-    measured = re.fullmatch(r"\S+\s+([0-9]{1,16})\s+([0-9]{1,16})\s+([0-9]{1,16})\s+([0-9]{1,3})%\s+/data", lines[1])
+    # Android may report the current user's bind mount for a query of /data.
+    measured = re.fullmatch(
+        r"\S+\s+([0-9]{1,16})\s+([0-9]{1,16})\s+([0-9]{1,16})\s+([0-9]{1,3})%\s+/data(?:/user/[0-9]+)?",
+        lines[1])
     if measured is None:
         raise RunnerError("Available /data storage could not be confirmed")
     total, used, available, capacity = (int(value) for value in measured.groups())

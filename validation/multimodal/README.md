@@ -13,31 +13,51 @@ current shared API and its text-only behavior remain independently tested.
 
 ## Model candidate
 
-The upstream [Gemma 3n E2B LiteRT model](https://huggingface.co/google/gemma-3n-E2B-it-litert-lm)
-documents image input. Obtain the standard Android/Desktop INT4 file yourself
-after accepting Google's Gemma terms on its model page. The installer accepts
-an already downloaded, trusted local file; it does not sign in or download it.
+The public [LLaVA-OneVision 0.5B LiteRT conversion](https://huggingface.co/litert-community/LLaVA-OneVision-0.5B)
+documents image input and declares Apache-2.0, as does its
+[upstream model](https://huggingface.co/llava-hf/llava-onevision-qwen2-0.5b-ov-hf).
+Both sources are ungated. The [checked-in pin](llava-onevision-0.5b.lock.json)
+records the model, source revisions, accompanying metadata and CPU experiment
+profile. The installer accepts a downloaded, trusted local file and performs no
+model download itself.
 
 | Field | Candidate pin |
 |---|---|
-| Repository | `google/gemma-3n-E2B-it-litert-lm` |
-| Revision | `c03b6f60b8da6c5400b6838a2cf26420f80c0a01` |
-| Filename | `gemma-3n-E2B-it-int4.litertlm` |
-| Size | `3,655,827,456` bytes (about 3.66 GB) |
-| SHA-256 | `2ed7bc3a0026c93d5b8a4544b352d9d00cd66ff0bac3ef6a20ac3d2cba4010d6` |
-| License | Gemma terms; gated download requiring the operator's acceptance |
+| Repository | `litert-community/LLaVA-OneVision-0.5B` |
+| Revision | `5df98ee09d9659a29056d82ddbbb8aabf0e07351` |
+| Filename | `LLaVA-OneVision-0.5B.litertlm` |
+| Size | `828,669,952` bytes (about 829 MB) |
+| SHA-256 | `5bf4a139cf9739cdc3968a0fde93cc49970dd20e533082fb66191872868f0ea8` |
+| License | Apache-2.0, public ungated artifact |
 
-The [immutable upstream metadata](https://huggingface.co/api/models/google/gemma-3n-E2B-it-litert-lm/revision/c03b6f60b8da6c5400b6838a2cf26420f80c0a01?blobs=true)
-binds the file's size and LFS SHA-256. Its Web and MediaTek files are different
-artifacts. This candidate has **not yet passed this experiment on a physical
-device**. The earlier Qwen2.5-1.5B text results do not establish image support.
+The [immutable conversion metadata](https://huggingface.co/api/models/litert-community/LLaVA-OneVision-0.5B/revision/5df98ee09d9659a29056d82ddbbb8aabf0e07351?blobs=true)
+binds the file's size and LFS SHA-256. Its manifest specifies a 2048-token
+context, `fast_vlm` image processing and minimum runtime 0.19.0. The current
+artifact has its own scoped Pixel record below; historical upstream measurements
+concern other files/runtime versions.
+The earlier Qwen2.5-1.5B text results do not establish image support.
 
-The experiment configures CPU text generation plus a GPU vision encoder,
-`maxNumTokens = 4096`, `maxNumImages = 1`, and a per-response limit of 256 tokens.
+The experiment configures CPU text generation and a CPU vision encoder,
+`maxNumTokens = 2048`, `maxNumImages = 1`, and a per-response limit of 256 tokens.
 These are bounded experiment settings, not measured memory or latency guarantees.
-Android ARM64, API 26+ and compatible GPU/runtime/model support are required.
+Android ARM64, API 26+ and compatible runtime/model support are required.
 The pinned [LiteRT multimodal guide](https://github.com/google-ai-edge/LiteRT-LM/blob/v0.20.0/docs/api/kotlin/getting_started.md#5-multi-modality)
 documents image content and separate vision-backend configuration.
+
+Download the fixed public artifact explicitly, then let the installer verify its
+pinned SHA-256 before any model use:
+
+```sh
+mkdir -p validation/multimodal/build/assets/llava-onevision-0.5b
+curl --fail --location --proto '=https' --proto-redir '=https' \
+  --output validation/multimodal/build/assets/llava-onevision-0.5b/model.litertlm \
+  'https://huggingface.co/litert-community/LLaVA-OneVision-0.5B/resolve/5df98ee09d9659a29056d82ddbbb8aabf0e07351/LLaVA-OneVision-0.5B.litertlm'
+```
+
+Retain the conversion/upstream cards, manifest and Apache licence attribution
+alongside the weights. The `build/` cache is ignored by Git. The earlier Gemma 3n
+candidate remains a separate gated model requiring the operator's licence
+acceptance; this experiment uses the distinct public LLaVA model.
 
 ## Build and check without weights
 
@@ -67,6 +87,16 @@ passed all three photo-import checks and an empty-app cold launch on Android 17
 tested APKs and source inputs; it does **not** establish trained-model vision
 inference or image-grounded follow-up answers.
 
+A separate [LLaVA model run](results/2026-12-17/pixel9-llava-model.json) completed
+the actual image input and two follow-ups through LiteRT-LM 0.20.0 on the same
+Pixel. All three responses streamed and native cleanup completed. The controlled
+fixture has a red square on the left and a blue circle on the right. The model
+answered the left-colour follow-up correctly (`Red.`), but answered `Blue.` to
+the right-shape question. This is an integration result with a recorded quality
+limitation, not evidence of generally accurate visual reasoning. It does not
+qualify real-model cancellation, background recovery, persistence, other images,
+other hardware, iOS, or sustained memory/energy/performance.
+
 ## Install on an explicitly selected Pixel
 
 Connect an unlocked ARM64 phone with USB debugging enabled and select its serial
@@ -77,8 +107,8 @@ repository root:
 ```sh
 python3 validation/multimodal/install_android.py \
   --serial SERIAL \
-  --model-file /absolute/path/to/gemma-3n-E2B-it-int4.litertlm \
-  --model-sha256 2ed7bc3a0026c93d5b8a4544b352d9d00cd66ff0bac3ef6a20ac3d2cba4010d6 \
+  --model-file validation/multimodal/build/assets/llava-onevision-0.5b/model.litertlm \
+  --model-sha256 5bf4a139cf9739cdc3968a0fde93cc49970dd20e533082fb66191872868f0ea8 \
   --output validation/multimodal/build/first-install
 ```
 
@@ -90,6 +120,27 @@ The app rechecks the model before loading. Successful installation leaves the
 experiment installed and open. A failure removes only a confirmed new owned
 installation; an uncertain competing installation is preserved and reported.
 The ordinary SDK examples and manual Qwen app are separate packages.
+
+## Opt-in synthetic model acceptance
+
+After installing the pinned model, install the test APK only if its package is
+absent; the command deliberately omits replacement flags. Select the trained
+test explicitly and opt in using the instrumentation argument:
+
+```sh
+adb -s SERIAL install -t validation/multimodal/android/build/outputs/apk/androidTest/debug/experiment-vision-android-debug-androidTest.apk
+adb -s SERIAL shell am instrument -w -r \
+  -e class dev.ondevice.ai.experiment.vision.VisionModelAcceptanceTest \
+  -e visionModelAcceptance true \
+  dev.ondevice.ai.experiment.vision.test/androidx.test.runner.AndroidJUnitRunner
+```
+
+This case otherwise skips. It verifies the installed model, authors a private
+PNG, asks three fixed questions, writes bounded synthetic answers/timings to
+`files/vision-experiment/acceptance.json`, and drains/closes native resources
+before deleting its fixture. Semantic observations are recorded separately from
+the completion assertions. Remove only the newly installed test package after
+the run; the manual app and verified model may remain for local use.
 
 ## Run the conversation
 

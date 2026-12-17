@@ -435,8 +435,8 @@ private object SdkVisionEngineFactory : VisionEngineFactory {
                 EngineConfig(
                     modelPath = modelPath,
                     backend = Backend.CPU(),
-                    visionBackend = Backend.GPU(),
-                    maxNumTokens = 4096,
+                    visionBackend = Backend.CPU(),
+                    maxNumTokens = 2048,
                     maxNumImages = 1,
                     cacheDir = cacheDirectory,
                 ),
