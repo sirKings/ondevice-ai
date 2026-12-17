@@ -124,6 +124,17 @@ Validate the declared corpus
 envelope, Android SQLite driver behavior, lifecycle/cancellation, latency, peak
 memory, energy, and reindex/recovery on target devices before production claims.
 
+## Next feature experiment: image + text conversation
+
+The opt-in [Android vision experiment](../validation/multimodal/README.md) tests
+one photo, an initial question and two follow-ups through a retained LiteRT-LM
+conversation. It calls the pinned native SDK directly and does not change the
+published text contracts. A pinned LLaVA CPU run on Pixel 9 completed image input
+and two streamed follow-ups, with a recorded incorrect shape answer. Broader
+model quality, lifecycle and device acceptance remain open. The experiment will
+inform typed content parts, image-aware capabilities and budgets, attachment
+ownership and durable conversation replay across the shared SDK.
+
 ## Production gate
 
 All four product features and both local-model categories must pass their contract

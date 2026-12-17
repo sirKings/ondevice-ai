@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "kind": "vision-photo-import-device-check",
+  "status": "passed",
+  "recordedAtUtc": "2026-12-17T11:53:32.297488+00:00",
+  "modelInference": false,
+  "personalMediaRead": false,
+  "deviceSettingsChanged": false,
+  "cleanup": [
+    {
+      "package": "dev.ondevice.ai.experiment.vision.test",
+      "removed": true
+    },
+    {
+      "package": "dev.ondevice.ai.experiment.vision",
+      "removed": true
+    }
+  ],
+  "device": {
+    "model": "Pixel 9 Pro XL",
+    "osRelease": "17",
+    "sdk": "37"
+  },
+  "appApk": {
+    "sha256": "65621ccf8a098d3271fe70298348d80efdd068c9490f0a14c6f05cd0e8220dd7"
+  },
+  "testApk": {
+    "sha256": "c69890390df55d38f3a1e9adc6ff8448468049b69a3638e4e245181a85231ad9"
+  },
+  "emptyAppColdLaunch": "passed",
+  "photoImport": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "syntheticFixture": "authored red and blue rectangles",
+    "cases": [
+      "odd-size bounded decode",
+      "EXIF rotation and metadata stripping",
+      "malformed input cleanup"
+    ]
+  },
+  "sourceInputsSha256": {
+    "validation/multimodal/android/build.gradle.kts": "fbc2d7749ea65d0ac56cdc0bf8eea5dc625767fc49c34c7214166cab3dee5548",
+    "validation/multimodal/android/src/androidTest/kotlin/dev/ondevice/ai/experiment/vision/VisionImageImportTest.kt": "5858b66a1f5ad9e7258bd4b5f8f423873ec2e467a821a20c5056cd88ea7c5d54",
+    "validation/multimodal/android/src/main/AndroidManifest.xml": "0b499f23f0f5b0760140de0267fbefdf89408300f7d06c91527568178244ecb2",
+    "validation/multimodal/android/src/main/kotlin/dev/ondevice/ai/experiment/vision/VerifiedVisionModel.kt": "929a6e9e0b4036e425f0e747e056e2b9912fde43c19c5ebfc91fc0c8bccd3685",
+    "validation/multimodal/android/src/main/kotlin/dev/ondevice/ai/experiment/vision/VisionActivity.kt": "dab723a6959d7961bb221aaaec164b9f34cf4c3768766d0c86c569a289cf7bda",
+    "validation/multimodal/android/src/main/kotlin/dev/ondevice/ai/experiment/vision/VisionConversation.kt": "83e0caeba05261bd9d9f3128895e00f0c940d0501ce9e58e6ecab4b353c678c6",
+    "validation/multimodal/android/src/main/kotlin/dev/ondevice/ai/experiment/vision/VisionImages.kt": "277bb9e8663ae8934d5ff9a8a14fc109098e2d2f130c0af5f91f44105a37d505",
+    "validation/multimodal/android/src/main/kotlin/dev/ondevice/ai/experiment/vision/VisionViewModel.kt": "c850387590a188ceb2ab648dbc7dcad530f735846dad806cd62ceb9c9c972758",
+    "validation/multimodal/android/src/test/kotlin/dev/ondevice/ai/experiment/vision/VisionConversationTest.kt": "91ba6bd84e034897e4554e9be78b122107149ac90d5df1fa27fe34113f9c76be",
+    "validation/multimodal/android/src/test/kotlin/dev/ondevice/ai/experiment/vision/VisionImagesTest.kt": "72e4cc2a1a20a6d88b9fc8dca62d50378e055b667187f5c1a5e82f12c27b0fce",
+    "validation/multimodal/android/src/test/kotlin/dev/ondevice/ai/experiment/vision/VisionModelFilesTest.kt": "80e861cec34469ffd41791bed5722a723c6d2f9eeeec6541991a4b3263bd415b"
+  },
+  "sourceInputsUnchanged": true,
+  "sourceCommit": "cbb449fed70a2c419a4a005e7cf173d2fcae53ba",
+  "allDeclaredInputsMatchCommittedBlobs": true,
+  "scope": "Three synthetic Android photo-import tests and empty-app cold launch. No trained vision model was loaded, no image-question response was generated, and no multimodal follow-up was assessed."
+}

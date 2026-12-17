@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "llava-onevision-0.5b",
+  "license": "Apache-2.0",
+  "repository": "litert-community/LLaVA-OneVision-0.5B",
+  "revision": "5df98ee09d9659a29056d82ddbbb8aabf0e07351",
+  "sourcePath": "LLaVA-OneVision-0.5B.litertlm",
+  "sizeBytes": 828669952,
+  "sha256": "5bf4a139cf9739cdc3968a0fde93cc49970dd20e533082fb66191872868f0ea8",
+  "upstream": {
+    "repository": "llava-hf/llava-onevision-qwen2-0.5b-ov-hf",
+    "revision": "74dd0bf867a4cda7950c17663794267c60cf4b40"
+  },
+  "runtime": {
+    "name": "LiteRT-LM",
+    "version": "0.20.0",
+    "textBackend": "CPU",
+    "visionBackend": "CPU",
+    "contextWindowTokens": 2048,
+    "maxOutputTokens": 256,
+    "maxImages": 1
+  },
+  "metadata": [
+    {
+      "path": "README.md",
+      "sizeBytes": 20064,
+      "sha256": "e23286f576ebfd51c95d5265e8c1b2bf58e116dc01039ecc95e34234f617a737"
+    },
+    {
+      "path": "litertlm_manifest.json",
+      "sizeBytes": 7143,
+      "sha256": "4d4d128c97a53605734cc3a6fdb572a2b55878dcd3de85e6d21ec461bc22ca62"
+    },
+    {
+      "path": "upstream-card.md",
+      "sizeBytes": 9582,
+      "sha256": "830de4a95f6a5db4cbdd01ab1fee40d6d4f2fb4973774a06d8376d4ffd666e89"
+    },
+    {
+      "path": "LICENSE",
+      "sourceUrl": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+      "sizeBytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  ]
+}
