@@ -62,6 +62,7 @@ jobs:
           python3 -m unittest discover -s samples/android -p 'test_*.py'
           python3 -m unittest discover -s validation/device -p 'test_*.py'
           python3 -m unittest discover -s validation/text-models -p 'test_*.py'
+          python3 -m unittest discover -s validation/multimodal -p 'test_*.py'
           python3 -m unittest discover -s validation/consumers -p 'test_*.py'
           python3 -m unittest discover -s validation/consumers/apple-swift -p 'test_*.py'
           python3 -m unittest discover -s validation/consumers/kmp-ios-native -p 'test_*.py'
@@ -128,6 +129,11 @@ jobs:
           ./gradlew :sample-cmp-shared:testAndroidHostTest
           :sample-cmp-android:assembleDebug :sample-cmp-android:compileDebugAndroidTestKotlin
           :sample-cmp-shared:ktlintCheck :sample-cmp-android:ktlintCheck --console=plain
+      - name: Test and build the offline image-conversation experiment without model assets
+        run: >-
+          ./gradlew :experiment-vision-android:testDebugUnitTest
+          :experiment-vision-android:assembleDebug :experiment-vision-android:assembleDebugAndroidTest
+          :experiment-vision-android:ktlintCheck :experiment-vision-android:lintDebug --console=plain
       - name: Compile larger-model and workflow acceptance without weights or device execution
         run: |
           larger_model_assets=samples/android/app/build/largerModelTestAssets

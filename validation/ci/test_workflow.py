@@ -180,7 +180,11 @@ class WorkflowPolicyTests(unittest.TestCase):
         steps = self.workflow["jobs"]["apple-tests"]["steps"]
         native = next(i for i, step in enumerate(steps) if step.get("id") == "native_checks")
         for command in ("apple/scripts/prepare-onnx.py", "build-support/litert-static/prepare_bundle.py"):
-            matching = [(i, step) for i, step in enumerate(steps) if command in step.get("run", "")]
+            # The separate clean release checkout repeats preparation for its own
+            # candidate. Only the tested checkout's mandatory preparation orders
+            # the native checks; it must still appear exactly once and precede them.
+            matching = [(i, step) for i, step in enumerate(steps)
+                        if command in step.get("run", "") and step.get("id") != "release_candidate"]
             self.assertEqual(len(matching), 1)
             index, step = matching[0]
             self.assertLess(index, native)
