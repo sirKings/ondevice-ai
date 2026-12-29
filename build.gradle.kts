@@ -10,7 +10,7 @@ buildscript {
             mavenCentral()
         }
         dependencies {
-            classpath("org.jetbrains.dokka:dokka-gradle-plugin:2.3.0")
+            classpath("org.jetbrains.dokka:dokka-gradle-plugin:2.3.1")
         }
     }
 }
